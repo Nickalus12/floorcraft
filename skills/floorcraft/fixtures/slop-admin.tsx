@@ -36,6 +36,9 @@ export function SlopAdmin() {
       <a href="#">Dashboard</a>
       <p>name: "shadcn" email m@example.com</p>
       <div className="bg-gradient-to-t from-primary/5 to-card" />
+      <input placeholder="Search invoices" />
+      <div onClick={() => openInvoice(4280)}>Harbor & Pine</div>
+      <button onClick={() => api.invoices.delete(4280)}>Delete invoice</button>
       <p style={{ transition: "width 200ms ease" }}>Loading</p>
       <p style={{ transition: "transform 400ms ease-in" }}>You're on the list</p>
       <style>{`

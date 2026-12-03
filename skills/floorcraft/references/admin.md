@@ -41,7 +41,7 @@ Filters that change the rows belong in the address bar: status, range, query, pa
 Every list and every panel can be loading, empty, filtered empty, failed, or forbidden.
 
 - Loading matches the layout that will arrive. A spinner in a blank page is not a loading state.
-- Empty, because this account has never had data: the next action. "Create the first invoice."
+- Empty, because this account has never had data: the next action. "Create the first invoice." A table with no zero-row branch is `FC-STATE-03`.
 - Filtered empty: what the filter removed, and a way to widen it. Do not reuse the empty sentence (`FC-STATE-01`).
 - Error: what failed and how to retry. No apology.
 - Permission: what they cannot do, and who can. Do not hide the navigation and leave a blank main.
@@ -113,7 +113,7 @@ Delete the rest of the sample:
 - Column sort, a filter for the fields people actually use, pagination or virtualization past about 50 rows.
 - Put search, status, range, and page in the URL. `nuqs` (`useQueryStates`) is the usual helper. The router’s search params are enough when the project has no nuqs. [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) v2 syncs table state to the query string. [Chronicle](https://github.com/shadcnstore/chronicle) keeps filters, saved views, and bulk undo in the address bar behind one data adapter. Take the behavior. Do not take either project's theme, and do not keep satnaing's inset default.
 - Row selection survives a page change. The bulk bar names the count, offers the action, and clears on Escape. Announce the count with `aria-live`.
-- A reversible bulk action offers undo (a sonner action that restores the rows). A destructive delete asks for a typed confirm, the way satnaing's toolbar does. A toast that only says "deleted" is not an undo.
+- A reversible bulk action offers undo (a sonner action that restores the rows). A destructive delete asks for a typed confirm, the way satnaing's toolbar does. A toast that only says "deleted" is not an undo (`FC-ACT-01`). The confirm names the action and the record on the title and on the button (`FC-ACT-02`).
 - Empty, because there is no data, and empty because the filter removed every row, are different sentences.
 
 Do not wrap the table in a card that is itself inside the page card.

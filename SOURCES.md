@@ -6,8 +6,8 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 
 - Link: https://github.com/pbakaus/impeccable
 - License: Apache-2.0
-- Taken: separate critique (judgment) from audit (measurable) from polish (refine, do not redesign). Project context in `DESIGN.md`. A detector with ignores, exit codes, and CI annotations.
-- Left: the 24 steer commands, the rendered engine, live mode, and the image-generation build path. Floorcraft keeps five workflows and a static detector with no browser.
+- Taken: separate critique (judgment) from audit (measurable) from polish (refine, do not redesign). Project context in `DESIGN.md`. A detector with ignores, exit codes, and CI annotations. A rule is one catalog row with its matcher kept apart, a rule is demoted when it is wrong on real code, and the detector has `--changed` and `--list-rules`.
+- Left: the 24 steer commands, the rendered engine, live mode, and the image-generation build path. Hooks, per-edit scans, and a severity field are left too. Floorcraft keeps five workflows and a static detector with no browser.
 
 ## Anthropic frontend-design
 
@@ -97,6 +97,13 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 - Docs: the Agent Skills standard, as implemented by the `agy` CLI and the Antigravity App.
 - Taken: workspace skills at `<project>/.agents/skills/<name>/`, with `<project>/.agent/skills/` still read for older workspaces. Global skills at `~/.gemini/config/skills/` for the App and the CLI, and `~/.gemini/antigravity-cli/skills/` for the CLI. The skill triggers on `name` and `description`.
 - Left: nothing from Antigravity's own product UI. Floorcraft only installs into the folders it reads.
+
+## Interaction and state rules
+
+- [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines). Taken: names on icon-only controls, labels on fields, actions as buttons and navigation as links. Left: the rules that need a rendered page.
+- [Nielsen Norman Group, confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/). Taken: confirm or undo before a destructive action, and a confirm that names the action instead of asking “Are you sure?”. Left: nothing.
+- [shadcn/ui data table](https://ui.shadcn.com/docs/components/data-table). Taken: the “Select all” and “Select row” labels on selection checkboxes, the `sr-only` name on an icon button, and the “No results” row. Left: the block as a finished page.
+- WCAG 2.2, 3.3.2 Labels or Instructions and 2.1.1 Keyboard. Taken: the two criteria behind `FC-A11Y-04` and `FC-A11Y-05`.
 
 ## What Floorcraft adds
 

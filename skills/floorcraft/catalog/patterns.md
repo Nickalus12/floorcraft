@@ -1,6 +1,6 @@
 # Floorcraft pattern catalog
 
-51 rules. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
+57 rules. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
 
 Static rules are enforced by `floorcraft detect`. Judge rules are read during `audit` and `critique`.
 
@@ -910,6 +910,116 @@ Good:
 <p className="text-3xl tabular-nums">$48,210</p>
 ```
 
+## FC-A11Y-04
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** A raw input or textarea with no label, no aria-label, and no id, in a file that has no label at all.
+
+**Why.** A placeholder disappears on the first keystroke and is not announced as a name. The field becomes a blank box.
+
+**Fix.** A visible label above the control, tied by htmlFor and id. An aria-label only for a search box that an icon already explains.
+
+Bad:
+
+```
+<input placeholder="Search invoices" />
+```
+
+Good:
+
+```
+<label htmlFor="q">Search invoices</label><input id="q" type="search" />
+```
+
+## FC-A11Y-05
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** onClick on a div, span, tr, or td with no role, no tabIndex, and no key handler.
+
+**Why.** The row opens for a mouse and does nothing for a keyboard. Nothing tells a screen reader it can be activated.
+
+**Fix.** Put a link or a button inside the row and let it carry the action. Keep the row click only as a larger target for the same control.
+
+Bad:
+
+```
+<tr onClick={() => open(row)}>
+```
+
+Good:
+
+```
+<tr><td><a href={`/invoices/${row.id}`}>{row.number}</a></td></tr>
+```
+
+## FC-A11Y-06
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A Checkbox in a file with a table, with no aria-label, aria-labelledby, or id.
+
+**Why.** A column of unnamed checkboxes reads as “checkbox, checkbox, checkbox”. Nobody can tell which row they are about to select.
+
+**Fix.** aria-label on the header box (“Select all invoices”) and on each row box (“Select Harbor & Pine”).
+
+Bad:
+
+```
+<Checkbox checked={row.getIsSelected()} />
+```
+
+Good:
+
+```
+<Checkbox aria-label={`Select ${row.customer}`} checked={row.getIsSelected()} />
+```
+
+## FC-ACT-01
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A click, select, or submit handler named delete, remove, or destroy, in a file that sends the request and has no dialog, no confirm, and no undo.
+
+**Why.** One slip on a dense row removes a record. A toast that says “deleted” is a receipt, not a way back.
+
+**Fix.** Undo for anything reversible. A confirm that names the record for anything that is not. A typed confirm only for the rare case that takes other records with it.
+
+Bad:
+
+```
+<button onClick={() => api.invoices.delete(id)}>Delete</button>
+```
+
+Good:
+
+```
+<AlertDialogAction onClick={() => api.invoices.delete(id)}>Delete invoice 4280</AlertDialogAction>
+```
+
+## FC-ACT-02
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** A dialog that asks “Are you sure?” or answers with Yes, No, OK, or Confirm.
+
+**Why.** People click the familiar button without reading. The question and the answer both have to carry the consequence.
+
+**Fix.** Title: the verb and the record. Buttons: the verb and its opposite. “Delete invoice 4280?” with “Delete invoice” and “Keep invoice”.
+
+Bad:
+
+```
+<AlertDialogTitle>Are you sure?</AlertDialogTitle><AlertDialogAction>Yes</AlertDialogAction>
+```
+
+Good:
+
+```
+<AlertDialogTitle>Delete invoice 4280?</AlertDialogTitle><AlertDialogAction>Delete invoice</AlertDialogAction>
+```
+
 ## Finish
 
 ## FC-COPY-04
@@ -1130,4 +1240,26 @@ Good:
 
 ```
 <div className="flex"><span className="min-w-0 truncate">
+```
+
+## FC-STATE-03
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A table of records that maps over its rows with no branch for zero rows.
+
+**Why.** With no rows the table is a header over white space. It looks broken, and it looks the same whether the account is new or the filter is tight.
+
+**Fix.** Branch on the row count. Render one full-width row that says why it is empty and what to do next. FC-STATE-01 covers the wording.
+
+Bad:
+
+```
+<tbody>{rows.map((row) => <Row key={row.id} row={row} />)}</tbody>
+```
+
+Good:
+
+```
+<tbody>{rows.length === 0 ? <EmptyRow /> : rows.map((row) => <Row key={row.id} row={row} />)}</tbody>
 ```

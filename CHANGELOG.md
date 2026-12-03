@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+The detector reads the catalog, and the catalog reaches tables, fields, and destructive actions.
+
+- Five static reflex rules for admin and product screens: `FC-A11Y-04` (an input with no label), `FC-A11Y-05` (a click handler on a div, span, or table row with no role or key handler), `FC-A11Y-06` (a selection checkbox with no name), `FC-ACT-01` (a delete that runs straight from the click, with no confirm and no undo), `FC-ACT-02` (a confirm that asks “Are you sure?” or answers Yes, No, or OK). One judged finish rule: `FC-STATE-03` (a table of records with no branch for zero rows). It shipped as `judge` because the static version was wrong on both of its hits across five admin codebases.
+- `FC-A11Y-02` now sees component buttons. `<Button size="icon">` and `<IconButton>` with no `aria-label`, `title`, or `sr-only` text are reported. Lowercase `<button>` was the only form it matched before.
+- Fewer false alarms: `FC-STRUCT-05` accepts `<Table>`, `<DataTable>`, and lists as the table. `FC-STRUCT-01` no longer fires on `min-h-screen`. `FC-ICON-01` no longer treats a check mark or an arrow as an emoji.
+- A `DESIGN.md` waiver now covers reflex rules only. A waived floor rule still fails, as the template and the skill already said.
+- `detect --changed` scans the files git reports as modified or untracked. `detect --list-rules` prints the catalog, and takes `--json`.
+- One source for each rule. The tier and the printed message live in `catalog/entries.mjs`. The detector no longer keeps its own copies. It also reads each file once and reads `DESIGN.md` once per folder.
+
 ## 0.3.0
 
 Grok Build is a first-class install target.

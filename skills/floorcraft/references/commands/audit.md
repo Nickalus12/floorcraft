@@ -10,7 +10,7 @@ A technical pass. Do not edit. Do not restyle.
 
    From an installed skill, run `scripts/detect.mjs` inside the skill directory with the same arguments. Quote every floor and reflex line. A finding is a finding after you confirm it is not a false positive. Say when you dismiss one, and why.
 
-2. Walk [usability.md](../usability.md). Report each miss as `file:line` and the rule. Cover keyboard focus, names on icon buttons, labels on fields, URL-backed filters, empty and error states, and truncation.
+2. Walk [usability.md](../usability.md). Report each miss as `file:line` and the rule. Cover keyboard focus, names on icon buttons and selection checkboxes, labels on fields, URL-backed filters, empty and error states, a confirm or an undo on every destructive action, and truncation.
 
 3. Judge the rules the detector marks `judge` in [floor.md](../floor.md). Contrast is one of them: body text at least 4.5:1, large text and icons at least 3:1. The static detector does not compute contrast.
 

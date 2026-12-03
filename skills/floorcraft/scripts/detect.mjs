@@ -11,14 +11,16 @@
  * until the line is fixed, ignored with a reason, or waived in DESIGN.md.
  */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { patterns } from "../catalog/entries.mjs";
 
 const CODE_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".js", ".mjs", ".cjs", ".ts"]);
 const CORPUS_MARKER = "floorcraft-corpus";
 const SKIP_DIR = new Set(["node_modules", "dist", "build", ".git", "coverage"]);
 
-const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]/u;
+const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u;
 const IGNORE_RE = /floorcraft-ignore\s+(FC-[A-Z]+-\d+)\s+(\S(?:.*\S)?)/;
 const FILE_IGNORE_RE = /floorcraft-ignore-file\s+(FC-[A-Z]+-\d+)\s+(\S(?:.*\S)?)/;
 const BUZZ = /\b(seamless|supercharge|empower|next-generation|next generation|world-class|best-in-class|industry-leading|future-proof|elevate your|unlock your)\b/i;
@@ -28,118 +30,9 @@ const PURPLE = /purple|violet|fuchsia|indigo|#(?:7c3aed|8b5cf6|6366f1|a855f7|c08
 const BLUEPINK = /\b(?:blue|cyan|sky|pink|rose)\b|#(?:3b82f6|06b6d4|ec4899|0ea5e9|22d3ee)/i;
 const GRADIENT = /bg-gradient-to-|linear-gradient|radial-gradient/;
 
-export const STATIC_IDS = [
-  "FC-COLOR-01",
-  "FC-COLOR-02",
-  "FC-COLOR-03",
-  "FC-COLOR-04",
-  "FC-COLOR-05",
-  "FC-COLOR-06",
-  "FC-COLOR-07",
-  "FC-COLOR-08",
-  "FC-ICON-01",
-  "FC-ICON-02",
-  "FC-NEST-01",
-  "FC-MOTION-01",
-  "FC-MOTION-02",
-  "FC-MOTION-03",
-  "FC-MOTION-04",
-  "FC-MOTION-05",
-  "FC-MOTION-06",
-  "FC-A11Y-01",
-  "FC-A11Y-02",
-  "FC-HONEST-01",
-  "FC-HONEST-02",
-  "FC-COPY-01",
-  "FC-COPY-02",
-  "FC-COPY-03",
-  "FC-TYPE-01",
-  "FC-TYPE-02",
-  "FC-TYPE-03",
-  "FC-TYPE-04",
-  "FC-TYPE-05",
-  "FC-CHROME-01",
-  "FC-CHROME-02",
-  "FC-CHROME-03",
-  "FC-STRUCT-01",
-  "FC-STRUCT-02",
-  "FC-STRUCT-03",
-  "FC-STRUCT-04",
-  "FC-STRUCT-05",
-  "FC-RADIUS-01",
-  "FC-STRUCT-06",
-  "FC-NAV-01",
-  "FC-COLOR-09",
-];
+const META = new Map(patterns.filter((entry) => entry.detect === "static").map((entry) => [entry.id, entry]));
 
-const TIER = {
-  "FC-COLOR-01": "floor",
-  "FC-COLOR-02": "floor",
-  "FC-COLOR-03": "floor",
-  "FC-ICON-01": "floor",
-  "FC-NEST-01": "floor",
-  "FC-MOTION-01": "floor",
-  "FC-MOTION-02": "floor",
-  "FC-MOTION-03": "floor",
-  "FC-A11Y-01": "floor",
-  "FC-A11Y-02": "floor",
-  "FC-HONEST-01": "floor",
-  "FC-HONEST-02": "floor",
-  "FC-COPY-01": "floor",
-  "FC-TYPE-01": "floor",
-  "FC-TYPE-02": "floor",
-  "FC-CHROME-01": "floor",
-  "FC-CHROME-02": "floor",
-  "FC-STRUCT-01": "floor",
-};
-
-const MESSAGE = {
-  "FC-COLOR-01": "Purple-family gradient. Pick one solid accent.",
-  "FC-COLOR-02": "Frosted glass used as a surface. Use a solid fill.",
-  "FC-COLOR-03": "Pure #fff or #000 outside a token file. Tint it, or define it as a token.",
-  "FC-COLOR-04": "Glow or an oversized shadow. Use a hairline or a small offset shadow.",
-  "FC-COLOR-05": "Framework indigo or violet used as the brand color.",
-  "FC-COLOR-06": "Cream paper, serif, and terracotta are all present. Move one axis unless the brand asks for this.",
-  "FC-COLOR-07": "Near-black field with a single acid accent. Choose it on purpose or change it.",
-  "FC-COLOR-08": "Gradient text. Set the words in one solid color.",
-  "FC-ICON-01": "Emoji used as an icon. Use one icon set.",
-  "FC-ICON-02": "Icon sitting in a colored tile. Use the icon alone, or a hairline.",
-  "FC-NEST-01": "A card inside a card. Keep one container.",
-  "FC-MOTION-01": "transition: all. List the properties.",
-  "FC-MOTION-02": "Animating width, height, top, or left. Use transform and opacity.",
-  "FC-MOTION-03": "Keyframes with no prefers-reduced-motion fallback in this file.",
-  "FC-MOTION-04": "Repeated load-in fades. One orchestrated moment is enough, and admin screens usually need none.",
-  "FC-MOTION-05": "The same hover lift on more than one element.",
-  "FC-MOTION-06": "ease-in or bounce on UI motion. Use ease-out.",
-  "FC-A11Y-01": "Outline removed without a :focus-visible replacement on the same class.",
-  "FC-A11Y-02": "Icon-only button with no accessible name.",
-  "FC-HONEST-01": "Placeholder person, company, scaffold identity, or a trusted-by claim. Use a real fact or label it as sample.",
-  "FC-STRUCT-06": "Inset or floating sidebar. Use the plain sidebar variant unless the product chose a floating shell.",
-  "FC-NAV-01": "A navigation href or url of \"#\". Point it at a real route.",
-  "FC-COLOR-09": "A primary-tinted gradient wash on a card. Use a solid surface.",
-  "FC-HONEST-02": "Success copy with no request in this file.",
-  "FC-COPY-01": "Buzzword copy. Say what the control or the screen does.",
-  "FC-COPY-02": "Eyebrow label. Start with the heading.",
-  "FC-COPY-03": "Filler secondary action. Name the real next step, or drop it.",
-  "FC-TYPE-01": "Tracked small-caps label. Use the body face, a step smaller, sentence case.",
-  "FC-TYPE-02": "One emphasized word inside a heading. Set the whole heading one way.",
-  "FC-TYPE-03": "Inter or another default face, and it is not on the allowlist.",
-  "FC-TYPE-04": "Monospace used as a costume on a label. Reserve mono for code and figures.",
-  "FC-TYPE-05": "More than two font families in this file.",
-  "FC-CHROME-01": "An arrow glued to the action. The verb is the label.",
-  "FC-CHROME-02": "Middle-dot meta string. Use a line break, a column, or a real separator.",
-  "FC-CHROME-03": "Decorative status dot. Write the status, or use a real state indicator with a name.",
-  "FC-STRUCT-01": "Marketing hero inside an admin or dashboard file.",
-  "FC-STRUCT-02": "Four equal columns. An admin page needs one primary figure, then the breakdown.",
-  "FC-STRUCT-03": "Three equal icon-over-title columns.",
-  "FC-STRUCT-04": "Numbered 01 / 02 markers on content that is not marked as a sequence.",
-  "FC-STRUCT-05": "Admin page is a metric grid and has no table or list.",
-  "FC-RADIUS-01": "Very large radius. Controls stay near 6–10px. Surfaces stay quieter than pills.",
-};
-
-function tierOf(id) {
-  return TIER[id] ?? "reflex";
-}
+export const STATIC_IDS = [...META.keys()];
 
 function lineNumberAt(source, index) {
   return source.slice(0, index).split(/\r?\n/).length;
@@ -175,19 +68,37 @@ function mentionsDefaultFont(line) {
   return /font-family:[^;}]*\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b|font-\[['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]\]|['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]/.test(line);
 }
 
+function tagAt(source, start) {
+  let depth = 0;
+  for (let i = start; i < source.length; i++) {
+    const char = source[i];
+    if (char === "{") depth++;
+    else if (char === "}") depth--;
+    else if (char === ">" && depth <= 0) return source.slice(start, i + 1);
+  }
+  return source.slice(start);
+}
+
 function collectLineFindings(source, filePath, allowFonts) {
   const findings = [];
   const lines = source.split(/\r?\n/);
   const tokenFile = isTokenFile(filePath);
   const admin = isAdminPath(filePath);
+  const uses = {
+    table: /<(?:table|tbody|Table|TableBody|DataTable)\b|\bColumnDef\b/.test(source),
+    dialog: /<\w*Dialog|role=["'](?:alert)?dialog["']/.test(source),
+    label: /<(?:label|Label|FormLabel|FormField|Field)\b|htmlFor/.test(source),
+    click: source.includes("onClick"),
+    test: /\.(?:test|spec)\.[a-z]+$/.test(filePath),
+  };
 
   const add = (id, line, evidence) => {
     findings.push({
       id,
-      tier: tierOf(id),
+      tier: META.get(id).tier,
       file: filePath,
       line,
-      message: MESSAGE[id],
+      message: META.get(id).message,
       evidence: evidence.trim().slice(0, 180),
     });
   };
@@ -256,7 +167,10 @@ function collectLineFindings(source, filePath, allowFonts) {
     if (/\b[wh]-2\b/.test(line) && /rounded-full/.test(line) && /bg-/.test(line)) {
       add("FC-CHROME-03", lineNo, line);
     }
-    if (admin && (/\bhero\b/.test(line) || /min-h-screen/.test(line))) add("FC-STRUCT-01", lineNo, line);
+    if (admin && /\bhero\b/.test(line)) add("FC-STRUCT-01", lineNo, line);
+    if (uses.dialog && !uses.test && (/\bAre you (?:absolutely |really )?sure\?/i.test(line) || />\s*(?:Yes|No|OK|Ok|Okay|Confirm)\s*</.test(line))) {
+      add("FC-ACT-02", lineNo, line);
+    }
     if (/grid-cols-4/.test(line)) add("FC-STRUCT-02", lineNo, line);
     if (/\b0[1-9]\s*\/\s*0[1-9]\b/.test(line)) add("FC-STRUCT-04", lineNo, line);
     if (/rounded-3xl|rounded-\[(?:[2-9]\d)px\]|border-radius:\s*(?:[2-9]\d)px/.test(line)) add("FC-RADIUS-01", lineNo, line);
@@ -298,11 +212,11 @@ function collectLineFindings(source, filePath, allowFonts) {
     add("FC-TYPE-02", lineNumberAt(source, match.index + Math.max(inner, 0)), block.split(/\r?\n/).pop() ?? block);
   }
 
-  const buttonRe = /<button\b[\s\S]*?<\/button>/g;
+  const buttonRe = /<(button|Button|IconButton)\b[\s\S]*?<\/\1>/g;
   for (const match of source.matchAll(buttonRe)) {
     const block = match[0];
-    const visible = block.replace(/<[^>]+>/g, "").replace(/\s+/g, "");
-    const named = /aria-label\s*=|aria-labelledby\s*=/.test(block);
+    const visible = block.replace(/=>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, "");
+    const named = /aria-label\s*=|aria-labelledby\s*=|\btitle\s*=|sr-only/.test(block);
     const onlyEmoji = visible.length > 0 && [...visible].every((char) => EMOJI.test(char));
     if (!named && (visible.length === 0 || onlyEmoji)) {
       add("FC-A11Y-02", lineNumberAt(source, match.index), block.split(/\r?\n/)[0]);
@@ -326,7 +240,7 @@ function collectLineFindings(source, filePath, allowFonts) {
       add("FC-STRUCT-03", lineNumberAt(source, Math.max(index, 0)), lines[lineNumberAt(source, Math.max(index, 0)) - 1] ?? "");
     }
   }
-  if (admin && /grid-cols-4/.test(source) && !/<table\b|role=["']table["']/.test(source)) {
+  if (admin && /grid-cols-4/.test(source) && !/<(?:table|Table|DataTable|ul|ol)\b|role=["'](?:table|list)["']/.test(source)) {
     const index = source.search(/grid-cols-4/);
     add("FC-STRUCT-05", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
   }
@@ -341,6 +255,43 @@ function collectLineFindings(source, filePath, allowFonts) {
   if (/bg-gradient-to-[trbl]/.test(source) && /from-primary/.test(source)) {
     const index = source.search(/from-primary/);
     add("FC-COLOR-09", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
+  }
+
+  const addAt = (id, index) => {
+    const lineNo = lineNumberAt(source, index);
+    add(id, lineNo, lines[lineNo - 1] ?? "");
+  };
+  if (uses.test) return findings;
+  if (!uses.label) {
+    for (const match of source.matchAll(/<(?:input|textarea)\b/g)) {
+      const tag = tagAt(source, match.index);
+      if (/type\s*=\s*["'](?:hidden|submit|button|reset|image)["']/.test(tag)) continue;
+      if (/aria-label\s*=|aria-labelledby\s*=|\bid\s*=|\btitle\s*=|\{\.\.\./.test(tag)) continue;
+      addAt("FC-A11Y-04", match.index);
+    }
+  }
+  if (uses.click) {
+    for (const match of source.matchAll(/<(?:div|span|tr|td)\b/g)) {
+      const tag = tagAt(source, match.index);
+      if (!/\bonClick\s*=/.test(tag)) continue;
+      if (/\brole\s*=|\btabIndex\s*=|\bonKey(?:Down|Up|Press)\s*=|aria-hidden|\binset-0\b|stopPropagation|\{\.\.\./.test(tag)) continue;
+      addAt("FC-A11Y-05", match.index);
+    }
+  }
+  if (uses.table) {
+    for (const match of source.matchAll(/<Checkbox\b/g)) {
+      const tag = tagAt(source, match.index);
+      if (/aria-label\s*=|aria-labelledby\s*=|\bid\s*=|\{\.\.\./.test(tag)) continue;
+      addAt("FC-A11Y-06", match.index);
+    }
+  }
+  const destructive = source.search(/\bon(?:Click|Select|Submit)\s*=\s*\{[^}\n]*(?:[dD]elete|[rR]emove|[dD]estroy)/);
+  if (
+    destructive >= 0 &&
+    /\bfetch\s*\(|\bmutate(?:Async)?\s*\(|\.delete\s*\(|method:\s*["']DELETE["']/.test(source) &&
+    !/Dialog|[cC]onfirm|[uU]ndo/.test(source)
+  ) {
+    addAt("FC-ACT-01", destructive);
   }
 
   return findings;
@@ -409,50 +360,51 @@ export function lintSource(source, filePath, context = { allowFonts: [], waived:
   const raw = collectLineFindings(source, filePath, context.allowFonts);
   const ignores = collectIgnores(source);
   const fileIds = new Set(ignores.filter((ignore) => ignore.file).map((ignore) => ignore.id));
-  const visible = raw.filter((finding) => !context.waived.has(finding.id) && !fileIds.has(finding.id));
+  const waived = (finding) => finding.tier !== "floor" && context.waived.has(finding.id);
+  const visible = raw.filter((finding) => !waived(finding) && !fileIds.has(finding.id));
   const lineIgnores = ignores.filter((ignore) => !ignore.file);
   const applied = applyIgnores(visible, lineIgnores);
-  const unusedFileIgnores = ignores.filter((ignore) => ignore.file && !raw.some((finding) => finding.id === ignore.id && !context.waived.has(finding.id)));
+  const unusedFileIgnores = ignores.filter((ignore) => ignore.file && !raw.some((finding) => finding.id === ignore.id && !waived(finding)));
   return {
     findings: applied.findings,
     unusedIgnores: [...applied.unusedIgnores, ...unusedFileIgnores],
   };
 }
 
-function isCorpusFile(file) {
-  let fd;
-  try {
-    fd = fs.openSync(file, "r");
-    const buf = Buffer.alloc(500);
-    const read = fs.readSync(fd, buf, 0, 500, 0);
-    return buf.subarray(0, read).toString("utf8").includes(CORPUS_MARKER);
-  } catch {
-    return false;
-  } finally {
-    if (fd !== undefined) fs.closeSync(fd);
-  }
-}
-
-function walk(target, out) {
+function walk(target, out, direct = true) {
   const stat = fs.statSync(target);
   if (stat.isDirectory()) {
     for (const entry of fs.readdirSync(target, { withFileTypes: true })) {
       if (entry.isDirectory()) {
         if (SKIP_DIR.has(entry.name)) continue;
-        walk(path.join(target, entry.name), out);
+        walk(path.join(target, entry.name), out, false);
         continue;
       }
-      if (!CODE_EXT.has(path.extname(entry.name))) continue;
-      const file = path.join(target, entry.name);
-      if (isCorpusFile(file)) continue;
-      out.push(file);
+      if (CODE_EXT.has(path.extname(entry.name))) out.push({ file: path.join(target, entry.name), direct: false });
     }
     return;
   }
-  if (CODE_EXT.has(path.extname(target))) out.push(target);
+  if (CODE_EXT.has(path.extname(target))) out.push({ file: target, direct });
 }
 
-export function lintPaths(targets, { reportUnusedIgnores = false, root = process.cwd() } = {}) {
+export function changedFiles(cwd) {
+  const out = execFileSync("git", ["status", "--porcelain", "-z", "--untracked-files=all"], { cwd, encoding: "utf8" });
+  const top = execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd, encoding: "utf8" }).trim();
+  const files = [];
+  const parts = out.split("\0");
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (part.length < 4) continue;
+    const status = part.slice(0, 2);
+    if (status[0] === "R" || status[0] === "C") i++;
+    if (status.includes("D")) continue;
+    const file = path.join(top, part.slice(3));
+    if (CODE_EXT.has(path.extname(file)) && fs.existsSync(file)) files.push(file);
+  }
+  return files;
+}
+
+export function lintPaths(targets, { reportUnusedIgnores = false, root = process.cwd(), direct = true } = {}) {
   const files = [];
   const errors = [];
   for (const target of targets) {
@@ -462,7 +414,7 @@ export function lintPaths(targets, { reportUnusedIgnores = false, root = process
       continue;
     }
     try {
-      walk(resolved, files);
+      walk(resolved, files, direct);
     } catch (error) {
       errors.push({ file: target, message: error.message });
     }
@@ -470,7 +422,9 @@ export function lintPaths(targets, { reportUnusedIgnores = false, root = process
 
   const findings = [];
   const unusedIgnores = [];
-  for (const file of files) {
+  const contexts = new Map();
+  let filesScanned = 0;
+  for (const { file, direct } of files) {
     let source;
     try {
       source = fs.readFileSync(file, "utf8");
@@ -478,13 +432,16 @@ export function lintPaths(targets, { reportUnusedIgnores = false, root = process
       errors.push({ file, message: error.message });
       continue;
     }
-    const context = loadDesignContext(path.dirname(file));
-    const result = lintSource(source, path.relative(root, file) || file, context);
+    if (!direct && source.slice(0, 500).includes(CORPUS_MARKER)) continue;
+    filesScanned++;
+    const dir = path.dirname(file);
+    if (!contexts.has(dir)) contexts.set(dir, loadDesignContext(dir));
+    const result = lintSource(source, path.relative(root, file) || file, contexts.get(dir));
     findings.push(...result.findings);
     unusedIgnores.push(...result.unusedIgnores.map((ignore) => ({ ...ignore, file: path.relative(root, file) || file })));
   }
 
-  return { findings, unusedIgnores: reportUnusedIgnores ? unusedIgnores : [], errors, filesScanned: files.length };
+  return { findings, unusedIgnores: reportUnusedIgnores ? unusedIgnores : [], errors, filesScanned };
 }
 
 function printText(result) {
@@ -521,11 +478,30 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     else targets.push(arg);
   }
   if (flags.has("--help") || flags.has("-h")) {
-    io.log("floorcraft detect [files or directories]\n  --json\n  --github\n  --report-unused-ignores");
+    io.log("floorcraft detect [files or directories]\n  --json\n  --github\n  --changed\n  --list-rules\n  --report-unused-ignores");
     return 0;
   }
+  if (flags.has("--list-rules")) {
+    const rules = patterns.map(({ id, tier, detect, tell }) => ({ id, tier, detect, tell }));
+    if (flags.has("--json")) io.log(JSON.stringify(rules, null, 2));
+    else for (const rule of rules) io.log(`${rule.id} ${rule.tier} ${rule.detect} ${rule.tell}`);
+    return 0;
+  }
+  if (flags.has("--changed")) {
+    try {
+      targets.length = 0;
+      targets.push(...changedFiles(io.cwd));
+    } catch (error) {
+      io.error(`error --changed: ${error.message.split("\n")[0]}`);
+      return 1;
+    }
+    if (targets.length === 0) {
+      io.error("\n0 file(s), 0 floor, 0 reflex, 0 unused ignore(s).");
+      return 0;
+    }
+  }
   if (targets.length === 0) targets.push(".");
-  const result = lintPaths(targets, { reportUnusedIgnores: flags.has("--report-unused-ignores"), root: io.cwd });
+  const result = lintPaths(targets, { reportUnusedIgnores: flags.has("--report-unused-ignores"), root: io.cwd, direct: !flags.has("--changed") });
   if (flags.has("--json")) {
     io.log(JSON.stringify(result, (_key, value) => (value instanceof Set ? [...value] : value), 2));
   } else if (flags.has("--github")) {

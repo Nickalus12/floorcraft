@@ -85,7 +85,7 @@ function help() {
 
 Usage
   floorcraft install [--tool cursor|claude|codex|antigravity|agy|grok|all] [--global] [--dest dir]
-  floorcraft detect [paths] [--json] [--github] [--report-unused-ignores]
+  floorcraft detect [paths] [--json] [--github] [--changed] [--list-rules] [--report-unused-ignores]
   floorcraft search --q "collapsible dashboard sidebar"
   floorcraft whoami
   floorcraft install-component --ref username/slug --out <project dir>
