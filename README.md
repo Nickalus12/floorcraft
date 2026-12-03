@@ -4,7 +4,7 @@ Surface-aware design floor for AI agents. Stops the common tells without forcing
 
 Agents keep reaching for the same interface: Inter, a purple gradient, cards nested in cards, emoji as icons, four equal metric cards, a tracked eyebrow, and a button that says “Learn more →”. A second wave now reaches for cream paper, a serif, and a terracotta accent. Both are tells when nobody chose them.
 
-Floorcraft is a skill, a catalog of 51 rules, a detector, and a 21st client. It draws a floor under the work, then gets out of the way. Admin, product, and marketing screens do not share one look. An existing design system wins over the catalog. When a 21st component is missing or license-unclear, the path is shadcn plus TanStack Table.
+Floorcraft is a skill, a catalog of 57 rules, a detector, and a 21st client. It draws a floor under the work, then gets out of the way. Admin, product, and marketing screens do not share one look. An existing design system wins over the catalog. When a 21st component is missing or license-unclear, the path is shadcn plus TanStack Table.
 
 ## Who it is for
 
@@ -94,7 +94,7 @@ Floorcraft is the floor under admin and product work. Five commands. Three surfa
 | | Floorcraft | Impeccable | Hallmark | frontend-design | no-slop-ui |
 | --- | --- | --- | --- | --- | --- |
 | Job | Floor for agents, centered on admin and product | 24-command vocabulary and review | Marketing pages with a dealt theme | One direction for a new page | One restrained product look |
-| Rules | Floor, Reflex, Finish. 51. | Detector plus judgment | Floor, Reflex, Finish, plus landing anatomy | Banned defaults, no tiers | Hard bans, little room to waive |
+| Rules | Floor, Reflex, Finish. 57. | Detector plus judgment | Floor, Reflex, Finish, plus landing anatomy | Banned defaults, no tiers | Hard bans, little room to waive |
 | Look | Dials. Existing system wins | Direction catalog | Fifty themes | Opinionated per brief | Linear, Raycast, Stripe, GitHub |
 | Admin | Shell, table, filters, 21st, shadcn fallback | App screens are in scope, not the center | Landing anatomy fights density | Not admin-specific | Dashboard bans, no parts catalog |
 | Check | Static detector, no browser required | Rendered detector and engine | sloplint, Chrome optional | None | A checklist |
@@ -123,9 +123,11 @@ Worked traces: [a billing admin](skills/floorcraft/examples/admin-billing.md), [
 node scripts/cli.mjs detect src
 node scripts/cli.mjs detect src --json
 node scripts/cli.mjs detect src --github --report-unused-ignores
+node scripts/cli.mjs detect --changed
+node scripts/cli.mjs detect --list-rules
 ```
 
-Exit 0 is clean. Exit 2 means floor or reflex findings, or a stale ignore. Exit 1 means a path could not be read. A directory scan skips files marked `floorcraft-corpus` (the catalog examples, the detector, and the failing fixture). Pass a corpus file directly when you want it scanned. Suppress one line:
+Exit 0 is clean. Exit 2 means floor or reflex findings, or a stale ignore. Exit 1 means a path could not be read. A directory scan skips files marked `floorcraft-corpus` (the catalog examples, the detector, and the failing fixture). Pass a corpus file directly when you want it scanned. `--changed` scans only the files git reports as modified or untracked. `--list-rules` prints the catalog, and takes `--json`. Suppress one line:
 
 ```tsx
 {/* floorcraft-ignore FC-TYPE-03 the brand face is Inter */}
@@ -170,7 +172,7 @@ Search is the public catalog. Install pulls one component into the project you a
 - [skills/floorcraft/SKILL.md](skills/floorcraft/SKILL.md) is what the agent reads.
 - [skills/floorcraft/references/admin.md](skills/floorcraft/references/admin.md) is the admin guide.
 - [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a rule.
-- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.3.0`.
+- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.4.0`.
 - [SOURCES.md](SOURCES.md) credits the work this is built from.
 
 Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `antigravity`, `grok`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.

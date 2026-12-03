@@ -8,6 +8,6 @@ Build the screen you already directed. If there is no direction block and no `DE
 4. Build the states the screen can actually be in: loading, empty, filtered empty, error, and permission. Empty and filtered empty do not share a sentence.
 5. Admin motion stays at dial 2. Press and focus feedback only. No fade-up on the page. Read [motion.md](../motion.md) before adding any animation.
 6. Run `floorcraft detect` on the files you touched. Fix every floor finding. Fix or waive every reflex finding. A waiver goes in `DESIGN.md` with a reason, not in a comment you will forget.
-7. Check the judged finish rules in [floor.md](../floor.md) that the detector cannot see: heading order, one primary button, one icon set, a text equivalent for any chart, tabular figures, `min-w-0` on truncated flex children.
+7. Check the judged finish rules in [floor.md](../floor.md) that the detector cannot see: heading order, one primary button, one icon set, a text equivalent for any chart, a zero-row branch on every table, tabular figures, `min-w-0` on truncated flex children.
 
 Do not add a hero, a metric grid of four equal cards, or a slogan to an admin screen. The first screen is the work.

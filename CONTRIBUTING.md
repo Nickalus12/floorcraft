@@ -9,7 +9,7 @@ Floorcraft stays useful if the catalog stays small enough to enforce and specifi
 3. Set `tier` to `floor`, `reflex`, or `finish`. Floor is for something no serious product screen does by accident. Reflex is a default a model falls into, and `DESIGN.md` can waive it. Finish is craft. It does not fail the detector.
 4. Set `detect` to `static` only when `skills/floorcraft/scripts/detect.mjs` can see it without a browser. Otherwise `judge`.
 5. Run `node scripts/render-catalog.mjs` so `patterns.json`, `patterns.md`, and `references/floor.md` update.
-6. If the rule is static, add the tell to `fixtures/slop-admin.tsx` and keep `fixtures/clean-admin.tsx` clean. The test requires every static id to fire on the slop fixture and none on the clean one.
+6. If the rule is static, give the entry a `message`, the one line the detector prints. Add the tell to `fixtures/slop-admin.tsx`, or to `fixtures/slop-table.tsx` when it needs a table or a dialog, and keep `fixtures/clean-admin.tsx` and `fixtures/clean-table.tsx` clean. The test requires every static id to fire on a slop fixture and none on a clean one.
 7. Mention the id in `SKILL.md` only when it is floor. Reflex and finish stay in the catalog so the skill file stays short.
 
 Write the tell, the reason, and the fix in your own words. Do not paste a paragraph from another skill. Credit the idea in `SOURCES.md` if you got it from somewhere.
@@ -24,7 +24,7 @@ A surface is a dial preset plus the rules that change, plus one worked example.
 
 ## A detector rule
 
-A static rule needs a failing line and a passing line. A rule with no fixture stays `judge`. Update `STATIC_IDS` in `detect.mjs` and the message map. Run:
+A static rule needs a failing line and a passing line. A rule with no fixture stays `judge`. The detector reads the tier and the message from the catalog entry, so `detect.mjs` only needs the matcher. Gate a rule about a table, a dialog, or a field on the `uses` probe, so a file that never renders one stays quiet. Before a new static rule ships, run it over a real admin codebase and read every hit. A rule that is wrong on more than about one hit in ten goes back to `judge`. Run:
 
 ```bash
 node --test skills/floorcraft/test/*.test.mjs

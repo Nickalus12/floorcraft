@@ -1,7 +1,7 @@
 ---
 name: floorcraft
 description: "Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs. Use when building, reviewing, or polishing a dashboard, admin, settings screen, or other visible interface."
-version: "0.3.0"
+version: "0.4.0"
 ---
 
 # Floorcraft
