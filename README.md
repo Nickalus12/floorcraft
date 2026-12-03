@@ -85,6 +85,18 @@ After, from `fixtures/clean-admin.tsx`:
 
 The nav stays put. One figure, then the table. One button. No hero.
 
+## Sample dashboard
+
+`dashboard/` is that invoice admin, built to `dashboard/DESIGN.md`. The sidebar stays put, the overdue total is computed from six sample rows, and New invoice says the form is not connected. Filters and sort live in the query string. Every number on screen is labeled sample.
+
+```bash
+cd dashboard
+npm install
+npm run dev
+```
+
+The dev server listens on port 3217.
+
 ## Why Floorcraft
 
 Impeccable is a design vocabulary with 24 steer commands and a rendered detector. It is strongest as a reviewer of a page you already have. Hallmark refuses generated marketing pages, deals a theme, and holds landing-page anatomy that fights a dense tool. Anthropic's frontend-design skill forces a direction and bans the obvious defaults. It has no catalog and no detector. no-slop-ui holds one restrained product look and a human checklist.
