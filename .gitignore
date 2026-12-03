@@ -2,3 +2,4 @@ node_modules/
 .cursor/skills/
 .claude/skills/
 .agents/skills/
+.agent/skills/

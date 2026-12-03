@@ -20,8 +20,9 @@ const SKIP_DIR = new Set(["node_modules", "dist", "build", ".git", "coverage"]);
 
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]/u;
 const IGNORE_RE = /floorcraft-ignore\s+(FC-[A-Z]+-\d+)\s+(\S(?:.*\S)?)/;
+const FILE_IGNORE_RE = /floorcraft-ignore-file\s+(FC-[A-Z]+-\d+)\s+(\S(?:.*\S)?)/;
 const BUZZ = /\b(seamless|supercharge|empower|next-generation|next generation|world-class|best-in-class|industry-leading|future-proof|elevate your|unlock your)\b/i;
-const PLACEHOLDER = /\b(Jane Doe|John Doe|Acme(?:\s+Corp)?|Nexus Corp)\b|\btrusted by\b/i;
+const PLACEHOLDER = /\b(Jane Doe|John Doe|Acme(?:\s+Corp)?|Nexus Corp)\b|\btrusted by\b|m@example\.com|name:\s*["']shadcn["']/i;
 const FAKE_SUCCESS = /you(?:'|’)re on the list|message sent|thanks for subscribing|successfully sent|we(?:'|’)ll be in touch/i;
 const PURPLE = /purple|violet|fuchsia|indigo|#(?:7c3aed|8b5cf6|6366f1|a855f7|c084fc|4f46e5)/i;
 const BLUEPINK = /\b(?:blue|cyan|sky|pink|rose)\b|#(?:3b82f6|06b6d4|ec4899|0ea5e9|22d3ee)/i;
@@ -66,6 +67,9 @@ export const STATIC_IDS = [
   "FC-STRUCT-04",
   "FC-STRUCT-05",
   "FC-RADIUS-01",
+  "FC-STRUCT-06",
+  "FC-NAV-01",
+  "FC-COLOR-09",
 ];
 
 const TIER = {
@@ -109,7 +113,10 @@ const MESSAGE = {
   "FC-MOTION-06": "ease-in or bounce on UI motion. Use ease-out.",
   "FC-A11Y-01": "Outline removed without a :focus-visible replacement on the same class.",
   "FC-A11Y-02": "Icon-only button with no accessible name.",
-  "FC-HONEST-01": "Placeholder person, company, or a trusted-by claim. Use a real fact or nothing.",
+  "FC-HONEST-01": "Placeholder person, company, scaffold identity, or a trusted-by claim. Use a real fact or label it as sample.",
+  "FC-STRUCT-06": "Inset or floating sidebar. Use the plain sidebar variant unless the product chose a floating shell.",
+  "FC-NAV-01": "A navigation href or url of \"#\". Point it at a real route.",
+  "FC-COLOR-09": "A primary-tinted gradient wash on a card. Use a solid surface.",
   "FC-HONEST-02": "Success copy with no request in this file.",
   "FC-COPY-01": "Buzzword copy. Say what the control or the screen does.",
   "FC-COPY-02": "Eyebrow label. Start with the heading.",
@@ -323,6 +330,18 @@ function collectLineFindings(source, filePath, allowFonts) {
     const index = source.search(/grid-cols-4/);
     add("FC-STRUCT-05", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
   }
+  if (/variant\s*=\s*[{"']+(?:inset|floating)/.test(source) && /Sidebar/.test(source)) {
+    const index = source.search(/variant\s*=\s*[{"']+(?:inset|floating)/);
+    add("FC-STRUCT-06", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
+  }
+  if (/href\s*=\s*["']#["']|url\s*:\s*["']#["']/.test(source)) {
+    const index = source.search(/href\s*=\s*["']#["']|url\s*:\s*["']#["']/);
+    add("FC-NAV-01", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
+  }
+  if (/bg-gradient-to-[trbl]/.test(source) && /from-primary/.test(source)) {
+    const index = source.search(/from-primary/);
+    add("FC-COLOR-09", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
+  }
 
   return findings;
 }
@@ -331,9 +350,14 @@ function collectIgnores(source) {
   const ignores = [];
   const lines = source.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
+    const fileMatch = lines[i].match(FILE_IGNORE_RE);
+    if (fileMatch) {
+      ignores.push({ id: fileMatch[1], reason: fileMatch[2], line: i + 1, file: true });
+      continue;
+    }
     const match = lines[i].match(IGNORE_RE);
     if (!match) continue;
-    ignores.push({ id: match[1], reason: match[2], line: i + 1 });
+    ignores.push({ id: match[1], reason: match[2], line: i + 1, file: false });
   }
   return ignores;
 }
@@ -383,10 +407,16 @@ export function loadDesignContext(startDir) {
 
 export function lintSource(source, filePath, context = { allowFonts: [], waived: new Set() }) {
   const raw = collectLineFindings(source, filePath, context.allowFonts);
-  const visible = raw.filter((finding) => !context.waived.has(finding.id));
   const ignores = collectIgnores(source);
-  const applied = applyIgnores(visible, ignores);
-  return applied;
+  const fileIds = new Set(ignores.filter((ignore) => ignore.file).map((ignore) => ignore.id));
+  const visible = raw.filter((finding) => !context.waived.has(finding.id) && !fileIds.has(finding.id));
+  const lineIgnores = ignores.filter((ignore) => !ignore.file);
+  const applied = applyIgnores(visible, lineIgnores);
+  const unusedFileIgnores = ignores.filter((ignore) => ignore.file && !raw.some((finding) => finding.id === ignore.id && !context.waived.has(finding.id)));
+  return {
+    findings: applied.findings,
+    unusedIgnores: [...applied.unusedIgnores, ...unusedFileIgnores],
+  };
 }
 
 function isCorpusFile(file) {

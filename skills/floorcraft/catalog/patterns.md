@@ -1,6 +1,6 @@
 # Floorcraft pattern catalog
 
-48 rules. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
+51 rules. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
 
 Static rules are enforced by `floorcraft detect`. Judge rules are read during `audit` and `critique`.
 
@@ -230,9 +230,9 @@ Good:
 
 **Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** static.
 
-**Tell.** A placeholder person or company, or a trusted-by claim.
+**Tell.** A placeholder person, company, scaffold identity, or a trusted-by claim.
 
-**Why.** Jane Doe, Acme, and an invented logo wall are presented as evidence. They are not.
+**Why.** Jane Doe, Acme, a trusted-by line, and the dashboard-01 user (name shadcn, m@example.com) are presented as evidence. They are not.
 
 **Fix.** Use a real customer, a labeled sample, or nothing. Sample data in an admin must read as sample.
 
@@ -842,6 +842,72 @@ Good:
 
 ```
 <td>Overdue</td>
+```
+
+## FC-STRUCT-06
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A sidebar with variant inset or floating.
+
+**Why.** shadcn's dashboard-01 block ships an inset sidebar, and starters such as satnaing/shadcn-admin default to it. The app becomes a card floating on a tinted field, which is the scaffold, not a decision.
+
+**Fix.** Use variant sidebar. Collapse to icons on a wide desktop and to the primitive's sheet under the mobile breakpoint. Waive this when the product is actually a floating canvas.
+
+Bad:
+
+```
+<Sidebar variant="inset" /><SidebarInset />
+```
+
+Good:
+
+```
+<SidebarProvider><Sidebar /><main /></SidebarProvider>
+```
+
+## FC-NAV-01
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** A navigation href or url whose entire value is #.
+
+**Why.** dashboard-01 and copied sidebars leave every item pointing at nothing. The nav looks finished and goes nowhere.
+
+**Fix.** Point each item at a real route. An in-page link such as #main can stay. A dead # cannot.
+
+Bad:
+
+```
+<SidebarMenuButton render={<a href="#" />}>Home</SidebarMenuButton>
+```
+
+Good:
+
+```
+<SidebarMenuButton render={<a href="/invoices" />}>Invoices</SidebarMenuButton>
+```
+
+## FC-COLOR-09
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A gradient wash from the primary color across a card, including bg-gradient-to-t from-primary/5.
+
+**Why.** This is the section-card treatment in shadcn dashboard-01. Copied onto every metric, it is a tint instead of a hierarchy.
+
+**Fix.** A solid card or no card. One figure can be large type on the page background.
+
+Bad:
+
+```
+<Card className="bg-gradient-to-t from-primary/5 to-card" />
+```
+
+Good:
+
+```
+<p className="text-3xl tabular-nums">$48,210</p>
 ```
 
 ## Finish

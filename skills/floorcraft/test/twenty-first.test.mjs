@@ -83,14 +83,30 @@ test("install writes files outside the skill and refuses to write inside it", as
   );
 });
 
-test("install copies the skill into Cursor, Claude Code, and Codex folders", () => {
+test("install copies the skill into Cursor, Claude Code, Codex, and Antigravity folders", () => {
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), "floorcraft-install-"));
   const written = install({ tool: "all", dest });
-  for (const folder of [".cursor/skills/floorcraft", ".claude/skills/floorcraft", ".agents/skills/floorcraft"]) {
+  for (const folder of [".cursor/skills/floorcraft", ".claude/skills/floorcraft", ".agents/skills/floorcraft", ".agent/skills/floorcraft"]) {
     assert.equal(fs.existsSync(path.join(dest, folder, "SKILL.md")), true, folder);
   }
   assert.equal(fs.existsSync(path.join(dest, ".cursor/rules/floorcraft.mdc")), true);
-  assert.ok(written.length >= 4);
+  const agentsWrites = written.filter((target) => target.endsWith(`${path.sep}.agents${path.sep}skills${path.sep}floorcraft`));
+  assert.equal(agentsWrites.length, 1);
+  assert.ok(written.length >= 5);
+});
+
+test("agy installs Antigravity project and global skill paths", () => {
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), "floorcraft-agy-"));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "floorcraft-home-"));
+  const project = install({ tool: "agy", dest, home });
+  assert.equal(fs.existsSync(path.join(dest, ".agents/skills/floorcraft/SKILL.md")), true);
+  assert.equal(fs.existsSync(path.join(dest, ".agent/skills/floorcraft/SKILL.md")), true);
+  assert.equal(project.length, 2);
+  const globalInstall = install({ tool: "antigravity", global: true, dest, home });
+  assert.equal(fs.existsSync(path.join(home, ".gemini/config/skills/floorcraft/SKILL.md")), true);
+  assert.equal(fs.existsSync(path.join(home, ".gemini/antigravity-cli/skills/floorcraft/SKILL.md")), true);
+  assert.equal(fs.existsSync(path.join(dest, ".gemini/config/skills/floorcraft/SKILL.md")), false);
+  assert.equal(globalInstall.length, 2);
 });
 
 test("the cli prints help and detects a clean fixture", async () => {

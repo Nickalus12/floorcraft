@@ -31,6 +31,11 @@ export function SlopAdmin() {
       </button>
       <a className="font-mono uppercase tracking-wide">Learn more →</a>
       <span className="w-2 h-2 rounded-full bg-emerald-400" />
+      <Sidebar variant="inset" />
+      <SidebarInset />
+      <a href="#">Dashboard</a>
+      <p>name: "shadcn" email m@example.com</p>
+      <div className="bg-gradient-to-t from-primary/5 to-card" />
       <p style={{ transition: "width 200ms ease" }}>Loading</p>
       <p style={{ transition: "transform 400ms ease-in" }}>You're on the list</p>
       <style>{`

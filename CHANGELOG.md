@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+Antigravity is a first-class host, and the shadcn path is specific enough to build from.
+
+- `--tool antigravity` and `--tool agy` install the skill. Project copies go to `.agents/skills/floorcraft` and `.agent/skills/floorcraft`. Global copies go to `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI). `--tool all` includes this and still writes the shared `.agents/skills` folder once.
+- Admin guidance for the current shadcn registry: Base UI is the default for new projects, Radix stays supported, and `dashboard-01` is wiring rather than a layout. The fallback when a 21st pull is missing or license-unclear is the sidebar primitive (`variant="sidebar"`) plus TanStack Table, with URL-synced filters, a real command palette, and bulk actions that can be undone or confirmed.
+- Reflex rules for the tells that survive a polished shadcn dashboard: `FC-STRUCT-06` (inset or floating sidebar), `FC-NAV-01` (a nav `href` or `url` of `#`), `FC-COLOR-09` (a primary-tinted gradient wash on a card). `FC-HONEST-01` now also catches the dashboard-01 identity (`name: "shadcn"`, `m@example.com`).
+- A file-level ignore, `floorcraft-ignore-file`, for primitives that should not be rewritten. The sidebar's own width animation is the case.
+- Worked example: restyle `dashboard-01`, then run the detector.
+
 ## 0.1.0
 
 First public cut of Floorcraft.

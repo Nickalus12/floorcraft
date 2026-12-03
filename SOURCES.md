@@ -73,6 +73,25 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 - Taken: the way real admin work is structured. A shell with one scroll region, one headline figure, a chart that answers one question, a table for scanning, and two different empty states. The client searches `GET /components/search` and installs `GET /components/install/{username}/{slug}`.
 - Left: vendoring component source into this repo. Licenses differ by author. Floorcraft installs one component into the project being built, records the author and the license, and restyles it. 21st AI generation is not called.
 
+## shadcn/ui
+
+- Link: https://ui.shadcn.com
+- Registry and CLI: https://ui.shadcn.com/docs/components/sidebar and the `dashboard-01` block (`npx shadcn@latest add dashboard-01`)
+- Taken: composition, not theme. `SidebarProvider`, a sidebar that becomes a sheet on a narrow viewport, cookie-backed open state, and TanStack Table for the data table. New projects default to Base UI; Radix remains a supported base. The chart block is Recharts. The command block is cmdk.
+- Left: the block as a finished page. Inset variant, four section cards with a primary wash, `url: "#"`, the sample user, and a second icon set (Tabler beside lucide) are the tells `FC-STRUCT-06`, `FC-COLOR-09`, `FC-NAV-01`, and `FC-HONEST-01` exist to catch. Floorcraft does not vendor the registry.
+
+## Admin starters
+
+- [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin). Taken: URL-synced table state, a command palette driven by the real nav, a bulk toolbar with a typed confirm on destructive delete, and cookie-backed layout. Left: the default inset sidebar.
+- [Chronicle](https://github.com/shadcnstore/chronicle) (shadcnstore). Taken: filters in the address bar, saved views when the product has them, bulk undo, one data adapter. Left: its theme customizer as a product look.
+- `nuqs` is the usual helper for `useQueryStates` when the project does not already sync search params itself.
+
+## Google Antigravity
+
+- Docs: the Agent Skills standard, as implemented by the `agy` CLI and the Antigravity App.
+- Taken: workspace skills at `<project>/.agents/skills/<name>/`, with `<project>/.agent/skills/` still read for older workspaces. Global skills at `~/.gemini/config/skills/` for the App and the CLI, and `~/.gemini/antigravity-cli/skills/` for the CLI. The skill triggers on `name` and `description`.
+- Left: nothing from Antigravity's own product UI. Floorcraft only installs into the folders it reads.
+
 ## What Floorcraft adds
 
 The inputs disagree. Landing-page rules punish the density a tool needs, and the “tasteful” defaults are now as recognizable as the purple ones. The combination that none of them ship alone: a floor, a waivable reflex tier, dials that change with the surface, an existing design system that wins, a static detector, and a 21st pull that is structure rather than taste.

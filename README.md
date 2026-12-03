@@ -4,11 +4,11 @@ Surface-aware design floor for AI agents. Stops the common tells without forcing
 
 Agents keep reaching for the same interface: Inter, a purple gradient, cards nested in cards, emoji as icons, four equal metric cards, a tracked eyebrow, and a button that says “Learn more →”. A second wave now reaches for cream paper, a serif, and a terracotta accent. Both are tells when nobody chose them.
 
-Floorcraft is a skill, a catalog of 48 rules, a detector, and a 21st client. It draws a floor under the work, then gets out of the way. Admin, product, and marketing screens do not share one look. An existing design system wins over the catalog.
+Floorcraft is a skill, a catalog of 51 rules, a detector, and a 21st client. It draws a floor under the work, then gets out of the way. Admin, product, and marketing screens do not share one look. An existing design system wins over the catalog. When a 21st component is missing or license-unclear, the path is shadcn plus TanStack Table.
 
 ## Who it is for
 
-People using Cursor, Claude Code, Codex, or any Agent Skills host to build or repair an admin, a dashboard, a settings screen, or a product UI. Marketing pages are covered. They are not the center.
+People using Cursor, Claude Code, Codex, Google Antigravity, or any Agent Skills host to build or repair an admin, a dashboard, a settings screen, or a product UI. Marketing pages are covered. They are not the center.
 
 ## Install
 
@@ -20,7 +20,16 @@ node scripts/cli.mjs install
 
 Once this package is on npm, the same command is `npx floorcraft install`.
 
-That copies the skill into `.cursor/skills/floorcraft`, `.claude/skills/floorcraft`, and `.agents/skills/floorcraft`. Cursor also gets a project rule. Add `--global` to install into your home directory, or `--tool cursor` to install one host.
+`--tool all` is the default. Cursor also gets a project rule. Add `--global` to install into your home directory, or `--tool cursor` to install one host. Antigravity accepts `--tool antigravity` or `--tool agy`.
+
+| Host | Project | Global (`--global`) |
+| --- | --- | --- |
+| Cursor | `.cursor/skills/floorcraft` | `~/.cursor/skills/floorcraft` |
+| Claude Code | `.claude/skills/floorcraft` | `~/.claude/skills/floorcraft` |
+| Codex | `.agents/skills/floorcraft` | `~/.agents/skills/floorcraft` |
+| Antigravity (`agy`) | `.agents/skills/floorcraft` and `.agent/skills/floorcraft` | `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI) |
+
+Codex and Antigravity share the `.agents/skills` project path, so that folder is written once. The older `.agent/skills` copy is there because the Antigravity App still reads it. The CLI-only global folder is not read by the App. Antigravity triggers on the skill `name` and `description`. Mention Floorcraft in the task, or use `/floorcraft` when the host lists skills as slash commands. After install, `/skills reload` picks up a skill that was not there at launch.
 
 Then tell the agent:
 
@@ -75,9 +84,9 @@ Floorcraft is the floor under admin and product work. Five commands. Three surfa
 | | Floorcraft | Impeccable | Hallmark | frontend-design | no-slop-ui |
 | --- | --- | --- | --- | --- | --- |
 | Job | Floor for agents, centered on admin and product | 24-command vocabulary and review | Marketing pages with a dealt theme | One direction for a new page | One restrained product look |
-| Rules | Floor, Reflex, Finish. About 48. | Detector plus judgment | Floor, Reflex, Finish, plus landing anatomy | Banned defaults, no tiers | Hard bans, little room to waive |
+| Rules | Floor, Reflex, Finish. 51. | Detector plus judgment | Floor, Reflex, Finish, plus landing anatomy | Banned defaults, no tiers | Hard bans, little room to waive |
 | Look | Dials. Existing system wins | Direction catalog | Fifty themes | Opinionated per brief | Linear, Raycast, Stripe, GitHub |
-| Admin | Shell, table, filters, 21st | App screens are in scope, not the center | Landing anatomy fights density | Not admin-specific | Dashboard bans, no parts catalog |
+| Admin | Shell, table, filters, 21st, shadcn fallback | App screens are in scope, not the center | Landing anatomy fights density | Not admin-specific | Dashboard bans, no parts catalog |
 | Check | Static detector, no browser required | Rendered detector and engine | sloplint, Chrome optional | None | A checklist |
 | Commands | direct, generate, critique, audit, polish | 24 steer and review commands | build, redesign, audit | The skill itself | Rules, then review |
 
@@ -96,7 +105,7 @@ Use Floorcraft. Direct the invoice admin.
 Use Floorcraft. Audit src/app/invoices, then polish the findings.
 ```
 
-Worked traces: [a billing admin](skills/floorcraft/examples/admin-billing.md), [product settings](skills/floorcraft/examples/product-settings.md), [rescuing a sloppy dashboard](skills/floorcraft/examples/rescue-dashboard.md).
+Worked traces: [a billing admin](skills/floorcraft/examples/admin-billing.md), [product settings](skills/floorcraft/examples/product-settings.md), [rescuing a sloppy dashboard](skills/floorcraft/examples/rescue-dashboard.md), [restyling shadcn dashboard-01](skills/floorcraft/examples/shadcn-dashboard.md).
 
 ## Detector
 
@@ -110,6 +119,12 @@ Exit 0 is clean. Exit 2 means floor or reflex findings, or a stale ignore. Exit 
 
 ```tsx
 {/* floorcraft-ignore FC-TYPE-03 the brand face is Inter */}
+```
+
+A file ignore covers a primitive you should not rewrite. The shadcn sidebar animates its own width:
+
+```tsx
+// floorcraft-ignore-file FC-MOTION-02 the sidebar primitive animates its own width
 ```
 
 Allow a brand font, or waive a reflex rule, in `DESIGN.md` instead of scattering comments. The template is [skills/floorcraft/templates/DESIGN.md](skills/floorcraft/templates/DESIGN.md). The catalog is [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md).
@@ -145,7 +160,7 @@ Search is the public catalog. Install pulls one component into the project you a
 - [skills/floorcraft/SKILL.md](skills/floorcraft/SKILL.md) is what the agent reads.
 - [skills/floorcraft/references/admin.md](skills/floorcraft/references/admin.md) is the admin guide.
 - [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a rule.
-- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.1.0`.
+- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.2.0`.
 - [SOURCES.md](SOURCES.md) credits the work this is built from.
 
-Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.
+Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `antigravity`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.

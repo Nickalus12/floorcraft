@@ -64,14 +64,88 @@ Sentence case. The button says the outcome: "Send invoice," not "Submit." Status
 
 Almost none. Command palette, row selection, and filter changes are instant. A button can darken or shift color in 100–160ms. A drawer can take 200–300ms. Nothing fades in because the route loaded. See [motion.md](motion.md).
 
+## Start from shadcn
+
+This is the default when the project already uses shadcn, and the default fallback when a 21st pull is missing, out of quota, or license-unclear. Prefer it over drawing a shell from memory.
+
+New projects created with current `shadcn` use Base UI primitives. Radix is still supported (`shadcn init -b radix` or `shadcn init --base radix`). Read `components.json` and match it. Do not migrate a working Radix app to Base UI as part of a screen. Do not mix Base UI `render` props with Radix `asChild` in the same tree.
+
+Blocks follow the project's primitive. `npx shadcn@latest add sidebar` and `npx shadcn@latest add dashboard-01` pick the variant the project was initialized with.
+
+### Shell
+
+Add the sidebar primitive, then compose it:
+
+`SidebarProvider` wraps `Sidebar` and the scrolling main. The provider writes a `sidebar_state` cookie so the server render does not flash the wrong width. Cmd/Ctrl+B toggles it. The default width is 16rem, inside the 240–260px range.
+
+Use `variant="sidebar"`. Collapse with `collapsible="icon"` on a wide desktop only when the product needs the width. Under the mobile breakpoint the primitive already becomes a sheet. Do not add a second drawer.
+
+`variant="inset"` and `variant="floating"` are `FC-STRUCT-06`. `dashboard-01` ships inset, and polished starters such as [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) default to it too. That floating card on a tinted field is the scaffold. Keep `sidebar` unless `DESIGN.md` waives the rule because the product is a canvas.
+
+Map `--sidebar`, `--sidebar-foreground`, `--sidebar-border`, and the rest onto the project tokens. Leaving the registry's neutral oklch scale beside a brand palette is a second theme.
+
+The primitive animates its own width. Do not rewrite `components/ui/sidebar.tsx` to satisfy the detector, and do not copy that transition into the page. At the top of that file only:
+
+```tsx
+// floorcraft-ignore-file FC-MOTION-02 the sidebar primitive animates its own width
+```
+
+A file ignore covers the whole file. A line ignore covers the next line. An unused file ignore fails `--report-unused-ignores`.
+
+### dashboard-01 is wiring, not a layout
+
+`npx shadcn@latest add dashboard-01` is a useful wiring sample: provider, inset sidebar, a header, four section cards, one area chart, a TanStack table. Keep the provider, the header shape (title plus one primary action), and the table's sort, filter, pagination, and selection.
+
+Delete the rest of the sample:
+
+- `SectionCards`. Four equal metrics, each with a `+12.5%` badge and a `bg-gradient-to-t from-primary/5` wash. That is `FC-STRUCT-02`, `FC-STRUCT-05`, and `FC-COLOR-09`. One figure, then the table.
+- `variant="inset"` and `SidebarInset`, unless waived.
+- Navigation `url: "#"`. That is `FC-NAV-01`. Point each item at a route.
+- The sample user `name: "shadcn"` and `m@example.com`. That is `FC-HONEST-01`. The docs sidebar example still says Acme Inc. Same rule.
+- The second icon set. The block imports Tabler while the rest of shadcn uses lucide. One set for the screen (`FC-ICON-03`, finish).
+- Drag-to-reorder on the table, unless reordering rows is the job.
+- The sample numbers. Label anything that remains as sample, or replace it with the real query.
+
+### Table
+
+`npx shadcn@latest add table`, then TanStack Table. This is the table path even when you also searched 21st.
+
+- Column sort, a filter for the fields people actually use, pagination or virtualization past about 50 rows.
+- Put search, status, range, and page in the URL. `nuqs` (`useQueryStates`) is the usual helper. The router’s search params are enough when the project has no nuqs. [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) v2 syncs table state to the query string. [Chronicle](https://github.com/shadcnstore/chronicle) keeps filters, saved views, and bulk undo in the address bar behind one data adapter. Take the behavior. Do not take either project's theme, and do not keep satnaing's inset default.
+- Row selection survives a page change. The bulk bar names the count, offers the action, and clears on Escape. Announce the count with `aria-live`.
+- A reversible bulk action offers undo (a sonner action that restores the rows). A destructive delete asks for a typed confirm, the way satnaing's toolbar does. A toast that only says "deleted" is not an undo.
+- Empty, because there is no data, and empty because the filter removed every row, are different sentences.
+
+Do not wrap the table in a card that is itself inside the page card.
+
+### The rest of the shell
+
+- Command palette: `npx shadcn@latest add command` (cmdk). Opens instantly. Items come from the same route list as the sidebar. No open animation. Theme switching can live here. A second, decorative nav cannot.
+- Charts: the shadcn chart block is Recharts. One chart, one question, and the same values in text. Skip the chart when the table already answers the question.
+- Forms: the project's Field components. Label above the control. Errors on the field.
+- Empty: a short block with the next action. The shadcn empty block is fine once the sample illustration and the sample sentence are gone.
+- Loading matches the table or the form that will arrive. Permission states name what is blocked and who can grant it. The sidebar stays.
+
 ## Recommended 21st searches
 
-Search structure, then restyle. Do not install a theme file over the project tokens. Record author, URL, and license in `DESIGN.md`. The procedure is in [twenty-first.md](twenty-first.md).
+Search structure, then restyle onto the project tokens, including the sidebar variables if the project is shadcn. If the project is Base UI, adapt the snippet off Radix `asChild`. Record author, URL, and license in `DESIGN.md`. The procedure is in [twenty-first.md](twenty-first.md).
 
-Shell. `floorcraft search --q "collapsible dashboard sidebar"`. Keep a fixed nav, a main region that scrolls on its own, and a drawer below 768px. Drop the snippet's background, font, radius, and shadow.
+Shell. `floorcraft search --q "collapsible dashboard sidebar"`. Keep a fixed nav, a main region that scrolls on its own, and a drawer below 768px. Drop the snippet's background, font, radius, and shadow. If the license is unclear, stop and use the shadcn sidebar above.
 
-Table. `floorcraft search --q "data table sort filter pagination"`. Keep search, sort, row selection, pagination, and an expandable row when the product has a detail. Put filter state in the query string. Drop decorative row motion.
+Table. `floorcraft search --q "data table sort filter pagination"`. Keep search, sort, row selection, pagination, and an expandable row when the product has a detail. Put filter state in the query string. Drop decorative row motion. The shadcn data table plus TanStack Table is the fallback and is preferred when the license is unclear.
 
 Filters. `floorcraft search --q "filter bar chips"`. Keep chips that map to real fields, a clear action, and a count of active filters. A saved view stays out unless the product already has saved views.
 
-When the license is unclear or the key cannot retrieve code, use the shadcn sidebar block, TanStack Table, and the chart component the project already has. That is the fallback, and it is a complete way to build the screen.
+## Tells that survive a polished shadcn dashboard
+
+These still show up after the purple gradient is gone:
+
+- Inset or floating sidebar as the unexamined default (`FC-STRUCT-06`).
+- Four section cards with a primary wash and a percent badge (`FC-STRUCT-02`, `FC-COLOR-09`).
+- `href="#"` or `url: "#"` (`FC-NAV-01`).
+- Scaffold identity: Acme, `name: "shadcn"`, `m@example.com` (`FC-HONEST-01`).
+- Two icon libraries on one screen.
+- A command palette whose items are not the real routes.
+- Filters that reset on refresh because they live in component state.
+- One empty sentence for "no rows" and "no rows match".
+- A bulk delete that cannot be undone and does not ask.

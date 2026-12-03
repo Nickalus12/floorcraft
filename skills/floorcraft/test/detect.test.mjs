@@ -52,6 +52,16 @@ test("an ignore suppresses the next line and counts as used", () => {
   assert.equal(result.unusedIgnores.length, 0);
 });
 
+test("a file ignore covers the primitive and a stale one is unused", () => {
+  const source = `// floorcraft-ignore-file FC-MOTION-02 the sidebar primitive animates its own width\n<aside className="transition-[width]" />`;
+  const used = lintSource(source, "components/ui/sidebar.tsx", { allowFonts: [], waived: new Set() });
+  assert.equal(used.findings.length, 0);
+  assert.equal(used.unusedIgnores.length, 0);
+  const stale = lintSource(`// floorcraft-ignore-file FC-COLOR-01 nothing here\n<div />`, "page.tsx", { allowFonts: [], waived: new Set() });
+  assert.equal(stale.unusedIgnores.length, 1);
+  assert.equal(stale.unusedIgnores[0].id, "FC-COLOR-01");
+});
+
 test("a directory scan skips corpus files, a direct path does not", () => {
   const directory = lintPaths([fixtures], { root });
   assert.equal(directory.findings.length, 0);
@@ -71,7 +81,7 @@ test("catalog static ids match the detector", () => {
   assert.deepEqual([...staticIds].sort(), [...STATIC_IDS].sort());
   const ids = catalog.map((entry) => entry.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.ok(ids.length >= 45 && ids.length <= 50);
+  assert.ok(ids.length >= 45 && ids.length <= 60);
   for (const entry of catalog) {
     assert.ok(["floor", "reflex", "finish"].includes(entry.tier));
     assert.ok(entry.tell && entry.fix && entry.why);

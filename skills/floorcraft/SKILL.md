@@ -1,7 +1,7 @@
 ---
 name: floorcraft
 description: "Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs. Use when building, reviewing, or polishing a dashboard, admin, settings screen, or other visible interface."
-version: "0.1.0"
+version: "0.2.0"
 ---
 
 # Floorcraft
@@ -74,7 +74,7 @@ Reflex rules warn. Waive one in `DESIGN.md` with a reason, under `## Waivers`, a
 Read the matching file before you run the command. Stay inside it.
 
 - [direct](references/commands/direct.md) writes the direction and stops.
-- [generate](references/commands/generate.md) builds to that direction. Search 21st before inventing a shell, table, or filter bar.
+- [generate](references/commands/generate.md) builds to that direction. Search 21st before inventing a shell, table, or filter bar. When that pull is unavailable, start from shadcn and TanStack Table.
 - [critique](references/commands/critique.md) is a design review. It does not edit.
 - [audit](references/commands/audit.md) runs the detector, then the judged checks. It does not edit.
 - [polish](references/commands/polish.md) fixes in a fixed order. It does not redesign. If the concept is wrong, stop and return to direct.
@@ -92,7 +92,7 @@ node scripts/cli.mjs search --q "collapsible dashboard sidebar"
 node scripts/cli.mjs install-component --ref username/slug --out <project>/components/vendor
 ```
 
-The client reads `API_21ST` from the environment. It never prints the key. If the variable is missing or retrievals remaining are 0, use the shadcn sidebar and TanStack Table and say so. Details: [references/twenty-first.md](references/twenty-first.md).
+The client reads `API_21ST` from the environment. It never prints the key. If the variable is missing, retrievals remaining are 0, or the license is unclear, use the shadcn sidebar (`variant="sidebar"`) and TanStack Table and say so. `dashboard-01` is wiring: keep the provider and the table, delete the four section cards and the placeholder user. Details: [references/twenty-first.md](references/twenty-first.md) and [references/admin.md](references/admin.md).
 
 ## Detector
 
@@ -108,7 +108,21 @@ Exit 0 is clean. Exit 2 is floor or reflex findings. Exit 1 means a target could
 // floorcraft-ignore FC-TYPE-03 the brand face is Inter
 ```
 
+A whole file, for a primitive you should not rewrite (the shadcn sidebar animates its own width):
+
+```
+// floorcraft-ignore-file FC-MOTION-02 the sidebar primitive animates its own width
+```
+
 `--report-unused-ignores` fails when a waiver no longer matches. Contrast, overflow, and hierarchy are judged in audit. They are not in the static detector.
+
+## Hosts
+
+Antigravity (the `agy` CLI and the App) is a first-class host. It follows the Agent Skills standard. The `name` and `description` in the frontmatter are the triggers. Description is required.
+
+Install with `--tool antigravity` or `--tool agy`. In a project that writes `.agents/skills/floorcraft` and, for older workspaces, `.agent/skills/floorcraft`. Globally that writes `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI only; the App does not read it). Codex uses the same `.agents/skills` project path, so one project copy serves both.
+
+Mention Floorcraft in the task, or invoke it as `/floorcraft` when the host lists skills as slash commands. After a new install, `/skills reload` picks up a skill that was not there at launch.
 
 ## References
 
@@ -116,4 +130,4 @@ Exit 0 is clean. Exit 2 is floor or reflex findings. Exit 1 means a target could
 - [Motion](references/motion.md)
 - [Usability checks](references/usability.md)
 - [DESIGN.md template](templates/DESIGN.md)
-- [Examples](examples/admin-billing.md)
+- [Examples](examples/admin-billing.md), including [a shadcn dashboard restyle](examples/shadcn-dashboard.md)

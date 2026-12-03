@@ -15,10 +15,16 @@ const skillSource = path.join(packageRoot, "skills", "floorcraft");
 const ruleSource = path.join(packageRoot, ".cursor", "rules", "floorcraft.mdc");
 
 const TOOLS = {
-  cursor: { project: [".cursor", "skills"], global: [".cursor", "skills"], rule: [".cursor", "rules"] },
-  claude: { project: [".claude", "skills"], global: [".claude", "skills"] },
-  codex: { project: [".agents", "skills"], global: [".agents", "skills"] },
+  cursor: { project: [[".cursor", "skills"]], global: [[".cursor", "skills"]], rule: [".cursor", "rules"] },
+  claude: { project: [[".claude", "skills"]], global: [[".claude", "skills"]] },
+  codex: { project: [[".agents", "skills"]], global: [[".agents", "skills"]] },
+  antigravity: {
+    project: [[".agents", "skills"], [".agent", "skills"]],
+    global: [[".gemini", "config", "skills"], [".gemini", "antigravity-cli", "skills"]],
+  },
 };
+
+const TOOL_ALIASES = { agy: "antigravity" };
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -43,18 +49,27 @@ function copySkill(destination) {
   fs.cpSync(skillSource, destination, { recursive: true });
 }
 
-export function install({ tool = "all", global = false, dest = process.cwd() } = {}) {
-  const selected = tool === "all" ? Object.keys(TOOLS) : [tool];
+function resolveTool(name) {
+  return TOOL_ALIASES[name] || name;
+}
+
+export function install({ tool = "all", global = false, dest = process.cwd(), home = os.homedir() } = {}) {
+  const selected = tool === "all" ? Object.keys(TOOLS) : [resolveTool(tool)];
   const written = [];
+  const seen = new Set();
+  const base = global ? home : path.resolve(dest);
   for (const name of selected) {
     const spec = TOOLS[name];
-    if (!spec) throw new Error(`Unknown tool "${name}". Use cursor, claude, codex, or all.`);
-    const base = global ? os.homedir() : path.resolve(dest);
-    const segments = global ? spec.global : spec.project;
-    const target = path.join(base, ...segments, "floorcraft");
-    copySkill(target);
-    written.push(target);
-    if (name === "cursor" && spec.rule && fs.existsSync(ruleSource)) {
+    if (!spec) throw new Error(`Unknown tool "${tool}". Use cursor, claude, codex, antigravity, agy, or all.`);
+    const groups = global ? spec.global : spec.project;
+    for (const segments of groups) {
+      const target = path.join(base, ...segments, "floorcraft");
+      if (seen.has(target)) continue;
+      seen.add(target);
+      copySkill(target);
+      written.push(target);
+    }
+    if (!global && name === "cursor" && spec.rule && fs.existsSync(ruleSource)) {
       const ruleDest = path.join(base, ...spec.rule, "floorcraft.mdc");
       fs.mkdirSync(path.dirname(ruleDest), { recursive: true });
       fs.copyFileSync(ruleSource, ruleDest);
@@ -68,7 +83,7 @@ function help() {
   return `Floorcraft — surface-aware design floor for AI agents.
 
 Usage
-  floorcraft install [--tool cursor|claude|codex|all] [--global] [--dest dir]
+  floorcraft install [--tool cursor|claude|codex|antigravity|agy|all] [--global] [--dest dir]
   floorcraft detect [paths] [--json] [--github] [--report-unused-ignores]
   floorcraft search --q "collapsible dashboard sidebar"
   floorcraft whoami
@@ -94,6 +109,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
         tool: args.tool || "all",
         global: Boolean(args.global),
         dest: args.dest || deps.dest || process.cwd(),
+        home: deps.home || os.homedir(),
       });
       log("Installed Floorcraft:");
       for (const file of written) log(`  ${file}`);
