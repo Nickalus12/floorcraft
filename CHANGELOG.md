@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+Grok Build is a first-class install target.
+
+- `--tool grok` copies the skill to `.grok/skills/floorcraft`. `--global` copies it to `~/.grok/skills/floorcraft`. `--tool all` includes this path. Cursor, Claude Code, Codex, and Antigravity paths are unchanged.
+- The skill Grok discovers is the same folder the other hosts read: `SKILL.md` plus `references/`. `name` and `description` are the triggers. `/floorcraft` is the slash command.
+
 ## 0.2.0
 
 Antigravity is a first-class host, and the shadcn path is specific enough to build from.

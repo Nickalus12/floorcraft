@@ -1,6 +1,6 @@
 {
   "name": "floorcraft",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs.",
   "type": "module",
   "license": "MIT",
@@ -25,6 +25,7 @@
     "claude-code",
     "cursor",
     "antigravity",
+    "grok",
     "anti-slop",
     "ai-ui",
     "design-system",

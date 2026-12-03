@@ -1,7 +1,7 @@
 ---
 name: floorcraft
 description: "Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs. Use when building, reviewing, or polishing a dashboard, admin, settings screen, or other visible interface."
-version: "0.2.0"
+version: "0.3.0"
 ---
 
 # Floorcraft
@@ -123,6 +123,8 @@ Antigravity (the `agy` CLI and the App) is a first-class host. It follows the Ag
 Install with `--tool antigravity` or `--tool agy`. In a project that writes `.agents/skills/floorcraft` and, for older workspaces, `.agent/skills/floorcraft`. Globally that writes `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI only; the App does not read it). Codex uses the same `.agents/skills` project path, so one project copy serves both.
 
 Mention Floorcraft in the task, or invoke it as `/floorcraft` when the host lists skills as slash commands. After a new install, `/skills reload` picks up a skill that was not there at launch.
+
+Grok Build discovers this skill from `.grok/skills/floorcraft` in the project, walked up to the repo root, and from `~/.grok/skills/floorcraft` when it was installed with `--global`. Install with `--tool grok`. The same `name` and `description` are the triggers. `/floorcraft` is the slash command. `/skills` lists it. The surface rules do not change for this host.
 
 ## References
 

@@ -8,7 +8,7 @@ Floorcraft is a skill, a catalog of 51 rules, a detector, and a 21st client. It 
 
 ## Who it is for
 
-People using Cursor, Claude Code, Codex, Google Antigravity, or any Agent Skills host to build or repair an admin, a dashboard, a settings screen, or a product UI. Marketing pages are covered. They are not the center.
+People using Cursor, Claude Code, Codex, Google Antigravity, Grok Build, or any Agent Skills host to build or repair an admin, a dashboard, a settings screen, or a product UI. Marketing pages are covered. They are not the center.
 
 ## Install
 
@@ -20,7 +20,7 @@ node scripts/cli.mjs install
 
 Once this package is on npm, the same command is `npx floorcraft install`.
 
-`--tool all` is the default. Cursor also gets a project rule. Add `--global` to install into your home directory, or `--tool cursor` to install one host. Antigravity accepts `--tool antigravity` or `--tool agy`.
+`--tool all` is the default. Cursor also gets a project rule. Add `--global` to install into your home directory, or `--tool cursor` to install one host. Antigravity accepts `--tool antigravity` or `--tool agy`. Grok Build accepts `--tool grok`.
 
 | Host | Project | Global (`--global`) |
 | --- | --- | --- |
@@ -28,8 +28,18 @@ Once this package is on npm, the same command is `npx floorcraft install`.
 | Claude Code | `.claude/skills/floorcraft` | `~/.claude/skills/floorcraft` |
 | Codex | `.agents/skills/floorcraft` | `~/.agents/skills/floorcraft` |
 | Antigravity (`agy`) | `.agents/skills/floorcraft` and `.agent/skills/floorcraft` | `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI) |
+| Grok Build | `.grok/skills/floorcraft` | `~/.grok/skills/floorcraft` |
 
 Codex and Antigravity share the `.agents/skills` project path, so that folder is written once. The older `.agent/skills` copy is there because the Antigravity App still reads it. The CLI-only global folder is not read by the App. Antigravity triggers on the skill `name` and `description`. Mention Floorcraft in the task, or use `/floorcraft` when the host lists skills as slash commands. After install, `/skills reload` picks up a skill that was not there at launch.
+
+Grok Build, the Grok CLI, discovers a project skill at `.grok/skills/floorcraft` (walked up to the repo root) and a personal skill at `~/.grok/skills/floorcraft`. The project copy is the default. Add `--global` only when you want it in every project.
+
+```bash
+node scripts/cli.mjs install --tool grok
+node scripts/cli.mjs install --tool grok --global
+```
+
+Grok reads the same `name` and `description` frontmatter as the other hosts. Extra keys, including `version`, are ignored. The skill stays user-invocable, so `/floorcraft` appears as a slash command, and the description can still trigger it on a matching task. List it with `/skills`. Grok also scans `.agents/skills`, `.claude/skills`, and `.cursor/skills` unless that compatibility scan is turned off, so a full `--tool all` install is visible too. The native folder is `.grok/skills`. A project skill in an untrusted folder is skipped until that folder is trusted.
 
 Then tell the agent:
 
@@ -160,7 +170,7 @@ Search is the public catalog. Install pulls one component into the project you a
 - [skills/floorcraft/SKILL.md](skills/floorcraft/SKILL.md) is what the agent reads.
 - [skills/floorcraft/references/admin.md](skills/floorcraft/references/admin.md) is the admin guide.
 - [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a rule.
-- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.2.0`.
+- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.3.0`.
 - [SOURCES.md](SOURCES.md) credits the work this is built from.
 
-Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `antigravity`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.
+Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `antigravity`, `grok`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.

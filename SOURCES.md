@@ -86,6 +86,12 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 - [Chronicle](https://github.com/shadcnstore/chronicle) (shadcnstore). Taken: filters in the address bar, saved views when the product has them, bulk undo, one data adapter. Left: its theme customizer as a product look.
 - `nuqs` is the usual helper for `useQueryStates` when the project does not already sync search params itself.
 
+## Grok Build
+
+- Docs: https://docs.grok.com/build/features/skills-plugins-marketplaces
+- Taken: the discovery paths. A project skill lives at `.grok/skills/<name>/` and is walked up to the repo root. A personal skill lives at `~/.grok/skills/<name>/`. `name` and `description` in `SKILL.md` are the triggers. User-invocable skills show up as `/<name>`.
+- Left: plugins, hooks, and marketplaces. Floorcraft installs one skill folder. It does not add a Grok plugin or a Grok-only rule.
+
 ## Google Antigravity
 
 - Docs: the Agent Skills standard, as implemented by the `agy` CLI and the Antigravity App.

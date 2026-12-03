@@ -22,6 +22,7 @@ const TOOLS = {
     project: [[".agents", "skills"], [".agent", "skills"]],
     global: [[".gemini", "config", "skills"], [".gemini", "antigravity-cli", "skills"]],
   },
+  grok: { project: [[".grok", "skills"]], global: [[".grok", "skills"]] },
 };
 
 const TOOL_ALIASES = { agy: "antigravity" };
@@ -60,7 +61,7 @@ export function install({ tool = "all", global = false, dest = process.cwd(), ho
   const base = global ? home : path.resolve(dest);
   for (const name of selected) {
     const spec = TOOLS[name];
-    if (!spec) throw new Error(`Unknown tool "${tool}". Use cursor, claude, codex, antigravity, agy, or all.`);
+    if (!spec) throw new Error(`Unknown tool "${tool}". Use cursor, claude, codex, antigravity, agy, grok, or all.`);
     const groups = global ? spec.global : spec.project;
     for (const segments of groups) {
       const target = path.join(base, ...segments, "floorcraft");
@@ -83,7 +84,7 @@ function help() {
   return `Floorcraft — surface-aware design floor for AI agents.
 
 Usage
-  floorcraft install [--tool cursor|claude|codex|antigravity|agy|all] [--global] [--dest dir]
+  floorcraft install [--tool cursor|claude|codex|antigravity|agy|grok|all] [--global] [--dest dir]
   floorcraft detect [paths] [--json] [--github] [--report-unused-ignores]
   floorcraft search --q "collapsible dashboard sidebar"
   floorcraft whoami

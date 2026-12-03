@@ -83,10 +83,10 @@ test("install writes files outside the skill and refuses to write inside it", as
   );
 });
 
-test("install copies the skill into Cursor, Claude Code, Codex, and Antigravity folders", () => {
+test("install copies the skill into Cursor, Claude Code, Codex, Antigravity, and Grok folders", () => {
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), "floorcraft-install-"));
   const written = install({ tool: "all", dest });
-  for (const folder of [".cursor/skills/floorcraft", ".claude/skills/floorcraft", ".agents/skills/floorcraft", ".agent/skills/floorcraft"]) {
+  for (const folder of [".cursor/skills/floorcraft", ".claude/skills/floorcraft", ".agents/skills/floorcraft", ".agent/skills/floorcraft", ".grok/skills/floorcraft"]) {
     assert.equal(fs.existsSync(path.join(dest, folder, "SKILL.md")), true, folder);
   }
   assert.equal(fs.existsSync(path.join(dest, ".cursor/rules/floorcraft.mdc")), true);
@@ -109,11 +109,29 @@ test("agy installs Antigravity project and global skill paths", () => {
   assert.equal(globalInstall.length, 2);
 });
 
+test("grok installs the project skill and the global skill", () => {
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), "floorcraft-grok-"));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "floorcraft-grok-home-"));
+  const project = install({ tool: "grok", dest, home });
+  const skill = path.join(dest, ".grok/skills/floorcraft");
+  assert.equal(project.length, 1);
+  assert.equal(fs.existsSync(path.join(skill, "SKILL.md")), true);
+  assert.equal(fs.existsSync(path.join(skill, "references/admin.md")), true);
+  assert.equal(fs.existsSync(path.join(skill, "references/floor.md")), true);
+  assert.equal(fs.existsSync(path.join(dest, ".cursor/skills/floorcraft/SKILL.md")), false);
+  const globalInstall = install({ tool: "grok", global: true, dest, home });
+  assert.equal(globalInstall.length, 1);
+  assert.equal(fs.existsSync(path.join(home, ".grok/skills/floorcraft/SKILL.md")), true);
+  assert.equal(fs.existsSync(path.join(dest, ".grok/skills/floorcraft/SKILL.md")), true);
+  assert.equal(fs.existsSync(path.join(home, ".cursor/skills/floorcraft/SKILL.md")), false);
+});
+
 test("the cli prints help and detects a clean fixture", async () => {
   const logs = [];
   const code = await main(["help"], { log: (line) => logs.push(line) });
   assert.equal(code, 0);
   assert.match(logs.join("\n"), /floorcraft detect/);
+  assert.match(logs.join("\n"), /grok/);
   const fixture = path.join(path.dirname(fileURLToPath(import.meta.url)), "../fixtures/clean-admin.tsx");
   const detectCode = await main(["detect", fixture], { log: () => {}, error: () => {} });
   assert.equal(detectCode, 0);
