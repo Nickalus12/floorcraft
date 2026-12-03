@@ -1,0 +1,151 @@
+# Floorcraft
+
+Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs.
+
+Agents keep reaching for the same interface: Inter, a purple gradient, cards nested in cards, emoji as icons, four equal metric cards, a tracked eyebrow, and a button that says “Learn more →”. A second wave now reaches for cream paper, a serif, and a terracotta accent. Both are tells when nobody chose them.
+
+Floorcraft is a skill, a catalog of 48 rules, a detector, and a 21st client. It draws a floor under the work, then gets out of the way. Admin, product, and marketing screens do not share one look. An existing design system wins over the catalog.
+
+## Who it is for
+
+People using Cursor, Claude Code, Codex, or any Agent Skills host to build or repair an admin, a dashboard, a settings screen, or a product UI. Marketing pages are covered. They are not the center.
+
+## Install
+
+From a clone:
+
+```bash
+node scripts/cli.mjs install
+```
+
+Once this package is on npm, the same command is `npx floorcraft install`.
+
+That copies the skill into `.cursor/skills/floorcraft`, `.claude/skills/floorcraft`, and `.agents/skills/floorcraft`. Cursor also gets a project rule. Add `--global` to install into your home directory, or `--tool cursor` to install one host.
+
+Then tell the agent:
+
+```text
+Use Floorcraft. Direct this screen, then build it.
+```
+
+Five minutes from a fresh clone: install, let the agent write the direction block, then run `node scripts/cli.mjs detect` on the files it touched. Exit 0 means the static floor is clean.
+
+Optional, for live components: set `API_21ST` in the environment. Create the key at [21st.dev/mcp](https://21st.dev/mcp). Do not paste it into chat. If it is missing, the agent uses shadcn and TanStack Table.
+
+## Before and after
+
+The same job, an invoice admin. The left is the kind of screen a model emits with no floor. The right is the floor applied. Both files live in `skills/floorcraft/fixtures/` and the detector runs on them in CI.
+
+Before, from `fixtures/slop-admin.tsx`:
+
+```tsx
+<section className="hero min-h-screen">
+  <p className="eyebrow text-xs uppercase tracking-widest">Overview</p>
+  <h1>Ship <em>faster</em> today</h1>
+  <p className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text">Unlock your growth</p>
+  <div className="grid grid-cols-4">{/* four equal cards, no table */}</div>
+  <a>Learn more →</a>
+</section>
+```
+
+`FC-STRUCT-01`, `FC-TYPE-01`, `FC-TYPE-02`, `FC-COLOR-01`, `FC-STRUCT-02`, `FC-CHROME-01`.
+
+After, from `fixtures/clean-admin.tsx`:
+
+```tsx
+<div className="flex h-dvh">
+  <nav aria-label="Sections" className="w-60 shrink-0 border-r" />
+  <main>
+    <h1>Invoices</h1>
+    <p className="tabular-nums">$48,210</p>
+    <table>{/* customer, amount, status */}</table>
+    <button className="focus-visible:ring-2">New invoice</button>
+  </main>
+</div>
+```
+
+The nav stays put. One figure, then the table. One button. No hero.
+
+## Why Floorcraft
+
+Impeccable is a design vocabulary with 24 steer commands and a rendered detector. It is strongest as a reviewer of a page you already have. Hallmark refuses generated marketing pages, deals a theme, and holds landing-page anatomy that fights a dense tool. Anthropic's frontend-design skill forces a direction and bans the obvious defaults. It has no catalog and no detector. no-slop-ui holds one restrained product look and a human checklist.
+
+Floorcraft is the floor under admin and product work. Five commands. Three surfaces, with dials. Reflex rules can be waived in `DESIGN.md` when they are a real choice. The project's tokens win. Generate can search 21st, install one component, and restyle it instead of drawing another generic shell.
+
+| | Floorcraft | Impeccable | Hallmark | frontend-design | no-slop-ui |
+| --- | --- | --- | --- | --- | --- |
+| Job | Floor for agents, centered on admin and product | 24-command vocabulary and review | Marketing pages with a dealt theme | One direction for a new page | One restrained product look |
+| Rules | Floor, Reflex, Finish. About 48. | Detector plus judgment | Floor, Reflex, Finish, plus landing anatomy | Banned defaults, no tiers | Hard bans, little room to waive |
+| Look | Dials. Existing system wins | Direction catalog | Fifty themes | Opinionated per brief | Linear, Raycast, Stripe, GitHub |
+| Admin | Shell, table, filters, 21st | App screens are in scope, not the center | Landing anatomy fights density | Not admin-specific | Dashboard bans, no parts catalog |
+| Check | Static detector, no browser required | Rendered detector and engine | sloplint, Chrome optional | None | A checklist |
+| Commands | direct, generate, critique, audit, polish | 24 steer and review commands | build, redesign, audit | The skill itself | Rules, then review |
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `direct` | Writes the direction block and stops. |
+| `generate` | Builds to that block. Searches 21st before inventing a shell, table, or filter bar. |
+| `critique` | Design review. Does not edit. |
+| `audit` | Detector, then the usability checks. Does not edit. |
+| `polish` | Fixes in a fixed order. Refuses a redesign. |
+
+```text
+Use Floorcraft. Direct the invoice admin.
+Use Floorcraft. Audit src/app/invoices, then polish the findings.
+```
+
+Worked traces: [a billing admin](skills/floorcraft/examples/admin-billing.md), [product settings](skills/floorcraft/examples/product-settings.md), [rescuing a sloppy dashboard](skills/floorcraft/examples/rescue-dashboard.md).
+
+## Detector
+
+```bash
+node scripts/cli.mjs detect src
+node scripts/cli.mjs detect src --json
+node scripts/cli.mjs detect src --github --report-unused-ignores
+```
+
+Exit 0 is clean. Exit 2 means floor or reflex findings, or a stale ignore. Exit 1 means a path could not be read. A directory scan skips files marked `floorcraft-corpus` (the catalog examples, the detector, and the failing fixture). Pass a corpus file directly when you want it scanned. Suppress one line:
+
+```tsx
+{/* floorcraft-ignore FC-TYPE-03 the brand face is Inter */}
+```
+
+Allow a brand font, or waive a reflex rule, in `DESIGN.md` instead of scattering comments. The template is [skills/floorcraft/templates/DESIGN.md](skills/floorcraft/templates/DESIGN.md). The catalog is [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md).
+
+In CI:
+
+```yaml
+- run: node --test skills/floorcraft/test/*.test.mjs
+```
+
+Contrast and hierarchy are judged during audit. The detector does not open a browser.
+
+## Surfaces
+
+| Surface | Variance | Motion | Density | What it feels like |
+| --- | --- | --- | --- | --- |
+| Admin | 4 | 2 | 8 | A stable grid, almost no motion, a dense tool |
+| Product | 5 | 3 | 6 | The same system, a little more air |
+| Marketing | 7 | 5 | 4 | One memorable decision, still on the floor |
+
+## 21st
+
+```bash
+node scripts/cli.mjs whoami
+node scripts/cli.mjs search --q "collapsible dashboard sidebar"
+node scripts/cli.mjs install-component --ref username/slug --out components/vendor/sidebar
+```
+
+Search is the public catalog. Install pulls one component into the project you are building, never into this skill. Restyle it, then detect. Recommended starting queries for admin work: a collapsible dashboard sidebar, a data table with sort and pagination, and a filter bar of chips. The guide is [skills/floorcraft/references/twenty-first.md](skills/floorcraft/references/twenty-first.md).
+
+## Layout
+
+- [skills/floorcraft/SKILL.md](skills/floorcraft/SKILL.md) is what the agent reads.
+- [skills/floorcraft/references/admin.md](skills/floorcraft/references/admin.md) is the admin guide.
+- [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a rule.
+- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.1.0`.
+- [SOURCES.md](SOURCES.md) credits the work this is built from.
+
+Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.

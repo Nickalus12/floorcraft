@@ -1,0 +1,34 @@
+{
+  "name": "floorcraft",
+  "version": "0.1.0",
+  "description": "Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "floorcraft": "./scripts/cli.mjs"
+  },
+  "files": [
+    "scripts/cli.mjs",
+    "skills/floorcraft",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test skills/floorcraft/test/*.test.mjs",
+    "render-catalog": "node scripts/render-catalog.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "anti-slop",
+    "ai-ui",
+    "design-system",
+    "frontend-skill",
+    "shadcn",
+    "21st-dev"
+  ]
+}

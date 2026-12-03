@@ -1,0 +1,713 @@
+[
+  {
+    "id": "FC-COLOR-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A purple, violet, fuchsia, or indigo gradient running into blue, cyan, or pink.",
+    "why": "This is the most copied AI palette. It shows up when nobody chose a color for the product.",
+    "fix": "One solid accent, mixed for this product. Put it on the primary action and almost nowhere else.",
+    "exampleBad": "<div className=\"bg-gradient-to-r from-purple-500 to-blue-500\" />",
+    "exampleGood": "<button className=\"bg-[var(--accent)] text-[var(--accent-ink)]\">New invoice</button>"
+  },
+  {
+    "id": "FC-COLOR-02",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A frosted panel: backdrop blur plus a translucent fill, used as a surface.",
+    "why": "Glass is decoration pretending to be hierarchy. On a tool it makes text harder to read.",
+    "fix": "A solid surface token. Separate regions with a hairline or a change in lightness.",
+    "exampleBad": "<div className=\"backdrop-blur bg-white/30\" />",
+    "exampleGood": "<div className=\"bg-[var(--paper)] border border-[var(--line)]\" />"
+  },
+  {
+    "id": "FC-COLOR-03",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Pure #fff or #000 in a component, outside a token file.",
+    "why": "Untinted black and white look unfinished next to a real palette and fail in theme switches.",
+    "fix": "Define paper and ink as tokens, tinted toward the accent. Components only reference the tokens.",
+    "exampleBad": "<p style={{ color: \"#fff\", background: \"#000\" }}>",
+    "exampleGood": "<p className=\"bg-[var(--ink)] text-[var(--paper)]\">"
+  },
+  {
+    "id": "FC-ICON-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "An emoji standing in for an icon.",
+    "why": "Emoji carry their own colors and tone. They make a product UI look like a chat message.",
+    "fix": "One icon library, 16px, monochrome, with a text label or an aria-label.",
+    "exampleBad": "<button>🚀 Alerts</button>",
+    "exampleGood": "<button aria-label=\"Alerts\"><Bell /></button>"
+  },
+  {
+    "id": "FC-NEST-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A rounded, bordered, or shadowed container inside another one.",
+    "why": "Nested cards are how models add structure when they have not decided what matters.",
+    "fix": "One container. Inside it, use type, alignment, and hairlines.",
+    "exampleBad": "<div className=\"rounded-2xl border shadow\"><div className=\"rounded-xl border shadow\">",
+    "exampleGood": "<section className=\"border-t\"><h2>Overdue</h2></section>"
+  },
+  {
+    "id": "FC-MOTION-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "transition: all, or the Tailwind transition-all utility.",
+    "why": "It animates layout, color, and shadow together, including properties the user never meant to see move.",
+    "fix": "Name the properties. Color and opacity for hover. Transform for the rare enter or exit.",
+    "exampleBad": "<article className=\"transition-all\" />",
+    "exampleGood": "<button className=\"transition-colors duration-150\" />"
+  },
+  {
+    "id": "FC-MOTION-02",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A transition on width, height, top, or left.",
+    "why": "Those properties trigger layout. The interface stutters, and a reduced-motion user still gets the cost.",
+    "fix": "Move and fade with transform and opacity.",
+    "exampleBad": "<div style={{ transition: \"width 200ms ease\" }} />",
+    "exampleGood": "<div style={{ transition: \"transform 160ms var(--ease-out)\" }} />"
+  },
+  {
+    "id": "FC-MOTION-03",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A @keyframes rule in a file that never mentions prefers-reduced-motion.",
+    "why": "Vestibular users get the motion with no way to stop it.",
+    "fix": "In the same file, disable or replace the animation under prefers-reduced-motion: reduce.",
+    "exampleBad": "@keyframes float { to { transform: translateY(-6px); } }",
+    "exampleGood": "@media (prefers-reduced-motion: reduce) { * { animation: none; } }"
+  },
+  {
+    "id": "FC-A11Y-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "outline-none, outline: none, or outline-0 without a focus-visible replacement on that class.",
+    "why": "Keyboard users lose the only sign of where they are.",
+    "fix": "Keep a visible :focus-visible ring. It can be the accent. It appears at once, not after a fade.",
+    "exampleBad": "<button className=\"outline-none\" />",
+    "exampleGood": "<button className=\"focus-visible:ring-2\" />"
+  },
+  {
+    "id": "FC-A11Y-02",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A button whose only content is an icon or an emoji, with no accessible name.",
+    "why": "The control is invisible to anyone who is not looking at the picture.",
+    "fix": "aria-label with the same verb the tooltip would use, or visible text.",
+    "exampleBad": "<button><svg /></button>",
+    "exampleGood": "<button aria-label=\"Delete invoice\"><Trash /></button>"
+  },
+  {
+    "id": "FC-HONEST-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A placeholder person or company, or a trusted-by claim.",
+    "why": "Jane Doe, Acme, and an invented logo wall are presented as evidence. They are not.",
+    "fix": "Use a real customer, a labeled sample, or nothing. Sample data in an admin must read as sample.",
+    "exampleBad": "<p>Trusted by Jane Doe at Acme.</p>",
+    "exampleGood": "<p>Sample data. Harbor & Pine is not a customer.</p>"
+  },
+  {
+    "id": "FC-HONEST-02",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Success copy such as “You're on the list” in a file that never sends a request.",
+    "why": "The interface confirms an outcome that did not happen.",
+    "fix": "Until the endpoint exists, say that nothing was sent. After it exists, confirm what the server did.",
+    "exampleBad": "<p>You're on the list</p>",
+    "exampleGood": "<p>Nothing was sent. This form is not connected yet.</p>"
+  },
+  {
+    "id": "FC-COPY-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Buzzwords: seamless, supercharge, empower, next-generation, world-class, and the same family.",
+    "why": "The sentence could sit on any product. It does not help someone do the task.",
+    "fix": "Name the object and the outcome. “3 invoices are overdue” beats “operational clarity.”",
+    "exampleBad": "<p>A seamless next-generation workspace.</p>",
+    "exampleGood": "<p>3 invoices are overdue. The oldest is 14 days.</p>"
+  },
+  {
+    "id": "FC-TYPE-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Small type set in uppercase with wide letter-spacing.",
+    "why": "The tracked eyebrow is a machine's idea of a label. It shouts and it slows reading.",
+    "fix": "The body face, one step smaller, sentence case, no tracking.",
+    "exampleBad": "<p className=\"text-xs uppercase tracking-widest\">Overview</p>",
+    "exampleGood": "<p className=\"text-sm text-[var(--muted)]\">Collected this month</p>"
+  },
+  {
+    "id": "FC-TYPE-02",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A single italic, bold, or colored word inside a heading.",
+    "why": "The accented word is the current default “designed” headline. It is not a choice about this product.",
+    "fix": "Set the whole heading in one weight and one color. Use a line break if you need two beats.",
+    "exampleBad": "<h1>Ship <em>faster</em> today</h1>",
+    "exampleGood": "<h1>Invoices</h1>"
+  },
+  {
+    "id": "FC-CHROME-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "An arrow glued to the end of Learn more, Get started, Continue, or Submit.",
+    "why": "The arrow is a tic. It does not say where the person is going.",
+    "fix": "A verb that matches the result. “Export CSV” ends in a file, not an arrow.",
+    "exampleBad": "<a>Learn more →</a>",
+    "exampleGood": "<button>Export CSV</button>"
+  },
+  {
+    "id": "FC-CHROME-02",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Metadata joined with middle dots, as in Billing · Active · USD.",
+    "why": "The dot string is a template. It hides which part is the status and which part is a fact.",
+    "fix": "Put each fact in its own column, or on its own line. A status is a word.",
+    "exampleBad": "<p>Billing · Active · USD</p>",
+    "exampleGood": "<td>Overdue</td>"
+  },
+  {
+    "id": "FC-STRUCT-01",
+    "tier": "floor",
+    "surfaces": [
+      "admin"
+    ],
+    "detect": "static",
+    "tell": "A marketing hero, including min-h-screen, inside an admin or dashboard file.",
+    "why": "An internal tool is a place to work. A hero burns the first screen on a slogan.",
+    "fix": "A shell: fixed navigation, a page title, one primary action, then the work.",
+    "exampleBad": "<section className=\"hero min-h-screen\">",
+    "exampleGood": "<div className=\"flex h-dvh\"><nav /><main>"
+  },
+  {
+    "id": "FC-STRUCT-02",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "static",
+    "tell": "A four-column grid used as the page.",
+    "why": "Four equal cards tell the reader that four things are equally important. They are not.",
+    "fix": "One headline figure, the comparison, then the table or list that explains it. Waive this in DESIGN.md if the grid is a real matrix.",
+    "exampleBad": "<div className=\"grid grid-cols-4\">",
+    "exampleGood": "<p className=\"text-3xl tabular-nums\">$48,210</p>"
+  },
+  {
+    "id": "FC-STRUCT-03",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Three equal columns, each an icon tile over a title.",
+    "why": "The feature triplet is the landing-page default, and it is just as empty inside a product.",
+    "fix": "Vary the structure, or replace the tiles with the actual objects: invoices, people, files.",
+    "exampleBad": "<div className=\"grid grid-cols-3\"><div className=\"rounded-lg bg-indigo-100 p-3\">",
+    "exampleGood": "<table>…real rows…</table>"
+  },
+  {
+    "id": "FC-STRUCT-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Numbered markers such as 01 / 02 on content that is not a sequence.",
+    "why": "The numbers imply an order the content does not have.",
+    "fix": "Use them only for a real sequence: steps, a timeline, a ranked list. Otherwise delete them.",
+    "exampleBad": "<p>01 / 02</p>",
+    "exampleGood": "<ol><li>Connect the ledger</li><li>Invite finance</li></ol>"
+  },
+  {
+    "id": "FC-STRUCT-05",
+    "tier": "reflex",
+    "surfaces": [
+      "admin"
+    ],
+    "detect": "static",
+    "tell": "An admin file whose layout is a metric grid and that contains no table or list.",
+    "why": "The person still has to find the row. The cards removed the alignment that would have helped.",
+    "fix": "Keep one figure if it answers “is this fine?”, then a table for everything they might scan or select.",
+    "exampleBad": "<div className=\"grid grid-cols-4\"><article>MRR</article></div>",
+    "exampleGood": "<table><tr><td>Harbor & Pine</td><td>$4,280</td></tr></table>"
+  },
+  {
+    "id": "FC-RADIUS-01",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A radius of 20px or more, including rounded-3xl, on a container.",
+    "why": "One huge radius on everything is the soft-card kit. It flattens hierarchy.",
+    "fix": "Controls near 6–10px. Surfaces smaller than that, or square. One role, one radius. Waive a single display shape in DESIGN.md.",
+    "exampleBad": "<div className=\"rounded-3xl\" />",
+    "exampleGood": "<button className=\"rounded-md\" />"
+  },
+  {
+    "id": "FC-COLOR-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "shadow-2xl, or a zero-offset glow shadow.",
+    "why": "The shadow is doing the job of a background color, and it reads as a template.",
+    "fix": "A 1px border, or one shadow with offset and a small blur. No colored halo.",
+    "exampleBad": "<div className=\"shadow-2xl\" />",
+    "exampleGood": "<div className=\"border border-[var(--line)]\" />"
+  },
+  {
+    "id": "FC-COLOR-05",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Tailwind indigo or violet in the 400–700 range used as a brand color.",
+    "why": "Those are the framework defaults. They are not a palette until someone mixes one.",
+    "fix": "Name 4–6 colors in DESIGN.md. Map the accent to a CSS variable. Waive this if indigo is the existing brand.",
+    "exampleBad": "<button className=\"bg-indigo-600\" />",
+    "exampleGood": "<button className=\"bg-[var(--accent)]\" />"
+  },
+  {
+    "id": "FC-COLOR-06",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Cream paper, a serif display face, and a terracotta accent, together.",
+    "why": "This combination replaced purple gradients as the tasteful default. It is still a default when the brief did not ask for it.",
+    "fix": "Move one axis: the accent first. Keep it only when DESIGN.md says the brand is this, on purpose.",
+    "exampleBad": "background #F4F1EA; color #D97757; font-family: Georgia, serif",
+    "exampleGood": "paper #f6f4ef; accent #355e49; font-family: IBM Plex Sans"
+  },
+  {
+    "id": "FC-COLOR-07",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A near-black field with a single acid green or lime accent.",
+    "why": "It is the other automatic “bold” theme. It does not come from the product.",
+    "fix": "Choose the dark paper and the accent separately, from the material of the product, or stay on a light tool surface.",
+    "exampleBad": "background #0B0B0B; color #CCFF00",
+    "exampleGood": "background #1c1915; accent #355e49"
+  },
+  {
+    "id": "FC-COLOR-08",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Gradient text, including bg-clip-text on a gradient.",
+    "why": "The words become a decoration. They are harder to read and they look generated.",
+    "fix": "One solid color. If the heading needs emphasis, change size or break the line.",
+    "exampleBad": "<p className=\"bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text\" />",
+    "exampleGood": "<h1 className=\"text-[var(--ink)]\">Invoices</h1>"
+  },
+  {
+    "id": "FC-TYPE-03",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Inter, Roboto, Open Sans, Poppins, Lato, or Arial, unless DESIGN.md allowlists the face.",
+    "why": "These are the faces a model reaches for on every project. The product loses its voice.",
+    "fix": "One family, or two that are obviously different. Allowlist a real brand face instead of pretending it is not the default.",
+    "exampleBad": "<h1 className=\"font-['Inter']\">",
+    "exampleGood": "font-family: \"IBM Plex Sans\", sans-serif"
+  },
+  {
+    "id": "FC-TYPE-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Monospace on a label that is also uppercase or tracked.",
+    "why": "Mono-as-costume is a stand-in for “technical.” It is not a label.",
+    "fix": "Labels use the body face. Mono is for code, identifiers, and figures.",
+    "exampleBad": "<a className=\"font-mono uppercase tracking-wide\">",
+    "exampleGood": "<td className=\"tabular-nums\">$4,280</td>"
+  },
+  {
+    "id": "FC-TYPE-05",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "More than two font families in one file.",
+    "why": "A third family is usually an accent nobody planned. The page starts to look assembled.",
+    "fix": "Display and body, or body and a mono for figures. Stop there.",
+    "exampleBad": "Inter, Georgia, and JetBrains Mono in one screen",
+    "exampleGood": "IBM Plex Sans for text, IBM Plex Mono for amounts"
+  },
+  {
+    "id": "FC-MOTION-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "Three or more fade-up or slide-in load animations in one file.",
+    "why": "Every section arriving the same way is the generated-page entrance. In an admin it also slows a screen people open all day.",
+    "fix": "No load choreography on admin. On a marketing page, one moment, then stop.",
+    "exampleBad": "<section className=\"fade-in-up\" /><section className=\"fade-in-up\" />",
+    "exampleGood": "<main>The work is visible on first paint.</main>"
+  },
+  {
+    "id": "FC-MOTION-05",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "The same hover lift or scale on more than one element.",
+    "why": "Identical hover means the model decorated every card instead of deciding which things are clickable.",
+    "fix": "One signal, on the control that receives the click. Cards that are not links do not move.",
+    "exampleBad": "<article className=\"hover:-translate-y-1\" /><article className=\"hover:-translate-y-1\" />",
+    "exampleGood": "<button className=\"hover:bg-[var(--accent)]\" />"
+  },
+  {
+    "id": "FC-MOTION-06",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "ease-in, or a bounce, on interface motion.",
+    "why": "ease-in delays the moment the person is watching. Bounce on a frequent control makes the tool feel slow.",
+    "fix": "ease-out for enter, exit, and press. 100–160ms for a button. No animation on something used hundreds of times a day.",
+    "exampleBad": "<p style={{ transition: \"transform 400ms ease-in\" }} />",
+    "exampleGood": "transition: background-color 120ms ease-out"
+  },
+  {
+    "id": "FC-COPY-02",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "An eyebrow class or label sitting above a heading to announce it.",
+    "why": "If you delete the line and lose nothing but a name for what follows, it was an eyebrow.",
+    "fix": "Let the heading be the heading. A label survives only when it carries a fact the heading does not.",
+    "exampleBad": "<p className=\"eyebrow\">Overview</p><h1>Dashboard</h1>",
+    "exampleGood": "<h1>Invoices</h1>"
+  },
+  {
+    "id": "FC-COPY-03",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "“Learn more” or “Get started” as the action.",
+    "why": "The label fits every product and tells the person nothing about what happens next.",
+    "fix": "Name the result: “New invoice”, “Invite finance”, “Export CSV”.",
+    "exampleBad": "<a>Learn more</a>",
+    "exampleGood": "<button>New invoice</button>"
+  },
+  {
+    "id": "FC-ICON-02",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "An icon inside a colored rounded tile.",
+    "why": "The tile is a repeated decoration. It makes three unrelated facts look like a feature grid.",
+    "fix": "The icon alone, 16px, in the ink color. Or no icon, if the word is clear.",
+    "exampleBad": "<div className=\"rounded-lg bg-indigo-100 p-3\"><Icon /></div>",
+    "exampleGood": "<a><FileIcon /> Invoices</a>"
+  },
+  {
+    "id": "FC-CHROME-03",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "tell": "A 8px colored dot used as a status.",
+    "why": "The dot has no name. Color is the only signal, and it fails for a lot of people.",
+    "fix": "Write the status. If you keep a dot, it sits with the word and the word is the accessible name.",
+    "exampleBad": "<span className=\"w-2 h-2 rounded-full bg-emerald-400\" />",
+    "exampleGood": "<td>Overdue</td>"
+  },
+  {
+    "id": "FC-COPY-04",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "Straight quotes or three periods where a quote or an ellipsis belongs.",
+    "why": "Small type details are where a screen stops looking generated.",
+    "fix": "Curly quotes in prose. An ellipsis character. Loading copy ends with …",
+    "exampleBad": "<p>Loading...</p>",
+    "exampleGood": "<p>Loading…</p>"
+  },
+  {
+    "id": "FC-COPY-05",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "A button verb that does not match the confirmation.",
+    "why": "People learn a product by the words repeating. “Publish” should result in “Published.”",
+    "fix": "Use the same verb through the action, the pending state, and the result.",
+    "exampleBad": "<button>Submit</button> toast: \"Success!\"",
+    "exampleGood": "<button>Send invoice</button> toast: \"Invoice sent.\""
+  },
+  {
+    "id": "FC-A11Y-03",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "A skipped heading level.",
+    "why": "The outline is how a lot of people move through a dense screen.",
+    "fix": "h1 for the page, h2 for sections, no jumps.",
+    "exampleBad": "<h1>Invoices</h1><h3>Overdue</h3>",
+    "exampleGood": "<h1>Invoices</h1><h2>Overdue</h2>"
+  },
+  {
+    "id": "FC-CHROME-04",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "More than one primary button style on a page.",
+    "why": "Two filled accents means the page never decided what the action is.",
+    "fix": "One filled button. Everything else is quiet: border, or text.",
+    "exampleBad": "<button className=\"bg-accent\" /><button className=\"bg-accent\" />",
+    "exampleGood": "<button className=\"bg-[var(--accent)]\">New invoice</button><button className=\"border\">Export</button>"
+  },
+  {
+    "id": "FC-ICON-03",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "Two icon libraries on one screen.",
+    "why": "Stroke, corner, and weight will not match, and the screen looks assembled.",
+    "fix": "One set. A brand mark can be the exception, in one or two places.",
+    "exampleBad": "import { Bell } from \"lucide-react\"; import { IconBell } from \"@tabler/icons-react\"",
+    "exampleGood": "import { Bell, FileText } from \"lucide-react\""
+  },
+  {
+    "id": "FC-DATA-01",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "tell": "A chart with no text or table equivalent.",
+    "why": "An SVG is a shape. The values are missing for anyone who cannot see it, and often for anyone who can.",
+    "fix": "The number and its comparison in text. The chart is optional. A table can carry the series.",
+    "exampleBad": "<Chart />",
+    "exampleGood": "<p className=\"tabular-nums\">$48,210</p><p>Up 6% from April.</p>"
+  },
+  {
+    "id": "FC-STATE-01",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "tell": "The never-had-data empty state and the filtered-to-nothing state share one sentence.",
+    "why": "“No results” on a brand-new account looks like a broken product. On a tight filter it looks like a lecture.",
+    "fix": "New account: the next action. Filtered empty: what to widen, and a control that does it.",
+    "exampleBad": "<p>No results</p>",
+    "exampleGood": "<p>No invoices in April. Show the last 90 days.</p>"
+  },
+  {
+    "id": "FC-STATE-02",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "An async primary action with no pending state.",
+    "why": "People click again. The second click is how duplicate invoices happen.",
+    "fix": "The button stays enabled until the request starts, then shows a pending label and ignores another submit.",
+    "exampleBad": "<button>Send invoice</button>",
+    "exampleGood": "<button aria-busy={pending}>{pending ? \"Sending…\" : \"Send invoice\"}</button>"
+  },
+  {
+    "id": "FC-TYPE-06",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "tell": "Numbers in a column or a comparison without tabular figures.",
+    "why": "Proportional digits shift as values update. A list of amounts becomes hard to scan.",
+    "fix": "font-variant-numeric: tabular-nums on any figure that lines up with another figure.",
+    "exampleBad": "<td>$4,280</td>",
+    "exampleGood": "<td className=\"tabular-nums\">$4,280</td>"
+  },
+  {
+    "id": "FC-LAYOUT-01",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "tell": "Truncated text inside a flex child that is missing min-width: 0.",
+    "why": "The flex item refuses to shrink, and the email address or the invoice title spills out of the row.",
+    "fix": "min-w-0 on the flex child, then truncate or line-clamp.",
+    "exampleBad": "<div className=\"flex\"><span className=\"truncate\">",
+    "exampleGood": "<div className=\"flex\"><span className=\"min-w-0 truncate\">"
+  }
+]

@@ -1,0 +1,11 @@
+---
+description: Apply Floorcraft when editing visible UI. A surface-aware design floor for admin and product screens.
+globs: "**/*.{tsx,jsx,vue,svelte,css,html}"
+alwaysApply: false
+---
+
+When you create or restyle interface code, follow the Floorcraft skill.
+
+Read `skills/floorcraft/SKILL.md` in this repo, or `.cursor/skills/floorcraft/SKILL.md` when the skill is installed into a project. Write the direction block before adding UI. Keep the project's existing tokens. Do not introduce purple gradients, glass panels, emoji icons, nested cards, tracked small-caps labels, or a marketing hero on an admin screen.
+
+For a dashboard, read the admin reference in the skill before building a shell, a table, or a filter bar.
