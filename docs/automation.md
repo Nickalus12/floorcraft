@@ -6,7 +6,7 @@ Floorcraft accepts pull requests from strangers and runs checks on them. This pa
 
 | Workflow | Trigger | Permissions | What it does | Cost | Turn it off |
 |---|---|---|---|---|---|
-| `ci.yml` | pull request, push to `main` | `contents: read` | Jobs `test` (Node 18, 20, 22), `engines` (installs the optional parser, Playwright and axe-core at pinned versions, then runs the structural engine and rendered audit tests), `catalog-sync`, `contribution`, `self-check`. Cancels older runs on the same ref. | Free runner minutes | Remove the required checks from the ruleset, then delete the file |
+| `ci.yml` | pull request, push to `main` | `contents: read` | Jobs `test` (Node 18, 20, 22), `engines` (installs the optional parser, Playwright and axe-core at pinned versions, then runs the structural engine and rendered audit tests), `catalog-sync`, `contribution`, `self-check`, `dashboard` (installs the sample dashboard from its lockfile, lints and builds it). Cancels older runs on the same ref. | Free runner minutes | Remove the required checks from the ruleset, then delete the file |
 | `pr.yml` | pull request, issue opened | read by default. `pr-title`: `contents: read`. `greet`: `issues: write` | `pr-title` checks the Conventional Commit title. `greet` comments on a first issue. | Free | Delete a job, or the file. Keep `pr-title` if it is a required check |
 | `triage.yml` | after each `pr.yml` run on a pull request (`workflow_run`) | read by default. `pull-request`: `pull-requests: write`, `issues: write` | Applies `area:*` and `docs` labels from `.github/labeler.yml` and comments once on a contributor's first pull request. It runs from `main` with a write token and never checks out or runs pull request code. | Free | Delete the file |
 | `labels.yml` | push to `main` touching `.github/labels.json`, manual | `issues: write` | Creates or updates every label in `.github/labels.json` with `gh label create --force`. Never deletes. | Free | Delete the file. Edit labels in the UI instead |
@@ -14,7 +14,7 @@ Floorcraft accepts pull requests from strangers and runs checks on them. This pa
 | `release.yml` | push to `main` | read by default. `release-please`: `contents: write`, `pull-requests: write`. `skill-zip`: `contents: write`. `npm-publish`: `id-token: write` | Maintains the release pull request. On merge it tags, builds `floorcraft-skill-<version>.zip`, attaches it, and publishes to npm only when the variable `NPM_PUBLISH` is `true`. | Free | Delete the file to stop releases. Unset `NPM_PUBLISH` to stop npm only |
 | `ai-review.yml` | pull request labeled | `contents: read`, `pull-requests: write`, `id-token: write` | Runs Claude on a pull request when a maintainer applies the `ai-review` label. | Anthropic API tokens per run. See below | Remove the `ANTHROPIC_API_KEY` secret, or delete the file |
 | `upstream-watch.yml` | weekly, manual | `issues: write` | Compares the latest release of each repository in `.github/upstreams.json` with the last reviewed tag. Opens or updates one issue, and closes it when everything matches. | Free | Delete the file |
-| `dependabot.yml` | Dependabot schedule | n/a | Weekly grouped updates for GitHub Actions. Monthly grouped updates for npm in `/` and `/dashboard`. | Free | Delete the file |
+| `dependabot.yml` | Dependabot schedule | n/a | Weekly grouped updates for GitHub Actions. Monthly grouped updates for npm in `/` and `/dashboard`. Major versions are held back in `/dashboard`, where the packages have to move together; take those by hand. | Free | Delete the file |
 
 ### The `contribution` check
 
@@ -84,7 +84,7 @@ Reports become fixtures, rules and eval cases, and releases ship the better cata
 | 2. Triage | A maintainer sets `accepted`, `needs-repro` or `needs-fixture`. Unanswered `needs-repro` issues close after 90 days. | `stale.yml` |
 | 3. Fixture | The report becomes `skills/floorcraft/fixtures/rules/<RULE-ID>/bad.<ext>` and `good.<ext>`, a rubric entry for judge rules, or an eval case. | Contributor |
 | 4. Rule | The catalog row is added. `node scripts/render-catalog.mjs` regenerates `patterns.json` and the references. | `catalog-sync`, `contribution` |
-| 5. Check | The pull request passes `test`, `catalog-sync`, `contribution`, `pr-title`. The detector still fails the slop fixtures and passes the clean ones, and the eval harness dry run still grades. | `ci.yml` |
+| 5. Check | The pull request passes `test`, `engines`, `catalog-sync`, `contribution`, `self-check`, `dashboard`, `pr-title`. The detector still fails the slop fixtures and passes the clean ones, and the eval harness dry run still grades. | `ci.yml` |
 | 6. Review | Path labels are applied. A maintainer reviews, and may add `ai-review` for a first pass against the checklist. | `pr.yml`, `ai-review.yml` |
 | 7. Merge | Squash merge. The title becomes the commit message. | Branch ruleset |
 | 8. Release | release-please reads the commit messages, opens a release pull request with the version bump and changelog. Merging it tags the release and attaches the skill archive. | `release.yml` |

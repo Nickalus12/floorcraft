@@ -73,7 +73,7 @@ It runs three commands you can also run alone:
 
 Commit the regenerated catalog files before you run the gate: it fails while they differ from what is committed. The contribution check compares against `origin/main`. In a fork that is your fork's copy, so if it is behind, fetch the upstream remote and run `node scripts/check-contribution.mjs --base upstream/main`.
 
-CI runs `test (18)`, `test (20)` and `test (22)` (the test suite on three Node versions), `engines` (the structural engine and the rendered audit, with their optional modules installed), `catalog-sync`, `contribution`, `self-check` and `pr-title`. All eight must pass to merge. A flaky test is a bug in the test. Do not rerun CI until it goes green; report the flake.
+CI runs `test (18)`, `test (20)` and `test (22)` (the test suite on three Node versions), `engines` (the structural engine and the rendered audit, with their optional modules installed), `catalog-sync`, `contribution`, `self-check`, `dashboard` (the sample dashboard installs from its lockfile, lints and builds) and `pr-title`. All nine must pass to merge. A flaky test is a bug in the test. Do not rerun CI until it goes green; report the flake.
 
 While you work, run only the test file your change reaches, for example `node --test skills/floorcraft/test/detect.test.mjs`. The full suite is for the gate.
 
