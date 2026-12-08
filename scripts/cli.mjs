@@ -36,7 +36,7 @@ const HOOK_HOSTS = {
   codex: {
     file: [".codex", "hooks.json"],
     script: [".agents", "skills", "floorcraft", "scripts", "hook.mjs"],
-    command: "node .agents/skills/floorcraft/scripts/hook.mjs",
+    command: (base) => `node "${path.join(base, ".agents", "skills", "floorcraft", "scripts", "hook.mjs")}"`,
     matcher: "apply_patch|Edit|Write",
   },
 };
@@ -158,16 +158,18 @@ export function hooks({ action, tool = "all", dest = process.cwd() } = {}) {
     const file = path.join(base, ...host.file);
     const settings = readJson(file);
     if (action === "status") {
-      lines.push(`${name}: ${hookState(settings) ? "on" : "off"} (${file})`);
+      const on = hookState(settings);
+      lines.push(`${name}: ${on ? "on" : "off"} (${file}${on && typeof host.command === "function" ? ", absolute path" : ""})`);
       continue;
     }
     stripOurs(settings);
     if (action === "on") {
       const script = path.join(base, ...host.script);
       if (!fs.existsSync(script)) install({ tool: name, dest: base });
+      const command = typeof host.command === "function" ? host.command(base) : host.command;
       settings.hooks = settings.hooks && typeof settings.hooks === "object" ? settings.hooks : {};
       const groups = Array.isArray(settings.hooks.PostToolUse) ? settings.hooks.PostToolUse : [];
-      groups.push({ matcher: host.matcher, hooks: [{ type: "command", command: host.command, timeout: 30 }] });
+      groups.push({ matcher: host.matcher, hooks: [{ type: "command", command, timeout: 30 }] });
       settings.hooks.PostToolUse = groups;
       writeSettings(file, settings);
       lines.push(`${name}: on (${file})`);

@@ -72,7 +72,12 @@ test("hooks off deletes a settings file Floorcraft emptied", async () => {
   const dir = tempDir();
   await run(["hooks", "on", "--tool", "codex"], dir);
   const file = path.join(dir, ".codex", "hooks.json");
-  assert.match(readJson(file).hooks.PostToolUse[0].hooks[0].command, /hook\.mjs/);
+  const expectedScript = path.join(dir, ".agents", "skills", "floorcraft", "scripts", "hook.mjs");
+  const cmd = readJson(file).hooks.PostToolUse[0].hooks[0].command;
+  assert.ok(path.isAbsolute(expectedScript));
+  assert.equal(cmd, `node "${expectedScript}"`);
+  const status = await run(["hooks", "status", "--tool", "codex"], dir);
+  assert.match(status.out, /^codex: on .*absolute path/m);
   await run(["hooks", "off", "--tool", "codex"], dir);
   assert.equal(fs.existsSync(file), false);
 });
