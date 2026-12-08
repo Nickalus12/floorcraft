@@ -36,7 +36,7 @@ const HOOK_HOSTS = {
   codex: {
     file: [".codex", "hooks.json"],
     script: [".agents", "skills", "floorcraft", "scripts", "hook.mjs"],
-    command: (base) => `node "${path.join(base, ".agents", "skills", "floorcraft", "scripts", "hook.mjs")}"`,
+    command: (base) => `node "${path.join(base, ".agents", "skills", "floorcraft", "scripts", "hook.mjs").split(path.sep).join("/")}"`,
     matcher: "apply_patch|Edit|Write",
   },
 };
