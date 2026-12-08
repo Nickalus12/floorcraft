@@ -1,0 +1,21 @@
+/* floorcraft-corpus */
+:root {
+  --radius-full: 9999px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+}
+
+.avatar { width: 32px; height: 32px; border-radius: var(--radius-full); }
+.switch-track { padding: 2px; border-radius: var(--radius-full); }
+.spinner { border-radius: 50%; }
+.progress-track { border-radius: var(--radius-full); }
+.meter-fill { height: 100%; border-radius: var(--radius-full); }
+.icon-btn { width: 36px; height: 36px; border-radius: 50%; }
+.card { border-radius: var(--radius-md); }
+.badge { padding: 1px 6px; border-radius: var(--radius-sm); }
+.chip { padding: 2px 8px; border-radius: var(--radius-lg, 8px); }
+.tag { padding: 2px 8px; border-radius: 0; }
+.thumb { padding: 2px; border-radius: 50%; }
+.hero-image { border-radius: 50%; }
+.scrollbar-line { height: 4px; border-radius: var(--radius-full); }
+.unresolved-md { padding: 2px 8px; border-radius: var(--radius-md); }

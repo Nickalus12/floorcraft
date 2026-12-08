@@ -1,0 +1,67 @@
+name: Eval case
+description: A prompt and checks that separate a good agent result from a slop one.
+title: "Eval case: "
+labels: ["eval-case", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Eval cases run the same prompt with and without the skill and grade the output. A good case is realistic and has checks that a slop result fails.
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: What a real user would type. Name the stack and the file to write.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Explicit, the user names Floorcraft
+        - Implicit, the task is UI work and the skill should trigger
+        - Rescue, existing slop code to repair
+        - Negative, a task where the skill should stay out
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Admin
+        - Product
+        - Marketing
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: What a good result contains, in a few lines.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks
+      description: Statements a grader can test. Say which can be a detector run or a file match, and which need a judge. Name rule ids when you know them.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input files
+      description: For a rescue case, the code to repair. Remove anything private.
+      render: tsx
+    validations:
+      required: false
+  - type: textarea
+    id: observed
+    attributes:
+      label: What agents did
+      description: If you ran it, what the output looked like with and without the skill.
+    validations:
+      required: false

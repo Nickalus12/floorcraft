@@ -16,10 +16,10 @@ export function SlopAdmin() {
       <p>Billing · Active · USD</p>
       <p>01 / 02</p>
       <div className="grid grid-cols-4">
-        <article className="hover:-translate-y-1 transition-all">One</article>
-        <article className="hover:-translate-y-1">Two</article>
-        <article className="fade-in-up">Three</article>
-        <article className="fade-in-up">Four</article>
+        <article className="hover:-translate-y-1 transition-all">12</article>
+        <article className="hover:-translate-y-1">7</article>
+        <article className="fade-in-up">31</article>
+        <article className="fade-in-up">4</article>
       </div>
       <div className="grid grid-cols-3">
         <div className="rounded-lg bg-indigo-100 p-3">🚀</div>
@@ -41,6 +41,15 @@ export function SlopAdmin() {
       <button onClick={() => api.invoices.delete(4280)}>Delete invoice</button>
       <p style={{ transition: "width 200ms ease" }}>Loading</p>
       <p style={{ transition: "transform 400ms ease-in" }}>You're on the list</p>
+      <h2>Welcome back, {user.name}</h2>
+      <p>Here’s what’s happening today.</p>
+      <CountUp end={queued} duration={1.2} />
+      <button onClick={() => toast.success("Saved successfully!")}>Save</button>
+      <h3>All caught up!</h3>
+      <button onClick={() => toast.error("Oops, try again")}>Retry</button>
+      <p>{rows.length} tickets</p>
+      <div className="rounded-lg border-l-4 border-sky-500 p-4">Sync finished</div>
+      <p>+20.1% from last month</p>
       <style>{`
         @keyframes float {
           from { transform: translateY(0); }

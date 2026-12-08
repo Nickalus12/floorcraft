@@ -1,0 +1,64 @@
+name: False alarm
+description: Floorcraft flagged code that is fine.
+title: "False alarm: "
+labels: ["false-positive", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rule that fires on good code costs trust, so these reports are handled first.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: For example FC-HONEST-01.
+      placeholder: FC-XXXX-NN
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The flagged code
+      description: The smallest snippet that still triggers the rule.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Detector output
+      description: Paste the finding. `floorcraft detect <file> --json` is best.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the code is fine
+      description: Say what the rule assumes that is not true here. Quote the rule's own reason if it helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      description: Both engines can disagree. The structural engine is used when `@ast-grep/napi` is installed.
+      options:
+        - Not sure
+        - Structural (ast)
+        - Regex
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Floorcraft version
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed private names, data and keys from the example.
+          required: true

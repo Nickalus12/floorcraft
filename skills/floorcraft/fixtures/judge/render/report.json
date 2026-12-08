@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-07T12:00:00.000Z",
+  "targets": [
+    {
+      "url": "http://localhost:3000/invoices",
+      "slug": "invoices",
+      "viewport": {
+        "name": "mobile",
+        "width": 375,
+        "height": 812
+      },
+      "screenshot": "invoices-mobile.png",
+      "findings": [
+        {
+          "id": "FC-RENDER-01",
+          "tier": "floor",
+          "message": "Horizontal overflow at 375px",
+          "selector": "table.invoice-list",
+          "detail": "scrollWidth 612 exceeds 375"
+        }
+      ],
+      "console": []
+    },
+    {
+      "url": "http://localhost:3000/invoices",
+      "slug": "invoices",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "screenshot": "invoices-tablet.png",
+      "findings": [],
+      "console": []
+    },
+    {
+      "url": "http://localhost:3000/invoices",
+      "slug": "invoices",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "screenshot": "invoices-desktop.png",
+      "findings": [],
+      "console": []
+    }
+  ]
+}

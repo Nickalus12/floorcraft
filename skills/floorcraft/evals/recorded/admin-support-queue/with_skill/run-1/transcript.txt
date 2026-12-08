@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: help desk agents working a queue
+Job: pick up the oldest high priority ticket
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: shell with a table, filters above it
+Decision: the heading names the scope, not the nav item
+Source: shadcn fallback
+Built src/Queue.tsx.

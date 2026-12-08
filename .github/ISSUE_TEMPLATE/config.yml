@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or float an idea
+    url: https://github.com/Nickalus12/floorcraft/discussions
+    about: Questions, half-formed ideas and show and tell go to Discussions, not issues.
+  - name: Report a security problem
+    url: https://github.com/Nickalus12/floorcraft/security/policy
+    about: Read the security policy, then use private vulnerability reporting. Do not open a public issue.

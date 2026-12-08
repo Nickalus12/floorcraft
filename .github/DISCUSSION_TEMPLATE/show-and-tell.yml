@@ -1,0 +1,42 @@
+title: "Show: "
+labels: ["show-and-tell"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show what you built with Floorcraft, or what it did to an agent's output. Before and after pairs are the most useful.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you made
+      description: A sentence or two on the screen, the agent and the task.
+    validations:
+      required: true
+  - type: upload
+    id: screens
+    attributes:
+      label: Screenshots
+      description: Before and after if you have both.
+      accept: ".png,.jpg,.jpeg,.webp,.gif"
+    validations:
+      required: false
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: A repository or live page, if public.
+    validations:
+      required: false
+  - type: textarea
+    id: findings
+    attributes:
+      label: What the detector found, and what it missed
+      description: Rules that fired, rules that fired wrongly, tells that got through. Each can become an issue.
+    validations:
+      required: false
+  - type: input
+    id: host
+    attributes:
+      label: Agent host and model
+    validations:
+      required: false

@@ -1,0 +1,13 @@
+Direction first.
+
+Surface: admin
+Who: pickers and a shift lead on a laptop and a wall screen
+Job: see what is below reorder point
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: one dense table, filter above
+Decision: figures are plain values, right aligned
+Source: shadcn fallback
+Rejected: stat cards per SKU group, because the table already answers it
+Built app/stock/page.tsx.

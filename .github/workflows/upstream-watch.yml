@@ -1,0 +1,63 @@
+name: upstream-watch
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_TITLE: Upstream releases to review
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare latest releases with the reviewed tags
+        run: |
+          : > "$RUNNER_TEMP/body.md"
+          count=0
+          while read -r entry; do
+            repo=$(jq -r '.repo' <<<"$entry")
+            reviewed=$(jq -r '.reviewed // ""' <<<"$entry")
+            latest=$(gh api "repos/$repo/releases/latest" --jq '.tag_name' 2>/dev/null || true)
+            if [ -z "$latest" ]; then
+              latest=$(gh api "repos/$repo/tags" --jq '.[0].name // ""' 2>/dev/null || true)
+            fi
+            if [ -n "$latest" ] && [ "$latest" != "$reviewed" ]; then
+              printf -- '- [ ] %s: %s (reviewed %s) https://github.com/%s/releases\n' "$repo" "$latest" "${reviewed:-none}" "$repo" >> "$RUNNER_TEMP/body.md"
+              count=$((count + 1))
+            fi
+          done < <(jq -c '.[]' .github/upstreams.json)
+          echo "count=$count" >> "$GITHUB_ENV"
+      - name: Open, update or close the tracking issue
+        run: |
+          number=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0].number // empty")
+          if [ "$count" -eq 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "All tracked upstreams match the reviewed tags."
+            fi
+            exit 0
+          fi
+          {
+            echo "Upstreams with a release newer than the tag recorded in .github/upstreams.json."
+            echo
+            cat "$RUNNER_TEMP/body.md"
+            echo
+            echo "Review each, then update the reviewed tag in .github/upstreams.json in a pull request."
+          } > "$RUNNER_TEMP/issue.md"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/issue.md" --label needs-triage
+          fi

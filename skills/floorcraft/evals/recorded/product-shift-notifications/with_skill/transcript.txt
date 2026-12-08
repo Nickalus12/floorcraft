@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: shift workers and team leads
+Job: set which changes notify them
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: a matrix per team with a sticky save bar
+Decision: leaving with unsaved edits asks first
+Source: shadcn fallback
+Built src/settings/Notifications.tsx.

@@ -1,0 +1,80 @@
+name: Bug
+description: Something in the CLI, detector, hook, render audit or docs is broken.
+title: "Bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the detector flagged code that is fine, use the false alarm form. If it missed a tell, use the missed tell form. This form is for crashes, wrong output and broken commands.
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or action
+      description: The exact command you ran, or what you did.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: Paste the output, including any stack trace.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or install
+        - Detector
+        - Render audit
+        - Judge packet
+        - Evals harness
+        - DESIGN.md loader
+        - Hook
+        - Docs
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Floorcraft version
+    validations:
+      required: false
+  - type: dropdown
+    id: host
+    attributes:
+      label: Agent host
+      options:
+        - None, I ran the CLI directly
+        - Claude Code
+        - Cursor
+        - Codex
+        - Antigravity
+        - Grok Build
+        - Other
+    validations:
+      required: false
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: false

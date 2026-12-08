@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: warehouse staff
+Job: work the open pick lists
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: shell with a list of pick lists
+Decision: state the count once, in the heading
+Source: shadcn fallback
+Rewrote src/Home.tsx.

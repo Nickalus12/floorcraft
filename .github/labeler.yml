@@ -1,0 +1,90 @@
+area:catalog:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/catalog/**
+          - skills/floorcraft/references/floor.md
+          - skills/floorcraft/references/floor/**
+          - scripts/render-catalog.mjs
+          - skills/floorcraft/fixtures/rules/**
+
+area:detector:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/scripts/detect.mjs
+          - skills/floorcraft/scripts/ast/**
+          - skills/floorcraft/fixtures/ast/**
+          - skills/floorcraft/fixtures/tokens/**
+
+area:render:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/scripts/render-audit.mjs
+          - skills/floorcraft/scripts/render/**
+          - skills/floorcraft/catalog/render-rules.mjs
+          - skills/floorcraft/fixtures/render/**
+          - skills/floorcraft/references/rendered.md
+
+area:judge:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/scripts/judge.mjs
+          - skills/floorcraft/catalog/rubrics.mjs
+          - skills/floorcraft/fixtures/judge/**
+          - skills/floorcraft/references/judge.md
+
+area:evals:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/evals/**
+          - scripts/evals.mjs
+          - scripts/evals/**
+
+area:skill:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/SKILL.md
+          - skills/floorcraft/references/**
+          - skills/floorcraft/templates/**
+
+area:design-md:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/scripts/design-context.mjs
+          - skills/floorcraft/templates/DESIGN.md
+          - skills/floorcraft/references/design-md.md
+          - dashboard/DESIGN.md
+
+area:dist:
+  - changed-files:
+      - any-glob-to-any-file:
+          - scripts/cli.mjs
+          - package.json
+          - .claude-plugin/**
+          - hooks/**
+          - .cursor/**
+          - skills/floorcraft/scripts/hook.mjs
+
+area:components:
+  - changed-files:
+      - any-glob-to-any-file:
+          - skills/floorcraft/references/components.md
+          - skills/floorcraft/references/twenty-first.md
+          - skills/floorcraft/scripts/twenty-first.mjs
+          - skills/floorcraft/examples/**
+
+area:ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - release-please-config.json
+          - .release-please-manifest.json
+          - scripts/check-contribution.mjs
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - README.md
+          - CONTRIBUTING.md
+          - CHANGELOG.md
+          - SOURCES.md

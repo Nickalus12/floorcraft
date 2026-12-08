@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: a new workspace owner in the first session
+Job: finish four setup steps or dismiss the list
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: a single list above the project grid
+Decision: one filled action, the rest are text buttons
+Source: shadcn fallback
+Built src/Checklist.tsx and src/Checklist.module.css.

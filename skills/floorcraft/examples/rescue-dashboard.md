@@ -29,4 +29,4 @@ The sidebar was not restyled into a new product. The accent was not replaced wit
 
 ## After
 
-`floorcraft detect src/app/home.tsx` is clean. The waiver log does not gain a floor exception. Critique can still ask whether the single figure is the right one. That question is a direct, later, if the operator says the number is wrong.
+`node <skill>/scripts/detect.mjs src/app/home.tsx` is clean. The waiver log does not gain a floor exception. Critique can still ask whether the single figure is the right one. That question is a direct, later, if the operator says the number is wrong.

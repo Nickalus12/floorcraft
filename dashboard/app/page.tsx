@@ -43,10 +43,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
   return (
     <main className="min-w-0 flex-1 overflow-auto">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
-        <div>
-          <h1 className="text-lg font-medium">Invoices</h1>
-          <p className="text-sm text-muted-foreground">Sample ledger. Not a live account.</p>
-        </div>
+        <h1 className="text-lg font-medium">All invoices by due date</h1>
         <Button nativeButton={false} render={<Link href="/invoices/new" />} size="lg">
           New invoice
         </Button>
@@ -55,13 +52,13 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
       {emptyAccount ? (
         <section className="px-6 py-16">
           <h2 className="text-base font-medium">No invoices yet</h2>
-          <p className="mt-2 max-w-md text-sm text-muted-foreground">Create the first one with New invoice, above.</p>
+          <p className="mt-2 max-w-md text-sm text-muted-foreground">Create the first one with New invoice.</p>
         </section>
       ) : (
         <>
           <p className="px-6 pt-6 font-mono text-3xl tabular-nums">{money.format(summary.total)}</p>
           <p className="px-6 text-sm text-muted-foreground">
-            {summary.count} overdue in this sample.
+            {summary.count} overdue
           </p>
           <form action="/" className="flex flex-wrap items-center gap-2 px-6 pt-6">
             <Input name="q" defaultValue={q} placeholder="Customer or invoice" aria-label="Search invoices" className="h-9 w-56" />
@@ -90,7 +87,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
           {rows.length === 0 ? (
             <section className="px-6 py-10">
               <h2 className="text-base font-medium">No invoices match {status && status !== "All" ? status : "this search"}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">The sample still has {source.length} invoices.</p>
+              <p className="mt-2 text-sm text-muted-foreground">There {source.length === 1 ? "is" : "are"} {source.length} {source.length === 1 ? "invoice" : "invoices"} in all.</p>
               <Link href="/" className="mt-3 inline-block text-sm text-foreground underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring">
                 Clear filters
               </Link>

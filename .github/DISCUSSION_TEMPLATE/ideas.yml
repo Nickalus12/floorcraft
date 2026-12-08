@@ -1,0 +1,44 @@
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas that are not ready to be a rule proposal or a bug report go here. If you already have a bad example, a good example and a reason, use the rule proposal issue form.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you add, change or remove?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem it solves
+      description: What went wrong, or what took too long, without it. An example from real work beats a general claim.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Catalog and rules
+        - Detector
+        - Render audit
+        - Judge
+        - Evals
+        - Skill text
+        - DESIGN.md
+        - Install and hooks
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+    validations:
+      required: false

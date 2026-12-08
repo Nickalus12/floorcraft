@@ -1,0 +1,3 @@
+[
+  { "id": "FC-STRUCT-02", "since": "0.5.0", "reason": "Merged into FC-STRUCT-05. The four-column grid match fired on any real four-column matrix." }
+]

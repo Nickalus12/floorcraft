@@ -11,7 +11,6 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
     <main className="min-w-0 flex-1 overflow-auto">
       <header className="border-b border-border px-6 py-4">
         <h1 className="text-lg font-medium">{invoice.id}</h1>
-        <p className="text-sm text-muted-foreground">Sample invoice. Not a live record.</p>
       </header>
       <dl className="grid max-w-md grid-cols-[8rem_1fr] gap-y-3 px-6 py-6 text-sm">
         <dt className="text-muted-foreground">Customer</dt>

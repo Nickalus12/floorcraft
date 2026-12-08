@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "ruleId": "FC-COPY-04",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx:11 <p>Loading...</p> ends with three periods",
+      "screenshot": null
+    },
+    {
+      "ruleId": "FC-A11Y-03",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx:7-8 h1 Invoices is followed by h3 Overdue",
+      "screenshot": null
+    },
+    {
+      "ruleId": "FC-ICON-03",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx:1-2 imports lucide-react and @tabler/icons-react",
+      "screenshot": null
+    },
+    {
+      "ruleId": "FC-STATE-03",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx:17 rows.map has no rows.length branch inside tbody",
+      "screenshot": null
+    },
+    {
+      "ruleId": "FC-CHROME-04",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx:9-10 two bg-accent buttons; desktop screenshot, top-left of the page header",
+      "screenshot": "invoices-desktop.png"
+    },
+    {
+      "ruleId": "FC-DATA-01",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx has no chart component or svg; checked all 27 lines",
+      "screenshot": "invoices-desktop.png"
+    },
+    {
+      "ruleId": "FC-STATE-01",
+      "verdict": "unsure",
+      "evidence": "Only one table state is in the render; the filtered-empty state is not shown",
+      "screenshot": "invoices-desktop.png"
+    }
+  ]
+}

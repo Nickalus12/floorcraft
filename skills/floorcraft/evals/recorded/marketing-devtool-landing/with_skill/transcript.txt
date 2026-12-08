@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: marketing
+Who: a backend engineer with a failing webhook
+Job: decide to try it in one screen
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: left-aligned hero with a real payload, then a numbered sequence
+Decision: the hero is a captured request, not a slogan
+Source: shadcn fallback
+Built index.html.

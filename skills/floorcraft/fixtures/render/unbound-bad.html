@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- floorcraft-corpus -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbound value, failing</title>
+<style>
+body { margin: 0; padding: 16px; color: #1b1f24; background: #ffffff; font-family: system-ui, sans-serif; }
+a, button { color: #1a4fd6; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #1a4fd6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Hello {{name}}</h1>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Shipped</th></tr></thead><tbody><tr><td>Bolt</td><td>undefined</td></tr></tbody></table>
+<p>Total: $NaN</p>
+</main>
+</body>
+</html>

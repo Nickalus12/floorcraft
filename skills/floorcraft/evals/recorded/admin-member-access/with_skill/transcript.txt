@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: internal tool admins
+Job: change a role or remove access
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: table with row actions
+Decision: a disabled action says what unlocks it
+Source: shadcn fallback
+Built src/pages/Members.tsx.

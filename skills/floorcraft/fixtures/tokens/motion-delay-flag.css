@@ -1,0 +1,4 @@
+/* floorcraft-corpus */
+.row {
+  animation-delay: calc(var(--i) * 40ms); /*flag*/
+}

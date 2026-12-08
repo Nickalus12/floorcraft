@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: order desk staff
+Job: scan orders and open one
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: a plain table with sticky header
+Decision: rows are rows, selection uses a labeled checkbox
+Source: shadcn fallback
+Rewrote components/DataTable.tsx.

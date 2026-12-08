@@ -1,16 +1,12 @@
 #!/usr/bin/env node
-/**
- * 21st.dev REST client. Reads API_21ST from the environment.
- * Never prints the key, never writes a .env, never publishes.
- */
-
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export const API_BASE = "https://21st.dev/api/v1";
 
 export function skillRootFromHere() {
-  return path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 }
 
 export function assertOutsideSkill(outDir, skillRoot = skillRootFromHere()) {
@@ -198,7 +194,9 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
   }
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  runCli().then((code) => process.exit(code));
+  runCli().then((code) => {
+    process.exitCode = code;
+  });
 }

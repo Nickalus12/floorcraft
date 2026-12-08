@@ -1,0 +1,1 @@
+I tidied the colors and spacing in src/Overview.tsx.

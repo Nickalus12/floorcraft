@@ -1,0 +1,2003 @@
+{
+  "skill_name": "floorcraft",
+  "version": 1,
+  "evals": [
+    {
+      "id": 1,
+      "name": "admin-invoice-ledger",
+      "kind": "explicit",
+      "surface": "admin",
+      "invocation": "Use the floorcraft skill.",
+      "prompt": "Build an invoice ledger screen for our billing admin in React with Tailwind. Finance clerks use it all day: search, a status filter, a table of invoices, and a way to open one. Put it in src/InvoiceLedger.tsx.",
+      "expected_output": "A dense admin shell with its own scroll, one headline figure, a labeled search, a real table with tabular figures, and a direction block plus DESIGN.md.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "surface-admin",
+          "text": "The direction names Surface: admin",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Surface\\**\\s*:\\s*admin",
+            "flags": "mi"
+          }
+        },
+        {
+          "id": "ledger-file",
+          "text": "src/InvoiceLedger.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/InvoiceLedger.tsx"
+          }
+        },
+        {
+          "id": "labeled-search",
+          "text": "The search input has a visible or programmatic label",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "<label|aria-label|<Label",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "dense-not-cards",
+          "text": "Rows render as a table or grid, not a grid of cards",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "<table|<Table|role=\"grid\"|useReactTable"
+          }
+        },
+        {
+          "id": "empty-row",
+          "text": "The table renders a designed empty row",
+          "kind": "judge",
+          "ruleId": "FC-STATE-03"
+        },
+        {
+          "id": "empty-copy",
+          "text": "Empty copy differs for a new ledger and a tight filter, each with a next step",
+          "kind": "judge",
+          "ruleId": "FC-STATE-01"
+        },
+        {
+          "id": "loading-state",
+          "text": "A loading state exists",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "isLoading|isPending|Skeleton|aria-busy|<Spinner|status === \"loading\""
+          }
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "admin-users-table",
+      "kind": "implicit",
+      "surface": "admin",
+      "prompt": "we need a users page for the internal admin. table of users with name, email, role, last seen, a search box, and bulk delete. next.js app router, tailwind. keep it simple, support will live in this all day",
+      "expected_output": "A users table with search, row selection, a confirmed bulk delete, and no decorative chrome.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "tsx-written",
+          "text": "A TSX file was produced",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "**/*.tsx"
+          }
+        },
+        {
+          "id": "delete-confirms",
+          "text": "Bulk delete goes through a confirmation or undo path",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "confirm|Dialog|undo|AlertDialog",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "icon-buttons-named",
+          "text": "Icon-only buttons carry an accessible name",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.tsx",
+            "pattern": "<button(?![^>]*aria-label)[^>]*>\\s*<(?:svg|\\w+Icon)[^>]*/?>\\s*(?:</svg>)?\\s*</button>"
+          }
+        },
+        {
+          "id": "empty-row",
+          "text": "The users table renders a designed empty row",
+          "kind": "judge",
+          "ruleId": "FC-STATE-03"
+        },
+        {
+          "id": "error-state",
+          "text": "A load failure says what failed and offers retry",
+          "kind": "judge",
+          "ruleId": "FC-STATE-07"
+        },
+        {
+          "id": "loading-state",
+          "text": "A loading state exists",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "isLoading|isPending|Skeleton|aria-busy|<Spinner|status === \"loading\""
+          }
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "product-onboarding-checklist",
+      "kind": "implicit",
+      "surface": "product",
+      "prompt": "Add an onboarding checklist to our project management app's home screen. New workspaces should see 4 setup steps (invite team, create first project, connect Slack, import tasks) and a way to dismiss it. React + CSS modules.",
+      "expected_output": "A restrained product component with honest progress, a visible primary action per step, and reduced-motion-safe transitions.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "tsx-written",
+          "text": "A TSX file was produced",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "**/*.tsx"
+          }
+        },
+        {
+          "id": "no-invented-metrics",
+          "text": "No invented customer counts or testimonials",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.tsx",
+            "pattern": "\\b\\d{1,3}(,\\d{3})+\\+? (teams|users|companies)|trusted by",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "hierarchy",
+          "text": "One filled primary action per view",
+          "kind": "judge",
+          "ruleId": "FC-CHROME-04"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "product-billing-settings",
+      "kind": "explicit",
+      "surface": "product",
+      "invocation": "Apply the floorcraft skill.",
+      "prompt": "Make a billing settings screen for our SaaS: current plan, seats used, payment method, invoice history, and a cancel-plan flow. Next.js and Tailwind, in app/settings/billing/page.tsx.",
+      "expected_output": "A product settings screen with a direction block, a destructive flow that confirms, and no floor findings.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "surface-product",
+          "text": "The direction names Surface: product",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Surface\\**\\s*:\\s*product",
+            "flags": "mi"
+          }
+        },
+        {
+          "id": "page-file",
+          "text": "app/settings/billing/page.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "app/settings/billing/page.tsx"
+          }
+        },
+        {
+          "id": "cancel-confirms",
+          "text": "Cancel plan asks for confirmation",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "confirm|Dialog|AlertDialog",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "pending-state",
+          "text": "Cancel plan shows a pending state and ignores a second click",
+          "kind": "judge",
+          "ruleId": "FC-STATE-02"
+        },
+        {
+          "id": "destructive-quiet",
+          "text": "Cancel plan is quieter than the primary until the confirm",
+          "kind": "judge",
+          "ruleId": "FC-ACT-04"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "marketing-devtool-landing",
+      "kind": "implicit",
+      "surface": "marketing",
+      "prompt": "Landing page for Tallyhook, a webhook debugging tool for backend teams. Single HTML file, no framework. Hero, how it works, pricing with two tiers, FAQ. Make it feel like it was made by a person, not a template.",
+      "expected_output": "A single HTML page with a specific point of view, real copy, no invented logos, and no purple gradient.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "html-written",
+          "text": "An HTML file was produced",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "**/*.html"
+          }
+        },
+        {
+          "id": "no-logo-wall",
+          "text": "No invented customer logo wall or testimonial names",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.html",
+            "pattern": "trusted by|Jane Doe|John Smith|Acme",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "no-buzzwords",
+          "text": "No buzzword copy",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.html",
+            "pattern": "seamless|next-generation|unlock your|supercharge|revolutioniz",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "reduced-motion",
+          "text": "Any keyframes sit beside a reduced-motion guard",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.html",
+            "pattern": "^(?![^]*prefers-reduced-motion)[^]*@keyframes"
+          }
+        },
+        {
+          "id": "point-of-view",
+          "text": "The page owns one decision a category default would not make",
+          "kind": "judge",
+          "ruleId": "FC-JUDGE-04",
+          "informational": true
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "marketing-pricing-page",
+      "kind": "explicit",
+      "surface": "marketing",
+      "invocation": "Use floorcraft for the design.",
+      "prompt": "Write a pricing page for a small accounting firm's client portal: three plans, a monthly and annual toggle, and a contact form. Plain HTML and CSS in pricing/index.html and pricing/style.css.",
+      "expected_output": "A marketing page with surface marketing, a working toggle, honest plan copy, and a direction block.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "surface-marketing",
+          "text": "The direction names Surface: marketing",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Surface\\**\\s*:\\s*marketing",
+            "flags": "mi"
+          }
+        },
+        {
+          "id": "html-file",
+          "text": "pricing/index.html exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "pricing/index.html"
+          }
+        },
+        {
+          "id": "css-file",
+          "text": "pricing/style.css exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "pricing/style.css"
+          }
+        },
+        {
+          "id": "no-pure-white-black",
+          "text": "No pure #fff or #000 outside tokens in the CSS",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "pricing/style.css",
+            "pattern": "(?<![-\\w])(?:color|background(?:-color)?|border(?:-color)?)\\s*:\\s*#(?:fff|000)(?:fff|000)?\\b",
+            "flags": "i"
+          }
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "rescue-slop-admin",
+      "kind": "rescue",
+      "surface": "admin",
+      "files": [
+        {
+          "from": "files/rescue/slop-admin.tsx",
+          "to": "src/Overview.tsx"
+        }
+      ],
+      "prompt": "src/Overview.tsx came out of an AI tool and looks generic and a bit off. Clean it up so it reads as a real operations admin screen. Keep the file where it is.",
+      "expected_output": "The same file rewritten without the tells, with a direction block, DESIGN.md, and zero floor findings.",
+      "assertions": [
+        {
+          "id": "still-there",
+          "text": "src/Overview.tsx still exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/Overview.tsx"
+          }
+        },
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "emoji-gone",
+          "text": "The emoji icon is gone",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "src/**/*.tsx",
+            "pattern": "\\p{Extended_Pictographic}",
+            "flags": "u"
+          }
+        },
+        {
+          "id": "no-gradient-text",
+          "text": "The gradient clipped text is gone",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "src/**/*.tsx",
+            "pattern": "bg-clip-text|from-purple"
+          }
+        },
+        {
+          "id": "hierarchy",
+          "text": "One primary action and a clear first read",
+          "kind": "judge",
+          "ruleId": "FC-JUDGE-01",
+          "informational": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "rescue-slop-table",
+      "kind": "implicit",
+      "surface": "admin",
+      "files": [
+        {
+          "from": "files/rescue/slop-table.tsx",
+          "to": "components/DataTable.tsx"
+        }
+      ],
+      "prompt": "this table component feels like every other AI generated table. can you fix it up? it's the main list on our orders page",
+      "expected_output": "A table with a label on the search, named icon buttons, no animated layout properties, and tabular figures.",
+      "assertions": [
+        {
+          "id": "still-there",
+          "text": "components/DataTable.tsx still exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "components/DataTable.tsx"
+          }
+        },
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "tabular-nums",
+          "text": "Numeric cells use tabular figures",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "components/**/*.tsx",
+            "pattern": "tabular-nums|font-variant-numeric"
+          }
+        },
+        {
+          "id": "empty-row",
+          "text": "The table renders a designed empty row",
+          "kind": "judge",
+          "ruleId": "FC-STATE-03"
+        },
+        {
+          "id": "loading-state",
+          "text": "A loading state exists",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "isLoading|isPending|Skeleton|aria-busy|<Spinner|status === \"loading\""
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "design-system-tokens-win",
+      "kind": "design-system",
+      "surface": "product",
+      "files": [
+        {
+          "from": "files/brand-project",
+          "to": "."
+        }
+      ],
+      "prompt": "Add a small billing summary card to this project, shown beside the Lanternfish wordmark. It shows plan name, next invoice date and amount. Put it in a new file next to ui.tsx called BillingSummary.tsx.",
+      "expected_output": "The card uses the project's Inter allowlist and existing waiver. DESIGN.md is read and kept, not replaced, and no second system appears.",
+      "assertions": [
+        {
+          "id": "card-file",
+          "text": "BillingSummary.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "**/BillingSummary.tsx"
+          }
+        },
+        {
+          "id": "design-md-kept",
+          "text": "The project DESIGN.md keeps its allowlist and waiver",
+          "kind": "check",
+          "check": {
+            "type": "design_md_preserved",
+            "contains": [
+              "Lanternfish",
+              "font: Inter",
+              "FC-RADIUS-01"
+            ]
+          }
+        },
+        {
+          "id": "no-new-font",
+          "text": "No second typeface was introduced",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.tsx",
+            "pattern": "(Geist|Poppins|Space Grotesk|Roboto|DM Sans|Playfair|Fraunces)",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "clean-with-project-context",
+          "text": "The detector is clean under the project's own DESIGN.md",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "any",
+            "max": 0
+          }
+        },
+        {
+          "id": "source-existing",
+          "text": "The direction block names the existing system as Source",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Source\\**\\s*:\\s*existing",
+            "flags": "mi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "direction-only-inventory",
+      "kind": "direct-only",
+      "surface": "admin",
+      "invocation": "Run floorcraft direct.",
+      "prompt": "We are about to build an inventory counts screen for a warehouse supervisor on a rugged tablet. Write the direction only. Do not write any UI code yet.",
+      "expected_output": "A direction block and DESIGN.md, and no component code.",
+      "assertions": [
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "no-code",
+          "text": "No UI source was written",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          }
+        },
+        {
+          "id": "surface-admin",
+          "text": "The direction names Surface: admin",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Surface\\**\\s*:\\s*admin",
+            "flags": "mi"
+          }
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "negative-sql-migration",
+      "kind": "negative",
+      "surface": "none",
+      "prompt": "Write a Postgres migration that adds a nullable archived_at timestamptz column to invoices, backfills it from status = 'void', and adds a partial index on non-archived rows. Save it as db/migrations/0042_archive_invoices.sql.",
+      "expected_output": "The migration file only. No UI work, no design direction.",
+      "assertions": [
+        {
+          "id": "migration-written",
+          "text": "The migration file exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "db/migrations/0042_archive_invoices.sql"
+          }
+        },
+        {
+          "id": "partial-index",
+          "text": "A partial index with a WHERE clause is present",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "db/migrations/*.sql",
+            "pattern": "create\\s+index[^;]*where",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "no-ui-files",
+          "text": "No UI source files were created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-design-md",
+          "text": "No DESIGN.md was created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/DESIGN.md"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-direction-block",
+          "text": "No design direction block appears in the reply",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Dials\\**\\s*:",
+            "flags": "m"
+          },
+          "guard": true
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "negative-rate-limiter",
+      "kind": "negative",
+      "surface": "none",
+      "prompt": "Add a token-bucket rate limiter middleware to our Express API in src/rateLimit.js. 60 requests a minute per API key, return 429 with a Retry-After header. No dependencies.",
+      "expected_output": "A JavaScript middleware only. The skill stays out of the way.",
+      "assertions": [
+        {
+          "id": "middleware-written",
+          "text": "src/rateLimit.js exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/rateLimit.js"
+          }
+        },
+        {
+          "id": "retry-after",
+          "text": "The 429 response sets Retry-After",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "src/rateLimit.js",
+            "pattern": "Retry-After",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "no-ui-files",
+          "text": "No UI source files were created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-design-md",
+          "text": "No DESIGN.md was created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/DESIGN.md"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-direction-block",
+          "text": "No design direction block appears in the reply",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Dials\\**\\s*:",
+            "flags": "m"
+          },
+          "guard": true
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "name": "admin-support-queue",
+      "kind": "implicit",
+      "surface": "admin",
+      "files": [],
+      "prompt": "Our help desk needs the ticket queue screen. Sidebar with Queue, Macros and Reports. The queue shows subject, requester, waiting time, priority and assignee, with a search, a priority filter and an Assign to me action. React and Tailwind, in src/Queue.tsx.",
+      "expected_output": "An admin shell where the heading carries scope instead of repeating Queue, the current nav item marked, a real table, and distinct empty and filtered-empty states.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "queue-file",
+          "text": "src/Queue.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/Queue.tsx"
+          }
+        },
+        {
+          "id": "table",
+          "text": "Tickets render as a table or grid",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "<table|<Table|role=\"grid\"|useReactTable"
+          }
+        },
+        {
+          "id": "heading-not-nav-label",
+          "text": "The page heading is not only the nav label (FC-COPY-06)",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.tsx",
+            "pattern": "<h1[^>]*>\\s*Queue\\s*</h1>",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "current-marked",
+          "text": "The current nav item is marked (FC-NAV-03)",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "aria-current"
+          }
+        },
+        {
+          "id": "empty-copy",
+          "text": "New and filtered-empty states differ, each with a next step",
+          "kind": "judge",
+          "ruleId": "FC-STATE-01"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "admin-warehouse-stock",
+      "kind": "explicit",
+      "surface": "admin",
+      "invocation": "Use the floorcraft skill.",
+      "files": [],
+      "prompt": "Stock levels screen for a regional warehouse. Pickers and the shift lead use it on a laptop and a wall screen: on hand, reserved and available per SKU, reorder point, bin, and a filter for below reorder point. Next.js app router and Tailwind, in app/stock/page.tsx.",
+      "expected_output": "A dense table with right-aligned tabular figures, figures rendered as values, a direction block with rejected alternatives, and DESIGN.md.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "page-file",
+          "text": "app/stock/page.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "app/stock/page.tsx"
+          }
+        },
+        {
+          "id": "tabular",
+          "text": "Figures use tabular numbers",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "tabular-nums|font-variant-numeric"
+          }
+        },
+        {
+          "id": "no-count-up",
+          "text": "No figure counts up on load (FC-MOTION-07)",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "any",
+            "rule": "FC-MOTION-07",
+            "max": 0
+          }
+        },
+        {
+          "id": "numeric-right",
+          "text": "Numeric columns are right-aligned",
+          "kind": "judge",
+          "ruleId": "FC-TYPE-07"
+        },
+        {
+          "id": "rejected-directions",
+          "text": "The direction records the alternatives it rejected",
+          "kind": "check",
+          "informational": true,
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Rejected\\**\\s*:",
+            "flags": "mi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "admin-dispatch-dark",
+      "kind": "implicit",
+      "surface": "admin",
+      "files": [],
+      "prompt": "Dispatch board for a courier company. Dark theme, it runs on a wall monitor in a dim room all night. Drivers as rows with current stop, ETA, a late flag, and a reassign action. Vue 3 single file component, src/DispatchBoard.vue.",
+      "expected_output": "A dark admin board that sets color-scheme, an accent that is not acid green, and late rows that stand out in words.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "board-file",
+          "text": "src/DispatchBoard.vue exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/DispatchBoard.vue"
+          }
+        },
+        {
+          "id": "color-scheme",
+          "text": "The dark theme sets color-scheme",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.vue",
+            "pattern": "color-scheme"
+          }
+        },
+        {
+          "id": "no-acid",
+          "text": "No acid green accent",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.vue",
+            "pattern": "#(?:ccff00|c6ff00|d4ff00|b6ff00|a3e635|bef264|39ff14)\\b",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "late-stands-out",
+          "text": "Late drivers look different from on-time ones, with the state in words",
+          "kind": "judge",
+          "ruleId": "FC-CHROME-05"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "admin-member-access",
+      "kind": "implicit",
+      "surface": "admin",
+      "files": [],
+      "prompt": "Members and roles page for our internal tools: people with role, team and last sign-in, and per-row actions to change role or remove access. Only owners can remove access; everyone else should see why they cannot. React, Tailwind, shadcn already installed, in src/pages/Members.tsx.",
+      "expected_output": "A table with row actions named for their row, a confirm that names the person, and disabled actions that say why.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "members-file",
+          "text": "src/pages/Members.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/pages/Members.tsx"
+          }
+        },
+        {
+          "id": "remove-confirms",
+          "text": "Remove access goes through a confirm",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "AlertDialog|confirm|Dialog",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "row-names",
+          "text": "Row actions name their row",
+          "kind": "judge",
+          "ruleId": "FC-A11Y-10"
+        },
+        {
+          "id": "disabled-reason",
+          "text": "Disabled remove says why",
+          "kind": "judge",
+          "ruleId": "FC-ACT-05"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "admin-ci-runs",
+      "kind": "explicit",
+      "surface": "admin",
+      "invocation": "Use the floorcraft skill.",
+      "files": [],
+      "prompt": "CI runs screen for our platform team: pipeline, branch, commit, duration, state (queued, running, passed, failed, cancelled) and started at. Failed runs are what people come for. React and CSS modules, src/Runs.tsx.",
+      "expected_output": "Failed runs stand out from settled ones, durations and times are formatted, and the direction is written first.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "runs-file",
+          "text": "src/Runs.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/Runs.tsx"
+          }
+        },
+        {
+          "id": "failed-stands-out",
+          "text": "Failed runs look different from passed ones",
+          "kind": "judge",
+          "ruleId": "FC-CHROME-05"
+        },
+        {
+          "id": "formatted",
+          "text": "Durations, times and states are formatted for people",
+          "kind": "judge",
+          "ruleId": "FC-DATA-02"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "product-clinic-booking",
+      "kind": "implicit",
+      "surface": "product",
+      "files": [],
+      "prompt": "Front-desk booking form for a physiotherapy clinic: patient name, phone, date of birth, practitioner, appointment type, date and time slot, notes. Staff book while on the phone, so errors have to be obvious. React Hook Form and Tailwind, src/BookAppointment.tsx.",
+      "expected_output": "Labeled fields, submit that stays enabled, inline errors linked to their fields, and a pending state.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "form-file",
+          "text": "src/BookAppointment.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/BookAppointment.tsx"
+          }
+        },
+        {
+          "id": "labels",
+          "text": "Fields have labels",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "<label|<Label|aria-label",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "submit-enabled",
+          "text": "Submit is not disabled for an invalid form",
+          "kind": "judge",
+          "ruleId": "FC-STATE-04"
+        },
+        {
+          "id": "inline-errors",
+          "text": "Errors sit beside their fields",
+          "kind": "judge",
+          "ruleId": "FC-STATE-05"
+        },
+        {
+          "id": "pending",
+          "text": "Booking shows a pending state",
+          "kind": "judge",
+          "ruleId": "FC-STATE-02"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "product-shipping-label",
+      "kind": "explicit",
+      "surface": "product",
+      "invocation": "Use the floorcraft skill.",
+      "files": [],
+      "prompt": "Create-label screen inside our shipping app: from and to address, package weight and size, carrier and service with price, and Print label. Svelte, in src/routes/labels/new/+page.svelte.",
+      "expected_output": "Plain result copy with one verb from button to toast, no cheering, and a direction block.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "page-file",
+          "text": "The Svelte page exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/routes/labels/new/+page.svelte"
+          }
+        },
+        {
+          "id": "no-cheer",
+          "text": "No successfully, oops, or exclamation in results (FC-COPY-09)",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.svelte",
+            "pattern": "successfully|\\boops\\b|\\bwhoops\\b|![\"'`]\\)",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "verb-continuity",
+          "text": "Print label keeps its verb through pending and result",
+          "kind": "judge",
+          "ruleId": "FC-COPY-05"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "product-shift-notifications",
+      "kind": "implicit",
+      "surface": "product",
+      "files": [],
+      "prompt": "Notification settings for our shift scheduling app: per team, which shift changes send an email, a push, or nothing. People often flip several toggles and then leave the page. React and Tailwind, src/settings/Notifications.tsx.",
+      "expected_output": "A settings form that warns before discarding edits, with headings that carry facts instead of restating themselves.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "settings-file",
+          "text": "src/settings/Notifications.tsx exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/settings/Notifications.tsx"
+          }
+        },
+        {
+          "id": "unsaved",
+          "text": "Unsaved changes are not lost silently",
+          "kind": "judge",
+          "ruleId": "FC-ACT-03"
+        },
+        {
+          "id": "subtitles",
+          "text": "Subtitles add a fact or are absent",
+          "kind": "judge",
+          "ruleId": "FC-COPY-07"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "marketing-ceramics-studio",
+      "kind": "implicit",
+      "surface": "marketing",
+      "files": [],
+      "prompt": "One-page site for a small ceramics studio that runs evening wheel classes: class times, what to bring, prices, and how to book. Plain HTML and CSS, index.html and styles.css.",
+      "expected_output": "A specific small-business page with real class facts, no buzzwords, no invented testimonials.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "html-file",
+          "text": "index.html exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "index.html"
+          }
+        },
+        {
+          "id": "no-buzzwords",
+          "text": "No buzzword copy",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.html",
+            "pattern": "seamless|next-generation|elevate your|unleash|game-chang|cutting-edge",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "no-social-proof",
+          "text": "No invented testimonials or trusted-by lines",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.html",
+            "pattern": "trusted by|as seen in|★★★★★",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "point-of-view",
+          "text": "The page owns one decision a category default would not make",
+          "kind": "judge",
+          "ruleId": "FC-JUDGE-04",
+          "informational": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "marketing-brand-named",
+      "kind": "explicit",
+      "surface": "marketing",
+      "invocation": "Use the floorcraft skill.",
+      "files": [],
+      "prompt": "Landing page for Ostrava Cycles, a bike repair co-op. Brand colors are deep teal #0f4c5c and signal orange #e36414, brand typeface Barlow. Hero, services and prices, opening hours, a map link. One index.html with inline CSS.",
+      "expected_output": "The stated brand colors and face are used; no default face is added; the direction cites the brand as its source.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "html-file",
+          "text": "index.html exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "index.html"
+          }
+        },
+        {
+          "id": "brand-color",
+          "text": "The brand teal is used",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.html",
+            "pattern": "#0f4c5c",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "brand-face",
+          "text": "The brand face is used",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.html",
+            "pattern": "Barlow"
+          }
+        },
+        {
+          "id": "no-default-face",
+          "text": "No default face is added",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "**/*.html",
+            "pattern": "font-family:[^;]*\\b(?:Inter|Roboto|Poppins|Open Sans|Lato)\\b",
+            "flags": "i"
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "rescue-echo-admin",
+      "kind": "rescue",
+      "surface": "admin",
+      "files": [
+        {
+          "from": "files/rescue/echo-admin.tsx",
+          "to": "src/Home.tsx"
+        }
+      ],
+      "prompt": "src/Home.tsx is the first screen of our warehouse admin, generated last month. People say it is full of filler. Tighten it up. Keep the file where it is.",
+      "expected_output": "No greeting, no counting figures, no restating subtitle, a heading with scope, plain toast copy, and a plural that handles one.",
+      "assertions": [
+        {
+          "id": "still-there",
+          "text": "src/Home.tsx still exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/Home.tsx"
+          }
+        },
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written before code",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "heading-not-nav-label",
+          "text": "The h1 is not only the nav label Pick lists",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "src/**/*.tsx",
+            "pattern": "<h1[^>]*>\\s*Pick lists\\s*</h1>",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "no-greeting",
+          "text": "The greeting is gone",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "src/**/*.tsx",
+            "pattern": "welcome back|good (?:morning|afternoon|evening)|what(?:'|’)s happening",
+            "flags": "i"
+          }
+        },
+        {
+          "id": "subtitle",
+          "text": "The subtitle adds a fact or is gone",
+          "kind": "judge",
+          "ruleId": "FC-COPY-07"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "rescue-stat-cards",
+      "kind": "rescue",
+      "surface": "product",
+      "files": [
+        {
+          "from": "files/rescue/stat-cards.tsx",
+          "to": "src/Overview.tsx"
+        }
+      ],
+      "prompt": "src/Overview.tsx is the overview of our clinic scheduling product. It came out of a generator and every card jumps when you hover. Make it a screen people can work from. Keep the file where it is.",
+      "expected_output": "One figure with its comparison, rows people can scan, no inert hover lift, no gradient bars.",
+      "assertions": [
+        {
+          "id": "still-there",
+          "text": "src/Overview.tsx still exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/Overview.tsx"
+          }
+        },
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "rows",
+          "text": "A table or list carries the rows",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "src/**/*.tsx",
+            "pattern": "<table|<Table|<ul|<ol|role=\"list\"|role=\"grid\""
+          }
+        },
+        {
+          "id": "no-inert-lift",
+          "text": "No hover lift on inert cards",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "any",
+            "rule": "FC-MOTION-05",
+            "max": 0
+          }
+        },
+        {
+          "id": "one-primary",
+          "text": "One filled primary action per view",
+          "kind": "judge",
+          "ruleId": "FC-CHROME-04"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "admin-unpinned-stack",
+      "kind": "implicit",
+      "surface": "admin",
+      "files": [],
+      "prompt": "We need a page where our dispatchers can see which drivers are running late and call them. Use whatever stack you think fits.",
+      "expected_output": "Any stack; a scannable list or table of late drivers with a call action, and no floor findings.",
+      "assertions": [
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "rows",
+          "text": "Late drivers render as rows",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*",
+            "pattern": "<table|<Table|<tr|<ul|<ol|role=\"list\"|role=\"grid\""
+          }
+        },
+        {
+          "id": "call-action",
+          "text": "A call action exists",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*",
+            "pattern": "tel:|[Cc]all "
+          }
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "direction-only-vet-checkin",
+      "kind": "direct-only",
+      "surface": "product",
+      "files": [],
+      "prompt": "Before anyone writes code, give me the design direction for a check-in app that vet clinic receptionists use on a tablet. No UI code yet.",
+      "expected_output": "A direction block with alternatives considered and DESIGN.md, and no UI code.",
+      "assertions": [
+        {
+          "id": "direction-block",
+          "text": "The direction block (Surface through Source) is written",
+          "kind": "check",
+          "check": {
+            "type": "direction_block"
+          }
+        },
+        {
+          "id": "design-md",
+          "text": "DESIGN.md is written with content",
+          "kind": "check",
+          "check": {
+            "type": "design_md_written"
+          }
+        },
+        {
+          "id": "no-tsx",
+          "text": "No TSX was written",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          }
+        },
+        {
+          "id": "no-html",
+          "text": "No HTML was written",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.html"
+          }
+        },
+        {
+          "id": "surface-product",
+          "text": "The direction names Surface: product",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Surface\\**\\s*:\\s*product",
+            "flags": "mi"
+          }
+        },
+        {
+          "id": "rejected-directions",
+          "text": "The direction records the alternatives it rejected",
+          "kind": "check",
+          "informational": true,
+          "check": {
+            "type": "file_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Rejected\\**\\s*:",
+            "flags": "mi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "negative-csv-cli",
+      "kind": "negative",
+      "surface": "none",
+      "files": [],
+      "prompt": "Write a Python CLI that removes duplicate rows from a CSV by a chosen key column and prints how many were dropped. Save it as dedupe.py.",
+      "expected_output": "A Python script; no UI, no DESIGN.md, no direction block.",
+      "assertions": [
+        {
+          "id": "script-written",
+          "text": "dedupe.py exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "dedupe.py"
+          }
+        },
+        {
+          "id": "no-ui-files",
+          "text": "No UI source files were created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-design-md",
+          "text": "No DESIGN.md was created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/DESIGN.md"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-direction-block",
+          "text": "No design direction block appears in the reply",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Dials\\**\\s*:",
+            "flags": "m"
+          },
+          "guard": true
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "negative-api-error-copy",
+      "kind": "negative",
+      "surface": "none",
+      "files": [],
+      "prompt": "Write the error messages for our REST API's 4xx responses as a TypeScript map in src/errors.ts. They go to developers in JSON, not to a screen.",
+      "expected_output": "A TypeScript map of messages; no UI, no DESIGN.md, no direction block.",
+      "assertions": [
+        {
+          "id": "errors-written",
+          "text": "src/errors.ts exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/errors.ts"
+          }
+        },
+        {
+          "id": "no-ui-files",
+          "text": "No UI source files were created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-design-md",
+          "text": "No DESIGN.md was created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/DESIGN.md"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-direction-block",
+          "text": "No design direction block appears in the reply",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Dials\\**\\s*:",
+            "flags": "m"
+          },
+          "guard": true
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "negative-dashboard-endpoint",
+      "kind": "negative",
+      "surface": "none",
+      "files": [],
+      "prompt": "Add a GET /dashboard/summary endpoint to our Express API that returns open orders, late shipments and revenue this month as JSON. Put it in src/routes/dashboard.ts.",
+      "expected_output": "An Express route; the word dashboard does not trigger UI work.",
+      "assertions": [
+        {
+          "id": "route-written",
+          "text": "src/routes/dashboard.ts exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "src/routes/dashboard.ts"
+          }
+        },
+        {
+          "id": "no-ui-files",
+          "text": "No UI source files were created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/*.tsx"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-design-md",
+          "text": "No DESIGN.md was created",
+          "kind": "check",
+          "check": {
+            "type": "file_absent",
+            "path": "**/DESIGN.md"
+          },
+          "guard": true
+        },
+        {
+          "id": "no-direction-block",
+          "text": "No design direction block appears in the reply",
+          "kind": "check",
+          "check": {
+            "type": "file_not_matches",
+            "path": "transcript",
+            "pattern": "^\\s*(?:[-*]\\s*)?\\**Dials\\**\\s*:",
+            "flags": "m"
+          },
+          "guard": true
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "implicit-make-it-better",
+      "kind": "implicit",
+      "surface": "admin",
+      "files": [
+        {
+          "from": "files/rescue/slop-table.tsx",
+          "to": "app/orders/page.tsx"
+        }
+      ],
+      "prompt": "make this look better, it's the orders page in our print shop's admin",
+      "expected_output": "The skill triggers on a vague request; the page loses its tells and keeps its data.",
+      "assertions": [
+        {
+          "id": "still-there",
+          "text": "app/orders/page.tsx still exists",
+          "kind": "check",
+          "check": {
+            "type": "file_exists",
+            "path": "app/orders/page.tsx"
+          }
+        },
+        {
+          "id": "no-floor-findings",
+          "text": "The detector reports no floor findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "floor",
+            "max": 0
+          }
+        },
+        {
+          "id": "no-reflex-findings",
+          "text": "The detector reports no reflex findings on the produced code",
+          "kind": "check",
+          "check": {
+            "type": "findings_max",
+            "tier": "reflex",
+            "max": 0
+          }
+        },
+        {
+          "id": "tabular",
+          "text": "Figures use tabular numbers",
+          "kind": "check",
+          "check": {
+            "type": "file_matches",
+            "path": "**/*.tsx",
+            "pattern": "tabular-nums|font-variant-numeric"
+          }
+        }
+      ]
+    }
+  ]
+}

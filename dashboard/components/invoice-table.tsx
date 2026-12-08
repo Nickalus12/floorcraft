@@ -69,6 +69,7 @@ export function InvoiceTable({
               return (
                 <TableHead
                   key={header.id}
+                  aria-sort={sortable && sort === key ? (dir === "asc" ? "ascending" : "descending") : undefined}
                   className={[
                     key === "amount" ? "text-right" : "",
                     key === "status" ? "pr-6 md:pr-2" : "",
@@ -83,7 +84,7 @@ export function InvoiceTable({
                       onClick={() => toggle(key)}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
-                      {sort === key ? (dir === "asc" ? " ↑" : " ↓") : ""}
+                      {sort === key ? <span aria-hidden="true">{dir === "asc" ? " ↑" : " ↓"}</span> : null}
                     </button>
                   ) : (
                     flexRender(header.column.columnDef.header, header.getContext())

@@ -1,0 +1,13 @@
+Direction first.
+
+Surface: admin
+Who: a finance clerk reconciling invoices all day
+Job: find an invoice and open it
+Dials: variance 4 / motion 2 / density 8
+Palette: paper, ink, line, one accent for the primary action, status green, status red
+Type: Inter, tabular figures
+Layout: shell scrolls on its own, one headline figure, then the table
+Decision: no cards, the table is the screen
+Source: shadcn fallback
+
+Built src/InvoiceLedger.tsx.

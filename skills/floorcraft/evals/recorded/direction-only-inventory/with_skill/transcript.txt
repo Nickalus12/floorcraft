@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: a warehouse supervisor on a rugged tablet, gloves on
+Job: count a bin and confirm the difference
+Dials: variance 2 / motion 1 / density 6
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: one bin at a time, large targets
+Decision: no cards, the count field is the largest thing on screen
+Source: shadcn fallback
+Rejected: a table of all bins, too small to tap

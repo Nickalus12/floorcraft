@@ -1,0 +1,11 @@
+Direction:
+
+Surface: product
+Who: receptionists
+Job: check in
+Dials: 3 / 2 / 5
+Palette: blue
+Type: sans
+Layout: cards
+Decision: friendly
+Source: none

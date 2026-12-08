@@ -1,0 +1,10 @@
+/* floorcraft-corpus */
+:root { --radius-full: 9999px; }
+
+.status-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--ok); } /*flag*/
+.presence { width: 10px; height: 10px; border-radius: 50%; background: green; } /*flag*/
+.live-dot::after { content: ""; animation: pulse 2s infinite; } /*flag*/
+.status-ring {
+  border: 1px solid var(--ok);
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite; /*flag*/
+}

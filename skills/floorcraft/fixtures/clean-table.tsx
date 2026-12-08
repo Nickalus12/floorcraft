@@ -32,7 +32,7 @@ export function InvoiceTable({ rows, onDelete, onOpen }) {
                     <AlertDialogTrigger asChild>
                       <Button size="icon" variant="ghost">
                         <Trash2 />
-                        <span className="sr-only">Delete invoice</span>
+                        <span className="sr-only">Delete {row.number}</span>
                       </Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>

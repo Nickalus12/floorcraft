@@ -1,0 +1,10 @@
+[
+  { "repo": "google-labs-code/design.md", "reviewed": "0.4.0" },
+  { "repo": "agentskills/agentskills", "reviewed": null },
+  { "repo": "pbakaus/impeccable", "reviewed": "engine-v0.1.38" },
+  { "repo": "vercel-labs/skills", "reviewed": "v1.10.1" },
+  { "repo": "shadcn-ui/ui", "reviewed": "shadcn@4.24.1" },
+  { "repo": "ast-grep/ast-grep", "reviewed": "0.51.3" },
+  { "repo": "microsoft/playwright", "reviewed": "v1.65.2" },
+  { "repo": "dequelabs/axe-core", "reviewed": "v4.14.1" }
+]

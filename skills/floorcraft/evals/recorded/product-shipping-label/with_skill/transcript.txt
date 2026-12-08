@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: a shipping clerk printing labels all day
+Job: pick a service and print
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: address pair above, package and service below
+Decision: one verb from button to toast
+Source: shadcn fallback
+Built src/routes/labels/new/+page.svelte.

@@ -1,12 +1,8 @@
 #!/usr/bin/env node
-/**
- * floorcraft — install the skill, run the detector, search 21st.
- */
-
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { runCli as detectCli } from "../skills/floorcraft/scripts/detect.mjs";
 import { runCli as twentyFirstCli } from "../skills/floorcraft/scripts/twenty-first.mjs";
 
@@ -25,7 +21,32 @@ const TOOLS = {
   grok: { project: [[".grok", "skills"]], global: [[".grok", "skills"]] },
 };
 
+const EXCLUDED_FROM_INSTALL = new Set(["test", "evals", "fixtures"]);
+
 const TOOL_ALIASES = { agy: "antigravity" };
+
+const HOOK_MARKER = "floorcraft/scripts/hook.mjs";
+const HOOK_HOSTS = {
+  claude: {
+    file: [".claude", "settings.json"],
+    script: [".claude", "skills", "floorcraft", "scripts", "hook.mjs"],
+    command: 'node "${CLAUDE_PROJECT_DIR}/.claude/skills/floorcraft/scripts/hook.mjs"',
+    matcher: "Write|Edit|MultiEdit",
+  },
+  codex: {
+    file: [".codex", "hooks.json"],
+    script: [".agents", "skills", "floorcraft", "scripts", "hook.mjs"],
+    command: "node .agents/skills/floorcraft/scripts/hook.mjs",
+    matcher: "apply_patch|Edit|Write",
+  },
+};
+
+const SUBCOMMANDS = {
+  render: ["skills", "floorcraft", "scripts", "render-audit.mjs"],
+  judge: ["skills", "floorcraft", "scripts", "judge.mjs"],
+  design: ["skills", "floorcraft", "scripts", "design-context.mjs"],
+  evals: ["scripts", "evals.mjs"],
+};
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -47,7 +68,7 @@ function parseArgs(argv) {
 function copySkill(destination) {
   fs.rmSync(destination, { recursive: true, force: true });
   fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.cpSync(skillSource, destination, { recursive: true });
+  fs.cpSync(skillSource, destination, { recursive: true, filter: (source) => !EXCLUDED_FROM_INSTALL.has(path.relative(skillSource, source)) });
 }
 
 function resolveTool(name) {
@@ -80,12 +101,110 @@ export function install({ tool = "all", global = false, dest = process.cwd(), ho
   return written;
 }
 
+function readJson(file) {
+  if (!fs.existsSync(file)) return {};
+  const parsed = JSON.parse(fs.readFileSync(file, "utf8") || "{}");
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error(`${file} is not a JSON object.`);
+  return parsed;
+}
+
+function isOurs(handler) {
+  return typeof handler?.command === "string" && handler.command.includes(HOOK_MARKER);
+}
+
+function stripOurs(settings) {
+  const groups = settings.hooks?.PostToolUse;
+  if (!Array.isArray(groups)) return false;
+  let removed = false;
+  const kept = [];
+  for (const group of groups) {
+    const handlers = Array.isArray(group?.hooks) ? group.hooks : null;
+    if (!handlers) {
+      kept.push(group);
+      continue;
+    }
+    const rest = handlers.filter((handler) => !isOurs(handler));
+    if (rest.length !== handlers.length) removed = true;
+    if (rest.length) kept.push({ ...group, hooks: rest });
+  }
+  if (!removed) return false;
+  if (kept.length) settings.hooks.PostToolUse = kept;
+  else delete settings.hooks.PostToolUse;
+  if (!Object.keys(settings.hooks).length) delete settings.hooks;
+  return true;
+}
+
+function hookState(settings) {
+  const groups = settings.hooks?.PostToolUse;
+  return Array.isArray(groups) && groups.some((group) => Array.isArray(group?.hooks) && group.hooks.some(isOurs));
+}
+
+function writeSettings(file, settings) {
+  if (!Object.keys(settings).length) {
+    fs.rmSync(file, { force: true });
+    return;
+  }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(settings, null, 2)}\n`);
+}
+
+export function hooks({ action, tool = "all", dest = process.cwd() } = {}) {
+  const names = tool === "all" ? Object.keys(HOOK_HOSTS) : [resolveTool(tool)];
+  const base = path.resolve(dest);
+  const lines = [];
+  for (const name of names) {
+    const host = HOOK_HOSTS[name];
+    if (!host) throw new Error(`No verified hook format for "${tool}". Use claude, codex, or all.`);
+    const file = path.join(base, ...host.file);
+    const settings = readJson(file);
+    if (action === "status") {
+      lines.push(`${name}: ${hookState(settings) ? "on" : "off"} (${file})`);
+      continue;
+    }
+    stripOurs(settings);
+    if (action === "on") {
+      const script = path.join(base, ...host.script);
+      if (!fs.existsSync(script)) install({ tool: name, dest: base });
+      settings.hooks = settings.hooks && typeof settings.hooks === "object" ? settings.hooks : {};
+      const groups = Array.isArray(settings.hooks.PostToolUse) ? settings.hooks.PostToolUse : [];
+      groups.push({ matcher: host.matcher, hooks: [{ type: "command", command: host.command, timeout: 30 }] });
+      settings.hooks.PostToolUse = groups;
+      writeSettings(file, settings);
+      lines.push(`${name}: on (${file})`);
+    } else {
+      writeSettings(file, settings);
+      lines.push(`${name}: off (${file})`);
+    }
+  }
+  return lines;
+}
+
+async function runSubcommand(command, argv, io) {
+  const target = path.join(packageRoot, ...SUBCOMMANDS[command]);
+  if (!fs.existsSync(target)) {
+    io.error(`floorcraft ${command} is not available in this build: ${path.relative(packageRoot, target)} is missing.`);
+    return 1;
+  }
+  const mod = await import(pathToFileURL(target).href);
+  if (typeof mod.runCli !== "function") {
+    io.error(`floorcraft ${command} is not available in this build: ${path.relative(packageRoot, target)} exports no runCli.`);
+    return 1;
+  }
+  const code = await mod.runCli(argv, { log: io.log, error: io.error, cwd: io.cwd, exit: (value) => value });
+  return Number.isInteger(code) ? code : 0;
+}
+
 function help() {
-  return `Floorcraft — surface-aware design floor for AI agents.
+  return `Floorcraft: a design floor for AI coding agents.
 
 Usage
   floorcraft install [--tool cursor|claude|codex|antigravity|agy|grok|all] [--global] [--dest dir]
   floorcraft detect [paths] [--json] [--github] [--changed] [--list-rules] [--report-unused-ignores]
+  floorcraft hooks on|off|status [--tool claude|codex|all] [--dest dir]
+  floorcraft render [args]     rendered audit (needs the render module)
+  floorcraft judge [args]      rubric judge (needs the judge module)
+  floorcraft design [args]     DESIGN.md context tools
+  floorcraft evals --dry-run|--live|--validate|--plan   grade recordings, or run real agents with --live
   floorcraft search --q "collapsible dashboard sidebar"
   floorcraft whoami
   floorcraft install-component --ref username/slug --out <project dir>
@@ -121,6 +240,28 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
       return 1;
     }
   }
+  if (command === "hooks") {
+    const action = args._[1];
+    if (!["on", "off", "status"].includes(action)) {
+      error("Usage: floorcraft hooks on|off|status [--tool claude|codex|all] [--dest dir]");
+      return 1;
+    }
+    try {
+      for (const line of hooks({ action, tool: args.tool || "all", dest: args.dest || deps.dest || process.cwd() })) log(line);
+      return 0;
+    } catch (err) {
+      error(err.message);
+      return 1;
+    }
+  }
+  if (SUBCOMMANDS[command]) {
+    try {
+      return await runSubcommand(command, argv.slice(1), { log, error, cwd: deps.dest || process.cwd() });
+    } catch (err) {
+      error(`floorcraft ${command} failed: ${err.message}`);
+      return 1;
+    }
+  }
   if (command === "detect") {
     return detectCli(argv.slice(1), {
       log,
@@ -144,5 +285,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
-  main().then((code) => process.exit(code));
+  main().then((code) => {
+    process.exitCode = code;
+  });
 }

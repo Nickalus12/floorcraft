@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: support staff who live in this screen all day
+Job: find a user and remove stale ones in bulk
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: shell, search above the table, table is the screen
+Decision: bulk delete goes through a confirm that names the count
+Source: shadcn fallback
+Built app/users/page.tsx.

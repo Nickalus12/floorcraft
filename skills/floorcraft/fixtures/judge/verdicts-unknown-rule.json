@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "ruleId": "FC-NOPE-99",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx:1 some real evidence here",
+      "screenshot": null
+    }
+  ]
+}

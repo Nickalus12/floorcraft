@@ -34,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <SidebarTrigger />
                 <span className="px-2 text-sm font-medium">Ledger</span>
               </div>
+              <p className="border-b border-border px-6 py-1.5 text-xs text-muted-foreground">Sample data. Nothing here is a live record.</p>
               {children}
             </div>
           </SidebarProvider>
