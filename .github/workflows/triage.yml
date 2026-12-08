@@ -42,11 +42,22 @@ jobs:
           GH_REPO: ${{ github.repository }}
           NUMBER: ${{ steps.find.outputs.number }}
         run: |
-          association=$(gh api "repos/$GH_REPO/pulls/$NUMBER" --jq '.author_association')
+          pull=$(gh api "repos/$GH_REPO/pulls/$NUMBER")
+          login=$(printf '%s' "$pull" | jq -r '.user.login')
+          kind=$(printf '%s' "$pull" | jq -r '.user.type')
+          association=$(printf '%s' "$pull" | jq -r '.author_association')
+          if [ "$kind" != "User" ]; then
+            echo "author is a $kind, no greeting"
+            exit 0
+          fi
           case "$association" in
-            FIRST_TIME_CONTRIBUTOR|FIRST_TIMER) ;;
-            *) echo "author is $association, no greeting"; exit 0 ;;
+            OWNER|MEMBER|COLLABORATOR|CONTRIBUTOR) echo "author is $association, no greeting"; exit 0 ;;
           esac
+          count=$(gh pr list --author "$login" --state all --limit 5 --json number --jq 'length')
+          if [ "$count" -gt 1 ]; then
+            echo "$login has opened $count pull requests, no greeting"
+            exit 0
+          fi
           if gh api "repos/$GH_REPO/issues/$NUMBER/comments" --paginate --jq '.[].body' | grep -q 'floorcraft-greeting'; then
             echo "already greeted"
             exit 0
