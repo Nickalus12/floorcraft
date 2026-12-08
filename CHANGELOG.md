@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/Nickalus12/floorcraft/compare/v0.5.1...v0.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **cli:** use absolute script path for Codex hooks ([#20](https://github.com/Nickalus12/floorcraft/issues/20)) ([708db48](https://github.com/Nickalus12/floorcraft/commit/708db48072628412a3ff6704a81ea0fe721f3e86))
+
 ## [0.5.1](https://github.com/Nickalus12/floorcraft/compare/v0.5.0...v0.5.1) (2026-12-08)
 
 
