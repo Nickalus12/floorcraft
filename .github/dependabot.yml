@@ -37,3 +37,7 @@ updates:
       npm-dashboard:
         patterns:
           - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
