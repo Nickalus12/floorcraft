@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tallyhook</title>
+<style>
+:root { --paper: #f6f4ee; --ink: #1d1c19; --accent: #1f5f8b; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+@keyframes slide { from { transform: translateY(4px); } to { transform: none; } }
+.row { animation: slide 200ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .row { animation: none; } }
+</style>
+</head>
+<body>
+<main><h1>See the request your endpoint rejected</h1><pre class="row">POST /hooks/billing 400
+x-signature: mismatch</pre><p>Replay it against your branch in one click.</p><h2>Pricing</h2><p>Solo, $12 a month. Team, $49 a month.</p><h2>FAQ</h2><p>How long are payloads kept? Seven days.</p></main>
+</body>
+</html>

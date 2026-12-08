@@ -9,7 +9,12 @@
   },
   "files": [
     "scripts/cli.mjs",
+    "scripts/evals.mjs",
+    "scripts/evals",
     "skills/floorcraft",
+    ".claude-plugin",
+    "hooks",
+    ".cursor/rules/floorcraft.mdc",
     "README.md",
     "LICENSE"
   ],
@@ -18,19 +23,36 @@
   },
   "scripts": {
     "test": "node --test skills/floorcraft/test/*.test.mjs",
-    "render-catalog": "node scripts/render-catalog.mjs"
+    "render-catalog": "node scripts/render-catalog.mjs",
+    "check-contribution": "node scripts/check-contribution.mjs --base origin/main",
+    "check": "npm test && node scripts/render-catalog.mjs && git diff --exit-code -- skills/floorcraft/catalog skills/floorcraft/references && node scripts/check-contribution.mjs --base origin/main"
   },
   "keywords": [
+    "21st-dev",
     "agent-skills",
-    "claude-code",
-    "cursor",
-    "antigravity",
-    "grok",
-    "anti-slop",
+    "ai-slop",
     "ai-ui",
+    "anti-slop",
+    "antigravity",
+    "claude-code",
+    "claude-code-plugin",
+    "codex",
+    "cursor",
+    "design-md",
     "design-system",
     "frontend-skill",
-    "shadcn",
-    "21st-dev"
-  ]
+    "grok",
+    "shadcn"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nickalus12/floorcraft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nickalus12/floorcraft/issues"
+  },
+  "homepage": "https://github.com/Nickalus12/floorcraft#readme",
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -1,0 +1,137 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { main } from "../../../scripts/cli.mjs";
+
+function tempDir() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), "fc-cli-"));
+}
+
+async function run(argv, dest) {
+  const out = [];
+  const err = [];
+  const code = await main(argv, { dest, log: (line) => out.push(line), error: (line) => err.push(line) });
+  return { code, out: out.join("\n"), err: err.join("\n") };
+}
+
+const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+
+test("hooks on writes the claude hook and keeps unrelated settings", async () => {
+  const dir = tempDir();
+  const file = path.join(dir, ".claude", "settings.json");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const existing = {
+    permissions: { allow: ["Bash(ls)"] },
+    hooks: { PostToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: "echo hi" }] }], Stop: [{ hooks: [{ type: "command", command: "true" }] }] },
+  };
+  fs.writeFileSync(file, JSON.stringify(existing));
+  const result = await run(["hooks", "on", "--tool", "claude"], dir);
+  assert.equal(result.code, 0);
+  const settings = readJson(file);
+  assert.deepEqual(settings.permissions, existing.permissions);
+  assert.deepEqual(settings.hooks.Stop, existing.hooks.Stop);
+  assert.equal(settings.hooks.PostToolUse.length, 2);
+  assert.equal(settings.hooks.PostToolUse[0].hooks[0].command, "echo hi");
+  assert.match(settings.hooks.PostToolUse[1].hooks[0].command, /floorcraft\/scripts\/hook\.mjs/);
+  assert.ok(fs.existsSync(path.join(dir, ".claude", "skills", "floorcraft", "scripts", "hook.mjs")));
+});
+
+test("hooks on is idempotent", async () => {
+  const dir = tempDir();
+  await run(["hooks", "on", "--tool", "claude"], dir);
+  const first = fs.readFileSync(path.join(dir, ".claude", "settings.json"), "utf8");
+  await run(["hooks", "on", "--tool", "claude"], dir);
+  assert.equal(fs.readFileSync(path.join(dir, ".claude", "settings.json"), "utf8"), first);
+});
+
+test("hooks status reports on and off", async () => {
+  const dir = tempDir();
+  let result = await run(["hooks", "status", "--tool", "claude"], dir);
+  assert.match(result.out, /^claude: off/);
+  await run(["hooks", "on", "--tool", "claude"], dir);
+  result = await run(["hooks", "status", "--tool", "claude"], dir);
+  assert.match(result.out, /^claude: on/);
+});
+
+test("hooks off removes only the Floorcraft entry", async () => {
+  const dir = tempDir();
+  const file = path.join(dir, ".claude", "settings.json");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ hooks: { PostToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: "echo hi" }] }] } }));
+  await run(["hooks", "on", "--tool", "claude"], dir);
+  await run(["hooks", "off", "--tool", "claude"], dir);
+  const settings = readJson(file);
+  assert.equal(settings.hooks.PostToolUse.length, 1);
+  assert.equal(settings.hooks.PostToolUse[0].hooks[0].command, "echo hi");
+});
+
+test("hooks off deletes a settings file Floorcraft emptied", async () => {
+  const dir = tempDir();
+  await run(["hooks", "on", "--tool", "codex"], dir);
+  const file = path.join(dir, ".codex", "hooks.json");
+  assert.match(readJson(file).hooks.PostToolUse[0].hooks[0].command, /hook\.mjs/);
+  await run(["hooks", "off", "--tool", "codex"], dir);
+  assert.equal(fs.existsSync(file), false);
+});
+
+test("hooks rejects unknown actions, unverified tools and corrupt settings", async () => {
+  const dir = tempDir();
+  assert.equal((await run(["hooks", "bogus"], dir)).code, 1);
+  const cursor = await run(["hooks", "on", "--tool", "cursor"], dir);
+  assert.equal(cursor.code, 1);
+  assert.match(cursor.err, /No verified hook format/);
+  fs.mkdirSync(path.join(dir, ".claude"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ".claude", "settings.json"), "{ nope");
+  assert.equal((await run(["hooks", "status", "--tool", "claude"], dir)).code, 1);
+});
+
+test("wired subcommands resolve to modules that export runCli", async () => {
+  const skillScripts = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts");
+  const repoScripts = path.resolve(skillScripts, "..", "..", "..", "scripts");
+  const targets = { render: path.join(skillScripts, "render-audit.mjs"), judge: path.join(skillScripts, "judge.mjs"), design: path.join(skillScripts, "design-context.mjs"), evals: path.join(repoScripts, "evals.mjs") };
+  for (const [command, file] of Object.entries(targets)) {
+    assert.ok(fs.existsSync(file), `${command}: ${file}`);
+    const mod = await import(pathToFileURL(file).href);
+    assert.equal(typeof mod.runCli, "function", command);
+  }
+});
+
+test("judge and design subcommands run through the wired entry", async () => {
+  const dir = tempDir();
+  const judge = await run(["judge", "list"], dir);
+  assert.equal(judge.code, 0);
+  assert.match(judge.out, /^FC-[A-Z]+-\d+ /m);
+  const design = await run(["design", "help"], dir);
+  assert.equal(design.code, 0);
+  assert.match(design.out, /design-context\.mjs check/);
+});
+
+test("bare evals prints usage, exits 1 and starts nothing", async () => {
+  const dir = tempDir();
+  const result = await run(["evals"], dir);
+  assert.equal(result.code, 1);
+  assert.match(result.err, /--live/);
+  assert.match(result.err, /--dry-run/);
+  assert.equal(fs.existsSync(path.join(dir, "floorcraft-workspace")), false);
+});
+
+test("install leaves test, evals and fixtures out of every host copy", async () => {
+  const dir = tempDir();
+  const result = await run(["install", "--dest", dir], dir);
+  assert.equal(result.code, 0);
+  const hosts = [[".cursor", "skills"], [".claude", "skills"], [".agents", "skills"], [".agent", "skills"], [".grok", "skills"]];
+  for (const segments of hosts) {
+    const target = path.join(dir, ...segments, "floorcraft");
+    assert.ok(fs.existsSync(path.join(target, "SKILL.md")), target);
+    assert.ok(fs.existsSync(path.join(target, "scripts", "detect.mjs")), target);
+    for (const excluded of ["test", "evals", "fixtures"]) assert.equal(fs.existsSync(path.join(target, excluded)), false, `${target}/${excluded}`);
+  }
+});
+
+test("help lists the new subcommands", async () => {
+  const result = await run(["help"], tempDir());
+  for (const word of ["hooks on|off|status", "render", "judge", "design", "evals"]) assert.ok(result.out.includes(word));
+});

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<style>
+  :root { --ink: #1b1f24; --paper: #ffffff; --accent: #1a4fd6; font-family: system-ui, sans-serif; }
+  body { margin: 0; color: var(--ink); background: var(--paper); }
+  main { max-width: 720px; padding: 16px; }
+  a, button { min-width: 44px; min-height: 44px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; align-items: center; max-width: 100%; }
+  .name { min-width: 0; flex: 1 1 auto; }
+  .trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 8px; text-align: left; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .spin { width: 16px; height: 16px; border: 2px solid var(--ink); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invoices</h1>
+  <h2>Overdue</h2>
+  <div class="row">
+    <div class="name"><div class="trunc">Quarterly revenue summary for the Houston distribution center and all branches</div></div>
+    <button type="button">Open</button>
+  </div>
+  <div class="spin" role="presentation"></div>
+  <table>
+    <thead><tr><th scope="col">Customer</th><th scope="col" class="num">Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Alder Supply</td><td class="num">4,280.00</td></tr>
+      <tr><td>Contoso</td><td class="num">912.50</td></tr>
+      <tr><td>Fabrikam</td><td class="num">17,004.10</td></tr>
+    </tbody>
+  </table>
+  <p><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

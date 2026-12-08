@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: dispatchers
+Job: find late drivers and call them
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: a list of late drivers, call link per row
+Decision: plain HTML, no framework needed
+Source: shadcn fallback
+Built late-drivers.html.

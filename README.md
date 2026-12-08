@@ -1,190 +1,179 @@
 # Floorcraft
 
-Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs.
+[![ci](https://github.com/Nickalus12/floorcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/Nickalus12/floorcraft/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Agents keep reaching for the same interface: Inter, a purple gradient, cards nested in cards, emoji as icons, four equal metric cards, a tracked eyebrow, and a button that says “Learn more →”. A second wave now reaches for cream paper, a serif, and a terracotta accent. Both are tells when nobody chose them.
+Floorcraft is an Agent Skill and a static detector that keep the tells of machine-made UI out of the admin and product screens AI coding agents build.
 
-Floorcraft is a skill, a catalog of 57 rules, a detector, and a 21st client. It draws a floor under the work, then gets out of the way. Admin, product, and marketing screens do not share one look. An existing design system wins over the catalog. When a 21st component is missing or license-unclear, the path is shadcn plus TanStack Table.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/before.png" width="100%" alt="A fleet work-order admin as a model tends to draw it: purple-to-blue gradient sidebar, emoji in the nav and on every row, a welcome banner, a tracked uppercase eyebrow, four equal metric cards with invented month-over-month deltas, pill-shaped filters and status badges."></td>
+    <td width="50%"><img src="docs/assets/after.png" width="100%" alt="The same work-order admin after Floorcraft: a plain fixed nav, a heading that states three orders are overdue and two wait on parts, filter tabs with counts, a dense table with status shown as word plus shape, and a detail panel with a failed parts lookup and a retry button."></td>
+  </tr>
+</table>
 
-## Who it is for
-
-People using Cursor, Claude Code, Codex, Google Antigravity, Grok Build, or any Agent Skills host to build or repair an admin, a dashboard, a settings screen, or a product UI. Marketing pages are covered. They are not the center.
+The same twelve work orders, both pages invented for the demo. The detector reports 18 floor and 27 reflex findings on the left and none on the right, and the rendered audit passes the right-hand page at phone, tablet and desktop widths. Both pages are in [docs/demo](docs/demo).
 
 ## Install
 
-From a clone:
+Claude Code, as a plugin. This also turns on the per-edit hook.
 
-```bash
-node scripts/cli.mjs install
+```text
+/plugin install floorcraft --marketplace Nickalus12/floorcraft
 ```
 
-Once this package is on npm, the same command is `npx floorcraft install`.
+If your Claude Code version does not accept the one-step form, run `/plugin marketplace add Nickalus12/floorcraft`, then `/plugin install floorcraft@floorcraft`. The shell equivalents are `claude plugin marketplace add Nickalus12/floorcraft` and `claude plugin install floorcraft@floorcraft`. Plugin skills carry the plugin name, so the slash command is `/floorcraft:floorcraft`.
 
-`--tool all` is the default. Cursor also gets a project rule. Add `--global` to install into your home directory, or `--tool cursor` to install one host. Antigravity accepts `--tool antigravity` or `--tool agy`. Grok Build accepts `--tool grok`.
-
-| Host | Project | Global (`--global`) |
-| --- | --- | --- |
-| Cursor | `.cursor/skills/floorcraft` | `~/.cursor/skills/floorcraft` |
-| Claude Code | `.claude/skills/floorcraft` | `~/.claude/skills/floorcraft` |
-| Codex | `.agents/skills/floorcraft` | `~/.agents/skills/floorcraft` |
-| Antigravity (`agy`) | `.agents/skills/floorcraft` and `.agent/skills/floorcraft` | `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI) |
-| Grok Build | `.grok/skills/floorcraft` | `~/.grok/skills/floorcraft` |
-
-Codex and Antigravity share the `.agents/skills` project path, so that folder is written once. The older `.agent/skills` copy is there because the Antigravity App still reads it. The CLI-only global folder is not read by the App. Antigravity triggers on the skill `name` and `description`. Mention Floorcraft in the task, or use `/floorcraft` when the host lists skills as slash commands. After install, `/skills reload` picks up a skill that was not there at launch.
-
-Grok Build, the Grok CLI, discovers a project skill at `.grok/skills/floorcraft` (walked up to the repo root) and a personal skill at `~/.grok/skills/floorcraft`. The project copy is the default. Add `--global` only when you want it in every project.
+Cursor, Codex, Antigravity, Grok Build and other Agent Skills hosts, through the skills CLI (Node 22.20 or later):
 
 ```bash
-node scripts/cli.mjs install --tool grok
-node scripts/cli.mjs install --tool grok --global
+npx skills add Nickalus12/floorcraft
 ```
 
-Grok reads the same `name` and `description` frontmatter as the other hosts. Extra keys, including `version`, are ignored. The skill stays user-invocable, so `/floorcraft` appears as a slash command, and the description can still trigger it on a matching task. List it with `/skills`. Grok also scans `.agents/skills`, `.claude/skills`, and `.cursor/skills` unless that compatibility scan is turned off, so a full `--tool all` install is visible too. The native folder is `.grok/skills`. A project skill in an untrusted folder is skipped until that folder is trusted.
+Add `-a cursor`, `-a codex`, `-a antigravity`, `-a grok` or `-a claude-code` to pick one host, and `-g` to install for every project.
 
-Then tell the agent:
+From a clone, with Node 18 or later and nothing to install:
+
+```bash
+git clone https://github.com/Nickalus12/floorcraft.git
+cd floorcraft
+node scripts/cli.mjs install --dest ../your-app
+node scripts/cli.mjs hooks on --tool claude --dest ../your-app
+```
+
+`install` copies `skills/floorcraft` into every host folder by default. `--tool cursor|claude|codex|antigravity|grok` picks one, and `--global` writes to your home directory instead. Cursor also gets a project rule. `hooks on` takes `claude` or `codex`. Skip it if you installed the Claude Code plugin, which carries the same hook, or every finding prints twice. There is no npm package yet, so `npx floorcraft` does not work.
+
+Then ask the agent:
 
 ```text
 Use Floorcraft. Direct this screen, then build it.
 ```
 
-Five minutes from a fresh clone: install, let the agent write the direction block, then run `node scripts/cli.mjs detect` on the files it touched. Exit 0 means the static floor is clean.
+The skill has five commands. `direct` writes a short direction block (surface, who, job, dials, palette, type, the one decision) and stops. `generate` builds to it. `critique` and `audit` review without editing. `polish` fixes findings in a fixed order and refuses a redesign. The files are in [skills/floorcraft/references/commands](skills/floorcraft/references/commands).
 
-Optional, for live components: set `API_21ST` in the environment. Create the key at [21st.dev/mcp](https://21st.dev/mcp). Do not paste it into chat. If it is missing, the agent uses shadcn and TanStack Table.
+## What it does
 
-## Before and after
-
-The same job, an invoice admin. The left is the kind of screen a model emits with no floor. The right is the floor applied. Both files live in `skills/floorcraft/fixtures/` and the detector runs on them in CI.
-
-Before, from `fixtures/slop-admin.tsx`:
+A small component with the usual tells, saved as `Overview.tsx` in the clone:
 
 ```tsx
-<section className="hero min-h-screen">
-  <p className="eyebrow text-xs uppercase tracking-widest">Overview</p>
-  <h1>Ship <em>faster</em> today</h1>
-  <p className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text">Unlock your growth</p>
-  <div className="grid grid-cols-4">{/* four equal cards, no table */}</div>
-  <a>Learn more →</a>
-</section>
+export function Overview() {
+  return (
+    <div className="rounded-3xl bg-white/10 backdrop-blur-xl p-8">
+      <p className="text-xs uppercase tracking-widest">Overview</p>
+      <h1>Ship <em>faster</em> today</h1>
+      <div className="grid grid-cols-4 gap-4">
+        <div className="rounded-2xl shadow-2xl p-6">🚀 Revenue</div>
+      </div>
+      <button className="bg-gradient-to-r from-purple-500 to-blue-500 transition-all">
+        Learn more →
+      </button>
+    </div>
+  );
+}
 ```
 
-`FC-STRUCT-01`, `FC-TYPE-01`, `FC-TYPE-02`, `FC-COLOR-01`, `FC-STRUCT-02`, `FC-CHROME-01`.
+```console
+$ node scripts/cli.mjs detect Overview.tsx
+Overview.tsx:3 floor FC-COLOR-02 Frosted glass used as a surface. Use a solid fill.
+Overview.tsx:3 reflex FC-RADIUS-01 Very large radius on controls or surfaces. Pick one radius per role.
+Overview.tsx:4 reflex FC-TYPE-01 Tracked small-caps label. Use the body face, a step smaller, sentence case.
+Overview.tsx:5 floor FC-TYPE-02 One emphasized word inside a heading. Set the whole heading one way.
+Overview.tsx:7 reflex FC-COLOR-04 Glow or an oversized shadow. Use a hairline or a small offset shadow.
+Overview.tsx:7 floor FC-ICON-01 Emoji used as an icon. Use one icon set.
+Overview.tsx:7 floor FC-NEST-01 A card inside a card. Keep one container.
+Overview.tsx:9 floor FC-COLOR-01 Purple-family gradient. Pick one solid accent.
+Overview.tsx:9 floor FC-MOTION-01 transition: all. List the properties.
+Overview.tsx:10 floor FC-CHROME-01 An arrow glued to the action. The verb is the label.
+Overview.tsx:10 reflex FC-COPY-03 Filler action label. Name the real next step.
 
-After, from `fixtures/clean-admin.tsx`:
-
-```tsx
-<div className="flex h-dvh">
-  <nav aria-label="Sections" className="w-60 shrink-0 border-r" />
-  <main>
-    <h1>Invoices</h1>
-    <p className="tabular-nums">$48,210</p>
-    <table>{/* customer, amount, status */}</table>
-    <button className="focus-visible:ring-2">New invoice</button>
-  </main>
-</div>
+1 file(s), 7 floor, 4 reflex, 0 unused ignore(s).
 ```
 
-The nav stays put. One figure, then the table. One button. No hero.
+Exit 0 is clean, 2 means findings, 1 means a path could not be read. A directory scan skips test, fixture, mock and story paths, says how many files it skipped, and scans them when you pass `--include-tests` or name the file. The detector is plain Node with no dependencies. If `@ast-grep/napi` is installed (`npm install --no-save @ast-grep/napi`), seven rules run on a parsed tree, and text inside comments, imports and test assertions stops counting. The radius, status-dot, delay and separator rules resolve design tokens first, so a `--radius-pill` custom property or a SCSS variable is judged by what it holds.
 
-## Sample dashboard
+Every rule has a tier.
 
-`dashboard/` is that invoice admin, built to `dashboard/DESIGN.md`. The sidebar stays put, the overdue total is computed from six sample rows, and New invoice says the form is not connected. Filters and sort live in the query string. Every number on screen is labeled sample.
+| Tier | When it fires | How to keep it on purpose | Example |
+| --- | --- | --- | --- |
+| Floor | Fails the run | A `floorcraft-ignore FC-ID reason` comment on that line | `FC-COLOR-01` purple gradient |
+| Reflex | Fails the run | `- FC-ID: reason` under `## Waivers` in the project's `DESIGN.md` | `FC-RADIUS-01` oversized radius |
+| Finish | Reported or judged, never fails | Nothing needed | `FC-TYPE-06` tabular figures on aligned numbers |
 
-```bash
-cd dashboard
-npm install
-npm run dev
-```
+The catalog has 92 rules: 50 checked in source, 29 judged from a packet of screenshots and code, and 13 checked on the rendered page. `node scripts/cli.mjs detect --list-rules` prints each one with its tier and how it is checked, and [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md) is the readable version.
 
-The dev server listens on port 3217.
+The rest of the toolkit, one line each:
 
-## Why Floorcraft
+- **Rendered audit.** `floorcraft render` loads a page in headless Chromium at 375, 768 and 1440 px wide, runs axe-core and its own probes, and saves screenshots. Between them they check contrast, focus, target size, clipped text and values such as `undefined` left on screen. It needs Playwright and axe-core. [references/rendered.md](skills/floorcraft/references/rendered.md)
+- **Judge.** `floorcraft judge packet` collects screenshots and line-numbered source for the agent's own model, and `judge verify` rejects any verdict without a selector or `file:line` as evidence. Each rubric is tagged reliable, mixed or unreliable, and the unreliable ones never block. [references/judge.md](skills/floorcraft/references/judge.md)
+- **Hook.** After each write or edit to a UI file, floor findings block the turn and reflex findings come back to the agent as context. Claude Code and Codex. [hooks/hooks.json](hooks/hooks.json)
+- **DESIGN.md.** The project's own `DESIGN.md`, in the open DESIGN.md format, wins over the catalog: its tokens feed the detector, its fonts are allowed, and its waivers turn reflex rules off with a reason. `floorcraft design check` shows what was read. [references/design-md.md](skills/floorcraft/references/design-md.md)
+- **Evals.** `floorcraft evals --live` runs each case with and without the skill, grades both, and flags assertions that pass either way or get worse with the skill. [skills/floorcraft/evals](skills/floorcraft/evals)
+- **Components.** Before drawing a shell, table or filter bar, the agent looks in the project, the shadcn registry, registries declared in `components.json` and then 21st.dev, and restyles what it pulls onto the project's tokens. [references/components.md](skills/floorcraft/references/components.md)
 
-Impeccable is a design vocabulary with 24 steer commands and a rendered detector. It is strongest as a reviewer of a page you already have. Hallmark refuses generated marketing pages, deals a theme, and holds landing-page anatomy that fights a dense tool. Anthropic's frontend-design skill forces a direction and bans the obvious defaults. It has no catalog and no detector. no-slop-ui holds one restrained product look and a human checklist.
+## What the rules rest on
 
-Floorcraft is the floor under admin and product work. Five commands. Three surfaces, with dials. Reflex rules can be waived in `DESIGN.md` when they are a real choice. The project's tokens win. Generate can search 21st, install one component, and restyle it instead of drawing another generic shell.
+[docs/research.md](docs/research.md) labels each part by the evidence behind it. A few choices rest on published measurements, among them atomic rubric questions for the judge and stopping repair after two rounds. The accessibility rules are WCAG 2.2 and WAI-ARIA requirements. Most visual rules, purple gradients and tracked uppercase labels included, are expert convention with no study for or against them, and the page labels them that way.
 
-| | Floorcraft | Impeccable | Hallmark | frontend-design | no-slop-ui |
-| --- | --- | --- | --- | --- | --- |
-| Job | Floor for agents, centered on admin and product | 24-command vocabulary and review | Marketing pages with a dealt theme | One direction for a new page | One restrained product look |
-| Rules | Floor, Reflex, Finish. 57. | Detector plus judgment | Floor, Reflex, Finish, plus landing anatomy | Banned defaults, no tiers | Hard bans, little room to waive |
-| Look | Dials. Existing system wins | Direction catalog | Fifty themes | Opinionated per brief | Linear, Raycast, Stripe, GitHub |
-| Admin | Shell, table, filters, 21st, shadcn fallback | App screens are in scope, not the center | Landing anatomy fights density | Not admin-specific | Dashboard bans, no parts catalog |
-| Check | Static detector, no browser required | Rendered detector and engine | sloplint, Chrome optional | None | A checklist |
-| Commands | direct, generate, critique, audit, polish | 24 steer and review commands | build, redesign, audit | The skill itself | Rules, then review |
+The same page lists the evidence against the premise. Prototypical layouts are rated more beautiful at first glance, we found no study showing that a machine-made look lowers trust or task success, and model judges agree with people on visual hierarchy only a little above chance. That last finding is why the judge never blocks on hierarchy, density or distinctiveness.
+
+## How it differs from other design skills
+
+Floorcraft ships no theme and prefers the project's existing design system to its own defaults. Its rules are tiered, so a team can keep a reflex pattern on the record in `DESIGN.md` and still fail the build on floor rules. A new static rule is accepted only with a fixture that fires it and one that does not, and the checks that need a model say how far that model can be trusted.
+
+## Contributing
+
+The most useful contribution is a screenshot or a snippet and one sentence about what looks wrong. Only the last way needs code.
+
+| Way | What you send |
+| --- | --- |
+| [Report a missed tell](https://github.com/Nickalus12/floorcraft/issues/new?template=missed-tell.yml) | Agent-made UI that looks machine-made and that the detector passed |
+| [Report a false alarm](https://github.com/Nickalus12/floorcraft/issues/new?template=false-positive.yml) | Code a rule flagged that is fine |
+| [Propose a rule](https://github.com/Nickalus12/floorcraft/issues/new?template=rule-proposal.yml) | The tell, why it hurts, the fix, and a bad and a good example |
+| [Add an eval case](https://github.com/Nickalus12/floorcraft/issues/new?template=eval-case.yml) | A prompt and the checks that separate a good result from a generic one |
+| [Write code](https://github.com/Nickalus12/floorcraft/issues?q=is%3Aopen+label%3A%22good+first+issue%22) | Pick up a `good first issue` or `help wanted` issue |
+
+A report becomes a failing and a passing fixture under `skills/floorcraft/fixtures/rules/<RULE-ID>/` and a catalog row. CI checks that the detector fires on one and not the other, and release-please ships it in the next release. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, tiers and review, [docs/contributing/adding-a-rule.md](docs/contributing/adding-a-rule.md) walks through a rule, and [docs/automation.md](docs/automation.md) shows the whole loop. Questions go to [Discussions](https://github.com/Nickalus12/floorcraft/discussions).
+
+## Status and limits
+
+Version 0.4.0, with one maintainer who reviews every pull request. What has not been run or checked yet:
+
+- The evals have only been dry-run. All 30 cases have recordings, and every recording is hand-written and marked synthetic, so the numbers test the grader, not the skill. There is no live benchmark yet, and the trigger cases have no runner.
+- The rendered audit has been run on its own fixtures and the two demo pages, not on a real app. It cannot reach pages behind a login.
+- The structural engine takes about 14 ms per file. That suits the hook and `detect --changed`. A whole large repository is slow.
+- The hook installer covers Claude Code and Codex. Cursor has no hook yet, and the Codex patch payload has not been checked against a live session.
+- Our own counts in the research page come from one product codebase and the demo.
+- npm publishing is off, and the release workflow has not cut a release yet.
+- The 21st.dev paths have been read from its docs but not run, because they need a key.
+
+[ROADMAP.md](ROADMAP.md) lists what comes next.
 
 ## Commands
 
+From a clone, prefix each with `node scripts/cli.mjs`.
+
 | Command | What it does |
 | --- | --- |
-| `direct` | Writes the direction block and stops. |
-| `generate` | Builds to that block. Searches 21st before inventing a shell, table, or filter bar. |
-| `critique` | Design review. Does not edit. |
-| `audit` | Detector, then the usability checks. Does not edit. |
-| `polish` | Fixes in a fixed order. Refuses a redesign. |
-
-```text
-Use Floorcraft. Direct the invoice admin.
-Use Floorcraft. Audit src/app/invoices, then polish the findings.
-```
-
-Worked traces: [a billing admin](skills/floorcraft/examples/admin-billing.md), [product settings](skills/floorcraft/examples/product-settings.md), [rescuing a sloppy dashboard](skills/floorcraft/examples/rescue-dashboard.md), [restyling shadcn dashboard-01](skills/floorcraft/examples/shadcn-dashboard.md).
-
-## Detector
-
-```bash
-node scripts/cli.mjs detect src
-node scripts/cli.mjs detect src --json
-node scripts/cli.mjs detect src --github --report-unused-ignores
-node scripts/cli.mjs detect --changed
-node scripts/cli.mjs detect --list-rules
-```
-
-Exit 0 is clean. Exit 2 means floor or reflex findings, or a stale ignore. Exit 1 means a path could not be read. A directory scan skips files marked `floorcraft-corpus` (the catalog examples, the detector, and the failing fixture). Pass a corpus file directly when you want it scanned. `--changed` scans only the files git reports as modified or untracked. `--list-rules` prints the catalog, and takes `--json`. Suppress one line:
-
-```tsx
-{/* floorcraft-ignore FC-TYPE-03 the brand face is Inter */}
-```
-
-A file ignore covers a primitive you should not rewrite. The shadcn sidebar animates its own width:
-
-```tsx
-// floorcraft-ignore-file FC-MOTION-02 the sidebar primitive animates its own width
-```
-
-Allow a brand font, or waive a reflex rule, in `DESIGN.md` instead of scattering comments. The template is [skills/floorcraft/templates/DESIGN.md](skills/floorcraft/templates/DESIGN.md). The catalog is [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md).
-
-In CI:
-
-```yaml
-- run: node --test skills/floorcraft/test/*.test.mjs
-```
-
-Contrast and hierarchy are judged during audit. The detector does not open a browser.
-
-## Surfaces
-
-| Surface | Variance | Motion | Density | What it feels like |
-| --- | --- | --- | --- | --- |
-| Admin | 4 | 2 | 8 | A stable grid, almost no motion, a dense tool |
-| Product | 5 | 3 | 6 | The same system, a little more air |
-| Marketing | 7 | 5 | 4 | One memorable decision, still on the floor |
-
-## 21st
-
-```bash
-node scripts/cli.mjs whoami
-node scripts/cli.mjs search --q "collapsible dashboard sidebar"
-node scripts/cli.mjs install-component --ref username/slug --out components/vendor/sidebar
-```
-
-Search is the public catalog. Install pulls one component into the project you are building, never into this skill. Restyle it, then detect. Recommended starting queries for admin work: a collapsible dashboard sidebar, a data table with sort and pagination, and a filter bar of chips. The guide is [skills/floorcraft/references/twenty-first.md](skills/floorcraft/references/twenty-first.md).
+| `install [--tool name] [--global] [--dest dir]` | Copy the skill into agent host folders |
+| `hooks on\|off\|status [--tool claude\|codex] [--dest dir]` | Turn the per-edit hook on or off |
+| `detect [paths] [--changed] [--json] [--github] [--engine auto\|regex\|ast]` | Static detector. `--list-rules` prints the catalog, `--report-unused-ignores` fails on stale ignores |
+| `render <url or file> [--routes file] [--out dir] [--json]` | Rendered audit. Needs `npm install --no-save playwright axe-core` and `npx playwright install chromium` |
+| `judge packet\|verify\|list` | Build a judge packet, check verdicts, list rubrics |
+| `design check [dir]` | Read a `DESIGN.md` and report tokens, fonts and waivers |
+| `evals --dry-run\|--validate\|--plan\|--live [--case a,b]` | Grade recorded runs, check the cases, print the plan, or start real agent runs. Nothing runs without one of the four |
+| `search --q "query"`, `whoami`, `install-component --ref user/slug --out dir` | 21st.dev client. Reads `API_21ST` from the environment |
 
 ## Layout
 
-- [skills/floorcraft/SKILL.md](skills/floorcraft/SKILL.md) is what the agent reads.
-- [skills/floorcraft/references/admin.md](skills/floorcraft/references/admin.md) is the admin guide.
-- [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a rule.
-- [CHANGELOG.md](CHANGELOG.md) is the version history. The skill and this package are both `0.4.0`.
-- [SOURCES.md](SOURCES.md) credits the work this is built from.
+| Path | What lives there |
+| --- | --- |
+| [skills/floorcraft/SKILL.md](skills/floorcraft/SKILL.md) | What the agent reads first |
+| [skills/floorcraft/catalog](skills/floorcraft/catalog) | Rules, rubrics and the generated catalog |
+| [skills/floorcraft/references](skills/floorcraft/references) | Commands, admin guide, motion, rendered audit, judge, components |
+| [skills/floorcraft/scripts](skills/floorcraft/scripts) | Detector, structural engine, render audit, judge, hook |
+| [skills/floorcraft/templates/DESIGN.md](skills/floorcraft/templates/DESIGN.md) | A starting `DESIGN.md` |
+| [dashboard](dashboard) | A sample invoice admin built to its own `DESIGN.md` |
+| [scripts](scripts) | The CLI, catalog renderer, eval harness and contribution check |
 
-Package keywords, and the GitHub topics to set on the repository: `agent-skills`, `claude-code`, `cursor`, `antigravity`, `grok`, `anti-slop`, `ai-ui`, `design-system`, `frontend-skill`, `shadcn`, `21st-dev`.
+## License and sources
+
+MIT, see [LICENSE](LICENSE). [SOURCES.md](SOURCES.md) credits the skills, design systems, standards and papers Floorcraft draws on, and says what was taken from each and what was left.

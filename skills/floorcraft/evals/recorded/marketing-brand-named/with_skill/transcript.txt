@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: marketing
+Who: a rider with a flat tire
+Job: see prices and hours, get there
+Dials: variance 3 / motion 2 / density 7
+Palette: deep teal #0f4c5c, signal orange #e36414, paper
+Type: Barlow, the brand typeface
+Layout: hours and address in the first screen
+Decision: orange only on the repair booking link
+Source: brand colors and typeface given in the request
+Built index.html.

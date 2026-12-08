@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: print shop staff
+Job: find an order and see its state
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: plain table
+Decision: tabular figures, no cards
+Source: shadcn fallback
+Reworked app/orders/page.tsx.

@@ -7,14 +7,13 @@ export default function ClientsPage() {
   return (
     <main className="min-w-0 flex-1 overflow-auto">
       <header className="border-b border-border px-6 py-4">
-        <h1 className="text-lg font-medium">Clients</h1>
-        <p className="text-sm text-muted-foreground">Sample names taken from the invoice rows.</p>
+        <h1 className="text-lg font-medium">Clients with invoices</h1>
       </header>
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead className="pl-6">Client</TableHead>
-            <TableHead className="pr-6 text-right">Invoices in the sample</TableHead>
+            <TableHead className="pr-6 text-right">Invoices</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

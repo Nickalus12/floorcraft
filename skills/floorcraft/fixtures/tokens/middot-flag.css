@@ -1,0 +1,4 @@
+/* floorcraft-corpus */
+.meta > span + span::before { content: "·"; margin: 0 6px; } /*flag*/
+.crumbs li:not(:first-child)::before { content: "\00b7"; } /*flag*/
+.sep::after { content: " • "; } /*flag*/

@@ -10,10 +10,10 @@
     "detect": "static",
     "message": "Purple-family gradient. Pick one solid accent.",
     "tell": "A purple, violet, fuchsia, or indigo gradient running into blue, cyan, or pink.",
-    "why": "This is the most copied AI palette. It shows up when nobody chose a color for the product.",
+    "why": "A purple-to-blue gradient is what a screen gets when nobody chose a color for this product.",
     "fix": "One solid accent, mixed for this product. Put it on the primary action and almost nowhere else.",
     "exampleBad": "<div className=\"bg-gradient-to-r from-purple-500 to-blue-500\" />",
-    "exampleGood": "<button className=\"bg-[var(--accent)] text-[var(--accent-ink)]\">New invoice</button>"
+    "exampleGood": "<button className=\"bg-[var(--accent)] text-[var(--accent-ink)]\">Assign driver</button>"
   },
   {
     "id": "FC-COLOR-02",
@@ -26,14 +26,14 @@
     "detect": "static",
     "message": "Frosted glass used as a surface. Use a solid fill.",
     "tell": "A frosted panel: backdrop blur plus a translucent fill, used as a surface.",
-    "why": "Glass is decoration pretending to be hierarchy. On a tool it makes text harder to read.",
+    "why": "Glass is decoration standing in for hierarchy. Text over a blur changes contrast with whatever scrolls behind it, so no contrast check can promise it stays readable.",
     "fix": "A solid surface token. Separate regions with a hairline or a change in lightness.",
     "exampleBad": "<div className=\"backdrop-blur bg-white/30\" />",
     "exampleGood": "<div className=\"bg-[var(--paper)] border border-[var(--line)]\" />"
   },
   {
     "id": "FC-COLOR-03",
-    "tier": "floor",
+    "tier": "reflex",
     "surfaces": [
       "admin",
       "product",
@@ -42,7 +42,7 @@
     "detect": "static",
     "message": "Pure #fff or #000 outside a token file. Tint it, or define it as a token.",
     "tell": "Pure #fff or #000 in a component, outside a token file.",
-    "why": "Untinted black and white look unfinished next to a real palette and fail in theme switches.",
+    "why": "Untinted black and white sit apart from a tinted palette, and hard-coded values do not follow a theme switch.",
     "fix": "Define paper and ink as tokens, tinted toward the accent. Components only reference the tokens.",
     "exampleBad": "<p style={{ color: \"#fff\", background: \"#000\" }}>",
     "exampleGood": "<p className=\"bg-[var(--ink)] text-[var(--paper)]\">"
@@ -77,7 +77,7 @@
     "why": "Nested cards are how models add structure when they have not decided what matters.",
     "fix": "One container. Inside it, use type, alignment, and hairlines.",
     "exampleBad": "<div className=\"rounded-2xl border shadow\"><div className=\"rounded-xl border shadow\">",
-    "exampleGood": "<section className=\"border-t\"><h2>Overdue</h2></section>"
+    "exampleGood": "<section className=\"border-t\"><h2>Due today</h2></section>"
   },
   {
     "id": "FC-MOTION-01",
@@ -157,7 +157,7 @@
     "why": "The control is invisible to anyone who is not looking at the picture.",
     "fix": "aria-label with the same verb the tooltip would use, or visible text.",
     "exampleBad": "<button><svg /></button>",
-    "exampleGood": "<button aria-label=\"Delete invoice\"><Trash /></button>"
+    "exampleGood": "<button aria-label=\"Archive ticket\"><Archive /></button>"
   },
   {
     "id": "FC-HONEST-01",
@@ -168,12 +168,12 @@
       "marketing"
     ],
     "detect": "static",
-    "message": "Placeholder person, company, scaffold identity, or a trusted-by claim. Use a real fact or label it as sample.",
+    "message": "Placeholder person, company, scaffold identity, invented metric, or a sample copied from Floorcraft. Use a real fact or label it as sample.",
     "tell": "A placeholder person, company, scaffold identity, or a trusted-by claim.",
     "why": "Jane Doe, Acme, a trusted-by line, and the dashboard-01 user (name shadcn, m@example.com) are presented as evidence. They are not.",
     "fix": "Use a real customer, a labeled sample, or nothing. Sample data in an admin must read as sample.",
     "exampleBad": "<p>Trusted by Jane Doe at Acme.</p>",
-    "exampleGood": "<p>Sample data. Harbor & Pine is not a customer.</p>"
+    "exampleGood": "<p>Sample rows. Names and figures are made up.</p>"
   },
   {
     "id": "FC-HONEST-02",
@@ -203,13 +203,13 @@
     "message": "Buzzword copy. Say what the control or the screen does.",
     "tell": "Buzzwords: seamless, supercharge, empower, next-generation, world-class, and the same family.",
     "why": "The sentence could sit on any product. It does not help someone do the task.",
-    "fix": "Name the object and the outcome. “3 invoices are overdue” beats “operational clarity.”",
+    "fix": "Name the object and the outcome. “14 tickets wait on a reply” beats “operational clarity.”",
     "exampleBad": "<p>A seamless next-generation workspace.</p>",
-    "exampleGood": "<p>3 invoices are overdue. The oldest is 14 days.</p>"
+    "exampleGood": "<p>14 tickets wait on a reply. The oldest is 3 days.</p>"
   },
   {
     "id": "FC-TYPE-01",
-    "tier": "floor",
+    "tier": "reflex",
     "surfaces": [
       "admin",
       "product",
@@ -237,7 +237,7 @@
     "why": "The accented word is the current default “designed” headline. It is not a choice about this product.",
     "fix": "Set the whole heading in one weight and one color. Use a line break if you need two beats.",
     "exampleBad": "<h1>Ship <em>faster</em> today</h1>",
-    "exampleGood": "<h1>Invoices</h1>"
+    "exampleGood": "<h1>Returns waiting on a label</h1>"
   },
   {
     "id": "FC-CHROME-01",
@@ -257,7 +257,7 @@
   },
   {
     "id": "FC-CHROME-02",
-    "tier": "floor",
+    "tier": "reflex",
     "surfaces": [
       "admin",
       "product",
@@ -268,8 +268,8 @@
     "tell": "Metadata joined with middle dots, as in Billing · Active · USD.",
     "why": "The dot string is a template. It hides which part is the status and which part is a fact.",
     "fix": "Put each fact in its own column, or on its own line. A status is a word.",
-    "exampleBad": "<p>Billing · Active · USD</p>",
-    "exampleGood": "<td>Overdue</td>"
+    "exampleBad": "<p>Route 12 · Active · 6 stops</p>",
+    "exampleGood": "<td>Awaiting pickup</td>"
   },
   {
     "id": "FC-STRUCT-01",
@@ -286,21 +286,6 @@
     "exampleGood": "<div className=\"flex h-dvh\"><nav /><main>"
   },
   {
-    "id": "FC-STRUCT-02",
-    "tier": "reflex",
-    "surfaces": [
-      "admin",
-      "product"
-    ],
-    "detect": "static",
-    "message": "Four equal columns. An admin page needs one primary figure, then the breakdown.",
-    "tell": "A four-column grid used as the page.",
-    "why": "Four equal cards tell the reader that four things are equally important. They are not.",
-    "fix": "One headline figure, the comparison, then the table or list that explains it. Waive this in DESIGN.md if the grid is a real matrix.",
-    "exampleBad": "<div className=\"grid grid-cols-4\">",
-    "exampleGood": "<p className=\"text-3xl tabular-nums\">$48,210</p>"
-  },
-  {
     "id": "FC-STRUCT-03",
     "tier": "reflex",
     "surfaces": [
@@ -311,7 +296,7 @@
     "message": "Three equal icon-over-title columns.",
     "tell": "Three equal columns, each an icon tile over a title.",
     "why": "The feature triplet is the landing-page default, and it is just as empty inside a product.",
-    "fix": "Vary the structure, or replace the tiles with the actual objects: invoices, people, files.",
+    "fix": "Vary the structure, or replace the tiles with the actual objects: tickets, shipments, people.",
     "exampleBad": "<div className=\"grid grid-cols-3\"><div className=\"rounded-lg bg-indigo-100 p-3\">",
     "exampleGood": "<table>…real rows…</table>"
   },
@@ -329,21 +314,22 @@
     "why": "The numbers imply an order the content does not have.",
     "fix": "Use them only for a real sequence: steps, a timeline, a ranked list. Otherwise delete them.",
     "exampleBad": "<p>01 / 02</p>",
-    "exampleGood": "<ol><li>Connect the ledger</li><li>Invite finance</li></ol>"
+    "exampleGood": "<ol><li>Connect the carrier account</li><li>Print the first label</li></ol>"
   },
   {
     "id": "FC-STRUCT-05",
     "tier": "reflex",
     "surfaces": [
-      "admin"
+      "admin",
+      "product"
     ],
     "detect": "static",
-    "message": "Admin page is a metric grid and has no table or list.",
-    "tell": "An admin file whose layout is a metric grid and that contains no table or list.",
-    "why": "The person still has to find the row. The cards removed the alignment that would have helped.",
-    "fix": "Keep one figure if it answers “is this fine?”, then a table for everything they might scan or select.",
-    "exampleBad": "<div className=\"grid grid-cols-4\"><article>MRR</article></div>",
-    "exampleGood": "<table><tr><td>Harbor & Pine</td><td>$4,280</td></tr></table>"
+    "message": "Admin page is a row of equal metric cards with no table or list. Lead with one figure, then the rows.",
+    "tell": "Three or more same-sized stat cards in a grid, and nothing on the page a person can scan or select.",
+    "why": "Equal cards say every number matters equally, and the person still has to find the row. The cards removed the alignment that would have helped.",
+    "fix": "Keep one figure if it answers “is this fine?”, with its comparison. Then a table or list for everything they might scan or select. Waive this in DESIGN.md if the grid is a real matrix.",
+    "exampleBad": "<div className=\"grid grid-cols-4\"><Card>Open tickets</Card><Card>Median reply</Card><Card>Breached</Card><Card>CSAT</Card></div>",
+    "exampleGood": "<table><tbody><tr><td>Pallet jack, aisle 4</td><td className=\"text-right tabular-nums\">3</td></tr></tbody></table>"
   },
   {
     "id": "FC-RADIUS-01",
@@ -354,10 +340,10 @@
       "marketing"
     ],
     "detect": "static",
-    "message": "Very large radius. Controls stay near 6–10px. Surfaces stay quieter than pills.",
+    "message": "Very large radius on controls or surfaces. Pick one radius per role.",
     "tell": "A radius of 20px or more, including rounded-3xl, on a container.",
     "why": "One huge radius on everything is the soft-card kit. It flattens hierarchy.",
-    "fix": "Controls near 6–10px. Surfaces smaller than that, or square. One role, one radius. Waive a single display shape in DESIGN.md.",
+    "fix": "Choose one radius for controls and a smaller one, or none, for surfaces, and keep them. Pills are for tags and toggles. Waive a single display shape in DESIGN.md.",
     "exampleBad": "<div className=\"rounded-3xl\" />",
     "exampleGood": "<button className=\"rounded-md\" />"
   },
@@ -389,7 +375,7 @@
     "message": "Framework indigo or violet used as the brand color.",
     "tell": "Tailwind indigo or violet in the 400–700 range used as a brand color.",
     "why": "Those are the framework defaults. They are not a palette until someone mixes one.",
-    "fix": "Name 4–6 colors in DESIGN.md. Map the accent to a CSS variable. Waive this if indigo is the existing brand.",
+    "fix": "Name the colors in DESIGN.md, each with a role and a reason from the product. Map the accent to a CSS variable. Waive this if indigo is the existing brand.",
     "exampleBad": "<button className=\"bg-indigo-600\" />",
     "exampleGood": "<button className=\"bg-[var(--accent)]\" />"
   },
@@ -407,7 +393,7 @@
     "why": "This combination replaced purple gradients as the tasteful default. It is still a default when the brief did not ask for it.",
     "fix": "Move one axis: the accent first. Keep it only when DESIGN.md says the brand is this, on purpose.",
     "exampleBad": "background #F4F1EA; color #D97757; font-family: Georgia, serif",
-    "exampleGood": "paper #f6f4ef; accent #355e49; font-family: IBM Plex Sans"
+    "exampleGood": "paper #eef1f4; accent #24476b; font-family: \"Source Sans 3\", sans-serif"
   },
   {
     "id": "FC-COLOR-07",
@@ -423,7 +409,7 @@
     "why": "It is the other automatic “bold” theme. It does not come from the product.",
     "fix": "Choose the dark paper and the accent separately, from the material of the product, or stay on a light tool surface.",
     "exampleBad": "background #0B0B0B; color #CCFF00",
-    "exampleGood": "background #1c1915; accent #355e49"
+    "exampleGood": "background #1b1e22; accent #c98a2b; color-scheme: dark"
   },
   {
     "id": "FC-COLOR-08",
@@ -439,7 +425,7 @@
     "why": "The words become a decoration. They are harder to read and they look generated.",
     "fix": "One solid color. If the heading needs emphasis, change size or break the line.",
     "exampleBad": "<p className=\"bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text\" />",
-    "exampleGood": "<h1 className=\"text-[var(--ink)]\">Invoices</h1>"
+    "exampleGood": "<h1 className=\"text-[var(--ink)]\">Shift handover</h1>"
   },
   {
     "id": "FC-TYPE-03",
@@ -455,7 +441,7 @@
     "why": "These are the faces a model reaches for on every project. The product loses its voice.",
     "fix": "One family, or two that are obviously different. Allowlist a real brand face instead of pretending it is not the default.",
     "exampleBad": "<h1 className=\"font-['Inter']\">",
-    "exampleGood": "font-family: \"IBM Plex Sans\", sans-serif"
+    "exampleGood": "font-family: \"Atkinson Hyperlegible\", sans-serif"
   },
   {
     "id": "FC-TYPE-04",
@@ -471,7 +457,7 @@
     "why": "Mono-as-costume is a stand-in for “technical.” It is not a label.",
     "fix": "Labels use the body face. Mono is for code, identifiers, and figures.",
     "exampleBad": "<a className=\"font-mono uppercase tracking-wide\">",
-    "exampleGood": "<td className=\"tabular-nums\">$4,280</td>"
+    "exampleGood": "<td><code className=\"font-mono\">PO-20931</code></td>"
   },
   {
     "id": "FC-TYPE-05",
@@ -487,7 +473,7 @@
     "why": "A third family is usually an accent nobody planned. The page starts to look assembled.",
     "fix": "Display and body, or body and a mono for figures. Stop there.",
     "exampleBad": "Inter, Georgia, and JetBrains Mono in one screen",
-    "exampleGood": "IBM Plex Sans for text, IBM Plex Mono for amounts"
+    "exampleGood": "Public Sans for text, Source Code Pro for part numbers"
   },
   {
     "id": "FC-MOTION-04",
@@ -501,7 +487,7 @@
     "message": "Repeated load-in fades. One orchestrated moment is enough, and admin screens usually need none.",
     "tell": "Three or more fade-up or slide-in load animations in one file.",
     "why": "Every section arriving the same way is the generated-page entrance. In an admin it also slows a screen people open all day.",
-    "fix": "No load choreography on admin. On a marketing page, one moment, then stop.",
+    "fix": "No load choreography on admin. Keep feedback motion: a press, an open, a value the person changed. On a marketing page, one entrance moment, then stop.",
     "exampleBad": "<section className=\"fade-in-up\" /><section className=\"fade-in-up\" />",
     "exampleGood": "<main>The work is visible on first paint.</main>"
   },
@@ -514,12 +500,12 @@
       "marketing"
     ],
     "detect": "static",
-    "message": "The same hover lift on more than one element.",
-    "tell": "The same hover lift or scale on more than one element.",
-    "why": "Identical hover means the model decorated every card instead of deciding which things are clickable.",
-    "fix": "One signal, on the control that receives the click. Cards that are not links do not move.",
-    "exampleBad": "<article className=\"hover:-translate-y-1\" /><article className=\"hover:-translate-y-1\" />",
-    "exampleGood": "<button className=\"hover:bg-[var(--accent)]\" />"
+    "message": "Hover lift on something that does nothing on click. Remove it, or make the element a link or a button.",
+    "tell": "A card, tile, or panel that rises, scales, or gains a shadow on hover, with no link, button, or click handler on it or around it.",
+    "why": "Hover is a promise that a click will do something. On a dense screen every inert tile twitches as the pointer crosses it, and people learn to ignore the cue where it is real.",
+    "fix": "Leave static surfaces still. If the card opens something, make the whole card the link and keep a quiet hover. A row tint that helps the eye track across a table is fine. It does not lift.",
+    "exampleBad": "<div className=\"rounded-md border p-4 hover:-translate-y-1 hover:shadow-lg\">Late shipments</div>",
+    "exampleGood": "<a href=\"/shipments?status=late\" className=\"block rounded-md border p-4 hover:bg-[var(--hover)]\">Late shipments</a>"
   },
   {
     "id": "FC-MOTION-06",
@@ -533,9 +519,24 @@
     "message": "ease-in or bounce on UI motion. Use ease-out.",
     "tell": "ease-in, or a bounce, on interface motion.",
     "why": "ease-in delays the moment the person is watching. Bounce on a frequent control makes the tool feel slow.",
-    "fix": "ease-out for enter, exit, and press. 100–160ms for a button. No animation on something used hundreds of times a day.",
+    "fix": "ease-out for enter, exit, and press. Keep feedback short: about 100ms for a press, a few hundred for a panel. No animation on something used hundreds of times a day.",
     "exampleBad": "<p style={{ transition: \"transform 400ms ease-in\" }} />",
     "exampleGood": "transition: background-color 120ms ease-out"
+  },
+  {
+    "id": "FC-MOTION-07",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "static",
+    "message": "Figure counts up from zero on load. Render the value.",
+    "tell": "A counter or tween component wraps a KPI, a total, or a row figure and runs it from zero, or from the last value, over a few hundred milliseconds on mount.",
+    "why": "The reader came for the number and has to wait for it. A screen of ten counters is never still, and a screenshot taken mid-tween shows wrong figures.",
+    "fix": "Print the formatted value. Animate a figure only when the person changed it, keep it short, and skip it under prefers-reduced-motion.",
+    "exampleBad": "<CountUp end={stockOnHand} duration={1.2} />",
+    "exampleGood": "<span className=\"tabular-nums\">{qtyFormat.format(stockOnHand)}</span>"
   },
   {
     "id": "FC-COPY-02",
@@ -551,7 +552,7 @@
     "why": "If you delete the line and lose nothing but a name for what follows, it was an eyebrow.",
     "fix": "Let the heading be the heading. A label survives only when it carries a fact the heading does not.",
     "exampleBad": "<p className=\"eyebrow\">Overview</p><h1>Dashboard</h1>",
-    "exampleGood": "<h1>Invoices</h1>"
+    "exampleGood": "<h1>Vaccine stock, clinic 3</h1>"
   },
   {
     "id": "FC-COPY-03",
@@ -562,12 +563,12 @@
       "marketing"
     ],
     "detect": "static",
-    "message": "Filler secondary action. Name the real next step, or drop it.",
+    "message": "Filler action label. Name the real next step.",
     "tell": "“Learn more” or “Get started” as the action.",
     "why": "The label fits every product and tells the person nothing about what happens next.",
-    "fix": "Name the result: “New invoice”, “Invite finance”, “Export CSV”.",
+    "fix": "Name the result: “Assign driver”, “Invite a teammate”, “Export CSV”.",
     "exampleBad": "<a>Learn more</a>",
-    "exampleGood": "<button>New invoice</button>"
+    "exampleGood": "<button>Assign driver</button>"
   },
   {
     "id": "FC-ICON-02",
@@ -583,7 +584,7 @@
     "why": "The tile is a repeated decoration. It makes three unrelated facts look like a feature grid.",
     "fix": "The icon alone, 16px, in the ink color. Or no icon, if the word is clear.",
     "exampleBad": "<div className=\"rounded-lg bg-indigo-100 p-3\"><Icon /></div>",
-    "exampleGood": "<a><FileIcon /> Invoices</a>"
+    "exampleGood": "<a><Truck /> Shipments</a>"
   },
   {
     "id": "FC-CHROME-03",
@@ -599,7 +600,7 @@
     "why": "The dot has no name. Color is the only signal, and it fails for a lot of people.",
     "fix": "Write the status. If you keep a dot, it sits with the word and the word is the accessible name.",
     "exampleBad": "<span className=\"w-2 h-2 rounded-full bg-emerald-400\" />",
-    "exampleGood": "<td>Overdue</td>"
+    "exampleGood": "<td><Badge tone={job.state === \"failed\" ? \"danger\" : \"neutral\"}>{STATE_LABEL[job.state]}</Badge></td>"
   },
   {
     "id": "FC-STRUCT-06",
@@ -630,7 +631,7 @@
     "why": "dashboard-01 and copied sidebars leave every item pointing at nothing. The nav looks finished and goes nowhere.",
     "fix": "Point each item at a real route. An in-page link such as #main can stay. A dead # cannot.",
     "exampleBad": "<SidebarMenuButton render={<a href=\"#\" />}>Home</SidebarMenuButton>",
-    "exampleGood": "<SidebarMenuButton render={<a href=\"/invoices\" />}>Invoices</SidebarMenuButton>"
+    "exampleGood": "<SidebarMenuButton render={<a href=\"/shipments\" />}>Shipments</SidebarMenuButton>"
   },
   {
     "id": "FC-COLOR-09",
@@ -640,12 +641,12 @@
       "product"
     ],
     "detect": "static",
-    "message": "A primary-tinted gradient wash on a card. Use a solid surface.",
+    "message": "A gradient wash on a card, a bar, or a meter fill. Use a solid surface.",
     "tell": "A gradient wash from the primary color across a card, including bg-gradient-to-t from-primary/5.",
     "why": "This is the section-card treatment in shadcn dashboard-01. Copied onto every metric, it is a tint instead of a hierarchy.",
     "fix": "A solid card or no card. One figure can be large type on the page background.",
     "exampleBad": "<Card className=\"bg-gradient-to-t from-primary/5 to-card\" />",
-    "exampleGood": "<p className=\"text-3xl tabular-nums\">$48,210</p>"
+    "exampleGood": "<p className=\"text-3xl tabular-nums\">{onTime.toLocaleString()}</p>"
   },
   {
     "id": "FC-COPY-04",
@@ -656,6 +657,7 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "Straight quotes or three periods in visible text. Use curly quotes and the ellipsis character.",
     "tell": "Straight quotes or three periods where a quote or an ellipsis belongs.",
     "why": "Small type details are where a screen stops looking generated.",
     "fix": "Curly quotes in prose. An ellipsis character. Loading copy ends with …",
@@ -671,11 +673,87 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "The verb changes between the action, the pending label, and the result. Keep one verb.",
     "tell": "A button verb that does not match the confirmation.",
     "why": "People learn a product by the words repeating. “Publish” should result in “Published.”",
     "fix": "Use the same verb through the action, the pending state, and the result.",
     "exampleBad": "<button>Submit</button> toast: \"Success!\"",
-    "exampleGood": "<button>Send invoice</button> toast: \"Invoice sent.\""
+    "exampleGood": "<button>Publish schedule</button> toast: \"Schedule published.\""
+  },
+  {
+    "id": "FC-COPY-06",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "render",
+    "message": "Page heading repeats the active nav label. Give it the scope, the count, or the record, or let the toolbar lead.",
+    "tell": "The h1 reads the same as the navigation item marked current beside it: Tickets under Tickets, Settings under Settings, Dashboard on the dashboard.",
+    "why": "The nav already says where you are, and it is on screen. The largest type on the page spends itself on a fact the reader has, and the data moves down to make room.",
+    "fix": "Put working context in the heading: the filter, the count, the owner, or the record. When there is nothing to add, keep the h1 for screen readers and hide it visually, or set it small, and start with the toolbar and the data.",
+    "exampleBad": "<nav><a href=\"/tickets\" aria-current=\"page\">Tickets</a></nav><main><h1>Tickets</h1></main>",
+    "exampleGood": "<nav><a href=\"/tickets\" aria-current=\"page\" className=\"aria-[current=page]:font-medium\">Tickets</a></nav><main><h1>Open tickets, oldest first</h1></main>"
+  },
+  {
+    "id": "FC-COPY-07",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Subtitle restates the heading. Cut it, or give it a fact the heading cannot.",
+    "tell": "A muted line under a heading that says the heading again in more words: \"Manage your carrier accounts\", \"View and track all your orders in one place\".",
+    "why": "The reader gets the same fact twice, and the second copy is the one in small grey type that people skip. It also pushes the data down a line on every screen.",
+    "fix": "Delete the line. Keep a subtitle only when it carries scope, a count, a freshness time, or a rule the reader needs before acting.",
+    "exampleBad": "<h1>Carrier accounts</h1><p className=\"text-[var(--muted)]\">Manage all your carrier accounts in one place.</p>",
+    "exampleGood": "<h1>Carrier accounts</h1><p className=\"text-[var(--muted)]\">3 connected. Rates refresh at 02:00.</p>"
+  },
+  {
+    "id": "FC-COPY-08",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "static",
+    "message": "Greeting used as the page title. Title the page with what it shows.",
+    "tell": "A dashboard that opens with \"Welcome back, Sam\" or \"Good morning\", often with \"Here’s what’s happening today\" under it.",
+    "why": "The greeting is the same on every visit. It takes the most prominent line and pushes down the thing that needs action.",
+    "fix": "Title the screen by its subject or its period: \"Pickups today\", \"Queue, this shift\". The person's name belongs in the account menu.",
+    "exampleBad": "<h1>Welcome back, {user.firstName}</h1><p>Here’s what’s happening today.</p>",
+    "exampleGood": "<h1>Pickups today</h1><p>4 not yet assigned to a driver.</p>"
+  },
+  {
+    "id": "FC-COPY-09",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "static",
+    "message": "Exclamation, “successfully”, or an apology in interface copy. State what happened.",
+    "tell": "Toasts and notices such as \"Saved successfully!\" or \"Success!\", headings that end in \"!\", or errors that open with \"Oops\", \"Whoops\", or \"Sorry\".",
+    "why": "Seeing the toast already means it worked, so \"successfully\" is empty. A tool that cheers at a routine save, or jokes about a failure, reads as a template, and the joke hides the cause.",
+    "fix": "Past tense, object first, a period: \"Schedule published.\" For an error, the cause and the next step: \"Schedule not published. Two shifts have no lead.\"",
+    "exampleBad": "toast.success(\"Schedule published successfully!\")",
+    "exampleGood": "toast.success(\"Schedule published.\")"
+  },
+  {
+    "id": "FC-COPY-10",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "static",
+    "message": "Count followed by a fixed plural. Handle one and zero.",
+    "tell": "{rows.length} results, {count} members, \"1 days ago\".",
+    "why": "\"1 members\" shows that nobody tried the one-row case. It is the cheapest bug to see and the easiest to fix.",
+    "fix": "Intl.PluralRules, or the plural helper the project's i18n already has. Say zero in words where it reads better: \"No members yet\".",
+    "exampleBad": "<span>{members.length} members</span>",
+    "exampleGood": "<span>{members.length} {members.length === 1 ? \"member\" : \"members\"}</span>"
   },
   {
     "id": "FC-A11Y-03",
@@ -686,11 +764,12 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "Heading levels skip, or there is no single h1. Keep the outline in order.",
     "tell": "A skipped heading level.",
     "why": "The outline is how a lot of people move through a dense screen.",
     "fix": "h1 for the page, h2 for sections, no jumps.",
-    "exampleBad": "<h1>Invoices</h1><h3>Overdue</h3>",
-    "exampleGood": "<h1>Invoices</h1><h2>Overdue</h2>"
+    "exampleBad": "<h1>Stock below reorder point</h1><h3>Warehouse 2</h3>",
+    "exampleGood": "<h1>Stock below reorder point</h1><h2>Warehouse 2</h2>"
   },
   {
     "id": "FC-CHROME-04",
@@ -701,11 +780,42 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "More than one filled primary action in view. Keep one, quiet the rest.",
     "tell": "More than one primary button style on a page.",
     "why": "Two filled accents means the page never decided what the action is.",
     "fix": "One filled button. Everything else is quiet: border, or text.",
     "exampleBad": "<button className=\"bg-accent\" /><button className=\"bg-accent\" />",
-    "exampleGood": "<button className=\"bg-[var(--accent)]\">New invoice</button><button className=\"border\">Export</button>"
+    "exampleGood": "<button className=\"bg-[var(--accent)]\">Add shift</button><button className=\"border\">Export</button>"
+  },
+  {
+    "id": "FC-CHROME-05",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Status said twice, or every state looks alike. One word, one cue, and the exception stands out.",
+    "tell": "A status badge whose word is repeated in a title tooltip, a hidden span, or behind a \"Status:\" prefix in a Status column. Or the opposite: Failed set in the same weight and color as Succeeded, so the row that needs action hides.",
+    "why": "Each extra copy is more to read, and a screen reader says it twice. A column where every state looks the same makes the reader read every cell to find the one that matters.",
+    "fix": "The word, plus one cue: a tone, or an icon where the tone alone is not enough. Give states that need action more weight or the danger tone, and keep settled states quiet.",
+    "exampleBad": "<td><Badge tone=\"danger\" title=\"Failed\">Status: Failed<span className=\"sr-only\">Failed</span></Badge></td>",
+    "exampleGood": "<td><Badge tone={run.state === \"failed\" ? \"danger\" : \"neutral\"}>{STATE_LABEL[run.state]}</Badge></td>"
+  },
+  {
+    "id": "FC-CHROME-06",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "static",
+    "message": "Colored stripe down one edge of a rounded card or callout. Say the state in words, or use a full hairline.",
+    "tell": "A card, panel, or notice with a thick border or inset shadow on one side only, in an accent or status color, and rounded corners on the same element.",
+    "why": "The stripe adds color with no meaning anyone can name, and the rounded corner bends it into a tab. It is one of the most repeated generated card treatments.",
+    "fix": "A full hairline border. If the card has a state, write it as a word or a quiet badge. Edge bars that mark the selected row, a calendar source, or a quote are conventions and are not this rule.",
+    "exampleBad": "<div className=\"rounded-lg border-l-4 border-sky-500 p-4\">Sync finished</div>",
+    "exampleGood": "<div className=\"rounded-lg border p-4\"><span className=\"font-medium\">Synced</span> {synced.toLocaleString()} records</div>"
   },
   {
     "id": "FC-ICON-03",
@@ -716,6 +826,7 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "Icons from more than one set. Use one.",
     "tell": "Two icon libraries on one screen.",
     "why": "Stroke, corner, and weight will not match, and the screen looks assembled.",
     "fix": "One set. A brand mark can be the exception, in one or two places.",
@@ -730,11 +841,12 @@
       "product"
     ],
     "detect": "judge",
+    "message": "Chart with no figure or table in text. State the number and its comparison.",
     "tell": "A chart with no text or table equivalent.",
     "why": "An SVG is a shape. The values are missing for anyone who cannot see it, and often for anyone who can.",
     "fix": "The number and its comparison in text. The chart is optional. A table can carry the series.",
     "exampleBad": "<Chart />",
-    "exampleGood": "<p className=\"tabular-nums\">$48,210</p><p>Up 6% from April.</p>"
+    "exampleGood": "<p className=\"tabular-nums\">38 min</p><p>Median first reply, 6 minutes faster than last week.</p>"
   },
   {
     "id": "FC-STATE-01",
@@ -744,11 +856,12 @@
       "product"
     ],
     "detect": "judge",
+    "message": "Empty state does not say why it is empty or what to do next.",
     "tell": "The never-had-data empty state and the filtered-to-nothing state share one sentence.",
     "why": "“No results” on a brand-new account looks like a broken product. On a tight filter it looks like a lecture.",
     "fix": "New account: the next action. Filtered empty: what to widen, and a control that does it.",
     "exampleBad": "<p>No results</p>",
-    "exampleGood": "<p>No invoices in April. Show the last 90 days.</p>"
+    "exampleGood": "<p>No shipments to Denver this week.</p><button>Show all destinations</button>"
   },
   {
     "id": "FC-STATE-02",
@@ -759,11 +872,12 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "Async action with no pending state. Show it and ignore a second submit.",
     "tell": "An async primary action with no pending state.",
-    "why": "People click again. The second click is how duplicate invoices happen.",
+    "why": "People click again when nothing changes. The second click is how duplicate records and double charges happen.",
     "fix": "The button stays enabled until the request starts, then shows a pending label and ignores another submit.",
-    "exampleBad": "<button>Send invoice</button>",
-    "exampleGood": "<button aria-busy={pending}>{pending ? \"Sending…\" : \"Send invoice\"}</button>"
+    "exampleBad": "<button>Publish schedule</button>",
+    "exampleGood": "<button aria-busy={pending}>{pending ? \"Publishing…\" : \"Publish schedule\"}</button>"
   },
   {
     "id": "FC-TYPE-06",
@@ -773,11 +887,12 @@
       "product"
     ],
     "detect": "judge",
+    "message": "Figures that line up use proportional digits. Set tabular-nums.",
     "tell": "Numbers in a column or a comparison without tabular figures.",
     "why": "Proportional digits shift as values update. A list of amounts becomes hard to scan.",
     "fix": "font-variant-numeric: tabular-nums on any figure that lines up with another figure.",
-    "exampleBad": "<td>$4,280</td>",
-    "exampleGood": "<td className=\"tabular-nums\">$4,280</td>"
+    "exampleBad": "<td>1,204</td>",
+    "exampleGood": "<td className=\"tabular-nums\">1,204</td>"
   },
   {
     "id": "FC-LAYOUT-01",
@@ -788,8 +903,9 @@
       "marketing"
     ],
     "detect": "judge",
+    "message": "Truncated flex child with no min-width. Add min-w-0 so it can shrink.",
     "tell": "Truncated text inside a flex child that is missing min-width: 0.",
-    "why": "The flex item refuses to shrink, and the email address or the invoice title spills out of the row.",
+    "why": "The flex item refuses to shrink, and the email address or the long file name spills out of the row.",
     "fix": "min-w-0 on the flex child, then truncate or line-clamp.",
     "exampleBad": "<div className=\"flex\"><span className=\"truncate\">",
     "exampleGood": "<div className=\"flex\"><span className=\"min-w-0 truncate\">"
@@ -807,8 +923,8 @@
     "tell": "A raw input or textarea with no label, no aria-label, and no id, in a file that has no label at all.",
     "why": "A placeholder disappears on the first keystroke and is not announced as a name. The field becomes a blank box.",
     "fix": "A visible label above the control, tied by htmlFor and id. An aria-label only for a search box that an icon already explains.",
-    "exampleBad": "<input placeholder=\"Search invoices\" />",
-    "exampleGood": "<label htmlFor=\"q\">Search invoices</label><input id=\"q\" type=\"search\" />"
+    "exampleBad": "<input placeholder=\"Search members\" />",
+    "exampleGood": "<label htmlFor=\"q\">Search members</label><input id=\"q\" type=\"search\" />"
   },
   {
     "id": "FC-A11Y-05",
@@ -824,7 +940,7 @@
     "why": "The row opens for a mouse and does nothing for a keyboard. Nothing tells a screen reader it can be activated.",
     "fix": "Put a link or a button inside the row and let it carry the action. Keep the row click only as a larger target for the same control.",
     "exampleBad": "<tr onClick={() => open(row)}>",
-    "exampleGood": "<tr><td><a href={`/invoices/${row.id}`}>{row.number}</a></td></tr>"
+    "exampleGood": "<tr><td><a href={`/tickets/${row.id}`}>{row.subject}</a></td></tr>"
   },
   {
     "id": "FC-A11Y-06",
@@ -837,9 +953,9 @@
     "message": "Selection checkbox with no name. Say what it selects.",
     "tell": "A Checkbox in a file with a table, with no aria-label, aria-labelledby, or id.",
     "why": "A column of unnamed checkboxes reads as “checkbox, checkbox, checkbox”. Nobody can tell which row they are about to select.",
-    "fix": "aria-label on the header box (“Select all invoices”) and on each row box (“Select Harbor & Pine”).",
+    "fix": "aria-label on the header box (“Select all members”) and on each row box, built from the row's name.",
     "exampleBad": "<Checkbox checked={row.getIsSelected()} />",
-    "exampleGood": "<Checkbox aria-label={`Select ${row.customer}`} checked={row.getIsSelected()} />"
+    "exampleGood": "<Checkbox aria-label={`Select ${row.name}`} checked={row.getIsSelected()} />"
   },
   {
     "id": "FC-STATE-03",
@@ -849,6 +965,7 @@
       "product"
     ],
     "detect": "judge",
+    "message": "Table with no empty row. Branch on the row count.",
     "tell": "A table of records that maps over its rows with no branch for zero rows.",
     "why": "With no rows the table is a header over white space. It looks broken, and it looks the same whether the account is new or the filter is tight.",
     "fix": "Branch on the row count. Render one full-width row that says why it is empty and what to do next. FC-STATE-01 covers the wording.",
@@ -867,8 +984,8 @@
     "tell": "A click, select, or submit handler named delete, remove, or destroy, in a file that sends the request and has no dialog, no confirm, and no undo.",
     "why": "One slip on a dense row removes a record. A toast that says “deleted” is a receipt, not a way back.",
     "fix": "Undo for anything reversible. A confirm that names the record for anything that is not. A typed confirm only for the rare case that takes other records with it.",
-    "exampleBad": "<button onClick={() => api.invoices.delete(id)}>Delete</button>",
-    "exampleGood": "<AlertDialogAction onClick={() => api.invoices.delete(id)}>Delete invoice 4280</AlertDialogAction>"
+    "exampleBad": "<button onClick={() => api.members.remove(id)}>Remove</button>",
+    "exampleGood": "<AlertDialogAction onClick={() => api.members.remove(id)}>Remove {member.name}</AlertDialogAction>"
   },
   {
     "id": "FC-ACT-02",
@@ -882,8 +999,280 @@
     "message": "Generic confirm copy. Name the action and the thing on the title and on the button.",
     "tell": "A dialog that asks “Are you sure?” or answers with Yes, No, OK, or Confirm.",
     "why": "People click the familiar button without reading. The question and the answer both have to carry the consequence.",
-    "fix": "Title: the verb and the record. Buttons: the verb and its opposite. “Delete invoice 4280?” with “Delete invoice” and “Keep invoice”.",
+    "fix": "Title: the verb and the record. Buttons: the verb and its opposite. “Delete route 12?” with “Delete route” and “Keep route”.",
     "exampleBad": "<AlertDialogTitle>Are you sure?</AlertDialogTitle><AlertDialogAction>Yes</AlertDialogAction>",
-    "exampleGood": "<AlertDialogTitle>Delete invoice 4280?</AlertDialogTitle><AlertDialogAction>Delete invoice</AlertDialogAction>"
+    "exampleGood": "<AlertDialogTitle>Delete route 12?</AlertDialogTitle><AlertDialogAction>Delete route</AlertDialogAction>"
+  },
+  {
+    "id": "FC-NAV-02",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Filter, sort, page, tab, or open row held only in component state. Put it in the URL.",
+    "tell": "A list or table whose filters, sort, page, tab, or selected record live in useState and never reach the address bar.",
+    "why": "A refresh resets the screen and a pasted link opens the default view. A teammate cannot be sent to the filtered list you are looking at, and Back leaves the page instead of undoing the filter.",
+    "fix": "Read and write search params for every view setting. Keep the default out of the URL. Use replace for each keystroke and push for a committed change. Keep drafts and hover state local.",
+    "exampleBad": "const [status, setStatus] = useState(\"open\"); const [page, setPage] = useState(1);",
+    "exampleGood": "const [{ status, page }, setQuery] = useQueryStates({ status: parseAsString.withDefault(\"all\"), page: parseAsInteger.withDefault(1) });"
+  },
+  {
+    "id": "FC-NAV-03",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "render",
+    "message": "No nav item is marked as the current page. Add aria-current and a visible state.",
+    "tell": "The navigation holds a link to the route on screen, and that link carries no aria-current and looks like its siblings.",
+    "why": "After a deep link or a reload the reader cannot tell where they are, and a screen reader never says which page is open.",
+    "fix": "Set aria-current=\"page\" on the link for the route on screen and style that attribute, so the state and its style cannot drift apart.",
+    "exampleBad": "<nav><a href=\"/stock\">Stock</a><a href=\"/orders\">Orders</a></nav>",
+    "exampleGood": "<nav><a href=\"/stock\" aria-current=\"page\" className=\"aria-[current=page]:font-medium\">Stock</a><a href=\"/orders\">Orders</a></nav>"
+  },
+  {
+    "id": "FC-STATE-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Submit is disabled until the form is valid. Let it submit and show what is missing.",
+    "tell": "A submit button with disabled bound to the form being invalid or incomplete, and no message saying what is missing.",
+    "why": "A grey button gives no reason. The person scans the form for the problem and often assumes the page is broken.",
+    "fix": "Keep submit enabled until the request starts (FC-STATE-02). On submit, validate, put each error beside its field, and focus the first one.",
+    "exampleBad": "<button disabled={!form.formState.isValid}>Save customer</button>",
+    "exampleGood": "<button disabled={pending} aria-busy={pending}>Save customer</button>"
+  },
+  {
+    "id": "FC-STATE-05",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Validation failure shown only as a toast. Put the error beside the field.",
+    "tell": "A form whose invalid fields are reported by a toast, an alert banner, or a generic message, with nothing on the fields.",
+    "why": "The toast leaves in a few seconds and does not say which of twelve fields failed. A screen reader never reaches it.",
+    "fix": "An error under each bad field, linked with aria-describedby and aria-invalid. Focus the first one. A summary at the top is fine as an addition.",
+    "exampleBad": "toast.error(\"Please fix the errors below\")",
+    "exampleGood": "<input id=\"email\" aria-invalid=\"true\" aria-describedby=\"email-error\" /><p id=\"email-error\">Enter the full address, including the part after @.</p>"
+  },
+  {
+    "id": "FC-STATE-06",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "A mutation with no failure path. Roll back and say what failed.",
+    "tell": "An await or mutation call with no catch, no onError, and no rollback, followed by UI that already shows success or the new value.",
+    "why": "When the request fails the screen keeps the lie. The person moves on, and the record on the server is not what they saw.",
+    "fix": "Update at once only when success is likely. On error, restore the previous value, say what failed in plain words, and offer retry. Reconcile with the server response either way.",
+    "exampleBad": "setShifts(next); await api.shifts.update(id, patch);",
+    "exampleGood": "setShifts(next); try { await api.shifts.update(id, patch); } catch { setShifts(previous); notify(\"Thursday’s shift was not saved. Try again.\"); }"
+  },
+  {
+    "id": "FC-STATE-07",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Error state with no way out. Say what happened and offer the next step.",
+    "tell": "An error panel that says Something went wrong, with no cause, no retry, and no route back.",
+    "why": "The person is stuck on a screen they did not break. Support gets a screenshot with no detail on it.",
+    "fix": "Say what failed in the person's terms, keep their input, offer retry, and give a way back or a reference id they can quote.",
+    "exampleBad": "<p>Something went wrong.</p>",
+    "exampleGood": "<p>Tickets did not load. The help desk service timed out.</p><button onClick={retry}>Retry</button><a href=\"/queues\">Back to queues</a>"
+  },
+  {
+    "id": "FC-ACT-03",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Unsaved edits are lost on close or navigation. Warn first.",
+    "tell": "An edit form, drawer, or dialog that tracks dirty state nowhere and closes on Escape, the backdrop, or a link without asking.",
+    "why": "One stray click on the backdrop discards ten minutes of data entry. The loss is silent.",
+    "fix": "Track dirty state. Intercept close and route change while it is set, and ask with the choices Save, Discard, and Keep editing. Do nothing when the form is untouched.",
+    "exampleBad": "<Dialog open onOpenChange={setOpen}><EditCustomerForm /></Dialog>",
+    "exampleGood": "<Dialog open onOpenChange={(next) => (dirty && !next ? setConfirmDiscard(true) : setOpen(next))}><EditCustomerForm onDirty={setDirty} /></Dialog>"
+  },
+  {
+    "id": "FC-ACT-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "A destructive action looks like the primary. Make it quieter, or make the safe choice the default.",
+    "tell": "Delete, Remove, or Void drawn in the filled accent beside Save, or a confirm dialog that focuses the destructive button.",
+    "why": "The eye lands on the filled button. On a dense row it is one tap from the loss.",
+    "fix": "Destructive triggers are quiet until the confirm. In the confirm, the destructive button uses the danger color, and focus starts on the safe choice.",
+    "exampleBad": "<button className=\"bg-[var(--accent)]\">Save</button><button className=\"bg-[var(--accent)]\">Delete customer</button>",
+    "exampleGood": "<button className=\"bg-[var(--accent)]\">Save</button><button className=\"border text-[var(--danger)]\">Delete customer</button>"
+  },
+  {
+    "id": "FC-ACT-05",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Disabled control with no reason. Say why, or hide it.",
+    "tell": "A disabled button or menu item with no visible text, tooltip, or helper line that says what unlocks it.",
+    "why": "In an admin the cause is usually a permission or a state. A silent grey control reads as a bug and generates a ticket.",
+    "fix": "Keep it focusable with aria-disabled and put the reason in text next to it: the permission needed, or the state that must change. Hide it when the person can never use it.",
+    "exampleBad": "<button disabled>Approve</button>",
+    "exampleGood": "<button aria-disabled=\"true\" aria-describedby=\"why\">Approve</button><p id=\"why\">Only shift leads can approve swaps.</p>"
+  },
+  {
+    "id": "FC-ACT-06",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Row actions that appear only on hover. Keep them reachable by touch and keyboard.",
+    "tell": "Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone.",
+    "why": "Touch has no hover and a keyboard user tabs into controls they cannot see. The actions exist for a mouse only.",
+    "fix": "Show a menu button on every row. If the actions must hide, reveal them on group-hover and on group-focus-within, and show them always on devices with no hover.",
+    "exampleBad": "<div className=\"opacity-0 group-hover:opacity-100\"><button aria-label=\"Edit route 12\" /></div>",
+    "exampleGood": "<div className=\"opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100\"><button aria-label=\"Edit route 12\" /></div>"
+  },
+  {
+    "id": "FC-A11Y-07",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "message": "Paste is blocked on a field. Allow it.",
+    "tell": "An onPaste handler that calls preventDefault, or a field that rejects pasted text.",
+    "why": "People paste account numbers, codes, and long identifiers. Password managers and one-time codes rely on it. Blocking it protects nothing.",
+    "fix": "Remove the handler. Accept the pasted text, then trim it and validate it as you would typed input.",
+    "exampleBad": "<input onPaste={(event) => event.preventDefault()} />",
+    "exampleGood": "<input onPaste={(event) => setValue(event.clipboardData.getData(\"text\").trim())} />"
+  },
+  {
+    "id": "FC-A11Y-09",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Sortable column header with no button and no sort state. Expose both.",
+    "tell": "A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort.",
+    "why": "A keyboard user cannot sort, and a screen reader user cannot tell which column is sorted or in which direction.",
+    "fix": "A button inside the th. aria-sort on the th with ascending, descending, or none. One sorted column at a time.",
+    "exampleBad": "<th onClick={() => sortBy(\"amount\")}>Amount <ChevronDown /></th>",
+    "exampleGood": "<th aria-sort={sort.key === \"amount\" ? sort.dir : \"none\"}><button onClick={() => sortBy(\"amount\")}>Amount</button></th>"
+  },
+  {
+    "id": "FC-A11Y-10",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Repeated row actions share one accessible name. Name the row.",
+    "tell": "Fifty Edit, Delete, or View buttons in one table, each with the same label or aria-label.",
+    "why": "A screen reader lists the controls with no way to tell which record each one acts on. Voice control cannot target one.",
+    "fix": "Add the record to the name: “Edit ticket 3318”. Keep the visible label short and carry the rest in aria-label or an sr-only span.",
+    "exampleBad": "<button aria-label=\"Edit\">Edit</button>",
+    "exampleGood": "<button aria-label={`Edit ticket ${row.number}`}>Edit</button>"
+  },
+  {
+    "id": "FC-COLOR-10",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "judge",
+    "message": "Dark theme with no color-scheme. Native controls and scrollbars stay light.",
+    "tell": "A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light.",
+    "why": "A white scrollbar and a light select open on a dark page. It is the first thing that reads as unfinished in dark mode.",
+    "fix": "color-scheme: dark on the dark root and light on the light root, or light dark when both are served. Set the theme-color meta to match the page background.",
+    "exampleBad": ".dark { --paper: #17181a; --ink: #e8e6e1; }",
+    "exampleGood": ".dark { color-scheme: dark; --paper: #17181a; --ink: #e8e6e1; }"
+  },
+  {
+    "id": "FC-DATA-02",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Raw machine value in a cell. Format it for the reader.",
+    "tell": "An ISO timestamp, an unrounded float, a bare integer amount, or an enum slug such as in_progress printed in a table cell or a detail row.",
+    "why": "The value is correct and unreadable. Amounts do not show a currency, dates do not follow the reader's locale, and slugs are not words.",
+    "fix": "Format with Intl for the user's locale: dates, numbers, and currency. Map each enum to a label. Keep the raw value in a title or an export, not in the cell.",
+    "exampleBad": "<td>{row.createdAt}</td><td>{row.total}</td><td>{row.status}</td>",
+    "exampleGood": "<td>{dateFmt.format(new Date(row.createdAt))}</td><td className=\"tabular-nums\">{moneyFmt.format(row.total)}</td><td>{STATUS_LABEL[row.status]}</td>"
+  },
+  {
+    "id": "FC-DATA-03",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "render",
+    "message": "The same figure shows more than once in one view. Print it once, next to its comparison.",
+    "tell": "One total appears in the page header, again in a summary strip, and again above the table, or a stat tile and a chart title both state it.",
+    "why": "Repetition looks like information and is padding. The copies also drift: one rounds, one lags a refresh, and the reader stops trusting both.",
+    "fix": "Pick the one place the figure lives and put its period and comparison there. Nearby elements show the breakdown, not the total again. Table footers and pagers keep their own totals.",
+    "exampleBad": "<h1>Backorders <span>214</span></h1><Stat label=\"Backorders\" value={214} /><p>214 lines waiting</p>",
+    "exampleGood": "<h1>Backorders, warehouse 2</h1><Stat label=\"Lines waiting\" value={214} detail=\"38 more than last Monday\" />"
+  },
+  {
+    "id": "FC-DATA-04",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Change shown with no baseline. Say what it is compared to, or drop it.",
+    "tell": "A +12% or an arrow next to a figure, or a sparkline in every tile, with no period or comparison in the tile, its label, or its column header.",
+    "why": "A change with no baseline cannot be checked or acted on. A sparkline with no range draws the eye and states no fact.",
+    "fix": "Write the baseline beside the delta, computed from the data. Keep a sparkline only when its range is stated and it answers a question the number cannot.",
+    "exampleBad": "<Stat label=\"Tickets opened\" value={opened} delta=\"+12%\" /><Sparkline data={week} />",
+    "exampleGood": "<Stat label=\"Tickets opened\" value={opened} delta={`${pct(change)} vs last week`} />"
+  },
+  {
+    "id": "FC-TYPE-07",
+    "tier": "finish",
+    "surfaces": [
+      "admin",
+      "product"
+    ],
+    "detect": "judge",
+    "message": "Numeric column aligned left. Right-align figures and their header.",
+    "tell": "An amount, quantity, or percentage column aligned left, or centered, with its header on the other side.",
+    "why": "Digits of different magnitudes do not line up, so the eye cannot compare a column of amounts by length.",
+    "fix": "text-right with tabular-nums on the cell and the header of every numeric column. Keep one decimal convention per column.",
+    "exampleBad": "<th>Weight</th><td>1,204.5 kg</td>",
+    "exampleGood": "<th className=\"text-right\">Weight (kg)</th><td className=\"text-right tabular-nums\">1,204.50</td>"
   }
 ]

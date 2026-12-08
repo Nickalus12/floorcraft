@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: vet clinic receptionists on a tablet at the front desk
+Job: check an animal in while talking to the owner
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: one step per screen, big targets
+Decision: the owner's name leads, not the pet
+Source: shadcn fallback
+Rejected: a dashboard home, the receptionist never wants a summary

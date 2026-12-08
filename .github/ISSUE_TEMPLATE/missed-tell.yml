@@ -1,0 +1,67 @@
+name: Missed tell
+description: UI an agent produced that looks machine-made, and Floorcraft did not flag it.
+title: "Missed tell: "
+labels: ["missed-tell", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A missed tell is the most useful report this project gets. Each accepted one becomes a fixture, a rule or an eval case.
+        Show the UI and say what makes it look machine-made. You do not need to propose a fix.
+  - type: textarea
+    id: example
+    attributes:
+      label: The code or markup
+      description: A snippet that reproduces it. Keep it short. Remove anything private.
+      render: tsx
+    validations:
+      required: true
+  - type: upload
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: A rendered view helps a lot, and is the only evidence for a tell that exists in pixels.
+      accept: ".png,.jpg,.jpeg,.webp"
+    validations:
+      required: false
+  - type: textarea
+    id: tell
+    attributes:
+      label: What makes it look machine-made
+      description: Say what you see. "Four equal cards with a gradient number" beats "looks generic".
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: Where you have seen it
+      description: Which tools or models produced it, and roughly how often. Two or more instances makes a rule possible.
+    validations:
+      required: false
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Admin
+        - Product
+        - Marketing
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Floorcraft version
+      description: The version in package.json, or the release you installed.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I ran `floorcraft detect` on the file and it reported nothing for this tell.
+          required: true
+        - label: I removed private names, data and keys from the example.
+          required: true

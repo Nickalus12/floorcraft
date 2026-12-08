@@ -1,0 +1,126 @@
+{
+  "skill_name": "floorcraft",
+  "version": 1,
+  "queries": [
+    {
+      "query": "build a dashboard for our ops team with a sortable table and filters",
+      "should_trigger": true
+    },
+    {
+      "query": "the settings page I got from the last AI pass looks generic, can you polish it",
+      "should_trigger": true
+    },
+    {
+      "query": "design the admin screen for approving vendor invoices",
+      "should_trigger": true
+    },
+    {
+      "query": "make a landing page for our new CLI tool",
+      "should_trigger": true
+    },
+    {
+      "query": "review this React component for UI problems before we ship",
+      "should_trigger": true
+    },
+    {
+      "query": "audit the frontend in src/ for AI slop and fix what the detector finds",
+      "should_trigger": true
+    },
+    {
+      "query": "add a data table with bulk actions to the customers page",
+      "should_trigger": true
+    },
+    {
+      "query": "restyle our Tailwind app shell so it stops looking like a template",
+      "should_trigger": true
+    },
+    {
+      "query": "write a DESIGN.md direction for the new warehouse picking screen",
+      "should_trigger": true
+    },
+    {
+      "query": "use floorcraft to critique this pricing page",
+      "should_trigger": true
+    },
+    {
+      "query": "fix the N+1 query in the orders service",
+      "should_trigger": false
+    },
+    {
+      "query": "write a Postgres migration to add a soft-delete column",
+      "should_trigger": false
+    },
+    {
+      "query": "explain the difference between a mutex and a semaphore",
+      "should_trigger": false
+    },
+    {
+      "query": "set up GitHub Actions to run our Jest tests on pull requests",
+      "should_trigger": false
+    },
+    {
+      "query": "refactor this Python script to use argparse",
+      "should_trigger": false
+    },
+    {
+      "query": "draft a changelog entry for the 2.3 release",
+      "should_trigger": false
+    },
+    {
+      "query": "why does my Rust build fail with a lifetime error in parser.rs",
+      "should_trigger": false
+    },
+    {
+      "query": "write a unit test for the tax calculation function",
+      "should_trigger": false
+    },
+    {
+      "query": "summarize this meeting transcript into action items",
+      "should_trigger": false
+    },
+    {
+      "query": "convert this CSV export into JSON and validate the schema",
+      "should_trigger": false
+    },
+    {
+      "query": "make this look better, it's the orders page",
+      "should_trigger": true
+    },
+    {
+      "query": "clean up the spacing and colors on our settings screen",
+      "should_trigger": true
+    },
+    {
+      "query": "build the page for managing warehouse bins",
+      "should_trigger": true
+    },
+    {
+      "query": "our clinic booking form feels clunky, can you redo it",
+      "should_trigger": true
+    },
+    {
+      "query": "restyle this Vue component to match the rest of the app",
+      "should_trigger": true
+    },
+    {
+      "query": "add a /dashboard endpoint that returns JSON stats",
+      "should_trigger": false
+    },
+    {
+      "query": "write the 4xx error messages for our API responses",
+      "should_trigger": false
+    },
+    {
+      "query": "design the database schema for appointments",
+      "should_trigger": false
+    },
+    {
+      "query": "write unit tests for the date formatter",
+      "should_trigger": false
+    },
+    {
+      "query": "fix the CSS build error in webpack config",
+      "should_trigger": false
+    }
+  ]
+}

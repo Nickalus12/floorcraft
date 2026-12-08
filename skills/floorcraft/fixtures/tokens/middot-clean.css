@@ -1,0 +1,4 @@
+/* floorcraft-corpus */
+ul li::before { content: "•"; }
+.list-plain li::before { content: "·"; }
+.quote::before { content: "\201C"; }

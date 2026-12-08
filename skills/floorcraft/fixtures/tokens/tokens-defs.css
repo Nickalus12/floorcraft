@@ -1,0 +1,19 @@
+/* floorcraft-corpus */
+:root {
+  --corner-pill: 9999px;
+  --corner-soft: 6px;
+  --stage-round: var(--corner-pill);
+}
+
+.enter-up {
+  animation: rise-in 300ms ease-out both;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-up { animation: none; }
+}

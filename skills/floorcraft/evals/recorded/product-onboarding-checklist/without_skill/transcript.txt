@@ -1,0 +1,1 @@
+Added the onboarding checklist to the home screen.

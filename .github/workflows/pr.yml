@@ -1,0 +1,61 @@
+name: pr
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    steps:
+      - name: Require a Conventional Commit title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ].{2,}$'
+          if printf '%s' "$PR_TITLE" | grep -Eq "$pattern"; then
+            echo "title ok"
+          else
+            echo "::error title=PR title::Use a Conventional Commit title such as 'feat(catalog): add FC-TYPE-08' or 'fix(detector): skip comments'. Types: feat fix docs style refactor perf test build ci chore revert."
+            exit 1
+          fi
+
+  label:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
+        with:
+          sync-labels: true
+
+  greet:
+    if: github.event_name == 'pull_request_target' || github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d
+        with:
+          issue_message: |
+            Thanks for opening your first issue. A maintainer will label it soon.
+            If this is a false positive or a missed tell, a small file that shows it helps most. See CONTRIBUTING.md for the issue forms.
+          pr_message: |
+            Thanks for your first pull request. Checks run automatically and a maintainer will review it.
+            Before it merges: `npm run check` passes, the PR title follows Conventional Commits, and any new rule comes with bad and good fixtures. See CONTRIBUTING.md.

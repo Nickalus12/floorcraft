@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: a platform team reading failures
+Job: find the failed run and open its log
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: table, failed first, durations aligned
+Decision: failed rows are marked in words and a left rule
+Source: shadcn fallback
+Built src/Runs.tsx.

@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: admin
+Who: dispatchers watching a wall monitor all night
+Job: spot late drivers and reassign them
+Dials: variance 3 / motion 2 / density 7
+Palette: dark paper, warm white ink, hairline, one cyan accent, late in amber with the word
+Type: system UI face, tabular figures
+Layout: full height board, one row per driver
+Decision: late is written, not only colored
+Source: shadcn fallback
+Built src/DispatchBoard.vue.

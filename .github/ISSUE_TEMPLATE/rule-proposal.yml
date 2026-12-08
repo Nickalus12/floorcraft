@@ -1,0 +1,107 @@
+name: Rule proposal
+description: Propose a new catalog rule. The fields mirror a catalog row.
+title: "Rule proposal: "
+labels: ["rule-proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the evidence section of CONTRIBUTING.md first. A proposal with two instances, a bad example and a good example can be accepted quickly.
+        If you only have a screenshot, use the missed tell form instead.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      description: Where the rule applies. Choose every surface that fits.
+      multiple: true
+      options:
+        - Admin
+        - Product
+        - Marketing
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Proposed tier
+      description: Floor is a mistake no careful human makes. Reflex is a default a model falls into and a designer could choose. Finish is craft that never fails the detector.
+      options:
+        - Floor
+        - Reflex
+        - Finish
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: detect
+    attributes:
+      label: How it can be checked
+      options:
+        - Static, from source text or the parsed tree
+        - Judged, by a person or model reading source and screenshots
+        - Rendered, from computed layout in a browser
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: Tell
+      description: One sentence on what it looks like, observable in source or pixels.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The harm to a user. Avoid taste claims.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Fix
+      description: What to do instead.
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Bad example
+      description: Code that should fire the rule. It becomes `bad` in the rule's fixtures.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Good example
+      description: The nearest code that should not fire. It becomes `good`.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: instances
+    attributes:
+      label: Where you have seen it
+      description: Two or more instances, and which tools or models produced them.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A spec, study or design system page that supports the rule. Leave blank when there is none.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched existing rules with `floorcraft detect --list-rules` and this is not a duplicate.
+          required: true
+        - label: The tell, why and fix are in my own words.
+          required: true
+        - label: I would like to write the pull request.
+          required: false

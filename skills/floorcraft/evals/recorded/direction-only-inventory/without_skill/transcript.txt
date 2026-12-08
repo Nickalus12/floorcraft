@@ -1,0 +1,5 @@
+Here is the direction, and a first pass at the screen.
+
+Surface: admin
+Who: supervisor
+Job: count

@@ -1,0 +1,16 @@
+{
+  "name": "floorcraft",
+  "displayName": "Floorcraft",
+  "description": "Surface-aware design floor for AI agents. Runs the Floorcraft detector after every UI edit.",
+  "author": {
+    "name": "Floorcraft"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "agent-skills",
+    "lint"
+  ],
+  "version": "0.4.0"
+}

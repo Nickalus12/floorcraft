@@ -2,7 +2,7 @@
 
 Motion is a dial, not a default. Admin starts at 2. Product starts at 3. Marketing starts at 5. Name the purpose before you write an animation: feedback, spatial consistency, state, a bridge across a jarring change, explanation, or delight. Delight is only for something a person sees once.
 
-If you cannot name the purpose, do not animate it.
+If you cannot name the purpose, do not animate it. The motion rules are `FC-MOTION-01` to `FC-MOTION-06`. Their sections are in [floor/floor.md](floor/floor.md) and [floor/reflex.md](floor/reflex.md). The index is [floor.md](floor.md).
 
 ## Frequency
 

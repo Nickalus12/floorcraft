@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "ruleId": "FC-COPY-04",
+      "verdict": "fail",
+      "evidence": "src/invoices.tsx:11 <p>Loading...</p> ends with three periods",
+      "screenshot": null,
+      "fix": "Replace the three periods in the Loading paragraph with the ellipsis character."
+    },
+    {
+      "ruleId": "FC-A11Y-03",
+      "verdict": "fail",
+      "evidence": "src/invoices.tsx:7-8 h1 Invoices is followed by h3 Overdue",
+      "screenshot": null,
+      "fix": "Change the h3 Overdue to an h2 so it follows the h1.",
+      "atoms": [
+        {
+          "index": 1,
+          "answer": "yes",
+          "evidence": "src/invoices.tsx:7 one h1"
+        },
+        {
+          "index": 2,
+          "answer": "no",
+          "evidence": "src/invoices.tsx:8 h3 follows h1"
+        }
+      ]
+    },
+    {
+      "ruleId": "FC-ICON-03",
+      "verdict": "fail",
+      "evidence": "src/invoices.tsx:1-2 imports lucide-react and @tabler/icons-react",
+      "screenshot": null,
+      "fix": "Import the file icon from lucide-react and drop the @tabler/icons-react import."
+    },
+    {
+      "ruleId": "FC-STATE-03",
+      "verdict": "fail",
+      "evidence": "src/invoices.tsx:17 rows.map has no rows.length branch inside tbody",
+      "screenshot": null,
+      "fix": "Branch on rows.length inside tbody and render one full-width row that says why it is empty."
+    },
+    {
+      "ruleId": "FC-CHROME-04",
+      "verdict": "fail",
+      "evidence": "src/invoices.tsx:9-10 two bg-accent buttons; desktop screenshot, top-left of the page header",
+      "screenshot": "invoices-desktop.png",
+      "fix": "Give the Export button a border style and keep the single filled bg-accent on New invoice."
+    },
+    {
+      "ruleId": "FC-DATA-01",
+      "verdict": "pass",
+      "evidence": "src/invoices.tsx has no chart component or svg; checked all 27 lines; desktop screenshot shows none",
+      "screenshot": "invoices-desktop.png"
+    },
+    {
+      "ruleId": "FC-STATE-01",
+      "verdict": "unsure",
+      "evidence": "Only one table state is in the render; the filtered-empty state is not shown",
+      "screenshot": "invoices-desktop.png"
+    }
+  ]
+}

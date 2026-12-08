@@ -1,0 +1,22 @@
+/* floorcraft-corpus */
+:root {
+  --radius-full: 9999px;
+  --radius-sm: 4px;
+  --ctl: var(--radius-full);
+}
+
+$r-full: 9999px;
+
+.chip { padding: 2px 8px; border-radius: var(--radius-full); } /*flag*/
+.badge { padding: 1px 6px; border-radius: var(--ctl); } /*flag*/
+.label { padding: 0 8px; border-radius: 999px; } /*flag*/
+.status { padding: 0 8px; border-radius: var(--missing-token, 9999px); } /*flag*/
+.action { padding: 4px 12px; border-radius: var(--btn-round); } /*flag*/
+.cta { padding: 6px 14px; border-radius: 50%; } /*flag*/
+.pill { padding: 2px 8px; border-radius: 100vmax; } /*flag*/
+.tab-chip { padding: 2px 8px; border-radius: calc(infinity * 1px); } /*flag*/
+.tag-s { padding: 2px 6px; border-radius: $r-full; } /*flag*/
+.filter-chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-full); /*flag*/
+}

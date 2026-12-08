@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: a customer owner viewing a plan
+Job: see plan, next invoice and amount
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: a three-line summary beside the wordmark
+Decision: inherit the project face and tokens, add nothing
+Source: existing system, the project DESIGN.md
+Added BillingSummary.tsx.

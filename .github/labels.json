@@ -1,0 +1,177 @@
+[
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Something is broken"
+  },
+  {
+    "name": "false-positive",
+    "color": "e99695",
+    "description": "The detector flagged something it should not have"
+  },
+  {
+    "name": "missed-tell",
+    "color": "fbca04",
+    "description": "A design tell the detector or judge should catch and does not"
+  },
+  {
+    "name": "rule-proposal",
+    "color": "0e8a16",
+    "description": "A proposed new rule for the catalog"
+  },
+  {
+    "name": "eval-case",
+    "color": "1d76db",
+    "description": "A new case for the eval harness"
+  },
+  {
+    "name": "docs",
+    "color": "0075ca",
+    "description": "Documentation only"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "Improvement to existing behavior"
+  },
+  {
+    "name": "question",
+    "color": "d876e3",
+    "description": "Usage or design question"
+  },
+  {
+    "name": "area:catalog",
+    "color": "c5def5",
+    "description": "Rule catalog and generated references"
+  },
+  {
+    "name": "area:detector",
+    "color": "c5def5",
+    "description": "Static detector and AST rules"
+  },
+  {
+    "name": "area:render",
+    "color": "c5def5",
+    "description": "Rendered-page audit"
+  },
+  {
+    "name": "area:judge",
+    "color": "c5def5",
+    "description": "Rubrics and model judge"
+  },
+  {
+    "name": "area:evals",
+    "color": "c5def5",
+    "description": "Eval harness and recorded cases"
+  },
+  {
+    "name": "area:skill",
+    "color": "c5def5",
+    "description": "SKILL.md and skill references"
+  },
+  {
+    "name": "area:design-md",
+    "color": "c5def5",
+    "description": "DESIGN.md context and templates"
+  },
+  {
+    "name": "area:dist",
+    "color": "c5def5",
+    "description": "CLI, plugin, hooks and packaging"
+  },
+  {
+    "name": "area:components",
+    "color": "c5def5",
+    "description": "Component guidance and 21st.dev client"
+  },
+  {
+    "name": "area:ci",
+    "color": "c5def5",
+    "description": "Workflows and repository automation"
+  },
+  {
+    "name": "needs-triage",
+    "color": "ededed",
+    "description": "Waiting for a maintainer to look"
+  },
+  {
+    "name": "needs-repro",
+    "color": "fef2c0",
+    "description": "Needs a minimal reproduction from the reporter"
+  },
+  {
+    "name": "needs-fixture",
+    "color": "fef2c0",
+    "description": "Needs a fixture file that shows the problem"
+  },
+  {
+    "name": "accepted",
+    "color": "0e8a16",
+    "description": "Maintainers agree this should be done"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Small, well scoped, good for a first contribution"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Maintainers would welcome a pull request"
+  },
+  {
+    "name": "blocked",
+    "color": "b60205",
+    "description": "Waiting on something outside this repository"
+  },
+  {
+    "name": "tier:floor",
+    "color": "b60205",
+    "description": "Floor rule: never ships"
+  },
+  {
+    "name": "tier:reflex",
+    "color": "d93f0b",
+    "description": "Reflex rule: waivable with a reason"
+  },
+  {
+    "name": "tier:finish",
+    "color": "fbca04",
+    "description": "Finish rule: answered in critique"
+  },
+  {
+    "name": "dependencies",
+    "color": "0366d6",
+    "description": "Dependency update"
+  },
+  {
+    "name": "ai-review",
+    "color": "5319e7",
+    "description": "Maintainer switch: run the optional AI review on this pull request"
+  },
+  {
+    "name": "stale",
+    "color": "ffffff",
+    "description": "No activity, closing soon"
+  },
+  {
+    "name": "autorelease: pending",
+    "color": "ededed",
+    "description": "Release pull request waiting to be merged"
+  },
+  {
+    "name": "autorelease: tagged",
+    "color": "ededed",
+    "description": "Release pull request that has been tagged"
+  },
+  {
+    "name": "idea",
+    "color": "c5def5",
+    "description": "A half-formed idea, from Discussions"
+  },
+  {
+    "name": "show-and-tell",
+    "color": "bfdadc",
+    "description": "Something built with Floorcraft, from Discussions"
+  }
+]

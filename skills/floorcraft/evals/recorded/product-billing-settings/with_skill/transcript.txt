@@ -1,0 +1,13 @@
+Direction first.
+
+Surface: product
+Who: an account owner checking a plan
+Job: see usage and cancel without surprises
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: stacked sections with hairline rules
+Decision: cancel is a quiet text button until the confirm
+Source: shadcn fallback
+Rejected: a card per section, because the sections are not peers
+Built app/settings/billing/page.tsx.

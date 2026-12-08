@@ -1,0 +1,135 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm test
+
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install the optional parser and browser
+        run: |
+          npm install --no-save --ignore-scripts @ast-grep/napi@0.51.3 playwright@1.65.2 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+      - name: Structural engine and rendered audit tests
+        run: node --test skills/floorcraft/test/ast.test.mjs skills/floorcraft/test/tokens.test.mjs skills/floorcraft/test/render-audit.test.mjs
+
+  catalog-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: node scripts/render-catalog.mjs
+      - name: Fail when generated files differ
+        run: |
+          git status --porcelain
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+
+  contribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check new rules against the base branch
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/check-contribution.mjs --base "origin/$BASE_REF"
+      - name: Check the catalog on main
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/check-contribution.mjs --base "$BEFORE"
+
+  self-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Slop fixtures must fail the detector
+        run: |
+          code=0
+          node skills/floorcraft/scripts/detect.mjs skills/floorcraft/fixtures/slop-admin.tsx skills/floorcraft/fixtures/slop-table.tsx || code=$?
+          test "$code" -eq 2
+      - name: Clean fixtures must pass the detector
+        run: node skills/floorcraft/scripts/detect.mjs skills/floorcraft/fixtures/clean-admin.tsx skills/floorcraft/fixtures/clean-table.tsx
+      - name: The sample dashboard must pass the detector
+        run: node skills/floorcraft/scripts/detect.mjs dashboard
+      - name: Eval harness dry run
+        run: |
+          node scripts/evals.mjs --validate
+          node scripts/evals.mjs --dry-run --workspace "$RUNNER_TEMP/evals"
+      - name: Manifests parse and versions agree
+        run: |
+          node --input-type=module -e '
+          import fs from "node:fs";
+          const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+          const pkg = read("package.json").version;
+          const plugin = read(".claude-plugin/plugin.json").version;
+          const market = read(".claude-plugin/marketplace.json").plugins[0].version;
+          const manifest = read(".release-please-manifest.json")["."];
+          const skill = /^version:\s*"?([^"\n]+)"?/m.exec(fs.readFileSync("skills/floorcraft/SKILL.md", "utf8"))?.[1];
+          read("hooks/hooks.json");
+          read("release-please-config.json");
+          const found = { pkg, plugin, market, manifest, skill };
+          const bad = Object.entries(found).filter(([, value]) => value !== pkg);
+          if (bad.length) {
+            console.error("version mismatch", found);
+            process.exit(1);
+          }
+          '

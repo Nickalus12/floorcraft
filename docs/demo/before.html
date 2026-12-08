@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Orders</title>
+<style>
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #faf5ff 100%);
+  color: #111827;
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.sidebar {
+  width: 248px;
+  background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
+  color: #fff;
+  padding: 28px 18px;
+  box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.5);
+  border-radius: 0 28px 28px 0;
+}
+.logo { font-size: 20px; font-weight: 800; margin-bottom: 32px; padding-left: 10px; }
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 6px;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.sidebar a.active { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,.1), 0 10px 25px rgba(0,0,0,.1); }
+.main { flex: 1; padding: 28px 36px; min-width: 0; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 9999px;
+  padding: 10px 14px 10px 24px;
+  margin-bottom: 22px;
+}
+.top .hello { font-weight: 600; font-size: 14px; }
+.live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; animation: pulse 1.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.7); } 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+.panel {
+  background: #fff;
+  border-radius: 32px;
+  padding: 28px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px; font-weight: 700; color: #6366f1; margin-bottom: 6px; }
+h1 { font-size: 30px; font-weight: 800; background: linear-gradient(90deg, #4f46e5, #9333ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.subtitle { color: #9ca3af; font-size: 14px; margin-top: 4px; }
+.btn { border: 0; border-radius: 9999px; padding: 12px 26px; font: 600 14px "Inter", sans-serif; cursor: pointer; outline: none; }
+.btn.grad { background: linear-gradient(90deg, #6366f1, #a855f7); color: #fff; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45); }
+.btn.soft { background: #eef2ff; color: #4f46e5; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 10px 20px rgba(99,102,241,.12), 0 20px 40px rgba(99,102,241,.1);
+  border: 1px solid #eef2ff;
+}
+.card .tile { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: #eef2ff; font-size: 18px; margin-bottom: 12px; }
+.card .label { color: #6b7280; font-size: 13px; }
+.card .num { font-size: 28px; font-weight: 800; margin: 2px 0; }
+.card .delta { font-size: 12px; font-weight: 600; color: #16a34a; }
+.card .delta.bad { color: #dc2626; }
+.table-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px 18px 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 10px 20px rgba(99,102,241,.12), 0 20px 40px rgba(99,102,241,.1);
+  border: 1px solid #eef2ff;
+}
+.table-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.table-top h3 { font-size: 16px; font-weight: 700; }
+.table-top a { color: #6366f1; font-weight: 600; font-size: 13px; text-decoration: none; }
+.chips { display: flex; gap: 8px; }
+.chip { border: 0; background: #f3f4f6; border-radius: 9999px; padding: 6px 14px; font: 500 12px "Inter", sans-serif; color: #4b5563; outline: none; }
+.chip.on { background: #6366f1; color: #fff; }
+table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 13px; }
+th { text-align: left; color: #9ca3af; font-weight: 500; padding: 4px 12px; }
+td { background: #f9fafb; padding: 9px 12px; }
+td:first-child { border-radius: 9999px 0 0 9999px; padding-left: 18px; font-weight: 600; color: #4f46e5; }
+td:last-child { border-radius: 0 9999px 9999px 0; }
+.pill { border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+.pill.red { background: #fee2e2; color: #ef4444; }
+.pill.green { background: #dcfce7; color: #22c55e; }
+.pill.blue { background: #dbeafe; color: #3b82f6; }
+.pill.amber { background: #fef3c7; color: #f59e0b; }
+.pill.gray { background: #e5e7eb; color: #9ca3af; }
+.ico { border: 0; background: transparent; font-size: 15px; cursor: pointer; outline: none; }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">&#128679; FleetFlow</div>
+  <a href="/dashboard">&#128202; Dashboard</a>
+  <a href="/work-orders" class="active">&#128295; Work Orders</a>
+  <a href="/vehicles">&#128666; Vehicles</a>
+  <a href="/technicians">&#128119; Technicians</a>
+  <a href="/parts">&#128230; Parts</a>
+  <a href="/inspections">&#9989; Inspections</a>
+</aside>
+<div class="main">
+  <div class="top">
+    <span class="hello">Welcome back, Dana! &#128075;</span>
+    <span class="live"><span class="dot"></span>Live updates</span>
+  </div>
+  <section class="panel">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Fleet Management</div>
+        <h1>Work Orders</h1>
+        <p class="subtitle">Manage and track all your work orders in one place &#183; Updated just now</p>
+      </div>
+      <div style="display:flex;gap:10px"><button class="btn soft">Learn more</button><button class="btn grad">+ Add New</button></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="tile">&#128203;</div><div class="label">Total Orders</div><div class="num">12</div><div class="delta">&#8593; 12% vs last month</div></div>
+      <div class="card"><div class="tile">&#9888;&#65039;</div><div class="label">Overdue</div><div class="num">3</div><div class="delta bad">&#8593; 8% vs last month</div></div>
+      <div class="card"><div class="tile">&#9881;&#65039;</div><div class="label">In Progress</div><div class="num">2</div><div class="delta">&#8595; 5% vs last month</div></div>
+      <div class="card"><div class="tile">&#127881;</div><div class="label">Completed</div><div class="num">1</div><div class="delta">&#8593; 24% vs last month</div></div>
+    </div>
+    <div class="table-card">
+      <div class="table-top">
+        <div class="chips"><button class="chip on">All Status</button><button class="chip">Overdue</button><button class="chip">In Progress</button><button class="chip">Open</button></div>
+        <a href="/work-orders/all">View all &#8594;</a>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Vehicle</th><th>Description</th><th>Status</th><th>Assignee</th><th>Due Date</th><th>Hours</th><th>Cost</th><th></th></tr></thead>
+        <tbody>
+<tr><td>#4801</td><td>Box truck (U-129)</td><td>Rear lift gate cable</td><td><span class="pill red">Overdue</span></td><td>Marcus Bell</td><td>Nov 27</td><td>2.5</td><td>$430</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4812</td><td>F-550 dump truck (U-117)</td><td>Front brake pads and rotors</td><td><span class="pill red">Overdue</span></td><td>Dana Ruiz</td><td>Nov 29</td><td>4.0</td><td>$1,265</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4815</td><td>Transit 350 van (U-042)</td><td>Transmission fluid leak</td><td><span class="pill red">Overdue</span></td><td>Marcus Bell</td><td>Dec 1</td><td>6.5</td><td>$1,840</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4807</td><td>Cargo van (U-071)</td><td>Battery and alternator test</td><td><span class="pill green">Done</span></td><td>Priya Nandan</td><td>Dec 4</td><td>1.0</td><td>$85</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4824</td><td>40 ft transit bus (U-331)</td><td>Annual state inspection</td><td><span class="pill blue">In progress</span></td><td>Priya Nandan</td><td>Dec 5</td><td>8.0</td><td>$950</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4826</td><td>Patrol SUV (U-019)</td><td>Oil and filter service</td><td><span class="pill blue">In progress</span></td><td>Marcus Bell</td><td>Dec 5</td><td>1.0</td><td>$118</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4821</td><td>Utility pickup (U-208)</td><td>Hydraulic hose replacement</td><td><span class="pill amber">Waiting on parts</span></td><td>Dana Ruiz</td><td>Dec 6</td><td>3.0</td><td>$612</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4830</td><td>Ranger pickup (U-087)</td><td>Check engine light diagnosis</td><td><span class="pill gray">Open</span></td><td>Unassigned</td><td>Dec 6</td><td>1.5</td><td>$190</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4835</td><td>Fleet sedan (U-003)</td><td>Tire rotation and alignment</td><td><span class="pill gray">Open</span></td><td>Priya Nandan</td><td>Dec 6</td><td>1.5</td><td>$160</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4829</td><td>Street sweeper (U-154)</td><td>Broom drive motor rebuild</td><td><span class="pill amber">Waiting on parts</span></td><td>Tomas Weir</td><td>Dec 9</td><td>14.0</td><td>$4,275</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4833</td><td>Refuse truck (U-266)</td><td>Packer cylinder seal kit</td><td><span class="pill gray">Open</span></td><td>Tomas Weir</td><td>Dec 10</td><td>9.0</td><td>$2,160</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+<tr><td>#4838</td><td>Backhoe loader (U-240)</td><td>Swing bearing inspection</td><td><span class="pill gray">Open</span></td><td>Dana Ruiz</td><td>Dec 11</td><td>4.0</td><td>$780</td><td><button class="ico">✏️</button><button class="ico">🗑️</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

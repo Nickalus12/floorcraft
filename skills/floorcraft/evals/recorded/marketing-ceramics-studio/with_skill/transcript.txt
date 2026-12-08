@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: marketing
+Who: a neighbor who wants an evening class
+Job: find a time and book
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: times first, then what to bring, prices, booking
+Decision: the schedule is the hero
+Source: shadcn fallback
+Built index.html and styles.css.

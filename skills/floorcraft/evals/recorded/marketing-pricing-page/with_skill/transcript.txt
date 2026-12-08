@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: marketing
+Who: a small business owner comparing plans
+Job: pick a plan and get in touch
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: three plans in one comparison table, contact form below
+Decision: annual price shown beside monthly, no badge on a plan
+Source: shadcn fallback
+Built pricing/index.html and pricing/style.css.

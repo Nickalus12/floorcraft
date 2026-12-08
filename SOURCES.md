@@ -7,7 +7,7 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 - Link: https://github.com/pbakaus/impeccable
 - License: Apache-2.0
 - Taken: separate critique (judgment) from audit (measurable) from polish (refine, do not redesign). Project context in `DESIGN.md`. A detector with ignores, exit codes, and CI annotations. A rule is one catalog row with its matcher kept apart, a rule is demoted when it is wrong on real code, and the detector has `--changed` and `--list-rules`.
-- Left: the 24 steer commands, the rendered engine, live mode, and the image-generation build path. Hooks, per-edit scans, and a severity field are left too. Floorcraft keeps five workflows and a static detector with no browser.
+- Left: the 24 steer commands, the rendered engine, live mode, the image-generation build path, and a severity field. Floorcraft keeps five workflows. Its per-edit hook and rendered audit are its own, built on the Claude Code and Codex hook formats and on Playwright and axe-core.
 
 ## Anthropic frontend-design
 
@@ -104,6 +104,54 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 - [Nielsen Norman Group, confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/). Taken: confirm or undo before a destructive action, and a confirm that names the action instead of asking “Are you sure?”. Left: nothing.
 - [shadcn/ui data table](https://ui.shadcn.com/docs/components/data-table). Taken: the “Select all” and “Select row” labels on selection checkboxes, the `sr-only` name on an icon button, and the “No results” row. Left: the block as a finished page.
 - WCAG 2.2, 3.3.2 Labels or Instructions and 2.1.1 Keyboard. Taken: the two criteria behind `FC-A11Y-04` and `FC-A11Y-05`.
+- [WCAG 2.2, 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). Taken: 24 by 24 CSS pixels, or spacing so a 24 px circle around each target touches no other, as the threshold for `FC-RENDER-05`. Left: the inline, equivalent, user-agent and essential exceptions, which the audit does not yet apply. 44 px is the optional AAA target (2.5.5) and is not required.
+
+## Research
+
+- Page: [docs/research.md](docs/research.md)
+- Taken: the evidence behind each part, sorted into measured, standard, convention and our own observation, and the findings that argue against the premise. The papers, with arXiv numbers and venues, are listed at the end of that page and are not repeated here. Judge design follows FigmaEval (arXiv 2611.32321), WebVR (arXiv 2603.13391) and MLLM as a UI Judge (arXiv 2510.08783) in structure only. No rubric text was taken.
+- Left: any claim the papers do not make. Applying them to interface design is our inference, and none of them tested Floorcraft.
+
+## Rendered audit
+
+- [Playwright](https://github.com/microsoft/playwright), Apache-2.0, and [axe-core](https://github.com/dequelabs/axe-core), MPL-2.0. Taken: nothing copied. Both load at run time as optional dependencies that the user installs. Left: all source.
+
+## Structural engine
+
+- [ast-grep](https://github.com/ast-grep/ast-grep), MIT, through `@ast-grep/napi`. Taken: nothing copied. It loads at run time when installed. Left: all source.
+
+## DESIGN.md format
+
+- Link: https://github.com/google-labs-code/design.md
+- License: Apache-2.0
+- Taken: the format's structure. Tokens in front matter, the section order, and the `npx @google/design.md lint` command that `floorcraft design check` prints.
+- Left: the spec text and the CLI code. Floorcraft adds `## Allowlist`, `## Waivers` and `## Adopted sources`, which the spec keeps as unknown sections.
+
+## Agent hosts, plugins and hooks
+
+- [Claude Code plugins](https://code.claude.com/docs/en/plugins-reference), [plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) and [hooks](https://code.claude.com/docs/en/hooks). Taken: the `plugin.json`, `marketplace.json` and `hooks.json` shapes, the PostToolUse input, and the `decision` and `additionalContext` outputs. Left: prose.
+- [Codex hooks](https://developers.openai.com/codex/hooks). Taken: `.codex/hooks.json` and the same event and matcher nesting. Left: prose.
+- [vercel-labs/skills](https://github.com/vercel-labs/skills), MIT. Taken: the `npx skills add owner/repo` install line and the per-host folders it writes. Left: the CLI itself.
+- [Agent Skills, evaluating skills](https://agentskills.io/skill-creation/evaluating-skills). License not stated on the page. Taken: the eval layout, the workspace tree and the with-skill against without-skill comparison, as structure and vocabulary. Left: prose and the viewer.
+
+## Component sources
+
+- [shadcn MCP server, registry MCP, skills and CLI](https://ui.shadcn.com/docs/mcp). License not checked. Taken: command names, flags and config shapes for the sourcing order. Left: prose.
+- [21st.dev MCP, CLI and API](https://21st.dev/mcp.md). License not stated. Taken: tool names, CLI commands, quota and the API shape. Left: prose.
+
+## Contributor Covenant
+
+- Link: https://www.contributor-covenant.org/version/3/0/
+- License: CC BY-SA 4.0
+- Taken: the full text of `CODE_OF_CONDUCT.md`, with the reporting and repair sections adapted. Attribution is also inside that file.
+- Left: nothing.
+
+## release-please
+
+- Link: https://github.com/googleapis/release-please, run through `googleapis/release-please-action`
+- License: Apache-2.0
+- Taken: nothing copied. It reads Conventional Commit titles, opens the release pull request, keeps the version fields in step and writes `CHANGELOG.md`. Configuration is in `release-please-config.json`.
+- Left: all source.
 
 ## What Floorcraft adds
 

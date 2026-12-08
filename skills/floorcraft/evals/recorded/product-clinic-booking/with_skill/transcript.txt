@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: front desk staff booking while on the phone
+Job: capture a booking without losing the caller
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: one column form, errors under fields
+Decision: submit stays enabled and says what is missing
+Source: shadcn fallback
+Built src/BookAppointment.tsx.

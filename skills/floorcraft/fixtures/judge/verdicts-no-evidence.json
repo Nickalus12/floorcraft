@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "ruleId": "FC-ICON-03",
+      "verdict": "pass",
+      "evidence": "",
+      "screenshot": null
+    },
+    {
+      "ruleId": "FC-STATE-02",
+      "verdict": "fail",
+      "evidence": " ",
+      "screenshot": null
+    }
+  ]
+}

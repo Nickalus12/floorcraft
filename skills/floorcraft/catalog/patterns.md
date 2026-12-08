@@ -1,6 +1,6 @@
 # Floorcraft pattern catalog
 
-57 rules. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
+92 rules, 82 in `patterns.json` and 10 rendered. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
 
 Static rules are enforced by `floorcraft detect`. Judge rules are read during `audit` and `critique`.
 
@@ -12,7 +12,7 @@ Static rules are enforced by `floorcraft detect`. Judge rules are read during `a
 
 **Tell.** A purple, violet, fuchsia, or indigo gradient running into blue, cyan, or pink.
 
-**Why.** This is the most copied AI palette. It shows up when nobody chose a color for the product.
+**Why.** A purple-to-blue gradient is what a screen gets when nobody chose a color for this product.
 
 **Fix.** One solid accent, mixed for this product. Put it on the primary action and almost nowhere else.
 
@@ -25,7 +25,7 @@ Bad:
 Good:
 
 ```
-<button className="bg-[var(--accent)] text-[var(--accent-ink)]">New invoice</button>
+<button className="bg-[var(--accent)] text-[var(--accent-ink)]">Assign driver</button>
 ```
 
 ## FC-COLOR-02
@@ -34,7 +34,7 @@ Good:
 
 **Tell.** A frosted panel: backdrop blur plus a translucent fill, used as a surface.
 
-**Why.** Glass is decoration pretending to be hierarchy. On a tool it makes text harder to read.
+**Why.** Glass is decoration standing in for hierarchy. Text over a blur changes contrast with whatever scrolls behind it, so no contrast check can promise it stays readable.
 
 **Fix.** A solid surface token. Separate regions with a hairline or a change in lightness.
 
@@ -48,28 +48,6 @@ Good:
 
 ```
 <div className="bg-[var(--paper)] border border-[var(--line)]" />
-```
-
-## FC-COLOR-03
-
-**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** static.
-
-**Tell.** Pure #fff or #000 in a component, outside a token file.
-
-**Why.** Untinted black and white look unfinished next to a real palette and fail in theme switches.
-
-**Fix.** Define paper and ink as tokens, tinted toward the accent. Components only reference the tokens.
-
-Bad:
-
-```
-<p style={{ color: "#fff", background: "#000" }}>
-```
-
-Good:
-
-```
-<p className="bg-[var(--ink)] text-[var(--paper)]">
 ```
 
 ## FC-ICON-01
@@ -113,7 +91,7 @@ Bad:
 Good:
 
 ```
-<section className="border-t"><h2>Overdue</h2></section>
+<section className="border-t"><h2>Due today</h2></section>
 ```
 
 ## FC-MOTION-01
@@ -223,7 +201,7 @@ Bad:
 Good:
 
 ```
-<button aria-label="Delete invoice"><Trash /></button>
+<button aria-label="Archive ticket"><Archive /></button>
 ```
 
 ## FC-HONEST-01
@@ -245,7 +223,7 @@ Bad:
 Good:
 
 ```
-<p>Sample data. Harbor & Pine is not a customer.</p>
+<p>Sample rows. Names and figures are made up.</p>
 ```
 
 ## FC-HONEST-02
@@ -278,7 +256,7 @@ Good:
 
 **Why.** The sentence could sit on any product. It does not help someone do the task.
 
-**Fix.** Name the object and the outcome. “3 invoices are overdue” beats “operational clarity.”
+**Fix.** Name the object and the outcome. “14 tickets wait on a reply” beats “operational clarity.”
 
 Bad:
 
@@ -289,29 +267,7 @@ Bad:
 Good:
 
 ```
-<p>3 invoices are overdue. The oldest is 14 days.</p>
-```
-
-## FC-TYPE-01
-
-**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** static.
-
-**Tell.** Small type set in uppercase with wide letter-spacing.
-
-**Why.** The tracked eyebrow is a machine's idea of a label. It shouts and it slows reading.
-
-**Fix.** The body face, one step smaller, sentence case, no tracking.
-
-Bad:
-
-```
-<p className="text-xs uppercase tracking-widest">Overview</p>
-```
-
-Good:
-
-```
-<p className="text-sm text-[var(--muted)]">Collected this month</p>
+<p>14 tickets wait on a reply. The oldest is 3 days.</p>
 ```
 
 ## FC-TYPE-02
@@ -333,7 +289,7 @@ Bad:
 Good:
 
 ```
-<h1>Invoices</h1>
+<h1>Returns waiting on a label</h1>
 ```
 
 ## FC-CHROME-01
@@ -356,28 +312,6 @@ Good:
 
 ```
 <button>Export CSV</button>
-```
-
-## FC-CHROME-02
-
-**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** static.
-
-**Tell.** Metadata joined with middle dots, as in Billing · Active · USD.
-
-**Why.** The dot string is a template. It hides which part is the status and which part is a fact.
-
-**Fix.** Put each fact in its own column, or on its own line. A status is a word.
-
-Bad:
-
-```
-<p>Billing · Active · USD</p>
-```
-
-Good:
-
-```
-<td>Overdue</td>
 ```
 
 ## FC-STRUCT-01
@@ -404,26 +338,70 @@ Good:
 
 ## Reflex
 
-## FC-STRUCT-02
+## FC-COLOR-03
 
-**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
 
-**Tell.** A four-column grid used as the page.
+**Tell.** Pure #fff or #000 in a component, outside a token file.
 
-**Why.** Four equal cards tell the reader that four things are equally important. They are not.
+**Why.** Untinted black and white sit apart from a tinted palette, and hard-coded values do not follow a theme switch.
 
-**Fix.** One headline figure, the comparison, then the table or list that explains it. Waive this in DESIGN.md if the grid is a real matrix.
+**Fix.** Define paper and ink as tokens, tinted toward the accent. Components only reference the tokens.
 
 Bad:
 
 ```
-<div className="grid grid-cols-4">
+<p style={{ color: "#fff", background: "#000" }}>
 ```
 
 Good:
 
 ```
-<p className="text-3xl tabular-nums">$48,210</p>
+<p className="bg-[var(--ink)] text-[var(--paper)]">
+```
+
+## FC-TYPE-01
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** Small type set in uppercase with wide letter-spacing.
+
+**Why.** The tracked eyebrow is a machine's idea of a label. It shouts and it slows reading.
+
+**Fix.** The body face, one step smaller, sentence case, no tracking.
+
+Bad:
+
+```
+<p className="text-xs uppercase tracking-widest">Overview</p>
+```
+
+Good:
+
+```
+<p className="text-sm text-[var(--muted)]">Collected this month</p>
+```
+
+## FC-CHROME-02
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** Metadata joined with middle dots, as in Billing · Active · USD.
+
+**Why.** The dot string is a template. It hides which part is the status and which part is a fact.
+
+**Fix.** Put each fact in its own column, or on its own line. A status is a word.
+
+Bad:
+
+```
+<p>Route 12 · Active · 6 stops</p>
+```
+
+Good:
+
+```
+<td>Awaiting pickup</td>
 ```
 
 ## FC-STRUCT-03
@@ -434,7 +412,7 @@ Good:
 
 **Why.** The feature triplet is the landing-page default, and it is just as empty inside a product.
 
-**Fix.** Vary the structure, or replace the tiles with the actual objects: invoices, people, files.
+**Fix.** Vary the structure, or replace the tiles with the actual objects: tickets, shipments, people.
 
 Bad:
 
@@ -467,29 +445,29 @@ Bad:
 Good:
 
 ```
-<ol><li>Connect the ledger</li><li>Invite finance</li></ol>
+<ol><li>Connect the carrier account</li><li>Print the first label</li></ol>
 ```
 
 ## FC-STRUCT-05
 
-**Tier.** reflex. **Surfaces.** admin. **Check.** static.
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
 
-**Tell.** An admin file whose layout is a metric grid and that contains no table or list.
+**Tell.** Three or more same-sized stat cards in a grid, and nothing on the page a person can scan or select.
 
-**Why.** The person still has to find the row. The cards removed the alignment that would have helped.
+**Why.** Equal cards say every number matters equally, and the person still has to find the row. The cards removed the alignment that would have helped.
 
-**Fix.** Keep one figure if it answers “is this fine?”, then a table for everything they might scan or select.
+**Fix.** Keep one figure if it answers “is this fine?”, with its comparison. Then a table or list for everything they might scan or select. Waive this in DESIGN.md if the grid is a real matrix.
 
 Bad:
 
 ```
-<div className="grid grid-cols-4"><article>MRR</article></div>
+<div className="grid grid-cols-4"><Card>Open tickets</Card><Card>Median reply</Card><Card>Breached</Card><Card>CSAT</Card></div>
 ```
 
 Good:
 
 ```
-<table><tr><td>Harbor & Pine</td><td>$4,280</td></tr></table>
+<table><tbody><tr><td>Pallet jack, aisle 4</td><td className="text-right tabular-nums">3</td></tr></tbody></table>
 ```
 
 ## FC-RADIUS-01
@@ -500,7 +478,7 @@ Good:
 
 **Why.** One huge radius on everything is the soft-card kit. It flattens hierarchy.
 
-**Fix.** Controls near 6–10px. Surfaces smaller than that, or square. One role, one radius. Waive a single display shape in DESIGN.md.
+**Fix.** Choose one radius for controls and a smaller one, or none, for surfaces, and keep them. Pills are for tags and toggles. Waive a single display shape in DESIGN.md.
 
 Bad:
 
@@ -544,7 +522,7 @@ Good:
 
 **Why.** Those are the framework defaults. They are not a palette until someone mixes one.
 
-**Fix.** Name 4–6 colors in DESIGN.md. Map the accent to a CSS variable. Waive this if indigo is the existing brand.
+**Fix.** Name the colors in DESIGN.md, each with a role and a reason from the product. Map the accent to a CSS variable. Waive this if indigo is the existing brand.
 
 Bad:
 
@@ -577,7 +555,7 @@ background #F4F1EA; color #D97757; font-family: Georgia, serif
 Good:
 
 ```
-paper #f6f4ef; accent #355e49; font-family: IBM Plex Sans
+paper #eef1f4; accent #24476b; font-family: "Source Sans 3", sans-serif
 ```
 
 ## FC-COLOR-07
@@ -599,7 +577,7 @@ background #0B0B0B; color #CCFF00
 Good:
 
 ```
-background #1c1915; accent #355e49
+background #1b1e22; accent #c98a2b; color-scheme: dark
 ```
 
 ## FC-COLOR-08
@@ -621,7 +599,7 @@ Bad:
 Good:
 
 ```
-<h1 className="text-[var(--ink)]">Invoices</h1>
+<h1 className="text-[var(--ink)]">Shift handover</h1>
 ```
 
 ## FC-TYPE-03
@@ -643,7 +621,7 @@ Bad:
 Good:
 
 ```
-font-family: "IBM Plex Sans", sans-serif
+font-family: "Atkinson Hyperlegible", sans-serif
 ```
 
 ## FC-TYPE-04
@@ -665,7 +643,7 @@ Bad:
 Good:
 
 ```
-<td className="tabular-nums">$4,280</td>
+<td><code className="font-mono">PO-20931</code></td>
 ```
 
 ## FC-TYPE-05
@@ -687,7 +665,7 @@ Inter, Georgia, and JetBrains Mono in one screen
 Good:
 
 ```
-IBM Plex Sans for text, IBM Plex Mono for amounts
+Public Sans for text, Source Code Pro for part numbers
 ```
 
 ## FC-MOTION-04
@@ -698,7 +676,7 @@ IBM Plex Sans for text, IBM Plex Mono for amounts
 
 **Why.** Every section arriving the same way is the generated-page entrance. In an admin it also slows a screen people open all day.
 
-**Fix.** No load choreography on admin. On a marketing page, one moment, then stop.
+**Fix.** No load choreography on admin. Keep feedback motion: a press, an open, a value the person changed. On a marketing page, one entrance moment, then stop.
 
 Bad:
 
@@ -716,22 +694,22 @@ Good:
 
 **Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
 
-**Tell.** The same hover lift or scale on more than one element.
+**Tell.** A card, tile, or panel that rises, scales, or gains a shadow on hover, with no link, button, or click handler on it or around it.
 
-**Why.** Identical hover means the model decorated every card instead of deciding which things are clickable.
+**Why.** Hover is a promise that a click will do something. On a dense screen every inert tile twitches as the pointer crosses it, and people learn to ignore the cue where it is real.
 
-**Fix.** One signal, on the control that receives the click. Cards that are not links do not move.
+**Fix.** Leave static surfaces still. If the card opens something, make the whole card the link and keep a quiet hover. A row tint that helps the eye track across a table is fine. It does not lift.
 
 Bad:
 
 ```
-<article className="hover:-translate-y-1" /><article className="hover:-translate-y-1" />
+<div className="rounded-md border p-4 hover:-translate-y-1 hover:shadow-lg">Late shipments</div>
 ```
 
 Good:
 
 ```
-<button className="hover:bg-[var(--accent)]" />
+<a href="/shipments?status=late" className="block rounded-md border p-4 hover:bg-[var(--hover)]">Late shipments</a>
 ```
 
 ## FC-MOTION-06
@@ -742,7 +720,7 @@ Good:
 
 **Why.** ease-in delays the moment the person is watching. Bounce on a frequent control makes the tool feel slow.
 
-**Fix.** ease-out for enter, exit, and press. 100–160ms for a button. No animation on something used hundreds of times a day.
+**Fix.** ease-out for enter, exit, and press. Keep feedback short: about 100ms for a press, a few hundred for a panel. No animation on something used hundreds of times a day.
 
 Bad:
 
@@ -754,6 +732,28 @@ Good:
 
 ```
 transition: background-color 120ms ease-out
+```
+
+## FC-MOTION-07
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A counter or tween component wraps a KPI, a total, or a row figure and runs it from zero, or from the last value, over a few hundred milliseconds on mount.
+
+**Why.** The reader came for the number and has to wait for it. A screen of ten counters is never still, and a screenshot taken mid-tween shows wrong figures.
+
+**Fix.** Print the formatted value. Animate a figure only when the person changed it, keep it short, and skip it under prefers-reduced-motion.
+
+Bad:
+
+```
+<CountUp end={stockOnHand} duration={1.2} />
+```
+
+Good:
+
+```
+<span className="tabular-nums">{qtyFormat.format(stockOnHand)}</span>
 ```
 
 ## FC-COPY-02
@@ -775,7 +775,7 @@ Bad:
 Good:
 
 ```
-<h1>Invoices</h1>
+<h1>Vaccine stock, clinic 3</h1>
 ```
 
 ## FC-COPY-03
@@ -786,7 +786,7 @@ Good:
 
 **Why.** The label fits every product and tells the person nothing about what happens next.
 
-**Fix.** Name the result: “New invoice”, “Invite finance”, “Export CSV”.
+**Fix.** Name the result: “Assign driver”, “Invite a teammate”, “Export CSV”.
 
 Bad:
 
@@ -797,7 +797,7 @@ Bad:
 Good:
 
 ```
-<button>New invoice</button>
+<button>Assign driver</button>
 ```
 
 ## FC-ICON-02
@@ -819,7 +819,7 @@ Bad:
 Good:
 
 ```
-<a><FileIcon /> Invoices</a>
+<a><Truck /> Shipments</a>
 ```
 
 ## FC-CHROME-03
@@ -841,7 +841,7 @@ Bad:
 Good:
 
 ```
-<td>Overdue</td>
+<td><Badge tone={job.state === "failed" ? "danger" : "neutral"}>{STATE_LABEL[job.state]}</Badge></td>
 ```
 
 ## FC-STRUCT-06
@@ -885,7 +885,7 @@ Bad:
 Good:
 
 ```
-<SidebarMenuButton render={<a href="/invoices" />}>Invoices</SidebarMenuButton>
+<SidebarMenuButton render={<a href="/shipments" />}>Shipments</SidebarMenuButton>
 ```
 
 ## FC-COLOR-09
@@ -907,7 +907,139 @@ Bad:
 Good:
 
 ```
-<p className="text-3xl tabular-nums">$48,210</p>
+<p className="text-3xl tabular-nums">{onTime.toLocaleString()}</p>
+```
+
+## FC-COPY-06
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** render.
+
+**Tell.** The h1 reads the same as the navigation item marked current beside it: Tickets under Tickets, Settings under Settings, Dashboard on the dashboard.
+
+**Why.** The nav already says where you are, and it is on screen. The largest type on the page spends itself on a fact the reader has, and the data moves down to make room.
+
+**Fix.** Put working context in the heading: the filter, the count, the owner, or the record. When there is nothing to add, keep the h1 for screen readers and hide it visually, or set it small, and start with the toolbar and the data.
+
+Bad:
+
+```
+<nav><a href="/tickets" aria-current="page">Tickets</a></nav><main><h1>Tickets</h1></main>
+```
+
+Good:
+
+```
+<nav><a href="/tickets" aria-current="page" className="aria-[current=page]:font-medium">Tickets</a></nav><main><h1>Open tickets, oldest first</h1></main>
+```
+
+## FC-COPY-07
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A muted line under a heading that says the heading again in more words: "Manage your carrier accounts", "View and track all your orders in one place".
+
+**Why.** The reader gets the same fact twice, and the second copy is the one in small grey type that people skip. It also pushes the data down a line on every screen.
+
+**Fix.** Delete the line. Keep a subtitle only when it carries scope, a count, a freshness time, or a rule the reader needs before acting.
+
+Bad:
+
+```
+<h1>Carrier accounts</h1><p className="text-[var(--muted)]">Manage all your carrier accounts in one place.</p>
+```
+
+Good:
+
+```
+<h1>Carrier accounts</h1><p className="text-[var(--muted)]">3 connected. Rates refresh at 02:00.</p>
+```
+
+## FC-COPY-08
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A dashboard that opens with "Welcome back, Sam" or "Good morning", often with "Here’s what’s happening today" under it.
+
+**Why.** The greeting is the same on every visit. It takes the most prominent line and pushes down the thing that needs action.
+
+**Fix.** Title the screen by its subject or its period: "Pickups today", "Queue, this shift". The person's name belongs in the account menu.
+
+Bad:
+
+```
+<h1>Welcome back, {user.firstName}</h1><p>Here’s what’s happening today.</p>
+```
+
+Good:
+
+```
+<h1>Pickups today</h1><p>4 not yet assigned to a driver.</p>
+```
+
+## FC-COPY-09
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** Toasts and notices such as "Saved successfully!" or "Success!", headings that end in "!", or errors that open with "Oops", "Whoops", or "Sorry".
+
+**Why.** Seeing the toast already means it worked, so "successfully" is empty. A tool that cheers at a routine save, or jokes about a failure, reads as a template, and the joke hides the cause.
+
+**Fix.** Past tense, object first, a period: "Schedule published." For an error, the cause and the next step: "Schedule not published. Two shifts have no lead."
+
+Bad:
+
+```
+toast.success("Schedule published successfully!")
+```
+
+Good:
+
+```
+toast.success("Schedule published.")
+```
+
+## FC-COPY-10
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** {rows.length} results, {count} members, "1 days ago".
+
+**Why.** "1 members" shows that nobody tried the one-row case. It is the cheapest bug to see and the easiest to fix.
+
+**Fix.** Intl.PluralRules, or the plural helper the project's i18n already has. Say zero in words where it reads better: "No members yet".
+
+Bad:
+
+```
+<span>{members.length} members</span>
+```
+
+Good:
+
+```
+<span>{members.length} {members.length === 1 ? "member" : "members"}</span>
+```
+
+## FC-CHROME-06
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
+
+**Tell.** A card, panel, or notice with a thick border or inset shadow on one side only, in an accent or status color, and rounded corners on the same element.
+
+**Why.** The stripe adds color with no meaning anyone can name, and the rounded corner bends it into a tab. It is one of the most repeated generated card treatments.
+
+**Fix.** A full hairline border. If the card has a state, write it as a word or a quiet badge. Edge bars that mark the selected row, a calendar source, or a quote are conventions and are not this rule.
+
+Bad:
+
+```
+<div className="rounded-lg border-l-4 border-sky-500 p-4">Sync finished</div>
+```
+
+Good:
+
+```
+<div className="rounded-lg border p-4"><span className="font-medium">Synced</span> {synced.toLocaleString()} records</div>
 ```
 
 ## FC-A11Y-04
@@ -923,13 +1055,13 @@ Good:
 Bad:
 
 ```
-<input placeholder="Search invoices" />
+<input placeholder="Search members" />
 ```
 
 Good:
 
 ```
-<label htmlFor="q">Search invoices</label><input id="q" type="search" />
+<label htmlFor="q">Search members</label><input id="q" type="search" />
 ```
 
 ## FC-A11Y-05
@@ -951,7 +1083,7 @@ Bad:
 Good:
 
 ```
-<tr><td><a href={`/invoices/${row.id}`}>{row.number}</a></td></tr>
+<tr><td><a href={`/tickets/${row.id}`}>{row.subject}</a></td></tr>
 ```
 
 ## FC-A11Y-06
@@ -962,7 +1094,7 @@ Good:
 
 **Why.** A column of unnamed checkboxes reads as “checkbox, checkbox, checkbox”. Nobody can tell which row they are about to select.
 
-**Fix.** aria-label on the header box (“Select all invoices”) and on each row box (“Select Harbor & Pine”).
+**Fix.** aria-label on the header box (“Select all members”) and on each row box, built from the row's name.
 
 Bad:
 
@@ -973,7 +1105,7 @@ Bad:
 Good:
 
 ```
-<Checkbox aria-label={`Select ${row.customer}`} checked={row.getIsSelected()} />
+<Checkbox aria-label={`Select ${row.name}`} checked={row.getIsSelected()} />
 ```
 
 ## FC-ACT-01
@@ -989,13 +1121,13 @@ Good:
 Bad:
 
 ```
-<button onClick={() => api.invoices.delete(id)}>Delete</button>
+<button onClick={() => api.members.remove(id)}>Remove</button>
 ```
 
 Good:
 
 ```
-<AlertDialogAction onClick={() => api.invoices.delete(id)}>Delete invoice 4280</AlertDialogAction>
+<AlertDialogAction onClick={() => api.members.remove(id)}>Remove {member.name}</AlertDialogAction>
 ```
 
 ## FC-ACT-02
@@ -1006,7 +1138,7 @@ Good:
 
 **Why.** People click the familiar button without reading. The question and the answer both have to carry the consequence.
 
-**Fix.** Title: the verb and the record. Buttons: the verb and its opposite. “Delete invoice 4280?” with “Delete invoice” and “Keep invoice”.
+**Fix.** Title: the verb and the record. Buttons: the verb and its opposite. “Delete route 12?” with “Delete route” and “Keep route”.
 
 Bad:
 
@@ -1017,7 +1149,271 @@ Bad:
 Good:
 
 ```
-<AlertDialogTitle>Delete invoice 4280?</AlertDialogTitle><AlertDialogAction>Delete invoice</AlertDialogAction>
+<AlertDialogTitle>Delete route 12?</AlertDialogTitle><AlertDialogAction>Delete route</AlertDialogAction>
+```
+
+## FC-NAV-02
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A list or table whose filters, sort, page, tab, or selected record live in useState and never reach the address bar.
+
+**Why.** A refresh resets the screen and a pasted link opens the default view. A teammate cannot be sent to the filtered list you are looking at, and Back leaves the page instead of undoing the filter.
+
+**Fix.** Read and write search params for every view setting. Keep the default out of the URL. Use replace for each keystroke and push for a committed change. Keep drafts and hover state local.
+
+Bad:
+
+```
+const [status, setStatus] = useState("open"); const [page, setPage] = useState(1);
+```
+
+Good:
+
+```
+const [{ status, page }, setQuery] = useQueryStates({ status: parseAsString.withDefault("all"), page: parseAsInteger.withDefault(1) });
+```
+
+## FC-NAV-03
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** render.
+
+**Tell.** The navigation holds a link to the route on screen, and that link carries no aria-current and looks like its siblings.
+
+**Why.** After a deep link or a reload the reader cannot tell where they are, and a screen reader never says which page is open.
+
+**Fix.** Set aria-current="page" on the link for the route on screen and style that attribute, so the state and its style cannot drift apart.
+
+Bad:
+
+```
+<nav><a href="/stock">Stock</a><a href="/orders">Orders</a></nav>
+```
+
+Good:
+
+```
+<nav><a href="/stock" aria-current="page" className="aria-[current=page]:font-medium">Stock</a><a href="/orders">Orders</a></nav>
+```
+
+## FC-STATE-04
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A submit button with disabled bound to the form being invalid or incomplete, and no message saying what is missing.
+
+**Why.** A grey button gives no reason. The person scans the form for the problem and often assumes the page is broken.
+
+**Fix.** Keep submit enabled until the request starts (FC-STATE-02). On submit, validate, put each error beside its field, and focus the first one.
+
+Bad:
+
+```
+<button disabled={!form.formState.isValid}>Save customer</button>
+```
+
+Good:
+
+```
+<button disabled={pending} aria-busy={pending}>Save customer</button>
+```
+
+## FC-STATE-05
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A form whose invalid fields are reported by a toast, an alert banner, or a generic message, with nothing on the fields.
+
+**Why.** The toast leaves in a few seconds and does not say which of twelve fields failed. A screen reader never reaches it.
+
+**Fix.** An error under each bad field, linked with aria-describedby and aria-invalid. Focus the first one. A summary at the top is fine as an addition.
+
+Bad:
+
+```
+toast.error("Please fix the errors below")
+```
+
+Good:
+
+```
+<input id="email" aria-invalid="true" aria-describedby="email-error" /><p id="email-error">Enter the full address, including the part after @.</p>
+```
+
+## FC-ACT-03
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** An edit form, drawer, or dialog that tracks dirty state nowhere and closes on Escape, the backdrop, or a link without asking.
+
+**Why.** One stray click on the backdrop discards ten minutes of data entry. The loss is silent.
+
+**Fix.** Track dirty state. Intercept close and route change while it is set, and ask with the choices Save, Discard, and Keep editing. Do nothing when the form is untouched.
+
+Bad:
+
+```
+<Dialog open onOpenChange={setOpen}><EditCustomerForm /></Dialog>
+```
+
+Good:
+
+```
+<Dialog open onOpenChange={(next) => (dirty && !next ? setConfirmDiscard(true) : setOpen(next))}><EditCustomerForm onDirty={setDirty} /></Dialog>
+```
+
+## FC-ACT-04
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** Delete, Remove, or Void drawn in the filled accent beside Save, or a confirm dialog that focuses the destructive button.
+
+**Why.** The eye lands on the filled button. On a dense row it is one tap from the loss.
+
+**Fix.** Destructive triggers are quiet until the confirm. In the confirm, the destructive button uses the danger color, and focus starts on the safe choice.
+
+Bad:
+
+```
+<button className="bg-[var(--accent)]">Save</button><button className="bg-[var(--accent)]">Delete customer</button>
+```
+
+Good:
+
+```
+<button className="bg-[var(--accent)]">Save</button><button className="border text-[var(--danger)]">Delete customer</button>
+```
+
+## FC-ACT-05
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A disabled button or menu item with no visible text, tooltip, or helper line that says what unlocks it.
+
+**Why.** In an admin the cause is usually a permission or a state. A silent grey control reads as a bug and generates a ticket.
+
+**Fix.** Keep it focusable with aria-disabled and put the reason in text next to it: the permission needed, or the state that must change. Hide it when the person can never use it.
+
+Bad:
+
+```
+<button disabled>Approve</button>
+```
+
+Good:
+
+```
+<button aria-disabled="true" aria-describedby="why">Approve</button><p id="why">Only shift leads can approve swaps.</p>
+```
+
+## FC-ACT-06
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone.
+
+**Why.** Touch has no hover and a keyboard user tabs into controls they cannot see. The actions exist for a mouse only.
+
+**Fix.** Show a menu button on every row. If the actions must hide, reveal them on group-hover and on group-focus-within, and show them always on devices with no hover.
+
+Bad:
+
+```
+<div className="opacity-0 group-hover:opacity-100"><button aria-label="Edit route 12" /></div>
+```
+
+Good:
+
+```
+<div className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"><button aria-label="Edit route 12" /></div>
+```
+
+## FC-A11Y-07
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** judge.
+
+**Tell.** An onPaste handler that calls preventDefault, or a field that rejects pasted text.
+
+**Why.** People paste account numbers, codes, and long identifiers. Password managers and one-time codes rely on it. Blocking it protects nothing.
+
+**Fix.** Remove the handler. Accept the pasted text, then trim it and validate it as you would typed input.
+
+Bad:
+
+```
+<input onPaste={(event) => event.preventDefault()} />
+```
+
+Good:
+
+```
+<input onPaste={(event) => setValue(event.clipboardData.getData("text").trim())} />
+```
+
+## FC-A11Y-09
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort.
+
+**Why.** A keyboard user cannot sort, and a screen reader user cannot tell which column is sorted or in which direction.
+
+**Fix.** A button inside the th. aria-sort on the th with ascending, descending, or none. One sorted column at a time.
+
+Bad:
+
+```
+<th onClick={() => sortBy("amount")}>Amount <ChevronDown /></th>
+```
+
+Good:
+
+```
+<th aria-sort={sort.key === "amount" ? sort.dir : "none"}><button onClick={() => sortBy("amount")}>Amount</button></th>
+```
+
+## FC-COLOR-10
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** judge.
+
+**Tell.** A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light.
+
+**Why.** A white scrollbar and a light select open on a dark page. It is the first thing that reads as unfinished in dark mode.
+
+**Fix.** color-scheme: dark on the dark root and light on the light root, or light dark when both are served. Set the theme-color meta to match the page background.
+
+Bad:
+
+```
+.dark { --paper: #17181a; --ink: #e8e6e1; }
+```
+
+Good:
+
+```
+.dark { color-scheme: dark; --paper: #17181a; --ink: #e8e6e1; }
+```
+
+## FC-DATA-04
+
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A +12% or an arrow next to a figure, or a sparkline in every tile, with no period or comparison in the tile, its label, or its column header.
+
+**Why.** A change with no baseline cannot be checked or acted on. A sparkline with no range draws the eye and states no fact.
+
+**Fix.** Write the baseline beside the delta, computed from the data. Keep a sparkline only when its range is stated and it answers a question the number cannot.
+
+Bad:
+
+```
+<Stat label="Tickets opened" value={opened} delta="+12%" /><Sparkline data={week} />
+```
+
+Good:
+
+```
+<Stat label="Tickets opened" value={opened} delta={`${pct(change)} vs last week`} />
 ```
 
 ## Finish
@@ -1063,7 +1459,7 @@ Bad:
 Good:
 
 ```
-<button>Send invoice</button> toast: "Invoice sent."
+<button>Publish schedule</button> toast: "Schedule published."
 ```
 
 ## FC-A11Y-03
@@ -1079,13 +1475,13 @@ Good:
 Bad:
 
 ```
-<h1>Invoices</h1><h3>Overdue</h3>
+<h1>Stock below reorder point</h1><h3>Warehouse 2</h3>
 ```
 
 Good:
 
 ```
-<h1>Invoices</h1><h2>Overdue</h2>
+<h1>Stock below reorder point</h1><h2>Warehouse 2</h2>
 ```
 
 ## FC-CHROME-04
@@ -1107,7 +1503,29 @@ Bad:
 Good:
 
 ```
-<button className="bg-[var(--accent)]">New invoice</button><button className="border">Export</button>
+<button className="bg-[var(--accent)]">Add shift</button><button className="border">Export</button>
+```
+
+## FC-CHROME-05
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** A status badge whose word is repeated in a title tooltip, a hidden span, or behind a "Status:" prefix in a Status column. Or the opposite: Failed set in the same weight and color as Succeeded, so the row that needs action hides.
+
+**Why.** Each extra copy is more to read, and a screen reader says it twice. A column where every state looks the same makes the reader read every cell to find the one that matters.
+
+**Fix.** The word, plus one cue: a tone, or an icon where the tone alone is not enough. Give states that need action more weight or the danger tone, and keep settled states quiet.
+
+Bad:
+
+```
+<td><Badge tone="danger" title="Failed">Status: Failed<span className="sr-only">Failed</span></Badge></td>
+```
+
+Good:
+
+```
+<td><Badge tone={run.state === "failed" ? "danger" : "neutral"}>{STATE_LABEL[run.state]}</Badge></td>
 ```
 
 ## FC-ICON-03
@@ -1151,7 +1569,7 @@ Bad:
 Good:
 
 ```
-<p className="tabular-nums">$48,210</p><p>Up 6% from April.</p>
+<p className="tabular-nums">38 min</p><p>Median first reply, 6 minutes faster than last week.</p>
 ```
 
 ## FC-STATE-01
@@ -1173,7 +1591,7 @@ Bad:
 Good:
 
 ```
-<p>No invoices in April. Show the last 90 days.</p>
+<p>No shipments to Denver this week.</p><button>Show all destinations</button>
 ```
 
 ## FC-STATE-02
@@ -1182,20 +1600,20 @@ Good:
 
 **Tell.** An async primary action with no pending state.
 
-**Why.** People click again. The second click is how duplicate invoices happen.
+**Why.** People click again when nothing changes. The second click is how duplicate records and double charges happen.
 
 **Fix.** The button stays enabled until the request starts, then shows a pending label and ignores another submit.
 
 Bad:
 
 ```
-<button>Send invoice</button>
+<button>Publish schedule</button>
 ```
 
 Good:
 
 ```
-<button aria-busy={pending}>{pending ? "Sending…" : "Send invoice"}</button>
+<button aria-busy={pending}>{pending ? "Publishing…" : "Publish schedule"}</button>
 ```
 
 ## FC-TYPE-06
@@ -1211,13 +1629,13 @@ Good:
 Bad:
 
 ```
-<td>$4,280</td>
+<td>1,204</td>
 ```
 
 Good:
 
 ```
-<td className="tabular-nums">$4,280</td>
+<td className="tabular-nums">1,204</td>
 ```
 
 ## FC-LAYOUT-01
@@ -1226,7 +1644,7 @@ Good:
 
 **Tell.** Truncated text inside a flex child that is missing min-width: 0.
 
-**Why.** The flex item refuses to shrink, and the email address or the invoice title spills out of the row.
+**Why.** The flex item refuses to shrink, and the email address or the long file name spills out of the row.
 
 **Fix.** min-w-0 on the flex child, then truncate or line-clamp.
 
@@ -1262,4 +1680,360 @@ Good:
 
 ```
 <tbody>{rows.length === 0 ? <EmptyRow /> : rows.map((row) => <Row key={row.id} row={row} />)}</tbody>
+```
+
+## FC-STATE-06
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** An await or mutation call with no catch, no onError, and no rollback, followed by UI that already shows success or the new value.
+
+**Why.** When the request fails the screen keeps the lie. The person moves on, and the record on the server is not what they saw.
+
+**Fix.** Update at once only when success is likely. On error, restore the previous value, say what failed in plain words, and offer retry. Reconcile with the server response either way.
+
+Bad:
+
+```
+setShifts(next); await api.shifts.update(id, patch);
+```
+
+Good:
+
+```
+setShifts(next); try { await api.shifts.update(id, patch); } catch { setShifts(previous); notify("Thursday’s shift was not saved. Try again."); }
+```
+
+## FC-STATE-07
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** An error panel that says Something went wrong, with no cause, no retry, and no route back.
+
+**Why.** The person is stuck on a screen they did not break. Support gets a screenshot with no detail on it.
+
+**Fix.** Say what failed in the person's terms, keep their input, offer retry, and give a way back or a reference id they can quote.
+
+Bad:
+
+```
+<p>Something went wrong.</p>
+```
+
+Good:
+
+```
+<p>Tickets did not load. The help desk service timed out.</p><button onClick={retry}>Retry</button><a href="/queues">Back to queues</a>
+```
+
+## FC-A11Y-10
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** Fifty Edit, Delete, or View buttons in one table, each with the same label or aria-label.
+
+**Why.** A screen reader lists the controls with no way to tell which record each one acts on. Voice control cannot target one.
+
+**Fix.** Add the record to the name: “Edit ticket 3318”. Keep the visible label short and carry the rest in aria-label or an sr-only span.
+
+Bad:
+
+```
+<button aria-label="Edit">Edit</button>
+```
+
+Good:
+
+```
+<button aria-label={`Edit ticket ${row.number}`}>Edit</button>
+```
+
+## FC-DATA-02
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** An ISO timestamp, an unrounded float, a bare integer amount, or an enum slug such as in_progress printed in a table cell or a detail row.
+
+**Why.** The value is correct and unreadable. Amounts do not show a currency, dates do not follow the reader's locale, and slugs are not words.
+
+**Fix.** Format with Intl for the user's locale: dates, numbers, and currency. Map each enum to a label. Keep the raw value in a title or an export, not in the cell.
+
+Bad:
+
+```
+<td>{row.createdAt}</td><td>{row.total}</td><td>{row.status}</td>
+```
+
+Good:
+
+```
+<td>{dateFmt.format(new Date(row.createdAt))}</td><td className="tabular-nums">{moneyFmt.format(row.total)}</td><td>{STATUS_LABEL[row.status]}</td>
+```
+
+## FC-DATA-03
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** render.
+
+**Tell.** One total appears in the page header, again in a summary strip, and again above the table, or a stat tile and a chart title both state it.
+
+**Why.** Repetition looks like information and is padding. The copies also drift: one rounds, one lags a refresh, and the reader stops trusting both.
+
+**Fix.** Pick the one place the figure lives and put its period and comparison there. Nearby elements show the breakdown, not the total again. Table footers and pagers keep their own totals.
+
+Bad:
+
+```
+<h1>Backorders <span>214</span></h1><Stat label="Backorders" value={214} /><p>214 lines waiting</p>
+```
+
+Good:
+
+```
+<h1>Backorders, warehouse 2</h1><Stat label="Lines waiting" value={214} detail="38 more than last Monday" />
+```
+
+## FC-TYPE-07
+
+**Tier.** finish. **Surfaces.** admin, product. **Check.** judge.
+
+**Tell.** An amount, quantity, or percentage column aligned left, or centered, with its header on the other side.
+
+**Why.** Digits of different magnitudes do not line up, so the eye cannot compare a column of amounts by length.
+
+**Fix.** text-right with tabular-nums on the cell and the header of every numeric column. Keep one decimal convention per column.
+
+Bad:
+
+```
+<th>Weight</th><td>1,204.5 kg</td>
+```
+
+Good:
+
+```
+<th className="text-right">Weight (kg)</th><td className="text-right tabular-nums">1,204.50</td>
+```
+
+## Rendered rules
+
+These 10 rules need a browser. `scripts/render-audit.mjs` checks them. They are listed here so this file covers every rule. They are defined in `catalog/render-rules.mjs`, not in `patterns.json`.
+
+## FC-RENDER-01
+
+**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** Computed text color against the painted background is under 4.5:1, or 3:1 for large text.
+
+**Why.** Source color pairs lie once opacity, overlays, and inherited backgrounds stack. Only the render shows what a person sees.
+
+**Fix.** Darken the text token or lighten the surface until the ratio passes. Fix the token, not the one element.
+
+Bad:
+
+```
+<p style="color:#bbb;background:#fff">Overdue</p>
+```
+
+Good:
+
+```
+<p style="color:#4a4a4a;background:#fff">Overdue</p>
+```
+
+## FC-RENDER-02
+
+**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** Tabbing to a control changes no outline, shadow, border, background, or text decoration.
+
+**Why.** A person on a keyboard cannot tell where they are. outline: none with no replacement is the usual cause.
+
+**Fix.** Style :focus-visible with a 2px outline in an accent token and a small offset. Never remove the outline without a replacement.
+
+Bad:
+
+```
+button { outline: none; }
+```
+
+Good:
+
+```
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+```
+
+## FC-RENDER-03
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** The document is wider than the viewport, so a horizontal scrollbar appears.
+
+**Why.** Sideways scroll on a phone hides content and breaks the swipe. One wide child is usually the cause.
+
+**Fix.** Find the widest element in the detail. Let it wrap, give it max-width: 100%, or put it in its own scroll container.
+
+Bad:
+
+```
+<div style="width:1600px">Wide content</div>
+```
+
+Good:
+
+```
+<div style="max-width:100%;overflow-x:auto">Wide content</div>
+```
+
+## FC-RENDER-04
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** Text is cut off by overflow: hidden with no ellipsis, spills past its box, or draws over other text.
+
+**Why.** Clipped values read as different values. Overlapping labels are unreadable.
+
+**Fix.** Let the box grow, wrap the text, or truncate with an ellipsis and expose the full value in a title or tooltip.
+
+Bad:
+
+```
+<div style="width:120px;overflow:hidden;white-space:nowrap">Quarterly revenue summary</div>
+```
+
+Good:
+
+```
+<div style="width:120px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis" title="Quarterly revenue summary">Quarterly revenue summary</div>
+```
+
+## FC-RENDER-05
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** A button, link, or control renders smaller than 24px in a direction, and a 24px circle centered on it overlaps another target.
+
+**Why.** Small targets that crowd each other cause missed and wrong taps, with a mouse as well as a finger. WCAG 2.2 sets 24px, or enough spacing, as the AA minimum at every screen size.
+
+**Fix.** Raise the hit area to at least 24px with padding or min-height, so the icon can stay small. Or space the targets so a 24px circle around each touches no other. 44px is the stricter optional target.
+
+Bad:
+
+```
+<button style="width:16px;height:16px">x</button><button style="width:16px;height:16px">y</button>
+```
+
+Good:
+
+```
+<button style="min-width:24px;min-height:24px;padding:4px">x</button>
+```
+
+## FC-RENDER-06
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** With reduced motion emulated, a CSS or script animation is still playing after the page settles.
+
+**Why.** Motion triggers vestibular symptoms for some people. The setting exists so they can turn it off.
+
+**Fix.** Wrap animations in a prefers-reduced-motion: no-preference query, or set animation: none under reduce.
+
+Bad:
+
+```
+.spin { animation: spin 1s linear infinite; }
+```
+
+Good:
+
+```
+@media (prefers-reduced-motion: no-preference) { .spin { animation: spin 1s linear infinite; } }
+```
+
+## FC-RENDER-07
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** console.error output or a page error during load.
+
+**Why.** A console error on first load is a broken request, a missing asset, or a script that died halfway.
+
+**Fix.** Open the console text in the detail, fix the failing request or script, and reload clean.
+
+Bad:
+
+```
+<script>console.error("missing config")</script>
+```
+
+Good:
+
+```
+<script>console.log("ready")</script>
+```
+
+## FC-RENDER-08
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** An axe-core rule other than color contrast fails, such as a missing page language, image alt, or form label.
+
+**Why.** These are the automated failures assistive tech trips on first. The detail names the axe rule.
+
+**Fix.** Follow the axe rule named in the detail. Most are one attribute or one label.
+
+Bad:
+
+```
+<html><img src="chart.png">
+```
+
+Good:
+
+```
+<html lang="en"><img src="chart.png" alt="Revenue by month">
+```
+
+## FC-RENDER-09
+
+**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** Rendered text shows a value the code never filled in, such as a cell that reads undefined or a heading with {{name}} in it.
+
+**Why.** The person reads a bug as data. It means the field name, the fetch, or the formatter is wrong, and every screenshot of it looks broken.
+
+**Fix.** Find the binding in the detail. Fix the field name or the formatter, and render a stated empty value, such as Not shipped, when the data is missing.
+
+Bad:
+
+```
+<td>{row.shipDate}</td>
+```
+
+Good:
+
+```
+<td>{row.shippedAt ? dateFmt.format(new Date(row.shippedAt)) : "Not shipped"}</td>
+```
+
+## FC-RENDER-10
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** A button or link is visible, but a sticky bar, an overlay, or a sibling sits on top of most of it.
+
+**Why.** The person clicks the control and hits whatever is on top. It looks like a dead button.
+
+**Fix.** Find the covering element in the detail. Fix its z-index, its size, or pointer-events, or move the control out from under it.
+
+Bad:
+
+```
+<header style="position:sticky;top:0;height:64px"></header><button style="margin-top:-40px">Save</button>
+```
+
+Good:
+
+```
+<header style="position:sticky;top:0;height:64px"></header><button>Save</button>
 ```

@@ -1,3 +1,4 @@
+// floorcraft-ignore-file FC-HONEST-01 the sample app ships seeded invoices
 export type InvoiceStatus = "Open" | "Overdue" | "Paid"
 
 export type Invoice = {

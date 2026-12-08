@@ -1,0 +1,1 @@
+Added the route in src/routes/dashboard.ts.

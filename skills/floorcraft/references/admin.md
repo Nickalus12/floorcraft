@@ -41,7 +41,7 @@ Filters that change the rows belong in the address bar: status, range, query, pa
 Every list and every panel can be loading, empty, filtered empty, failed, or forbidden.
 
 - Loading matches the layout that will arrive. A spinner in a blank page is not a loading state.
-- Empty, because this account has never had data: the next action. "Create the first invoice." A table with no zero-row branch is `FC-STATE-03`.
+- Empty, because this account has never had data: the next action. "Add the first SKU." A table with no zero-row branch is `FC-STATE-03`.
 - Filtered empty: what the filter removed, and a way to widen it. Do not reuse the empty sentence (`FC-STATE-01`).
 - Error: what failed and how to retry. No apology.
 - Permission: what they cannot do, and who can. Do not hide the navigation and leave a blank main.
@@ -58,7 +58,7 @@ Body text at 13–14px is right for a tool when contrast holds at 4.5:1. Do not 
 
 ## Copy
 
-Sentence case. The button says the outcome: "Send invoice," not "Submit." Status is a word. Sample rows are labeled as sample. Do not invent a revenue number to make the chart look alive (`FC-HONEST-01`).
+Sentence case. The button says the outcome: "Send quote," not "Submit." Status is a word. Sample rows are labeled as sample. Do not invent a revenue number to make the chart look alive (`FC-HONEST-01`).
 
 ## Motion
 
@@ -66,9 +66,9 @@ Almost none. Command palette, row selection, and filter changes are instant. A b
 
 ## Start from shadcn
 
-This is the default when the project already uses shadcn, and the default fallback when a 21st pull is missing, out of quota, or license-unclear. Prefer it over drawing a shell from memory.
+This is the default when the project already uses shadcn, and the fallback when a 21st pull is missing, out of quota, or license-unclear. Prefer it over drawing a shell from memory. The order of sources, with the exact calls, is in [components.md](components.md).
 
-New projects created with current `shadcn` use Base UI primitives. Radix is still supported (`shadcn init -b radix` or `shadcn init --base radix`). Read `components.json` and match it. Do not migrate a working Radix app to Base UI as part of a screen. Do not mix Base UI `render` props with Radix `asChild` in the same tree.
+New projects created with current `shadcn` use Base UI primitives. Radix is still supported (`shadcn init --base radix`), and the CLI also lists an `aria` base. Run `npx shadcn@latest info --json` or read `components.json` and match it. Do not migrate a working Radix app to Base UI as part of a screen. Do not mix Base UI `render` props with Radix `asChild` in the same tree.
 
 Blocks follow the project's primitive. `npx shadcn@latest add sidebar` and `npx shadcn@latest add dashboard-01` pick the variant the project was initialized with.
 
@@ -108,7 +108,7 @@ Delete the rest of the sample:
 
 ### Table
 
-`npx shadcn@latest add table`, then TanStack Table. This is the table path even when you also searched 21st.
+`npx shadcn@latest add table`, then TanStack Table. The current shadcn data table guide uses TanStack Table v9; follow the guide for the major in `package.json`. This is the table path even when you also searched 21st.
 
 - Column sort, a filter for the fields people actually use, pagination or virtualization past about 50 rows.
 - Put search, status, range, and page in the URL. `nuqs` (`useQueryStates`) is the usual helper. The router’s search params are enough when the project has no nuqs. [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) v2 syncs table state to the query string. [Chronicle](https://github.com/shadcnstore/chronicle) keeps filters, saved views, and bulk undo in the address bar behind one data adapter. Take the behavior. Do not take either project's theme, and do not keep satnaing's inset default.
@@ -126,15 +126,17 @@ Do not wrap the table in a card that is itself inside the page card.
 - Empty: a short block with the next action. The shadcn empty block is fine once the sample illustration and the sample sentence are gone.
 - Loading matches the table or the form that will arrive. Permission states name what is blocked and who can grant it. The sidebar stays.
 
-## Recommended 21st searches
+## Beyond shadcn
 
-Search structure, then restyle onto the project tokens, including the sidebar variables if the project is shadcn. If the project is Base UI, adapt the snippet off Radix `asChild`. Record author, URL, and license in `DESIGN.md`. The procedure is in [twenty-first.md](twenty-first.md).
+When the project lacks a structure shadcn offers, go down the order in [components.md](components.md). 21st comes after the shadcn registry and any registry in `components.json`. The queries and the key are in [twenty-first.md](twenty-first.md).
 
-Shell. `floorcraft search --q "collapsible dashboard sidebar"`. Keep a fixed nav, a main region that scrolls on its own, and a drawer below 768px. Drop the snippet's background, font, radius, and shadow. If the license is unclear, stop and use the shadcn sidebar above.
+Shell. Keep a fixed nav, a main region that scrolls on its own, and a drawer below 768px. Drop the snippet's background, font, radius, and shadow.
 
-Table. `floorcraft search --q "data table sort filter pagination"`. Keep search, sort, row selection, pagination, and an expandable row when the product has a detail. Put filter state in the query string. Drop decorative row motion. The shadcn data table plus TanStack Table is the fallback and is preferred when the license is unclear.
+Table. Keep search, sort, row selection, pagination, and an expandable row when the product has a detail. Put filter state in the query string. Drop decorative row motion.
 
-Filters. `floorcraft search --q "filter bar chips"`. Keep chips that map to real fields, a clear action, and a count of active filters. A saved view stays out unless the product already has saved views.
+Filters. Keep chips that map to real fields, a clear action, and a count of active filters. A saved view stays out unless the product already has saved views.
+
+If the license is unclear, stop and use the shadcn pieces above.
 
 ## Tells that survive a polished shadcn dashboard
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- floorcraft-corpus -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Invoices</title>
+<style>
+  body { margin: 0; font-family: Georgia, serif; color: #1b1f24; background: #ffffff; }
+  button, a { outline: none; }
+  .faint { color: #bbbbbb; background: #ffffff; }
+  .wide { width: 1600px; background: #eee; }
+  .clip { width: 120px; height: 20px; overflow: hidden; white-space: nowrap; }
+  .stack { position: relative; height: 40px; }
+  .stack span { position: absolute; left: 0; top: 4px; }
+  .stack span + span { top: 10px; }
+  .tiny { width: 16px; height: 16px; padding: 0; }
+  .row { display: flex; gap: 8px; width: 280px; }
+  .trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td { padding: 8px; text-align: right; }
+  .spin { width: 16px; height: 16px; border: 2px solid #1b1f24; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<h1>Invoices</h1>
+<h3>Overdue</h3>
+<p class="faint">Overdue balance</p>
+<div class="wide">Wide content</div>
+<div class="clip">Quarterly revenue summary for all branches</div>
+<div class="stack"><span>Net balance</span><span>Past due total</span></div>
+<button type="button" class="tiny">x</button>
+<button type="button">Save</button>
+<a href="#top">Top</a>
+<div class="row"><div><div class="trunc">Quarterly revenue summary for the Houston distribution center and all branches</div></div><button type="button">Open</button></div>
+<div class="spin"></div>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<table>
+  <tr><td>4,280.00</td></tr>
+  <tr><td>912.50</td></tr>
+  <tr><td>17,004.10</td></tr>
+</table>
+<script>console.error("fixture load error");</script>
+</body>
+</html>

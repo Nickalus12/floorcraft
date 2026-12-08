@@ -1,0 +1,12 @@
+Direction first.
+
+Surface: product
+Who: clinic schedulers
+Job: see today and act on gaps
+Dials: variance 3 / motion 2 / density 7
+Palette: paper, ink, hairline, one accent for the primary action, status green, status red
+Type: system UI face, tabular figures
+Layout: one figure with its comparison, then rows
+Decision: no hover lift on things that do nothing
+Source: shadcn fallback
+Rewrote src/Overview.tsx.
