@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -134,4 +135,13 @@ test("install leaves test, evals and fixtures out of every host copy", async () 
 test("help lists the new subcommands", async () => {
   const result = await run(["help"], tempDir());
   for (const word of ["hooks on|off|status", "render", "judge", "design", "evals"]) assert.ok(result.out.includes(word));
+});
+
+test("the command runs when started through a symlink, as an installed bin is", () => {
+  const dir = tempDir();
+  const link = path.join(dir, "floorcraft");
+  fs.symlinkSync(fileURLToPath(new URL("../../../scripts/cli.mjs", import.meta.url)), link);
+  const result = spawnSync(process.execPath, [link, "help"], { encoding: "utf8", timeout: 30000 });
+  assert.equal(result.status, 0);
+  assert.ok(result.stdout.includes("hooks on|off|status"), result.stdout);
 });

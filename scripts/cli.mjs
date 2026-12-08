@@ -283,7 +283,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   return 1;
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   main().then((code) => {
     process.exitCode = code;
