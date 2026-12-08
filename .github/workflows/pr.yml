@@ -3,23 +3,15 @@ name: pr
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
-  pull_request_target:
-    types: [opened, reopened, synchronize]
   issues:
     types: [opened]
-  workflow_dispatch:
-    inputs:
-      title:
-        description: Pull request title to check
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 jobs:
   pr-title:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -27,7 +19,7 @@ jobs:
     steps:
       - name: Require a Conventional Commit title
         env:
-          PR_TITLE: ${{ github.event.pull_request.title || inputs.title }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ].{2,}$'
           if printf '%s' "$PR_TITLE" | grep -Eq "$pattern"; then
@@ -37,20 +29,8 @@ jobs:
             exit 1
           fi
 
-  label:
-    if: github.event_name == 'pull_request_target'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
-        with:
-          sync-labels: true
-
   greet:
-    if: github.event_name == 'pull_request_target' || github.event_name == 'issues'
+    if: github.event_name == 'issues'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

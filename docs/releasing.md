@@ -31,9 +31,9 @@ The `self-check` job in `ci.yml` fails when these disagree, so a hand edit that 
 
 ## Release pull requests and CI
 
-A pull request created with the default `GITHUB_TOKEN` does not start other workflows, so the required checks would never report on the release pull request. `release.yml` handles this itself: after release-please opens or updates the pull request, it starts `ci.yml` and the `pr-title` job on the release branch with `workflow_dispatch`, which the default token is allowed to trigger. The checks then report on the release commit and the pull request can merge. No personal token is needed.
+release-please opens the release pull request with the default `GITHUB_TOKEN`. GitHub holds the workflow runs of a pull request opened that way until someone with write access approves them, so the required checks start in a waiting state. `release.yml` tries to approve those runs itself right after release-please opens or updates the pull request. If the checks still show as waiting, open the pull request and click "Approve and run workflows", or run `gh api -X POST repos/Nickalus12/floorcraft/actions/runs/<run id>/approve` for each waiting run.
 
-If you store a fine-grained token or a GitHub App token as the secret `RELEASE_PLEASE_TOKEN` (`contents: write` and `pull-requests: write` on this repository only), `release.yml` uses it, the pull request triggers the checks in the normal way, and the dispatch step is skipped.
+If you store a fine-grained token or a GitHub App token as the secret `RELEASE_PLEASE_TOKEN` (`contents: write` and `pull-requests: write` on this repository only), `release.yml` uses it, the pull request triggers the checks in the normal way, and the approval step is skipped.
 
 ## The skill archive
 
@@ -58,4 +58,4 @@ To stop publishing, unset the variable: `gh variable delete NPM_PUBLISH`. The ar
 | A release pull request appears | Read the changelog entry. Edit the pull request title or body if a commit message was unclear, then merge. |
 | A release did not start | Check that the merged commits include a `feat` or `fix`. Check the `release` run on `main`. |
 | Versions disagree | Fix the file that drifted in a normal pull request. `self-check` names the values. |
-| Release pull request has no checks | Read the `release` run on `main`: its last step starts the checks. Rerun that run, or run `gh workflow run ci.yml --ref <release branch>`. |
+| Release pull request checks are waiting | Click "Approve and run workflows" on the pull request. The `release` run on `main` tries this itself; read its last step if it did not. |

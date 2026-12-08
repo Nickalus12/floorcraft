@@ -31,8 +31,9 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-      - name: Run the checks on the release pull request
+      - name: Approve the waiting checks on the release pull request
         if: steps.release.outputs.prs_created == 'true' && env.HAS_TOKEN != 'true'
+        continue-on-error: true
         env:
           HAS_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN != '' }}
           GH_TOKEN: ${{ github.token }}
@@ -40,9 +41,12 @@ jobs:
           PR: ${{ steps.release.outputs.pr }}
         run: |
           branch=$(printf '%s' "$PR" | jq -r '.headBranchName')
-          title=$(printf '%s' "$PR" | jq -r '.title')
-          gh workflow run ci.yml --ref "$branch"
-          gh workflow run pr.yml --ref "$branch" -f title="$title"
+          sleep 30
+          gh api "repos/$GH_REPO/actions/runs?branch=$branch&status=action_required&event=pull_request" \
+            --jq '.workflow_runs[] | select(.actor.login == "github-actions[bot]" and .head_repository.full_name == .repository.full_name) | .id' |
+            while read -r id; do
+              gh api -X POST "repos/$GH_REPO/actions/runs/$id/approve" >/dev/null && echo "approved run $id"
+            done
 
   skill-zip:
     needs: release-please
