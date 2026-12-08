@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -84,6 +85,9 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: node scripts/check-contribution.mjs --base "origin/$BASE_REF"
+      - name: Check new rules on a dispatched run
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/check-contribution.mjs --base origin/main
       - name: Check the catalog on main
         if: github.event_name == 'push'
         env:

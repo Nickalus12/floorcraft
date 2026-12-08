@@ -7,13 +7,19 @@ on:
     types: [opened, reopened, synchronize]
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Pull request title to check
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   pr-title:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -21,7 +27,7 @@ jobs:
     steps:
       - name: Require a Conventional Commit title
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_TITLE: ${{ github.event.pull_request.title || inputs.title }}
         run: |
           pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ].{2,}$'
           if printf '%s' "$PR_TITLE" | grep -Eq "$pattern"; then

@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -30,6 +31,18 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+      - name: Run the checks on the release pull request
+        if: steps.release.outputs.prs_created == 'true' && env.HAS_TOKEN != 'true'
+        env:
+          HAS_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN != '' }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.release.outputs.pr }}
+        run: |
+          branch=$(printf '%s' "$PR" | jq -r '.headBranchName')
+          title=$(printf '%s' "$PR" | jq -r '.title')
+          gh workflow run ci.yml --ref "$branch"
+          gh workflow run pr.yml --ref "$branch" -f title="$title"
 
   skill-zip:
     needs: release-please

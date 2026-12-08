@@ -71,7 +71,7 @@ Anyone can fork the repository and open a pull request. The pull request can cha
 Residual risks:
 
 - A maintainer who merges a pull request that edits `.github/workflows/` changes what runs on `main`. Review those files with the same care as code.
-- `release-please` needs a token that can create a pull request. With the default token, the release pull request does not trigger CI, so required checks stay pending. Store a fine-grained token as `RELEASE_PLEASE_TOKEN` to fix that. `docs/releasing.md` covers it.
+- `release-please` opens the release pull request with the default token, which does not trigger CI. `release.yml` starts the checks on the release branch itself, so no personal token is needed. `docs/releasing.md` covers it.
 
 ## Self-improvement loop
 
