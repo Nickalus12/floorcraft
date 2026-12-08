@@ -39,15 +39,17 @@ If you store a fine-grained token or a GitHub App token as the secret `RELEASE_P
 
 The archive holds `skills/floorcraft` as a top-level `floorcraft/` folder. It leaves out `test/`, `evals/` and `fixtures/`, which a user of the skill does not need. Unzip it into the skills directory of any agent host that reads the Agent Skills format.
 
-## Enabling npm publishing later
+## Turning on npm publishing from releases
 
-The npm name `floorcraft` was unclaimed when this was written. Nothing here claims it. When you decide to publish:
+The package `floorcraft` is on npm. Version 0.5.0 was published by hand on 2026-12-08, which claimed the name. Releases do not publish yet: the `npm-publish` job stays off until the variable below is set. To turn it on:
 
-1. Check `package.json` has `repository.url` equal to the exact GitHub repository URL, `publishConfig.access` set to `public`, and a `files` list that matches what should ship. npm does not validate trusted publisher settings when you save them, and a mismatch shows up only at publish time.
-2. Publish the first version once by hand from a maintainer machine with `npm publish --access public`. The package must exist before its settings page does.
-3. On npmjs.com open the package, then Settings, then Trusted Publisher, and choose GitHub Actions. Enter the owner, the repository name, and the workflow filename `release.yml`. Leave the environment blank. Values are case sensitive. A new trusted publisher configuration must be used for a successful publish within 2 days or it expires.
-4. In the repository, set the variable: `gh variable set NPM_PUBLISH --body true`.
-5. Merge the next release pull request. The `npm-publish` job runs on a GitHub-hosted runner with `id-token: write`, Node 24 and an npm CLI of 11.5.1 or later. It publishes with a short-lived OIDC token, so no npm token is stored. Provenance is attached because the repository and package are public.
+1. On npmjs.com open the package, then Settings, then Trusted Publisher, and choose GitHub Actions. Enter the owner, the repository name, and the workflow filename `release.yml`. Leave the environment blank. Values are case sensitive, and npm does not check them when you save: a mismatch shows up only at publish time. A new trusted publisher configuration must be used for a successful publish within 2 days or it expires.
+2. In the repository, set the variable: `gh variable set NPM_PUBLISH --body true`.
+3. Merge the next release pull request. The `npm-publish` job runs on a GitHub-hosted runner with `id-token: write`, Node 24 and an npm CLI of 11.5.1 or later. It publishes with a short-lived OIDC token, so no npm token is stored. Provenance is attached because the repository and package are public.
+
+A release that merges while the variable is unset is not on npm. Publish that version by hand from its tag with `npm publish --access public`, or let the next release carry the change.
+
+A first publish of a new name shows a `0.0.0-stage` placeholder on the registry for a few minutes before the real version appears.
 
 To stop publishing, unset the variable: `gh variable delete NPM_PUBLISH`. The archive and release keep working.
 

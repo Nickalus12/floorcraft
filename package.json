@@ -1,11 +1,11 @@
 {
   "name": "floorcraft",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Surface-aware design floor for AI agents. Stops the common tells without forcing a single aesthetic. Especially strong for admin and product UIs.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "floorcraft": "./scripts/cli.mjs"
+    "floorcraft": "scripts/cli.mjs"
   },
   "files": [
     "scripts/cli.mjs",
