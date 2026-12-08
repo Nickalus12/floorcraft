@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/Nickalus12/floorcraft/compare/v0.4.0...v0.5.0) (2026-12-08)
+
+
+### Features
+
+* research-grounded rules, rendered audit, judge, evals and a contributor pipeline ([#2](https://github.com/Nickalus12/floorcraft/issues/2)) ([0d2e25f](https://github.com/Nickalus12/floorcraft/commit/0d2e25fd74ce1650e16452e8708c4ac033ba1519))
+
 ## 0.4.0
 
 The detector reads the catalog, and the catalog reaches tables, fields, and destructive actions.
