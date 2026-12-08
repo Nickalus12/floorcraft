@@ -68,7 +68,7 @@ Floor findings block. The hook only warns on reflex findings, while the detector
 
 ## Check the result
 
-Commands below use `<skill>` for the folder that holds this SKILL.md, wherever the host installed it (for example `.claude/skills/floorcraft`). There is no `floorcraft` package on npm: do not run `npx floorcraft`.
+Commands below use `<skill>` for the folder that holds this SKILL.md, wherever the host installed it (for example `.claude/skills/floorcraft`). Run the copy in that folder. Do not run `npx floorcraft`, which can fetch a different version than the skill you are reading.
 
 1. `node <skill>/scripts/detect.mjs <paths>` for the source.
 2. `node <skill>/scripts/render-audit.mjs <url>` for contrast, focus, overflow, target size, and what only a browser shows. See [references/rendered.md](references/rendered.md).
