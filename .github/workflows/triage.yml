@@ -1,0 +1,56 @@
+name: triage
+
+on:
+  workflow_run:
+    workflows: [pr]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - id: find
+        name: Find the pull request for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" --jq '[.[] | select(.state == "open")][0].number // empty' || true)
+          if [ -z "$number" ]; then
+            number=$(gh pr list --state open --search "$HEAD_SHA" --json number --jq '.[0].number // empty')
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
+        if: steps.find.outputs.number != ''
+        with:
+          pr-number: ${{ steps.find.outputs.number }}
+          sync-labels: true
+      - name: Greet a first pull request
+        if: steps.find.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ steps.find.outputs.number }}
+        run: |
+          association=$(gh api "repos/$GH_REPO/pulls/$NUMBER" --jq '.author_association')
+          case "$association" in
+            FIRST_TIME_CONTRIBUTOR|FIRST_TIMER) ;;
+            *) echo "author is $association, no greeting"; exit 0 ;;
+          esac
+          if gh api "repos/$GH_REPO/issues/$NUMBER/comments" --paginate --jq '.[].body' | grep -q 'floorcraft-greeting'; then
+            echo "already greeted"
+            exit 0
+          fi
+          gh pr comment "$NUMBER" --body "<!-- floorcraft-greeting -->
+          Thanks for your first pull request. Checks run automatically and a maintainer will review it.
+          Before it merges: \`npm run check\` passes, the PR title follows Conventional Commits, and any new rule comes with bad and good fixtures. See CONTRIBUTING.md."

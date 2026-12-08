@@ -7,7 +7,8 @@ Floorcraft accepts pull requests from strangers and runs checks on them. This pa
 | Workflow | Trigger | Permissions | What it does | Cost | Turn it off |
 |---|---|---|---|---|---|
 | `ci.yml` | pull request, push to `main` | `contents: read` | Jobs `test` (Node 18, 20, 22), `engines` (installs the optional parser, Playwright and axe-core at pinned versions, then runs the structural engine and rendered audit tests), `catalog-sync`, `contribution`, `self-check`. Cancels older runs on the same ref. | Free runner minutes | Remove the required checks from the ruleset, then delete the file |
-| `pr.yml` | pull request, `pull_request_target`, issue opened | read by default. `pr-title`: `contents: read`. `label`: `pull-requests: write`. `greet`: `issues: write`, `pull-requests: write` | `pr-title` checks the Conventional Commit title. `label` applies `area:*` and `docs` labels from `.github/labeler.yml`. `greet` comments on a first issue or first pull request. | Free | Delete a job, or the file. Keep `pr-title` if it is a required check |
+| `pr.yml` | pull request, issue opened | read by default. `pr-title`: `contents: read`. `greet`: `issues: write` | `pr-title` checks the Conventional Commit title. `greet` comments on a first issue. | Free | Delete a job, or the file. Keep `pr-title` if it is a required check |
+| `triage.yml` | after each `pr.yml` run on a pull request (`workflow_run`) | read by default. `pull-request`: `pull-requests: write`, `issues: write` | Applies `area:*` and `docs` labels from `.github/labeler.yml` and comments once on a contributor's first pull request. It runs from `main` with a write token and never checks out or runs pull request code. | Free | Delete the file |
 | `labels.yml` | push to `main` touching `.github/labels.json`, manual | `issues: write` | Creates or updates every label in `.github/labels.json` with `gh label create --force`. Never deletes. | Free | Delete the file. Edit labels in the UI instead |
 | `stale.yml` | weekly, manual | `issues: write` | Marks issues labeled `needs-repro` stale after 60 days, closes after 30 more. Skips `accepted`, `blocked`, `help wanted`, `good first issue`. Never touches pull requests. | Free | Delete the file |
 | `release.yml` | push to `main` | read by default. `release-please`: `contents: write`, `pull-requests: write`. `skill-zip`: `contents: write`. `npm-publish`: `id-token: write` | Maintains the release pull request. On merge it tags, builds `floorcraft-skill-<version>.zip`, attaches it, and publishes to npm only when the variable `NPM_PUBLISH` is `true`. | Free | Delete the file to stop releases. Unset `NPM_PUBLISH` to stop npm only |
@@ -61,7 +62,7 @@ Anyone can fork the repository and open a pull request. The pull request can cha
 | A pull request runs code that reads secrets | CI runs on the `pull_request` event. For forks, GitHub gives that event a read-only token and no secrets. No job in `ci.yml` references a secret. |
 | A pull request edits a workflow to leak a token | Fork runs use the fork's version of the workflow, but with the read-only token and no secrets, so there is nothing to leak. |
 | A first-time contributor burns runner minutes | The repository requires approval before a first-time contributor's workflows run. |
-| A privileged workflow runs pull request code | `pull_request_target` runs with a write token, so `pr.yml` uses it only for `label` and `greet`. Neither checks out code, runs a script from the pull request, or reads a file from the pull request. The labeler reads its config from the base branch through the API and looks only at the list of changed file names. |
+| A privileged workflow runs pull request code | No workflow uses `pull_request_target`, which GitHub blocks on public repositories by default. Labels and the first pull request greeting come from `triage.yml`, which runs from `main` after `pr.yml` finishes. It does not check out code, run a script from the pull request, or read a file from it. The labeler reads its config from `main` through the API and looks only at the list of changed file names. |
 | A pull request title or branch name injects shell | Titles are passed through an environment variable and tested with `grep`. They are never interpolated into a script. |
 | A stranger starts a paid review | `ai-review.yml` needs a maintainer to apply a label, requires a same-repository branch, and does nothing without its secret. |
 | A compromised action tag changes behavior | Every action is pinned to a commit SHA. |
@@ -71,7 +72,7 @@ Anyone can fork the repository and open a pull request. The pull request can cha
 Residual risks:
 
 - A maintainer who merges a pull request that edits `.github/workflows/` changes what runs on `main`. Review those files with the same care as code.
-- `release-please` opens the release pull request with the default token, which does not trigger CI. `release.yml` starts the checks on the release branch itself, so no personal token is needed. `docs/releasing.md` covers it.
+- `release-please` opens the release pull request with the default token, so GitHub holds its checks until someone with write access approves them. `release.yml` tries to approve them itself. `docs/releasing.md` covers the manual step.
 
 ## Self-improvement loop
 
