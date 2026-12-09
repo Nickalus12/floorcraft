@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail race registration, 9 October 2027</title>
+<style>
+:root {
+  --paper: #fbfbf8;
+  --stone: #ecebe5;
+  --ink: #16302b;
+  --muted: #475a55;
+  --line: #c9ccc4;
+  --blaze: #0a5aa8;
+  --blaze-dark: #084a8a;
+  --blaze-ink: #f6f9fc;
+  --tint: #e6eef7;
+  --tape: #b3261e;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+  --display: "Bahnschrift", "Franklin Gothic Medium", "DejaVu Sans Condensed", "Liberation Sans Narrow", sans-serif;
+  --text: "Gill Sans Nova", "Gill Sans", "Trebuchet MS", "Noto Sans", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--text); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; }
+h1, h2, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+[hidden] { display: none !important; }
+ul, ol { padding-left: 20px; }
+:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
+.states { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; background: var(--stone); border-bottom: 1px solid var(--line); font-size: 13px; }
+.states span { color: var(--muted); }
+.states button { min-height: 44px; padding: 6px 12px; font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 1px solid #77857f; border-radius: 6px; cursor: pointer; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
+.states button:hover { background: var(--paper); }
+.states button:active { transform: scale(0.97); }
+.states button[aria-pressed="true"] { border: 2px solid var(--blaze); background: var(--tint); font-weight: 700; }
+.page { max-width: 1040px; margin: 0 auto; padding: 24px 16px 56px; }
+.intro h1 { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
+.intro p { margin-top: 8px; color: var(--muted); max-width: 60ch; }
+.layout { display: grid; gap: 24px 48px; margin-top: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.sections { min-width: 0; }
+.sec { padding: 24px 0; border-top: 1px solid var(--line); }
+.sec:first-of-type { border-top: 0; padding-top: 0; }
+legend { float: left; width: 100%; }
+legend + * { clear: both; }
+legend, .sec h2 { font-family: var(--display); font-size: 16px; font-weight: 800; padding: 0; margin-bottom: 12px; }
+.note { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.row { display: grid; gap: 0 16px; grid-template-columns: minmax(0, 1fr); }
+.field { display: grid; gap: 4px; margin-bottom: 16px; align-content: start; }
+.field label, .field .lab { font-size: 13px; font-weight: 700; }
+.field .opt { font-weight: 400; color: var(--muted); }
+.field .hint { font-size: 13px; color: var(--muted); }
+.field .err, .err { font-size: 13px; font-weight: 700; color: var(--tape); }
+.err[hidden] { display: none; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #77857f;
+  border-radius: 6px;
+}
+input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(--tape); }
+.choices { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 44px; padding: 12px; border: 1px solid #77857f; border-radius: 6px; cursor: pointer; }
+.choice:hover { background: var(--stone); }
+.choice:has(input:checked) { border: 2px solid var(--blaze); padding: 11px; background: var(--tint); }
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--blaze); }
+.choice .big { font-family: var(--display); font-size: 16px; font-weight: 800; }
+.choice .small { grid-column: 2 / 3; font-size: 13px; color: var(--muted); }
+.choice .price { grid-column: 3 / 4; grid-row: 1 / 3; font-weight: 700; }
+.sizes { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.size { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px; border: 1px solid #77857f; border-radius: 6px; cursor: pointer; font-weight: 700; }
+.size:hover { background: var(--stone); }
+.size:has(input:checked) { border: 2px solid var(--blaze); padding: 7px; background: var(--tint); }
+.size input { width: 18px; height: 18px; margin: 0; accent-color: var(--blaze); }
+.waiver { max-height: 168px; overflow: auto; padding: 12px; background: var(--stone); border-radius: 8px; font-size: 13px; }
+.sign { margin-top: 16px; }
+#e-shirt { margin-top: 8px; }
+.waiver p + p { margin-top: 8px; }
+.waiver ul { margin: 8px 0; }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 16px 0 4px; min-height: 44px; cursor: pointer; }
+.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--blaze); }
+.check span { padding-top: 2px; }
+.errsum { margin-bottom: 24px; padding: 12px 16px; border: 2px solid var(--tape); border-radius: 8px; }
+.errsum[hidden] { display: none; }
+.errsum strong { color: var(--tape); }
+.errsum ul { margin-top: 8px; padding: 0; list-style: none; }
+.errsum button { min-height: 44px; padding: 4px 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bib { padding: 16px; background: #fefefc; border: 2px solid var(--ink); border-radius: 8px; }
+.bib h2 { font-family: var(--display); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+.bib .num { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
+.bib .num.empty { font-size: 16px; font-weight: 700; color: var(--muted); }
+.bib dl { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #77857f; display: grid; gap: 4px; }
+.bib dl div { display: flex; justify-content: space-between; gap: 12px; }
+.bib dt { color: var(--muted); }
+.bib dd { text-align: right; font-weight: 700; }
+.bib .total { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #77857f; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.bib .total span { font-weight: 700; }
+.bib .total strong { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
+.bib .fine { margin-top: 8px; font-size: 13px; color: var(--muted); }
+button { font: inherit; }
+.primary { width: 100%; min-height: 48px; margin-top: 16px; padding: 10px 16px; color: var(--blaze-ink); background: var(--blaze); border: 1px solid var(--blaze); border-radius: 6px; font-weight: 700; cursor: pointer; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
+.primary:hover { background: var(--blaze-dark); }
+.primary:active { transform: scale(0.97); }
+.primary[aria-busy="true"] { cursor: progress; opacity: 0.85; }
+.quiet { min-height: 44px; padding: 8px 16px; color: var(--ink); background: transparent; border: 1px solid #77857f; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
+.quiet:hover { background: var(--stone); }
+.quiet:active { transform: scale(0.97); }
+.done[hidden] { display: none; }
+.done { margin-top: 24px; max-width: 640px; }
+.done h2 { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
+.done .sample { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.done .code { margin-top: 16px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.done .code strong { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
+.done dl { margin-top: 16px; display: grid; gap: 8px; }
+.done dl div { display: grid; gap: 0 16px; grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.done dt { font-size: 13px; color: var(--muted); }
+.done dd { font-weight: 700; overflow-wrap: anywhere; }
+.done h3 { margin: 24px 0 8px; font-family: var(--display); font-size: 16px; font-weight: 800; }
+.done ol li + li { margin-top: 4px; }
+.done .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+@media (min-width: 560px) {
+  .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sizes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .done dl div { grid-template-columns: 200px minmax(0, 1fr); }
+}
+@media (min-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 320px; }
+  .bib-col { position: sticky; top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="states" role="group" aria-label="Sample states of this page">
+  <span>Sample page states</span>
+  <button type="button" data-state="blank" aria-pressed="true">Blank form</button>
+  <button type="button" data-state="mistakes" aria-pressed="false">With mistakes</button>
+  <button type="button" data-state="submitted" aria-pressed="false">After submitting</button>
+</div>
+
+<main class="page">
+  <header class="intro">
+    <h1>Trail race registration, Saturday 9 October 2027</h1>
+    <p>Sample event. 5 km and 10 km on forest trails, start at 8:00 am. Registration closes 1 October. All fields are required unless marked optional.</p>
+  </header>
+
+  <form class="layout" id="reg" novalidate>
+    <div class="sections">
+      <div class="errsum" id="errsum" role="alert" hidden></div>
+
+      <fieldset class="sec" id="sec-runner">
+        <legend>Runner</legend>
+        <div class="row two">
+          <div class="field">
+            <label for="f-first">First name</label>
+            <input type="text" id="f-first" name="first" autocomplete="given-name" aria-describedby="e-first">
+            <p class="err" id="e-first" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-last">Last name</label>
+            <input type="text" id="f-last" name="last" autocomplete="family-name" aria-describedby="e-last">
+            <p class="err" id="e-last" hidden></p>
+          </div>
+        </div>
+        <div class="row two">
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" aria-describedby="h-email e-email">
+            <p class="hint" id="h-email">Your confirmation goes here.</p>
+            <p class="err" id="e-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Mobile phone</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
+            <p class="err" id="e-phone" hidden></p>
+          </div>
+        </div>
+        <div class="row two">
+          <div class="field">
+            <label for="f-dob">Date of birth</label>
+            <input type="date" id="f-dob" name="dob" autocomplete="bday" min="1920-01-01" max="2026-12-31" aria-describedby="h-dob e-dob">
+            <p class="hint" id="h-dob">Runners must be 12 or older on race day.</p>
+            <p class="err" id="e-dob" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-club">Team or club <span class="opt">optional</span></label>
+            <input type="text" id="f-club" name="club" autocomplete="organization">
+          </div>
+        </div>
+        <div class="field" id="guardian-field" hidden>
+          <label for="f-guardian">Parent or guardian name</label>
+          <input type="text" id="f-guardian" name="guardian" aria-describedby="h-guardian e-guardian">
+          <p class="hint" id="h-guardian">Runners under 18 need a parent or guardian to sign for them.</p>
+          <p class="err" id="e-guardian" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec" id="sec-distance" aria-describedby="e-distance">
+        <legend>Distance</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="distance" value="5"><span class="big">5 km</span><span class="small">Rolling forest road, 80 m climb, 1 hr 30 min cutoff</span><span class="price">$30.00</span></label>
+          <label class="choice"><input type="radio" name="distance" value="10"><span class="big">10 km</span><span class="small">Single track with two creek crossings, 260 m climb, 2 hr 30 min cutoff</span><span class="price">$45.00</span></label>
+        </div>
+        <p class="err" id="e-distance" hidden></p>
+      </fieldset>
+
+      <fieldset class="sec" id="sec-shirt" aria-describedby="h-shirt e-shirt">
+        <legend>Shirt size</legend>
+        <p class="note" id="h-shirt">Every entry includes one unisex technical shirt.</p>
+        <div class="sizes">
+          <label class="size"><input type="radio" name="shirt" value="XS">XS</label>
+          <label class="size"><input type="radio" name="shirt" value="S">S</label>
+          <label class="size"><input type="radio" name="shirt" value="M">M</label>
+          <label class="size"><input type="radio" name="shirt" value="L">L</label>
+          <label class="size"><input type="radio" name="shirt" value="XL">XL</label>
+          <label class="size"><input type="radio" name="shirt" value="2XL">2XL</label>
+        </div>
+        <p class="err" id="e-shirt" hidden></p>
+      </fieldset>
+
+      <fieldset class="sec" id="sec-contact">
+        <legend>Emergency contact</legend>
+        <p class="note">Someone who will be reachable during the race and is not running it.</p>
+        <div class="row two">
+          <div class="field">
+            <label for="f-ecname">Contact name</label>
+            <input type="text" id="f-ecname" name="ecname" autocomplete="off" aria-describedby="e-ecname">
+            <p class="err" id="e-ecname" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-ecrel">Relationship</label>
+            <select id="f-ecrel" name="ecrel" aria-describedby="e-ecrel">
+              <option value="">Choose one</option>
+              <option>Parent</option>
+              <option>Partner or spouse</option>
+              <option>Sibling</option>
+              <option>Friend</option>
+              <option>Other</option>
+            </select>
+            <p class="err" id="e-ecrel" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-ecphone">Contact phone</label>
+          <input type="tel" id="f-ecphone" name="ecphone" autocomplete="off" inputmode="tel" aria-describedby="e-ecphone">
+          <p class="err" id="e-ecphone" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec" id="sec-waiver">
+        <legend>Waiver</legend>
+        <div class="waiver" tabindex="0" role="region" aria-label="Waiver text, scrollable">
+          <p>Sample waiver text. The race organizer replaces this with its own approved wording.</p>
+          <p>I understand that trail running has risks, including uneven ground, creek crossings, weather, wildlife and falls, and that I take part at my own risk.</p>
+          <ul>
+            <li>I am in good enough health to run the distance I chose.</li>
+            <li>I will follow course marking, aid station volunteers and race officials.</li>
+            <li>I allow medical treatment if I cannot give consent during the race.</li>
+            <li>I will not run with headphones in both ears or with a dog.</li>
+          </ul>
+          <p>Entries are not transferable. Refunds are not given after 1 October, but a deferral to next year is allowed until race week.</p>
+        </div>
+        <label class="check" for="f-agree"><input type="checkbox" id="f-agree" name="agree" aria-describedby="e-agree"><span>I have read the waiver and I agree to it.</span></label>
+        <p class="err" id="e-agree" hidden></p>
+        <div class="field sign">
+          <label for="f-sign">Type your full name to sign</label>
+          <input type="text" id="f-sign" name="sign" autocomplete="off" aria-describedby="h-sign e-sign">
+          <p class="hint" id="h-sign">Signed on <span id="signed-on"></span>.</p>
+          <p class="err" id="e-sign" hidden></p>
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="bib-col" aria-labelledby="bib-h">
+      <div class="bib">
+        <h2 id="bib-h">Entry summary</h2>
+        <p class="num empty" id="bib-num">Choose a distance to see your total.</p>
+        <dl id="bib-lines" hidden>
+          <div><dt id="line-entry-name">Entry</dt><dd id="line-entry">$0.00</dd></div>
+          <div><dt>Shirt</dt><dd id="line-shirt">Choose a size</dd></div>
+          <div><dt>Online fee</dt><dd id="line-fee">$2.50</dd></div>
+        </dl>
+        <div class="total" id="bib-total" hidden aria-live="polite"><span>Total due</span><strong id="total">$0.00</strong></div>
+        <p class="fine">Payment is the last step. Nothing is charged when you press the button below.</p>
+      </div>
+      <button class="primary" type="submit" id="submit">Register and pay</button>
+    </aside>
+  </form>
+
+  <section class="done" id="done" aria-labelledby="done-h" hidden>
+    <h2 id="done-h">Registered. Payment is next.</h2>
+    <p class="sample">Sample page: nothing was sent and nothing was charged.</p>
+    <p class="code"><span>Confirmation code</span><strong id="done-code">TR-4F2K9</strong></p>
+    <dl id="done-list"></dl>
+    <h3>What happens next</h3>
+    <ol>
+      <li>Pay <span id="done-total"></span> with the link sent to <span id="done-email"></span>. Your spot is held for 48 hours.</li>
+      <li>Collect your bib and shirt at the park from 6:30 am on race day, with photo ID.</li>
+      <li>Need to change something? Use Change registration before you pay.</li>
+    </ol>
+    <div class="btns">
+      <button class="quiet" type="button" id="change">Change registration</button>
+      <button class="quiet" type="button" id="again">Register another runner</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var RACE = new Date(2027, 9, 9);
+  var FEES = { "5": 3000, "10": 4500 };
+  var ONLINE = 250;
+  var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  var dlong = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
+  var form = document.getElementById("reg");
+  var attempted = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (c) { return money.format(c / 100); };
+  $("signed-on").textContent = dlong.format(new Date());
+
+  function val(id) { return $(id).value.trim(); }
+  function radio(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function digits(s) { return s.replace(/\D/g, ""); }
+  function normPhone(s) { var d = digits(s); return d.length === 11 && d.charAt(0) === "1" ? d.slice(1) : d; }
+  function ageOnRace(dobStr) {
+    var p = dobStr.split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var a = RACE.getFullYear() - d.getFullYear();
+    var m = RACE.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && RACE.getDate() < d.getDate())) a--;
+    return a;
+  }
+
+  var order = ["first", "last", "email", "phone", "dob", "guardian", "distance", "shirt", "ecname", "ecrel", "ecphone", "agree", "sign"];
+  var labels = { first: "First name", last: "Last name", email: "Email", phone: "Mobile phone", dob: "Date of birth", guardian: "Parent or guardian", distance: "Distance", shirt: "Shirt size", ecname: "Contact name", ecrel: "Relationship", ecphone: "Contact phone", agree: "Waiver", sign: "Signature" };
+  var focusId = { first: "f-first", last: "f-last", email: "f-email", phone: "f-phone", dob: "f-dob", guardian: "f-guardian", ecname: "f-ecname", ecrel: "f-ecrel", ecphone: "f-ecphone", agree: "f-agree", sign: "f-sign" };
+
+  function check(key) {
+    var runnerName = (val("f-first") + " " + val("f-last")).trim();
+    switch (key) {
+      case "first": return val("f-first") ? "" : "Enter the runner’s first name.";
+      case "last": return val("f-last") ? "" : "Enter the runner’s last name.";
+      case "email":
+        if (!val("f-email")) return "Enter an email address so we can send your confirmation.";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("f-email")) ? "" : "That email is missing something. Use the form name@example.com.";
+      case "phone": return normPhone(val("f-phone")).length === 10 ? "" : "Enter a 10-digit phone number, like (555) 010-0142.";
+      case "dob":
+        if (!val("f-dob")) return "Choose the runner’s date of birth.";
+        var a = ageOnRace(val("f-dob"));
+        if (a === null || a < 0) return "That date of birth is not valid. Check the year.";
+        return a < 12 ? "Runners must be 12 or older on 9 October 2027. Check the date of birth." : "";
+      case "guardian":
+        if ($("guardian-field").hidden) return "";
+        return val("f-guardian") ? "" : "Enter the name of the parent or guardian who signs for this runner.";
+      case "distance": return radio("distance") ? "" : "Choose 5 km or 10 km.";
+      case "shirt": return radio("shirt") ? "" : "Choose a shirt size. Sizes are unisex.";
+      case "ecname": return val("f-ecname") ? "" : "Enter your emergency contact’s name.";
+      case "ecrel": return val("f-ecrel") ? "" : "Choose how this person is related to you.";
+      case "ecphone":
+        if (normPhone(val("f-ecphone")).length !== 10) return "Enter a 10-digit phone number for your contact, like (555) 010-0143.";
+        return normPhone(val("f-ecphone")) === normPhone(val("f-phone")) ? "This is the runner’s own number. Use a number for someone who is not running." : "";
+      case "agree": return $("f-agree").checked ? "" : "Check the box to confirm you have read the waiver.";
+      case "sign":
+        if (!val("f-sign")) return "Type your full name to sign the waiver.";
+        if (runnerName && val("f-sign").toLowerCase() !== runnerName.toLowerCase()) return "The signature must match the runner’s name: " + runnerName + ".";
+        return "";
+    }
+    return "";
+  }
+
+  function fieldEl(key) {
+    if (key === "distance") return form.querySelector('input[name="distance"]');
+    if (key === "shirt") return form.querySelector('input[name="shirt"]');
+    return $(focusId[key]);
+  }
+
+  function paint(key, msg) {
+    var err = $("e-" + key);
+    if (!err) return;
+    err.textContent = msg;
+    err.hidden = !msg;
+    var el = fieldEl(key);
+    if (key === "distance" || key === "shirt") {
+      form.querySelectorAll('input[name="' + key + '"]').forEach(function (r) { if (msg) r.setAttribute("aria-invalid", "true"); else r.removeAttribute("aria-invalid"); });
+    } else if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+  }
+
+  function summary(errors) {
+    var box = $("errsum");
+    box.textContent = "";
+    if (!errors.length) { box.hidden = true; return; }
+    var s = document.createElement("strong");
+    s.textContent = errors.length === 1 ? "1 field needs fixing before you can register." : errors.length + " fields need fixing before you can register.";
+    box.appendChild(s);
+    var ul = document.createElement("ul");
+    errors.forEach(function (e) {
+      var li = document.createElement("li");
+      var a = document.createElement("button");
+      a.type = "button";
+      a.textContent = labels[e.key] + ": " + e.msg;
+      a.addEventListener("click", function (ev) { ev.preventDefault(); fieldEl(e.key).focus(); });
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    box.hidden = false;
+  }
+
+  function validateAll(focusFirst) {
+    var errors = [];
+    order.forEach(function (k) {
+      var m = check(k);
+      paint(k, m);
+      if (m) errors.push({ key: k, msg: m });
+    });
+    summary(errors);
+    if (focusFirst && errors.length) fieldEl(errors[0].key).focus();
+    return errors;
+  }
+
+  function recheck() {
+    if (!attempted) return;
+    var errors = [];
+    order.forEach(function (k) {
+      var m = check(k);
+      paint(k, m);
+      if (m) errors.push({ key: k, msg: m });
+    });
+    summary(errors);
+  }
+
+  function updateGuardian() {
+    var a = val("f-dob") ? ageOnRace(val("f-dob")) : null;
+    var minor = a !== null && a >= 12 && a < 18;
+    $("guardian-field").hidden = !minor;
+  }
+
+  function updateBib() {
+    var d = radio("distance");
+    var n = $("bib-num");
+    if (!d) {
+      n.textContent = "Choose a distance to see your total.";
+      n.className = "num empty";
+      $("bib-lines").hidden = true;
+      $("bib-total").hidden = true;
+      $("submit").textContent = "Register and pay";
+      return;
+    }
+    n.textContent = d + " km";
+    n.className = "num";
+    $("line-entry-name").textContent = d + " km entry";
+    $("line-entry").textContent = fmt(FEES[d]);
+    $("line-shirt").textContent = radio("shirt") ? "Size " + radio("shirt") + ", included" : "Choose a size";
+    $("line-fee").textContent = fmt(ONLINE);
+    var total = FEES[d] + ONLINE;
+    $("total").textContent = fmt(total);
+    $("bib-lines").hidden = false;
+    $("bib-total").hidden = false;
+    $("submit").textContent = "Register and pay " + fmt(total);
+  }
+
+  form.addEventListener("input", function () { updateGuardian(); updateBib(); recheck(); });
+  form.addEventListener("change", function () { updateGuardian(); updateBib(); recheck(); });
+
+  var pending = false;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (pending) return;
+    attempted = true;
+    var errors = validateAll(true);
+    if (errors.length) return;
+    pending = true;
+    var btn = $("submit");
+    var idle = btn.textContent;
+    btn.textContent = "Registering…";
+    btn.setAttribute("aria-busy", "true");
+    btn.disabled = true;
+    setTimeout(function () {
+      pending = false;
+      btn.disabled = false;
+      btn.setAttribute("aria-busy", "false");
+      btn.textContent = idle;
+      showDone();
+    }, 600);
+  });
+
+  function row(dt, dd) {
+    var d = document.createElement("div");
+    var a = document.createElement("dt"); a.textContent = dt;
+    var b = document.createElement("dd"); b.textContent = dd;
+    d.appendChild(a); d.appendChild(b);
+    return d;
+  }
+
+  function showDone() {
+    var name = val("f-first") + " " + val("f-last");
+    var dist = radio("distance");
+    var total = FEES[dist] + ONLINE;
+    var list = $("done-list");
+    list.textContent = "";
+    list.appendChild(row("Runner", name));
+    list.appendChild(row("Email", val("f-email")));
+    list.appendChild(row("Distance", dist + " km, " + fmt(FEES[dist])));
+    list.appendChild(row("Shirt", "Size " + radio("shirt") + ", unisex"));
+    list.appendChild(row("Emergency contact", val("f-ecname") + ", " + val("f-ecrel").toLowerCase() + ", " + val("f-ecphone")));
+    list.appendChild(row("Waiver", "Signed by " + val("f-sign") + " on " + dlong.format(new Date())));
+    list.appendChild(row("Total due", fmt(total) + " including a " + fmt(ONLINE) + " online fee"));
+    $("done-total").textContent = fmt(total);
+    $("done-email").textContent = val("f-email");
+    form.hidden = true;
+    $("done").hidden = false;
+    $("done-h").setAttribute("tabindex", "-1");
+    $("done-h").focus();
+    window.scrollTo(0, 0);
+  }
+
+  function reset() {
+    form.reset();
+    attempted = false;
+    $("errsum").hidden = true;
+    order.forEach(function (k) { paint(k, ""); });
+    updateGuardian();
+    updateBib();
+  }
+
+  function setVal(id, v) { $(id).value = v; }
+  function pickRadio(name, v) { var r = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
+
+  function applyState(s) {
+    document.querySelectorAll(".states button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.state === s ? "true" : "false"); });
+    $("done").hidden = true;
+    form.hidden = false;
+    reset();
+    if (s === "mistakes") {
+      setVal("f-first", "Sample");
+      setVal("f-email", "sample.runner@example");
+      setVal("f-phone", "(555) 010-0142");
+      setVal("f-dob", "1991-05-14");
+      pickRadio("distance", "10");
+      setVal("f-ecname", "Sample Contact");
+      setVal("f-ecrel", "Friend");
+      setVal("f-ecphone", "555 010 0142");
+      updateGuardian();
+      updateBib();
+      attempted = true;
+      validateAll(false);
+    }
+    if (s === "submitted") {
+      setVal("f-first", "Sample");
+      setVal("f-last", "Runner");
+      setVal("f-email", "sample.runner@example.com");
+      setVal("f-phone", "(555) 010-0142");
+      setVal("f-dob", "1991-05-14");
+      pickRadio("distance", "10");
+      pickRadio("shirt", "M");
+      setVal("f-ecname", "Sample Contact");
+      setVal("f-ecrel", "Partner or spouse");
+      setVal("f-ecphone", "(555) 010-0143");
+      $("f-agree").checked = true;
+      setVal("f-sign", "Sample Runner");
+      updateGuardian();
+      updateBib();
+      showDone();
+      window.scrollTo(0, 0);
+    }
+    try {
+      var u = new URL(location.href);
+      if (s === "blank") u.searchParams.delete("state"); else u.searchParams.set("state", s);
+      history.replaceState(null, "", u);
+    } catch (x) {}
+  }
+
+  document.querySelectorAll(".states button").forEach(function (b) {
+    b.addEventListener("click", function () { applyState(b.dataset.state); });
+  });
+  $("change").addEventListener("click", function () {
+    $("done").hidden = true;
+    form.hidden = false;
+    $("f-first").focus();
+  });
+  $("again").addEventListener("click", function () { applyState("blank"); $("f-first").focus(); });
+
+  updateGuardian();
+  updateBib();
+  try {
+    var st = new URL(location.href).searchParams.get("state");
+    if (st === "mistakes" || st === "submitted") applyState(st);
+  } catch (x) {}
+})();
+</script>
+</body>
+</html>

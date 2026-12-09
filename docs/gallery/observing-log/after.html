@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#130909">
+<title>Tonight's session, observing log</title>
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #130909;
+  --raised: #1d0f0d;
+  --ink: #ecc0b2;
+  --muted: #b88a80;
+  --line: #4a2622;
+  --line-strong: #7a3b32;
+  --primary: #ea6a50;
+  --primary-ink: #1a0807;
+  --selected: #4a2018;
+  --focus: #f4a48f;
+  --bar: #a4402e;
+  --sans: system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 120ms;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  padding-bottom: 88px;
+}
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.top-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+}
+.top nav { display: flex; gap: 4px; }
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.top a:hover { border-bottom-color: var(--line-strong); }
+.dawn { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "queue" "log" "sky" "logged";
+}
+.head { grid-area: head; }
+.queue { grid-area: queue; }
+.log { grid-area: log; }
+.sky { grid-area: sky; }
+.logged { grid-area: logged; }
+section { scroll-margin-top: 72px; min-width: 0; }
+
+h1 { font-size: 28px; line-height: 1.2; font-weight: 700; }
+h2 { font-size: 20px; line-height: 1.3; font-weight: 700; margin-bottom: 12px; }
+.sample-note { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+.btn {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: background-color var(--duration-press) var(--ease-out), transform var(--duration-press) var(--ease-out);
+}
+.btn:hover { background: var(--selected); }
+.btn:active { transform: scale(0.97); }
+.btn.small { min-height: 44px; padding: 0 12px; }
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+.btn.primary:hover { background: #f27d65; }
+.btn[disabled] { cursor: progress; opacity: 1; background: var(--selected); color: var(--ink); border-color: var(--line-strong); }
+
+label, legend { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type="text"], input[type="time"], select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  min-height: 48px;
+  padding: 8px 12px;
+  width: 100%;
+}
+textarea { min-height: 96px; resize: vertical; }
+input[type="time"] { max-width: 11rem; }
+.hint { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.err { color: var(--primary); font-weight: 600; margin-top: 4px; }
+.err[hidden] { display: none; }
+.field { margin-bottom: 20px; }
+fieldset { border: 0; min-width: 0; }
+
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.seg { position: relative; display: block; margin: 0; font-weight: 400; }
+.seg input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.seg input:checked { background: var(--selected); border: 2px solid var(--primary); }
+.seg span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 20px;
+}
+.seg input:checked + span { font-weight: 700; }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.filters .btn[aria-pressed="true"] { background: var(--selected); border: 2px solid var(--primary); font-weight: 700; }
+
+.add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-bottom: 16px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 14px; padding: 8px 12px; border-bottom: 1px solid var(--line-strong); }
+td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th.r, td.r { text-align: right; }
+td .kind { display: block; color: var(--muted); font-size: 14px; }
+td.actions { white-space: nowrap; text-align: right; }
+td.actions .btn + .btn { margin-left: 8px; }
+.st-logged { color: var(--muted); }
+.st-waiting { font-weight: 700; }
+.empty { padding: 20px 0; color: var(--ink); max-width: 46ch; }
+
+.scrub { margin-bottom: 16px; }
+.scrub-row { display: flex; gap: 12px; align-items: center; }
+.scrub-row input[type="range"] { flex: 1; min-width: 0; height: 48px; accent-color: var(--primary); background: transparent; }
+.scrub output { font-family: var(--mono); font-size: 24px; font-weight: 700; min-width: 4ch; }
+.axis { position: relative; height: 24px; margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+.axis span { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--mono); }
+.axis span:first-child { transform: none; }
+.hz { display: grid; gap: 4px; }
+.hz li { padding: 8px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.hz .name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.hz .when { color: var(--muted); font-size: 14px; text-align: right; }
+.hz .track { grid-column: 1 / -1; position: relative; height: 12px; background: var(--line); border-radius: 2px; margin: 4px 0; }
+.hz .fill { position: absolute; top: 0; bottom: 0; background: var(--bar); border-radius: 2px; }
+.hz .now { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.hz .state-up { font-weight: 700; color: var(--ink); }
+.hz .state-down { color: var(--muted); }
+
+.entries li { border-top: 1px solid var(--line); padding: 12px 0; }
+.entries .line1 { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.entries .t { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.entries .what { font-weight: 700; }
+.entries .rate { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.entries .note { margin-top: 4px; overflow-wrap: anywhere; }
+
+.alert { border: 1px solid var(--primary); border-radius: 6px; padding: 12px; margin-bottom: 16px; }
+.alert[hidden] { display: none; }
+.alert .btn { margin-top: 8px; }
+
+.toast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--raised);
+  border-top: 1px solid var(--line-strong);
+}
+.toast[hidden] { display: none; }
+.toast-inner { max-width: 1120px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 64px; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 560px) {
+  .hz li { grid-template-columns: 12rem minmax(0, 1fr) 14rem; gap: 12px; }
+  .hz .track { grid-column: auto; order: 2; }
+  .hz .when { order: 3; text-align: right; }
+  .axis-wrap { margin-left: calc(12rem + 12px); margin-right: calc(14rem + 12px); }
+}
+@media (min-width: 960px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-areas: "head head" "queue log" "sky log" "logged log";
+    column-gap: 40px;
+    align-items: start;
+  }
+  .log { position: sticky; top: 72px; }
+}
+@media (max-width: 639px) {
+  h1 { font-size: 24px; }
+  .dawn { display: none; }
+  .top a { padding: 0 12px; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; }
+  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 2px 0; }
+  td.name { grid-column: 1 / -1; }
+  td.actions { grid-column: 1 / -1; text-align: left; padding-top: 8px; display: flex; gap: 8px; }
+  td.actions .btn + .btn { margin-left: 0; }
+  td.r { text-align: left; }
+  td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <nav aria-label="Jump to a section">
+      <a href="#queue">Queue</a>
+      <a href="#log">Log</a>
+      <a href="#sky">Sky</a>
+    </nav>
+    <span class="dawn">Dawn at <span class="num">06:42</span></span>
+  </div>
+</div>
+
+<main>
+  <div class="head">
+    <h1 id="title">Tonight's session</h1>
+    <p class="sample-note">Sample targets and altitudes, for layout only. Check a real ephemeris before you slew.</p>
+    <noscript><p class="err">This page needs scripting to show the queue and the log.</p></noscript>
+  </div>
+
+  <section class="queue" id="queue" aria-labelledby="queue-h">
+    <h2 id="queue-h">Queue</h2>
+    <div id="add-slot"></div>
+    <div class="filters" role="group" aria-label="Show targets">
+      <button type="button" class="btn small" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="btn small" data-filter="waiting" aria-pressed="false">Waiting</button>
+      <button type="button" class="btn small" data-filter="logged" aria-pressed="false">Logged</button>
+    </div>
+    <div id="queue-body"></div>
+  </section>
+
+  <section class="log" id="log" aria-labelledby="log-h">
+    <h2 id="log-h">Log an observation</h2>
+    <div class="alert" id="save-error" role="alert" hidden>
+      <p id="save-error-text"></p>
+      <button type="button" class="btn small" id="retry">Try saving again</button>
+    </div>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="f-target">Target</label>
+        <select id="f-target" aria-describedby="e-target"></select>
+        <p class="err" id="e-target" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-time">Time</label>
+        <input type="time" id="f-time" aria-describedby="e-time">
+        <p class="err" id="e-time" hidden></p>
+      </div>
+      <div class="field">
+        <fieldset aria-describedby="h-seeing e-seeing">
+          <legend>Seeing</legend>
+          <div class="scale" id="seeing"></div>
+        </fieldset>
+        <p class="hint" id="h-seeing">1 is boiling, 5 is steady.</p>
+        <p class="err" id="e-seeing" hidden></p>
+      </div>
+      <div class="field">
+        <fieldset aria-describedby="h-trans e-trans">
+          <legend>Transparency</legend>
+          <div class="scale" id="trans"></div>
+        </fieldset>
+        <p class="hint" id="h-trans">1 is hazy, 5 is clear.</p>
+        <p class="err" id="e-trans" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-mag">Eyepiece or magnification</label>
+        <input type="text" id="f-mag" autocomplete="off" placeholder="25 mm, 48x">
+      </div>
+      <div class="field">
+        <label for="f-notes">Notes</label>
+        <textarea id="f-notes"></textarea>
+      </div>
+      <button type="submit" class="btn primary" id="save">Save observation</button>
+    </form>
+  </section>
+
+  <section class="sky" id="sky" aria-labelledby="sky-h">
+    <h2 id="sky-h">Above the horizon</h2>
+    <div class="scrub">
+      <label for="scrub">Check the sky at</label>
+      <div class="scrub-row">
+        <input type="range" id="scrub" min="0" max="760" step="5" value="0">
+        <output id="scrub-out" for="scrub" class="num">18:00</output>
+      </div>
+    </div>
+    <div class="axis-wrap"><div class="axis" id="axis" aria-hidden="true"></div></div>
+    <ul class="hz" id="hz"></ul>
+  </section>
+
+  <section class="logged" id="logged" aria-labelledby="logged-h">
+    <h2 id="logged-h">Logged tonight</h2>
+    <ul class="entries" id="entries"></ul>
+    <p class="empty" id="entries-empty" hidden>Nothing logged yet. Choose Log on a queued target to record the first observation.</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden>
+  <div class="toast-inner">
+    <p id="toast-text" role="status"></p>
+    <button type="button" class="btn small" id="toast-undo" hidden>Undo</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DAWN = 762;
+  var START = 18 * 60;
+  var KEY = "observing-log-sample-v1";
+  var CATALOG = [
+    { id: "m31", name: "M31 Andromeda Galaxy", kind: "Galaxy", rise: 0, set: 540, peak: 78 },
+    { id: "m42", name: "M42 Orion Nebula", kind: "Nebula", rise: 150, set: null, peak: 56 },
+    { id: "m45", name: "M45 Pleiades", kind: "Open cluster", rise: 0, set: 600, peak: 74 },
+    { id: "ngc869", name: "NGC 869 Double Cluster", kind: "Open cluster", rise: 0, set: null, peak: 88 },
+    { id: "jup", name: "Jupiter", kind: "Planet", rise: 200, set: null, peak: 49 },
+    { id: "m13", name: "M13 Hercules Cluster", kind: "Globular cluster", rise: 0, set: 300, peak: 61 },
+    { id: "m57", name: "M57 Ring Nebula", kind: "Planetary nebula", rise: 0, set: 240, peak: 80 },
+    { id: "m51", name: "M51 Whirlpool Galaxy", kind: "Galaxy", rise: 300, set: null, peak: 62 }
+  ];
+  var byId = {};
+  CATALOG.forEach(function (t) { byId[t.id] = t; });
+
+  var state = load() || {
+    queue: [
+      { id: "m45", status: "logged" },
+      { id: "m42", status: "waiting" },
+      { id: "m31", status: "waiting" },
+      { id: "ngc869", status: "waiting" },
+      { id: "jup", status: "waiting" }
+    ],
+    logs: [
+      { id: "s1", target: "m45", time: "20:40", seeing: 3, trans: 4, mag: "25 mm, 48x", notes: "Sample entry. Nebulosity visible around the brighter stars with averted vision." }
+    ]
+  };
+  var filter = "all";
+  var scrubAt = 0;
+  var pendingEntry = null;
+  var undoSnapshot = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmt(m) { var t = (START + m) % 1440; return pad(Math.floor(t / 60)) + ":" + pad(t % 60); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function persist(next) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+      return true;
+    } catch (e) { return false; }
+  }
+  function isUp(t, m) { return m >= t.rise && (t.set === null || m < t.set); }
+  function upText(t) {
+    if (t.rise === 0 && t.set === null) return "Up all night";
+    if (t.rise === 0) return "Up until " + fmt(t.set);
+    if (t.set === null) return "Up from " + fmt(t.rise) + " to dawn";
+    return "Up " + fmt(t.rise) + " to " + fmt(t.set);
+  }
+  function snapshot() { return JSON.stringify(state); }
+
+  function seg(host, name) {
+    var html = "";
+    for (var i = 1; i <= 5; i++) {
+      html += '<label class="seg"><input type="radio" name="' + name + '" value="' + i + '"><span>' + i + "</span></label>";
+    }
+    host.innerHTML = html;
+  }
+
+  function renderHead() {
+    var total = state.queue.length;
+    var done = state.queue.filter(function (q) { return q.status === "logged"; }).length;
+    var text = total === 0
+      ? "Tonight: nothing queued yet"
+      : "Tonight: " + total + (total === 1 ? " target" : " targets") + " queued, " + done + " logged";
+    $("title").textContent = text;
+  }
+
+  function renderAdd() {
+    var queued = {};
+    state.queue.forEach(function (q) { queued[q.id] = true; });
+    var rest = CATALOG.filter(function (t) { return !queued[t.id]; });
+    var slot = $("add-slot");
+    if (!rest.length) {
+      slot.innerHTML = '<p class="hint" style="margin:0 0 16px">Every target in the sample list is queued.</p>';
+      return;
+    }
+    var prev = slot.querySelector("select") ? slot.querySelector("select").value : "";
+    var opts = rest.map(function (t) {
+      return '<option value="' + t.id + '"' + (t.id === prev ? " selected" : "") + ">" + esc(t.name) + "</option>";
+    }).join("");
+    slot.innerHTML =
+      '<div class="add"><div><label for="add-sel">Add a target</label><select id="add-sel">' + opts +
+      '</select></div><button type="button" class="btn" id="add-btn">Add to queue</button></div>';
+  }
+
+  function renderQueue() {
+    var rows = state.queue.filter(function (q) { return filter === "all" || q.status === filter; });
+    var body = $("queue-body");
+    var counts = { all: state.queue.length, waiting: 0, logged: 0 };
+    state.queue.forEach(function (q) { counts[q.status]++; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (b) {
+      var f = b.getAttribute("data-filter");
+      var label = f.charAt(0).toUpperCase() + f.slice(1);
+      b.textContent = label + " " + counts[f];
+      b.setAttribute("aria-pressed", f === filter ? "true" : "false");
+    });
+    if (!rows.length) {
+      var msg;
+      if (!state.queue.length) msg = "Nothing is queued for tonight. Pick a target above and choose Add to queue.";
+      else if (filter === "waiting") msg = "Every queued target is logged. Choose All to review them.";
+      else msg = "No observations are logged yet. Choose Log on a waiting target to record one.";
+      body.innerHTML = '<p class="empty">' + msg + "</p>";
+      return;
+    }
+    var html = '<table><thead><tr><th scope="col">Target</th><th scope="col">Up tonight</th><th scope="col" class="r">Peak altitude</th><th scope="col">Status</th><th scope="col" class="r">Actions</th></tr></thead><tbody>';
+    rows.forEach(function (q) {
+      var t = byId[q.id];
+      var waiting = q.status === "waiting";
+      html += "<tr>" +
+        '<td class="name"><strong>' + esc(t.name) + '</strong><span class="kind">' + esc(t.kind) + "</span></td>" +
+        '<td>' + upText(t) + "</td>" +
+        '<td class="r num" data-label="Peak:">' + t.peak + "&deg;</td>" +
+        '<td class="' + (waiting ? "st-waiting" : "st-logged") + '">' + (waiting ? "Waiting" : "Logged") + "</td>" +
+        '<td class="actions"><button type="button" class="btn small" data-act="log" data-id="' + q.id + '" aria-label="Log ' + esc(t.name) + '">Log</button>' +
+        '<button type="button" class="btn small" data-act="remove" data-id="' + q.id + '" aria-label="Remove ' + esc(t.name) + ' from the queue">Remove</button></td></tr>';
+    });
+    html += "</tbody></table>";
+    body.innerHTML = html;
+  }
+
+  function renderSky() {
+    var m = scrubAt;
+    $("scrub").value = String(m);
+    $("scrub-out").textContent = fmt(m);
+    var ul = $("hz");
+    if (!state.queue.length) {
+      ul.innerHTML = '<li style="display:block"><p class="empty">Queue a target to see when it is above the horizon.</p></li>';
+      $("sky-h").textContent = "Above the horizon";
+      return;
+    }
+    var up = 0;
+    var html = "";
+    state.queue.forEach(function (q) {
+      var t = byId[q.id];
+      var on = isUp(t, m);
+      if (on) up++;
+      var left = (t.rise / DAWN) * 100;
+      var width = (((t.set === null ? DAWN : t.set) - t.rise) / DAWN) * 100;
+      html += "<li>" +
+        '<span class="name">' + esc(t.name) + "</span>" +
+        '<span class="when"><span class="' + (on ? "state-up" : "state-down") + '">' + (on ? "Up now" : "Not up") + "</span> " + upText(t) + "</span>" +
+        '<div class="track" aria-hidden="true"><div class="fill" style="left:' + left.toFixed(2) + "%;width:" + width.toFixed(2) + '%"></div><div class="now" style="left:' + ((m / DAWN) * 100).toFixed(2) + '%"></div></div>' +
+        "</li>";
+    });
+    ul.innerHTML = html;
+    $("sky-h").textContent = "Above the horizon at " + fmt(m) + ": " + up + " of " + state.queue.length + " queued";
+  }
+
+  function renderAxis() {
+    var marks = [0, 360, 720];
+    $("axis").innerHTML = marks.map(function (m) {
+      return '<span style="left:' + ((m / DAWN) * 100).toFixed(2) + '%">' + fmt(m) + "</span>";
+    }).join("");
+  }
+
+  function renderSelect() {
+    var sel = $("f-target");
+    var prev = sel.value;
+    var waiting = state.queue.filter(function (q) { return q.status === "waiting"; });
+    var html = '<option value="">Choose a target</option>';
+    state.queue.forEach(function (q) {
+      var t = byId[q.id];
+      html += '<option value="' + q.id + '">' + esc(t.name) + (q.status === "logged" ? " (logged)" : "") + "</option>";
+    });
+    sel.innerHTML = html;
+    if (prev && byId[prev] && state.queue.some(function (q) { return q.id === prev; })) sel.value = prev;
+    else if (waiting.length === 1) sel.value = waiting[0].id;
+  }
+
+  function renderEntries() {
+    var list = $("entries");
+    var empty = $("entries-empty");
+    if (!state.logs.length) {
+      list.innerHTML = "";
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    list.innerHTML = state.logs.slice().reverse().map(function (e) {
+      var t = byId[e.target];
+      return "<li><div class=\"line1\"><span class=\"t\">" + esc(e.time) + "</span><span class=\"what\">" + esc(t.name) +
+        '</span><span class="rate">Seeing ' + e.seeing + "/5</span><span class=\"rate\">Transparency " + e.trans + "/5</span></div>" +
+        (e.mag ? '<p class="muted">' + esc(e.mag) + "</p>" : "") +
+        (e.notes ? '<p class="note">' + esc(e.notes) + "</p>" : "") + "</li>";
+    }).join("");
+  }
+
+  function renderAll() {
+    renderHead();
+    renderAdd();
+    renderQueue();
+    renderSky();
+    renderSelect();
+    renderEntries();
+  }
+
+  function toast(text, undo) {
+    var box = $("toast");
+    $("toast-text").textContent = text;
+    $("toast-undo").hidden = !undo;
+    undoSnapshot = undo ? snapshot() : null;
+    box.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.hidden = true; }, 9000);
+  }
+
+  function commit(next) {
+    if (!persist(next)) return false;
+    state = next;
+    return true;
+  }
+
+  function setErr(id, text) {
+    var p = $(id);
+    p.hidden = !text;
+    p.textContent = text ? "Check this: " + text : "";
+  }
+
+  function checked(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? Number(el.value) : 0;
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function finishSave(entry) {
+    var next = JSON.parse(snapshot());
+    entry.id = "e" + Date.now();
+    next.logs.push(entry);
+    next.queue.forEach(function (q) { if (q.id === entry.target) q.status = "logged"; });
+    var btn = $("save");
+    btn.disabled = false;
+    btn.textContent = "Save observation";
+    btn.removeAttribute("aria-busy");
+    if (!commit(next)) {
+      pendingEntry = entry;
+      $("save-error-text").textContent = "The observation was not saved. This browser blocked storage. Your entries are still in the form, so nothing is lost yet.";
+      $("save-error").hidden = false;
+      return;
+    }
+    pendingEntry = null;
+    $("save-error").hidden = true;
+    var name = byId[entry.target].name;
+    $("f-mag").value = "";
+    $("f-notes").value = "";
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="radio"]'), function (r) { r.checked = false; });
+    $("f-target").value = "";
+    renderAll();
+    toast("Observation of " + name + " saved.", false);
+  }
+
+  function save(entry) {
+    var btn = $("save");
+    btn.disabled = true;
+    btn.textContent = "Saving observation";
+    btn.setAttribute("aria-busy", "true");
+    setTimeout(function () { finishSave(entry); }, 450);
+  }
+
+  seg($("seeing"), "seeing");
+  seg($("trans"), "trans");
+  $("f-time").value = nowStamp();
+  var n = new Date();
+  var minsNow = (n.getHours() * 60 + n.getMinutes() - START + 1440) % 1440;
+  scrubAt = minsNow <= DAWN ? Math.round(minsNow / 5) * 5 : 0;
+  try {
+    var q = new URLSearchParams(location.search).get("show");
+    if (q === "waiting" || q === "logged") filter = q;
+  } catch (e) {}
+  renderAxis();
+  renderAll();
+
+  $("scrub").addEventListener("input", function (ev) {
+    scrubAt = Number(ev.target.value);
+    renderSky();
+  });
+
+  document.addEventListener("click", function (ev) {
+    var f = ev.target.closest("[data-filter]");
+    if (f) {
+      filter = f.getAttribute("data-filter");
+      try { history.replaceState(null, "", filter === "all" ? location.pathname : "?show=" + filter); } catch (e) {}
+      renderQueue();
+      return;
+    }
+    if (ev.target.id === "add-btn") {
+      var id = $("add-sel").value;
+      var next = JSON.parse(snapshot());
+      next.queue.push({ id: id, status: "waiting" });
+      var prior = snapshot();
+      if (commit(next)) {
+        renderAll();
+        toast(byId[id].name + " added to the queue.", true);
+        undoSnapshot = prior;
+      }
+      return;
+    }
+    var a = ev.target.closest("[data-act]");
+    if (a) {
+      var tid = a.getAttribute("data-id");
+      if (a.getAttribute("data-act") === "log") {
+        $("f-target").value = tid;
+        setErr("e-target", "");
+        $("f-time").value = nowStamp();
+        $("log").scrollIntoView({ block: "start" });
+        $("f-target").focus({ preventScroll: true });
+      } else {
+        var before = snapshot();
+        var nx = JSON.parse(before);
+        nx.queue = nx.queue.filter(function (x) { return x.id !== tid; });
+        nx.logs = nx.logs.filter(function (x) { return x.target !== tid; });
+        if (commit(nx)) {
+          renderAll();
+          toast(byId[tid].name + " removed from the queue.", true);
+          undoSnapshot = before;
+          $("toast-undo").focus();
+        }
+      }
+      return;
+    }
+    if (ev.target.id === "toast-undo") {
+      if (undoSnapshot) {
+        var restored = JSON.parse(undoSnapshot);
+        if (commit(restored)) {
+          renderAll();
+          toast("Last change undone.", false);
+        }
+      }
+      return;
+    }
+    if (ev.target.id === "retry" && pendingEntry) {
+      save(pendingEntry);
+    }
+  });
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var target = $("f-target").value;
+    var time = $("f-time").value;
+    var seeing = checked("seeing");
+    var trans = checked("trans");
+    var bad = null;
+    setErr("e-target", target ? "" : "Choose a target from the queue.");
+    setErr("e-time", time ? "" : "Enter the time you observed it.");
+    setErr("e-seeing", seeing ? "" : "Rate the seeing from 1 to 5.");
+    setErr("e-trans", trans ? "" : "Rate the transparency from 1 to 5.");
+    if (!target) bad = $("f-target");
+    else if (!time) bad = $("f-time");
+    else if (!seeing) bad = document.querySelector('input[name="seeing"]');
+    else if (!trans) bad = document.querySelector('input[name="trans"]');
+    if (bad) { bad.focus(); return; }
+    save({ target: target, time: time, seeing: seeing, trans: trans, mag: $("f-mag").value.trim(), notes: $("f-notes").value.trim() });
+  });
+})();
+</script>
+</body>
+</html>

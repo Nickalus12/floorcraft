@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration - Ridgeline Trail Race</title>
+<style>
+:root{--bg:#f2f5ef;--card:#fff;--ink:#1d2a20;--mute:#5c6b60;--line:#cfd8cb;--accent:#2d6a3e;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.lead{color:var(--mute);margin:0 0 16px}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:14px}
+legend{font-weight:700;padding:0 6px}
+.f{margin-bottom:12px}
+label,.lbl{display:block;font-size:.9rem;font-weight:600;margin-bottom:4px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:inherit;padding:10px;min-height:44px;border:1px solid #8a968c;border-radius:8px;background:#fff}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;min-height:44px}
+.opt input{width:20px;height:20px;flex:none}
+.opt label{margin:0;font-weight:400;flex:1}
+.opt b{font-weight:700}
+.hint{font-size:.8rem;color:var(--mute);margin-top:3px}
+.err{display:none;color:var(--bad);font-size:.85rem;margin-top:4px}
+.bad .err{display:block}
+.bad input[type=text],.bad input[type=email],.bad input[type=tel],.bad input[type=date],.bad select{border:2px solid var(--bad)}
+.waiver{max-height:130px;overflow:auto;font-size:.85rem;background:#f7f9f5;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.sum{background:var(--card);border:2px solid var(--accent);border-radius:10px;padding:14px;margin-bottom:14px}
+.sum h2{margin:0 0 8px;font-size:1.05rem}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.1rem}
+button{font:inherit;font-weight:700;width:100%;min-height:48px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--accent);border:1px solid var(--accent);margin-top:10px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+#summary{background:var(--card);border:1px solid #b00;border-radius:10px;padding:12px;margin-bottom:14px;color:var(--bad)}
+#summary[hidden]{display:none}
+#summary ul{margin:6px 0 0;padding-left:20px}
+#summary a{color:var(--bad)}
+#done{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:20px}
+#done[hidden]{display:none}
+#done h2{margin-top:0;color:var(--accent)}
+dl{margin:0}dt{color:var(--mute);font-size:.8rem;margin-top:8px}dd{margin:0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div id="formWrap">
+<h1>Ridgeline Trail Race</h1>
+<p class="lead">Saturday, April 18, 2027 - Pine Hollow Park. Fields marked * are required.</p>
+<div id="summary" role="alert" tabindex="-1" hidden></div>
+<form id="f" novalidate>
+<fieldset><legend>Runner</legend>
+<div class="f" data-f="name"><label for="name">Full name *</label><input type="text" id="name" autocomplete="name"><div class="err"></div></div>
+<div class="f" data-f="email"><label for="email">Email *</label><input type="email" id="email" autocomplete="email"><div class="err"></div></div>
+<div class="f" data-f="phone"><label for="phone">Phone *</label><input type="tel" id="phone" autocomplete="tel"><div class="err"></div></div>
+<div class="f" data-f="dob"><label for="dob">Date of birth *</label><input type="date" id="dob" autocomplete="bday"><div class="err"></div></div>
+</fieldset>
+
+<fieldset><legend>Distance *</legend>
+<div class="f" data-f="dist">
+<div class="opt"><input type="radio" name="dist" id="d5" value="5"><label for="d5"><b>5 km</b> - rolling forest loop</label><span>$30</span></div>
+<div class="opt"><input type="radio" name="dist" id="d10" value="10"><label for="d10"><b>10 km</b> - two loops plus ridge climb</label><span>$45</span></div>
+<div class="err"></div></div>
+</fieldset>
+
+<fieldset><legend>Shirt</legend>
+<div class="f" data-f="shirt"><label for="shirt">Shirt size *</label>
+<select id="shirt"><option value="">Choose a size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select>
+<div class="hint">Unisex cut, included with registration.</div><div class="err"></div></div>
+</fieldset>
+
+<fieldset><legend>Emergency contact</legend>
+<div class="f" data-f="ecName"><label for="ecName">Contact name *</label><input type="text" id="ecName"><div class="err"></div></div>
+<div class="f" data-f="ecPhone"><label for="ecPhone">Contact phone *</label><input type="tel" id="ecPhone"><div class="err"></div></div>
+</fieldset>
+
+<fieldset><legend>Waiver</legend>
+<div class="waiver" tabindex="0" aria-label="Waiver text">I understand trail running involves risks including uneven terrain, weather, and injury. I confirm I am physically able to take part and I release the organizers, volunteers, and landowners from liability for injuries or losses, except where caused by their gross negligence. I allow race photos to be used to promote future events.</div>
+<div class="f" data-f="wcheck"><div class="opt"><input type="checkbox" id="wcheck"><label for="wcheck">I have read and agree to the waiver *</label></div><div class="err"></div></div>
+<div class="f" data-f="wsign"><label for="wsign">Type your full name as signature *</label><input type="text" id="wsign" autocomplete="off"><div class="err"></div></div>
+</fieldset>
+
+<div class="sum" aria-live="polite"><h2>Payment summary</h2>
+<div><span id="sLine">Choose a distance</span><span id="sAmt">$0.00</span></div>
+<div><span>Processing fee</span><span id="sFee">$0.00</span></div>
+<div class="tot"><span>Total due</span><span id="sTot">$0.00</span></div>
+<div class="hint">Payment is collected on the next step after we save your spot.</div></div>
+<button type="submit">Submit registration</button>
+</form>
+</div>
+
+<section id="done" hidden aria-live="polite" tabindex="-1">
+<h2>You're registered!</h2>
+<p>Thanks, <span id="oName"></span>. A confirmation will be sent to <b id="oEmail"></b>.</p>
+<dl><dt>Distance</dt><dd id="oDist"></dd><dt>Shirt</dt><dd id="oShirt"></dd><dt>Emergency contact</dt><dd id="oEc"></dd><dt>Total due</dt><dd id="oTot"></dd><dt>Registration number</dt><dd id="oNum"></dd></dl>
+<button class="sec" id="again" type="button">Register another runner</button>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var price={5:30,10:45};
+function dist(){var r=document.querySelector('input[name=dist]:checked');return r?r.value:null}
+function money(n){return"$"+n.toFixed(2)}
+function totals(){var d=dist();if(!d)return null;var p=price[d],fee=Math.round((p*0.03+0.3)*100)/100;return{p:p,fee:fee,t:p+fee}}
+function upd(){var t=totals();if(!t)return;$("sLine").textContent=dist()+" km entry";$("sAmt").textContent=money(t.p);$("sFee").textContent=money(t.fee);$("sTot").textContent=money(t.t)}
+document.querySelectorAll("input[name=dist]").forEach(function(r){r.onchange=upd});
+var rules={
+name:function(){return $("name").value.trim().split(/\s+/).length<2?"Enter your first and last name.":""},
+email:function(){var v=$("email").value.trim();return!v?"Enter your email address.":!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)?"That doesn't look like an email address. Try name@example.com.":""},
+phone:function(){return $("phone").value.replace(/\D/g,"").length<10?"Enter a 10-digit phone number.":""},
+dob:function(){var v=$("dob").value;if(!v)return"Enter your date of birth.";var d=new Date(v),race=new Date("2027-04-18"),age=race.getFullYear()-d.getFullYear()-((race.getMonth()<d.getMonth()||(race.getMonth()==d.getMonth()&&race.getDate()<d.getDate()))?1:0);return isNaN(age)||age<0||age>110?"Check the date of birth.":age<14?"Runners must be 14 or older on race day.":""},
+dist:function(){return dist()?"":"Choose 5 km or 10 km."},
+shirt:function(){return $("shirt").value?"":"Choose a shirt size."},
+ecName:function(){return $("ecName").value.trim().length<2?"Enter your emergency contact's name.":""},
+ecPhone:function(){var v=$("ecPhone").value.replace(/\D/g,"");return v.length<10?"Enter a 10-digit phone number for your contact.":v===$("phone").value.replace(/\D/g,"")?"Use a different phone than your own.":""},
+wcheck:function(){return $("wcheck").checked?"":"You must agree to the waiver to run."},
+wsign:function(){var s=$("wsign").value.trim().toLowerCase(),n=$("name").value.trim().toLowerCase();return!s?"Type your full name to sign.":(n&&s!==n)?"Signature must match the name above.":""}
+};
+var labels={name:"Full name",email:"Email",phone:"Phone",dob:"Date of birth",dist:"Distance",shirt:"Shirt size",ecName:"Contact name",ecPhone:"Contact phone",wcheck:"Waiver agreement",wsign:"Signature"};
+function check(k){var m=rules[k](),w=document.querySelector('[data-f='+k+']');w.classList.toggle("bad",!!m);w.querySelector(".err").textContent=m;
+var inp=w.querySelector("input,select");if(inp)inp.setAttribute("aria-invalid",m?"true":"false");return m}
+Object.keys(rules).forEach(function(k){var el=$(k);if(el)el.addEventListener("blur",function(){check(k)});
+if(el)el.addEventListener("input",function(){if(document.querySelector('[data-f='+k+']').classList.contains("bad"))check(k)})});
+document.querySelectorAll("input[name=dist]").forEach(function(r){r.addEventListener("change",function(){check("dist")})});
+$("f").onsubmit=function(e){e.preventDefault();
+var errs=[];Object.keys(rules).forEach(function(k){var m=check(k);if(m)errs.push([k,m])});
+var s=$("summary");
+if(errs.length){s.hidden=false;s.innerHTML="<b>Please fix "+errs.length+" "+(errs.length>1?"fields":"field")+" before submitting:</b><ul>"+errs.map(function(x){return'<li><a href="#" data-go="'+x[0]+'">'+labels[x[0]]+"</a>: "+x[1]+"</li>"}).join("")+"</ul>";
+s.focus();s.scrollIntoView({block:"start"});return}
+s.hidden=true;var t=totals();
+$("oName").textContent=$("name").value.trim().split(/\s+/)[0];$("oEmail").textContent=$("email").value.trim();
+$("oDist").textContent=dist()+" km";$("oShirt").textContent=$("shirt").value;
+$("oEc").textContent=$("ecName").value.trim()+", "+$("ecPhone").value.trim();$("oTot").textContent=money(t.t);
+$("oNum").textContent="RTR-"+String(Math.floor(1000+Math.random()*9000));
+$("formWrap").hidden=true;$("done").hidden=false;$("done").focus();window.scrollTo(0,0)};
+$("summary").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-go");if(k){e.preventDefault();var el=$(k)||$("d5");el.focus()}};
+$("again").onclick=function(){$("f").reset();document.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});
+$("sLine").textContent="Choose a distance";$("sAmt").textContent=$("sFee").textContent=$("sTot").textContent="$0.00";
+$("done").hidden=true;$("formWrap").hidden=false;window.scrollTo(0,0)};
+</script>
+</body>
+</html>

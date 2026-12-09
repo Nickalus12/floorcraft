@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelope Budget - December</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#222;--mute:#6b6659;--line:#e3ddcf;--ok:#2f7d4f;--warn:#b7791f;--bad:#b3392f;--accent:#2b5d8a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:16px}
+header h1{margin:0;font-size:1.4rem}
+header p{margin:2px 0 12px;color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.sum small{display:block;color:var(--mute);font-size:.75rem}
+.sum b{font-size:1.1rem}
+.actions{display:flex;gap:8px;margin-bottom:16px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 14px;min-height:44px}
+button.sec{background:#fff;color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.env{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.name{font-weight:600}
+.left{font-weight:700;font-variant-numeric:tabular-nums}
+.left.bad{color:var(--bad)}
+.bar{height:8px;background:#ece6d6;border-radius:4px;margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
+.meta{font-size:.82rem;color:var(--mute)}
+.panel{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:14px;margin-bottom:16px}
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 10px;font-size:1.05rem}
+label{display:block;font-size:.85rem;color:var(--mute);margin:8px 0 3px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px;min-height:44px;background:#fff}
+.btns{display:flex;gap:8px;margin-top:12px}
+.err{color:var(--bad);font-size:.85rem;min-height:1.2em;margin-top:6px}
+#log h2{font-size:1rem;margin:20px 0 6px}
+#log li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+#log ul{list-style:none;margin:0;padding:0}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>December 2026</h1><p>Money left in each envelope</p></header>
+<section class="sum" aria-label="Month totals">
+<div><small>Budgeted</small><b id="tBud"></b></div>
+<div><small>Spent</small><b id="tSpent"></b></div>
+<div><small>Left</small><b id="tLeft"></b></div>
+</section>
+<div class="actions">
+<button id="bSpend">Log purchase</button>
+<button id="bMove" class="sec">Move money</button>
+</div>
+
+<form id="fSpend" class="panel" hidden novalidate>
+<h2>Log a purchase</h2>
+<label for="sAmt">Amount ($)</label><input id="sAmt" inputmode="decimal" autocomplete="off">
+<label for="sEnv">Envelope</label><select id="sEnv"></select>
+<label for="sNote">Note (optional)</label><input id="sNote" autocomplete="off">
+<div class="err" id="sErr" role="alert"></div>
+<div class="btns"><button type="submit">Save</button><button type="button" class="sec" data-close>Cancel</button></div>
+</form>
+
+<form id="fMove" class="panel" hidden novalidate>
+<h2>Move money</h2>
+<label for="mAmt">Amount ($)</label><input id="mAmt" inputmode="decimal" autocomplete="off">
+<label for="mFrom">From</label><select id="mFrom"></select>
+<label for="mTo">To</label><select id="mTo"></select>
+<div class="err" id="mErr" role="alert"></div>
+<div class="btns"><button type="submit">Move</button><button type="button" class="sec" data-close>Cancel</button></div>
+</form>
+
+<section id="envs" aria-label="Envelopes"></section>
+<section id="log"><h2>Recent activity</h2><ul id="logList"></ul></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+var envs=[
+{n:"Groceries",b:520,s:318.4},
+{n:"Rent & utilities",b:1450,s:1450},
+{n:"Eating out",b:150,s:131.25},
+{n:"Transport",b:120,s:64.8},
+{n:"Fun",b:100,s:112.5},
+{n:"Gifts",b:200,s:45}
+];
+var log=[{t:"Groceries",d:"Dec 6",a:-42.17},{t:"Eating out",d:"Dec 5",a:-18.5},{t:"Transport",d:"Dec 3",a:-30}];
+var $=function(i){return document.getElementById(i)};
+function m(x){var s=Math.abs(x).toLocaleString("en-US",{style:"currency",currency:"USD"});return x<0?"-"+s:s}
+function left(e){return Math.round((e.b-e.s)*100)/100}
+function render(){
+var h="",tb=0,ts=0;
+envs.forEach(function(e){
+var l=left(e),p=Math.min(100,e.s/e.b*100),c=l<0?"bad":p>85?"warn":"";
+tb+=e.b;ts+=e.s;
+h+='<div class="env"><div class="row"><span class="name">'+e.n+'</span><span class="left '+(l<0?"bad":"")+'">'+(l<0?m(-l)+" over":m(l)+" left")+'</span></div><div class="bar" aria-hidden="true"><i class="'+c+'" style="width:'+p+'%"></i></div><div class="meta">'+m(e.s)+" of "+m(e.b)+" spent</div></div>"});
+$("envs").innerHTML=h;
+$("tBud").textContent=m(tb);$("tSpent").textContent=m(ts);$("tLeft").textContent=m(tb-ts);
+var o=envs.map(function(e,i){return'<option value="'+i+'">'+e.n+" ("+m(left(e))+")</option>"}).join("");
+["sEnv","mFrom","mTo"].forEach(function(id){var v=$(id).value;$(id).innerHTML=o;if(v)$(id).value=v});
+$("logList").innerHTML=log.slice(0,8).map(function(x){return"<li><span>"+x.t+" <span class='meta'>"+x.d+"</span></span><span>"+m(x.a)+"</span></li>"}).join("")}
+function toast(t){var el=$("toast");el.textContent=t;el.className="show";setTimeout(function(){el.className=""},2400)}
+function amt(v){v=v.replace(/[$,\s]/g,"");var n=parseFloat(v);return/^\d*\.?\d{0,2}$/.test(v)&&n>0?n:null}
+function open(id,focus){$("fSpend").hidden=$("fMove").hidden=true;$(id).hidden=false;$(focus).focus()}
+$("bSpend").onclick=function(){open("fSpend","sAmt")};
+$("bMove").onclick=function(){$("mTo").selectedIndex=1;open("fMove","mAmt")};
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){$("fSpend").hidden=$("fMove").hidden=true}});
+$("fSpend").onsubmit=function(ev){ev.preventDefault();
+var a=amt($("sAmt").value);if(a===null){$("sErr").textContent="Enter an amount greater than zero, like 12.50.";$("sAmt").focus();return}
+var e=envs[$("sEnv").value];e.s=Math.round((e.s+a)*100)/100;
+log.unshift({t:e.n,d:"Today",a:-a});$("sErr").textContent="";$("sAmt").value=$("sNote").value="";$("fSpend").hidden=true;render();
+toast(m(a)+" logged to "+e.n+(left(e)<0?" - now over budget":""))};
+$("fMove").onsubmit=function(ev){ev.preventDefault();
+var a=amt($("mAmt").value),f=envs[$("mFrom").value],t=envs[$("mTo").value];
+if(a===null){$("mErr").textContent="Enter an amount greater than zero.";$("mAmt").focus();return}
+if(f===t){$("mErr").textContent="Pick two different envelopes.";return}
+if(a>left(f)){$("mErr").textContent=f.n+" only has "+m(Math.max(0,left(f)))+" left.";return}
+f.b=Math.round((f.b-a)*100)/100;t.b=Math.round((t.b+a)*100)/100;
+log.unshift({t:f.n+" → "+t.n,d:"Today",a:a});$("mErr").textContent="";$("mAmt").value="";$("fMove").hidden=true;render();
+toast(m(a)+" moved to "+t.n)};
+render();
+</script>
+</body>
+</html>

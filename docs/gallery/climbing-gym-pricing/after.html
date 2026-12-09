@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e2043">
+<title>Plans and prices for the climbing gym</title>
+<style>
+:root {
+  color-scheme: dark;
+  --wall: #0e2043;
+  --panel: #17305f;
+  --panel-2: #1d3a72;
+  --chalk: #f2f0e8;
+  --muted: #bcc7de;
+  --line: #34508a;
+  --tape: #f7c600;
+  --tape-hover: #ffd83a;
+  --on-tape: #0e2043;
+  --display: "Futura", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+  --body: "Charter", "Iowan Old Style", "Georgia", serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+}
+* { box-sizing: border-box; }
+html { background: var(--wall); color: var(--chalk); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3, .display { font-family: var(--display); font-weight: 800; line-height: 1.05; margin: 0; }
+a { color: var(--chalk); text-underline-offset: 3px; }
+a:hover { color: var(--tape); }
+:focus-visible { outline: 3px solid var(--tape); outline-offset: 3px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--display); font-weight: 800; font-size: 19px; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; padding: 6px 0; min-height: 32px; display: inline-flex; align-items: center; }
+.top nav a:hover { text-decoration: underline; }
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; padding: 72px 0 64px; align-items: end; }
+h1 { font-size: 64px; letter-spacing: -0.015em; max-width: 12ch; }
+.hero p { margin: 22px 0 0; font-size: 19px; max-width: 34em; color: var(--muted); }
+.hero p strong { color: var(--chalk); font-weight: 700; }
+.sample { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+.ladder h2 { font-size: 22px; margin-bottom: 4px; }
+.ladder .why { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.ladder ol { list-style: none; margin: 0; padding: 0; }
+.ladder li { display: grid; grid-template-columns: 112px 1fr 64px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.ladder .name { font-family: var(--display); font-weight: 700; font-size: 16px; }
+.ladder .price { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar { display: block; height: 14px; background: var(--panel); border-radius: 2px; }
+.bar i { display: block; height: 100%; background: var(--chalk); border-radius: 2px; }
+.bar i.w100 { width: 100%; }
+.bar i.w80 { width: 80%; }
+.bar i.w45 { width: 45%; background: var(--tape); }
+.bar i.w34 { width: 34%; background: var(--tape); }
+.ladder .fine { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section > .wrap > h2 { font-size: 40px; max-width: 18ch; }
+.lede { margin: 12px 0 0; color: var(--muted); max-width: 40em; }
+
+.plans { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 32px; }
+.plan { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.plan h3 { font-size: 22px; }
+.plan .cost { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan .cost small { font-size: 16px; font-weight: 600; color: var(--muted); }
+.plan .for { margin: 0; color: var(--muted); font-size: 16px; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.plan li { padding-left: 22px; position: relative; font-size: 16px; }
+.plan li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 10px; height: 5px; border-left: 2px solid var(--tape); border-bottom: 2px solid var(--tape); transform: rotate(-45deg); }
+.plan.main { grid-row: 1 / span 3; background: var(--tape); color: var(--on-tape); border-color: var(--tape); padding: 32px; gap: 16px; }
+.plan.main .cost { font-size: 76px; }
+.plan.main .cost small, .plan.main .for { color: #2a3a5f; }
+.plan.main li::before { border-color: var(--on-tape); }
+.plan.main h3 { font-size: 28px; }
+.plan.main li { font-size: 18px; }
+.vs { margin: 8px 0 0; display: grid; gap: 0; }
+.vs div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 2px solid var(--on-tape); }
+.vs dt { font-family: var(--display); font-weight: 700; }
+.vs dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+.plan .foot { margin-top: auto; padding-top: 8px; }
+.pick { font: inherit; font-family: var(--display); font-weight: 700; cursor: pointer; min-height: 44px; padding: 0 20px; border-radius: 4px; transition: background-color var(--press) var(--ease-out), border-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
+.pick:active { transform: scale(0.97); }
+.pick.filled { background: var(--on-tape); color: var(--chalk); border: 2px solid var(--on-tape); }
+.pick.filled:hover { background: #1c3770; }
+.pick.quiet { background: transparent; color: var(--chalk); border: 2px solid var(--line); }
+.pick.quiet:hover { border-color: var(--chalk); }
+.pick[aria-pressed="true"].quiet { border-color: var(--tape); color: var(--tape); }
+.pick[aria-pressed="true"].filled { background: var(--chalk); color: var(--on-tape); border-color: var(--chalk); }
+.pick[aria-pressed="true"]::after { content: ": selected"; }
+.pick:focus-visible { outline-color: var(--chalk); }
+.plan.main .pick:focus-visible { outline-color: var(--on-tape); }
+
+.gear { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; margin-top: 32px; align-items: start; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; color: var(--muted); font-size: 15px; padding-bottom: 8px; }
+th, td { padding: 12px 8px; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
+thead th { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--muted); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 32px; cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: var(--tape); margin: 0; flex: none; }
+.estimate { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+.estimate h3 { font-size: 22px; margin-bottom: 10px; }
+.estimate .total { font-family: var(--display); font-weight: 800; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums; margin: 10px 0; }
+.estimate p { margin: 6px 0; color: var(--muted); font-size: 16px; }
+.estimate p.sum { color: var(--chalk); }
+
+.cancel { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 32px; }
+.cancel h3 { font-size: 24px; margin-bottom: 14px; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 16px; }
+.steps li { counter-increment: s; position: relative; padding-left: 52px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%; background: var(--tape); color: var(--on-tape); font-family: var(--display); font-weight: 800; display: grid; place-items: center; }
+.rules { display: grid; gap: 0; margin: 0; }
+.rules div { padding: 14px 0; border-top: 1px solid var(--line); }
+.rules dt { font-family: var(--display); font-weight: 700; }
+.rules dd { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.q { border-top: 1px solid var(--line); padding: 16px 0; }
+.q:last-child { border-bottom: 1px solid var(--line); }
+.q h3 { font-size: 19px; }
+.q p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+.faq { margin-top: 36px; max-width: 760px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: 15px; }
+.live { margin: 0; }
+
+@media (max-width: 860px) {
+  html { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0; }
+  h1 { font-size: 42px; max-width: none; }
+  section { padding: 40px 0; }
+  section > .wrap > h2 { font-size: 30px; }
+  .plans, .gear, .cancel { grid-template-columns: 1fr; gap: 18px; }
+  .plan.main { grid-row: auto; padding: 24px; }
+  .plan.main .cost { font-size: 60px; }
+  .gear { gap: 28px; }
+  .cancel { gap: 36px; }
+  .ladder li { grid-template-columns: 92px 1fr 56px; }
+  .top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .top nav { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick { transition: none; }
+  .pick:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Sample climbing gym</div>
+    <nav aria-label="On this page">
+      <a href="#plans">Plans</a>
+      <a href="#gear">Gear rental</a>
+      <a href="#cancelling">Cancelling</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Pick the pass that fits how often you climb</h1>
+      <p>A day pass is <strong>$22</strong>. A ten-visit card is <strong>$175</strong>. Monthly is <strong>$79</strong> and the student rate is <strong>$59</strong>. Monthly pays for itself from your fourth visit in a month.</p>
+      <p class="sample">All prices and policies on this page are sample content.</p>
+    </div>
+    <div class="ladder">
+      <h2>What one visit costs</h2>
+      <p class="why">If you climb 8 times in a month.</p>
+      <ol>
+        <li><span class="name">Day pass</span><span class="bar" aria-hidden="true"><i class="w100"></i></span><span class="price">$22.00</span></li>
+        <li><span class="name">Punch card</span><span class="bar" aria-hidden="true"><i class="w80"></i></span><span class="price">$17.50</span></li>
+        <li><span class="name">Monthly</span><span class="bar" aria-hidden="true"><i class="w45"></i></span><span class="price">$9.88</span></li>
+        <li><span class="name">Student</span><span class="bar" aria-hidden="true"><i class="w34"></i></span><span class="price">$7.38</span></li>
+      </ol>
+      <p class="fine">Monthly is $79 divided by 8 visits. Student is $59 divided by 8 visits and needs a valid student ID.</p>
+    </div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>What each plan includes</h2>
+    <p class="lede">Gear rental is not included in any plan. Prices for it are below.</p>
+    <div class="plans">
+      <article class="plan main" data-plan="Monthly membership" data-price="79" data-member="1" data-renews="1">
+        <h3>Monthly membership</h3>
+        <div class="cost">$79 <small>a month</small></div>
+        <p class="for">For anyone climbing more than three times a month.</p>
+        <ul>
+          <li>Unlimited visits to the bouldering and rope walls</li>
+          <li>One free guest pass each month</li>
+          <li>Gear rental at member rates</li>
+          <li>Billed on the 1st, cancel any time</li>
+        </ul>
+        <dl class="vs">
+          <div><dt>4 visits in a month</dt><dd>Day passes $88, monthly $79</dd></div>
+          <div><dt>8 visits in a month</dt><dd>Day passes $176, monthly $79</dd></div>
+          <div><dt>12 visits in a month</dt><dd>Day passes $264, monthly $79</dd></div>
+        </dl>
+        <div class="foot"><button type="button" class="pick filled" aria-pressed="false">Choose monthly</button></div>
+      </article>
+
+      <article class="plan" data-plan="Student rate" data-price="59" data-member="1" data-renews="1">
+        <h3>Student rate</h3>
+        <div class="cost">$59 <small>a month</small></div>
+        <ul>
+          <li>Same unlimited access as monthly</li>
+          <li>Show a valid student ID at the desk once each term</li>
+          <li>Member gear rates, no guest pass</li>
+        </ul>
+        <div class="foot"><button type="button" class="pick quiet" aria-pressed="false">Choose student rate</button></div>
+      </article>
+
+      <article class="plan" data-plan="Ten-visit punch card" data-price="175" data-member="0" data-renews="0">
+        <h3>Ten-visit punch card</h3>
+        <div class="cost">$175 <small>for 10 visits</small></div>
+        <ul>
+          <li>$17.50 a visit, no sign-up fee</li>
+          <li>Good for 12 months from the first punch</li>
+          <li>Share it with a friend, one punch per person per visit</li>
+        </ul>
+        <div class="foot"><button type="button" class="pick quiet" aria-pressed="false">Choose punch card</button></div>
+      </article>
+
+      <article class="plan" data-plan="Day pass" data-price="22" data-member="0" data-renews="0">
+        <h3>Day pass</h3>
+        <div class="cost">$22 <small>one day</small></div>
+        <ul>
+          <li>All walls until close, leave and come back the same day</li>
+          <li>Locker for the day</li>
+          <li>Gear rental at standard rates</li>
+        </ul>
+        <div class="foot"><button type="button" class="pick quiet" aria-pressed="false">Choose day pass</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gear">
+  <div class="wrap">
+    <h2>Gear rental costs, per visit</h2>
+    <p class="lede">Monthly and student members pay the member rate. Tick what you need to see today's total.</p>
+    <div class="gear">
+      <table>
+        <caption>Rental prices in US dollars</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col" class="num">Standard</th><th scope="col" class="num">Member</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><label class="check"><input type="checkbox" data-std="6" data-mem="3" data-item="shoes">Climbing shoes</label></th><td class="num">$6</td><td class="num">$3</td></tr>
+          <tr><th scope="row"><label class="check"><input type="checkbox" data-std="6" data-mem="4" data-item="a harness">Harness</label></th><td class="num">$6</td><td class="num">$4</td></tr>
+          <tr><th scope="row"><label class="check"><input type="checkbox" data-std="4" data-mem="2" data-item="a belay device">Belay device</label></th><td class="num">$4</td><td class="num">$2</td></tr>
+          <tr><th scope="row"><label class="check"><input type="checkbox" data-std="3" data-mem="0" data-item="a chalk bag">Chalk bag with chalk</label></th><td class="num">$3</td><td class="num">Free</td></tr>
+          <tr><th scope="row"><label class="check"><input type="checkbox" data-std="10" data-mem="6" data-item="the shoes and harness bundle">Shoes and harness bundle</label></th><td class="num">$10</td><td class="num">$6</td></tr>
+        </tbody>
+      </table>
+      <div class="estimate">
+        <h3>Your estimate for today</h3>
+        <div class="total" id="total">$0</div>
+        <p class="sum" id="sum" role="status" aria-live="polite">Choose a plan above and tick any gear.</p>
+        <p id="renews"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cancelling">
+  <div class="wrap">
+    <h2>How cancelling works</h2>
+    <p class="lede">Monthly and student plans cancel in three steps. Cards and passes have their own rules.</p>
+    <div class="cancel">
+      <div>
+        <h3>Cancel monthly or student</h3>
+        <ol class="steps">
+          <li>Ask at the front desk, or open My membership on the desk tablet.</li>
+          <li>Choose Cancel membership and check the end date it shows.</li>
+          <li>Look for the confirmation email. It names your last climbing day.</li>
+        </ol>
+      </div>
+      <dl class="rules">
+        <div><dt>Monthly and student</dt><dd>Cancel before the 1st and nothing more is charged. You keep climbing to the end of the paid month. No fee, and partial months are not refunded.</dd></div>
+        <div><dt>Punch card</dt><dd>Full refund within 14 days if no visit has been punched. After that it stays valid for 12 months and is not refundable.</dd></div>
+        <div><dt>Day pass</dt><dd>Not refundable. An unused pass is good for 12 months, so you can use it on another day.</dd></div>
+      </dl>
+    </div>
+    <div class="faq">
+      <div class="q"><h3>Can I cancel in the middle of a month?</h3><p>Yes. Your plan ends on the 1st and you keep access until then. The month you already paid for is not cut short or refunded.</p></div>
+      <div class="q"><h3>What happens to the student rate if my ID runs out?</h3><p>The front desk asks for a current ID at your next term. Without one, your plan moves to the monthly price on the next 1st, and you can cancel before then.</p></div>
+      <div class="q"><h3>Can I come back after cancelling?</h3><p>Yes. Sign up again at the front desk or on this page whenever you like. There is no re-joining fee.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="live">Sample climbing gym. Prices, hours and policies here are sample content for a design example.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var plans = Array.prototype.slice.call(document.querySelectorAll('.plan'));
+  var gear = Array.prototype.slice.call(document.querySelectorAll('input[data-std]'));
+  var totalEl = document.getElementById('total');
+  var sumEl = document.getElementById('sum');
+  var renewsEl = document.getElementById('renews');
+  var chosen = null;
+
+  function money(n) { return '$' + n; }
+
+  function update() {
+    var member = chosen && chosen.dataset.member === '1';
+    var picked = gear.filter(function (g) { return g.checked; });
+    var g = picked.reduce(function (t, el) { return t + Number(member ? el.dataset.mem : el.dataset.std); }, 0);
+    var p = chosen ? Number(chosen.dataset.price) : 0;
+    totalEl.textContent = money(p + g);
+    var parts = [];
+    if (chosen) parts.push(chosen.dataset.plan + ' ' + money(p));
+    if (picked.length) parts.push('gear ' + money(g) + ' at ' + (member ? 'member' : 'standard') + ' rates');
+    if (!parts.length) {
+      sumEl.textContent = 'Choose a plan above and tick any gear.';
+    } else if (!chosen) {
+      sumEl.textContent = 'No plan chosen. ' + parts.join(' and ') + '.';
+    } else {
+      sumEl.textContent = parts.join(' plus ') + '.';
+    }
+    renewsEl.textContent = chosen && chosen.dataset.renews === '1' ? 'The plan renews at ' + money(p) + ' on the 1st of each month until you cancel.' : '';
+  }
+
+  plans.forEach(function (plan) {
+    var btn = plan.querySelector('.pick');
+    btn.addEventListener('click', function () {
+      var same = chosen === plan;
+      plans.forEach(function (x) { x.querySelector('.pick').setAttribute('aria-pressed', 'false'); });
+      chosen = same ? null : plan;
+      if (chosen) btn.setAttribute('aria-pressed', 'true');
+      update();
+    });
+  });
+  gear.forEach(function (g) { g.addEventListener('change', update); });
+  update();
+})();
+</script>
+</body>
+</html>

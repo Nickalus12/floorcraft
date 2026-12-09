@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holds Desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#f4f1ea;color:#222}
+header{background:#274c43;color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.85}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #ccc;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:2}
+.bar input{flex:1 1 180px;padding:9px;font-size:1rem;border:1px solid #999;border-radius:4px}
+.tabs button{padding:9px 12px;border:1px solid #274c43;background:#fff;color:#274c43;font-size:.9rem;cursor:pointer}
+.tabs button.on{background:#274c43;color:#fff}
+.stats{padding:10px 16px;font-size:.95rem}
+ul{list-style:none;margin:0;padding:0 16px 40px}
+li{background:#fff;border:1px solid #d6d0c2;border-left:6px solid #274c43;border-radius:4px;margin-bottom:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+li.today{border-left-color:#b3261e}
+li.ready{opacity:.6;border-left-color:#888}
+.info{flex:1 1 220px}
+.t{font-weight:bold}
+.m{font-size:.85rem;color:#555}
+.tag{display:inline-block;font-size:.75rem;background:#b3261e;color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px}
+.loc{font-family:monospace;background:#eee;padding:2px 6px;border-radius:3px}
+li button{padding:10px 14px;font-size:.95rem;border:0;background:#274c43;color:#fff;border-radius:4px;cursor:pointer}
+li.ready button{background:#777}
+</style>
+</head>
+<body>
+<header><h1>Holds Desk</h1><p id="d"></p></header>
+<div class="bar">
+<input id="q" type="search" placeholder="Search title, patron, barcode" aria-label="Search holds">
+<div class="tabs"><button data-f="pull" class="on">To pull</button><button data-f="today">Expiring today</button><button data-f="ready">Ready</button><button data-f="all">All</button></div>
+</div>
+<div class="stats" id="s"></div>
+<ul id="l"></ul>
+<script>
+document.getElementById('d').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+var T=["The Light Between Oceans","Braiding Sweetgrass","Where the Crawdads Sing","Educated","Atomic Habits","The Midnight Library","Project Hail Mary","Piranesi","Lessons in Chemistry","Demon Copperhead","Tomorrow, and Tomorrow","The Overstory","Klara and the Sun","Circe","Station Eleven","Sapiens","Hamnet","The Hobbit","Dune","Matrix"];
+var N=["Alvarez","Brooks","Chen","Dlamini","Evans","Fischer","Garcia","Huang","Ibrahim","Jones","Kowalski","Lee","Morales","Nguyen","Okafor","Patel"];
+var H=[];
+for(var i=0;i<60;i++){H.push({id:i,title:T[i%T.length],patron:N[(i*7)%N.length]+" #"+(1000+i*37),shelf:String.fromCharCode(65+i%8)+"-"+(100+(i*13)%300),exp:i%9==0,ready:false})}
+var f="pull",ul=document.getElementById('l'),q=document.getElementById('q');
+function r(){
+var t=q.value.toLowerCase(),n=0,a=0,x=0;
+H.forEach(function(h){if(!h.ready){n++;if(h.exp)x++}});
+document.getElementById('s').textContent=n+" left to pull, "+x+" expire today, "+(H.length-n)+" ready";
+ul.innerHTML="";
+H.filter(function(h){
+if(t&&(h.title+h.patron).toLowerCase().indexOf(t)<0)return false;
+if(f=="pull")return !h.ready;if(f=="today")return h.exp&&!h.ready;if(f=="ready")return h.ready;return true;
+}).sort(function(a,b){return a.shelf<b.shelf?-1:1}).forEach(function(h){
+var li=document.createElement('li');li.className=(h.exp?'today ':'')+(h.ready?'ready':'');
+li.innerHTML='<div class="info"><div class="t"></div><div class="m"></div></div><span class="loc"></span><button></button>';
+li.querySelector('.t').textContent=h.title;
+if(h.exp){var s=document.createElement('span');s.className='tag';s.textContent='Expires today';li.querySelector('.t').appendChild(s)}
+li.querySelector('.m').textContent=h.patron;
+li.querySelector('.loc').textContent=h.shelf;
+var b=li.querySelector('button');b.textContent=h.ready?'Undo':'Mark ready';
+b.onclick=function(){h.ready=!h.ready;r()};
+ul.appendChild(li)});
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(function(c){c.classList.toggle('on',c==b)});r()}});
+q.oninput=r;r();
+</script>
+</body>
+</html>

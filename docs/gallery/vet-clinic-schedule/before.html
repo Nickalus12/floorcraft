@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Desk - Maple Street Animal Clinic</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#1d2a27;--mute:#5f6e6a;--line:#d9e0dd;--brand:#1f6f5c;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--ok:#166534;--okbg:#dcfce7;--info:#1e40af;--infobg:#dbeafe}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}
+#clock{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+#date{opacity:.9}
+main{max-width:1000px;margin:0 auto;padding:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--mute);font-size:13px}
+.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input,.tools select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:44px}
+.tools input{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li.appt{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:70px 1fr auto;gap:4px 12px;align-items:center}
+li.appt.noshow{border-left-color:var(--bad)}
+li.appt.arrived{border-left-color:var(--info)}
+li.appt.done{border-left-color:var(--ok);opacity:.75}
+li.appt.late{border-left-color:var(--warn)}
+.time{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+.pet b{font-size:16px}
+.meta{color:var(--mute);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2f0}
+.tag.vax{background:var(--warnbg);color:var(--warn)}
+.tag.noshow{background:var(--badbg);color:var(--bad)}
+.tag.arrived{background:var(--infobg);color:var(--info)}
+.tag.done{background:var(--okbg);color:var(--ok)}
+.tag.late{background:var(--warnbg);color:var(--warn)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button.act{font:inherit;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.act.alt{background:#fff;color:var(--brand)}
+button.act.danger{background:#fff;color:var(--bad);border-color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+@media(max-width:600px){
+li.appt{grid-template-columns:60px 1fr}
+.acts{grid-column:1/-1;justify-content:stretch}
+.acts button{flex:1}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Maple Street Animal Clinic - Front Desk</h1>
+<div><span id="date"></span> <span id="clock"></span></div>
+</header>
+<main>
+<section class="stats" id="stats" aria-label="Summary"></section>
+<div class="tools">
+<input id="q" type="search" placeholder="Search pet, owner or phone" aria-label="Search appointments">
+<select id="vet" aria-label="Filter by vet"><option value="">All vets</option><option>Dr. Patel</option><option>Dr. Nguyen</option><option>Dr. Okafor</option></select>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+<ul id="list" aria-live="polite"></ul>
+</main>
+<script>
+(function(){
+var VETS=["Dr. Patel","Dr. Nguyen","Dr. Okafor"];
+var pets=[["Biscuit","Dog","Labrador","Hartman"],["Luna","Cat","Tabby","Reyes"],["Max","Dog","Beagle","Chen"],["Mochi","Cat","Siamese","Tanaka"],["Cooper","Dog","Corgi","Walsh"],["Willow","Cat","Maine Coon","Adeyemi"],["Rocky","Dog","Boxer","Dubois"],["Daisy","Dog","Poodle","Kowalski"],["Oliver","Cat","Shorthair","Singh"],["Bella","Dog","Retriever","Moreno"],["Pepper","Rabbit","Holland Lop","Fischer"],["Zeus","Dog","Shepherd","Brooks"],["Milo","Cat","Bengal","Patterson"],["Ruby","Dog","Dachshund","Lopez"],["Nala","Cat","Ragdoll","Ahmed"],["Bear","Dog","Husky","Johansson"],["Coco","Dog","Pug","Nakamura"],["Simba","Cat","Tabby","Rivera"],["Penny","Dog","Terrier","O'Neil"],["Teddy","Dog","Spaniel","Baker"],["Shadow","Cat","Black","Grant"],["Maggie","Dog","Beagle","Silva"],["Oreo","Rabbit","Dutch","Park"],["Finn","Dog","Collie","Murphy"],["Lily","Cat","Persian","Hassan"],["Duke","Dog","Mastiff","Ivanov"],["Sophie","Dog","Bulldog","Carter"],["Gus","Cat","Tabby","Nowak"],["Hazel","Dog","Greyhound","Diaz"],["Tucker","Dog","Pointer","Evans"],["Misty","Cat","Calico","Larsen"],["Rex","Dog","Rottweiler","Okonkwo"],["Piper","Dog","Sheltie","Bauer"],["Jasper","Cat","Tuxedo","Cho"],["Stella","Dog","Mixed","Ford"],["Buddy","Dog","Golden","Perry"],["Ginger","Cat","Orange","Santos"],["Moose","Dog","Newfoundland","Hale"],["Poppy","Guinea pig","Abyssinian","Wells"],["Atlas","Dog","Doberman","Kim"]];
+var reasons=["Annual exam","Vaccines","Dental check","Limping","Skin rash","Recheck","Spay/neuter consult","Ear infection","Weight check","Post-op","Senior bloodwork","Vomiting"];
+var d=new Date();d.setSeconds(0,0);
+var base=new Date(d.getFullYear(),d.getMonth(),d.getDate(),8,0).getTime();
+var now0=Date.now();
+var appts=pets.map(function(p,i){
+var t=base+i*15*60000;
+var vaxDays=(i*37)%400-20;
+var overdue=vaxDays>200?vaxDays-200:0;
+var st="scheduled";
+if(t<now0-30*60000)st=(i%7===3)?"noshow":(i%5===0?"arrived":"done");
+if(t<now0-30*60000&&st==="done"&&i%11===0)st="arrived";
+return{id:i,time:t,pet:p[0],species:p[1],breed:p[2],owner:p[3],phone:"555-01"+(10+i*2%90),vet:VETS[i%3],reason:reasons[(i*5)%reasons.length],overdue:p[1]==="Rabbit"||p[1]==="Guinea pig"?0:overdue,status:st,arrivedAt:null};
+});
+var filter="all",chipsDef=[["all","All"],["scheduled","Upcoming"],["arrived","Checked in"],["noshow","No-shows"],["vax","Vaccine overdue"],["done","Done"]];
+var $=function(id){return document.getElementById(id)};
+function fmt(t){return new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}
+function isLate(a){return a.status==="scheduled"&&Date.now()>a.time+15*60000}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function matches(a){
+var q=$("q").value.trim().toLowerCase(),v=$("vet").value;
+if(v&&a.vet!==v)return false;
+if(q&&(a.pet+" "+a.owner+" "+a.phone).toLowerCase().indexOf(q)<0)return false;
+if(filter==="all")return true;
+if(filter==="vax")return a.overdue>0;
+if(filter==="scheduled")return a.status==="scheduled";
+return a.status===filter;
+}
+function render(){
+var c={tot:appts.length,arr:0,ns:0,vax:0,late:0,done:0};
+appts.forEach(function(a){if(a.status==="arrived")c.arr++;if(a.status==="noshow")c.ns++;if(a.status==="done")c.done++;if(a.overdue>0)c.vax++;if(isLate(a))c.late++});
+$("stats").innerHTML='<div class="stat"><b>'+c.tot+'</b><span>Appointments</span></div><div class="stat"><b>'+c.arr+'</b><span>Checked in</span></div><div class="stat warn"><b>'+c.late+'</b><span>Running late</span></div><div class="stat bad"><b>'+c.ns+'</b><span>No-shows</span></div><div class="stat warn"><b>'+c.vax+'</b><span>Vaccine overdue</span></div><div class="stat"><b>'+c.done+'</b><span>Completed</span></div>';
+var ch=$("chips");ch.innerHTML="";
+chipsDef.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x[1];b.setAttribute("aria-pressed",filter===x[0]);b.onclick=function(){filter=x[0];render()};ch.appendChild(b)});
+var rows=appts.filter(matches);
+$("list").innerHTML=rows.length?rows.map(function(a){
+var late=isLate(a),cls=a.status+(late?" late":"");
+var tags='';
+if(a.status==="noshow")tags+='<span class="tag noshow">No-show</span>';
+if(a.status==="arrived")tags+='<span class="tag arrived">Checked in '+esc(a.arrivedAt||"")+'</span>';
+if(a.status==="done")tags+='<span class="tag done">Done</span>';
+if(late)tags+='<span class="tag late">Late - not arrived</span>';
+if(a.overdue>0)tags+='<span class="tag vax">Vaccine overdue '+a.overdue+' days</span>';
+var acts='';
+if(a.status==="scheduled"){acts='<button class="act" data-a="in" data-id="'+a.id+'" aria-label="Check in '+esc(a.pet)+'">Check in</button>'+(late?'<button class="act danger" data-a="ns" data-id="'+a.id+'" aria-label="Mark '+esc(a.pet)+' no-show">No-show</button>':'')}
+else if(a.status==="arrived"){acts='<button class="act alt" data-a="undo" data-id="'+a.id+'">Undo</button><button class="act" data-a="done" data-id="'+a.id+'">Done</button>'}
+else if(a.status==="noshow"){acts='<button class="act alt" data-a="in" data-id="'+a.id+'">Arrived late</button>'}
+return'<li class="appt '+cls+'"><div class="time">'+fmt(a.time)+'</div><div class="pet"><b>'+esc(a.pet)+'</b> <span class="meta">'+esc(a.species)+', '+esc(a.breed)+'</span><div class="meta">'+esc(a.owner)+' - '+esc(a.phone)+' - '+esc(a.vet)+' - '+esc(a.reason)+'</div><div class="tags">'+tags+'</div></div><div class="acts">'+acts+'</div></li>'
+}).join(""):'<li class="empty">No appointments match.</li>';
+}
+$("list").addEventListener("click",function(e){
+var b=e.target.closest("button[data-a]");if(!b)return;
+var a=appts[+b.dataset.id],k=b.dataset.a;
+if(k==="in"){a.status="arrived";a.arrivedAt=fmt(Date.now())}
+else if(k==="ns")a.status="noshow";
+else if(k==="undo"){a.status="scheduled";a.arrivedAt=null}
+else if(k==="done")a.status="done";
+render();
+});
+$("q").addEventListener("input",render);
+$("vet").addEventListener("change",render);
+function tick(){var n=new Date();$("clock").textContent=n.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});$("date").textContent=n.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"})}
+tick();render();
+setInterval(function(){tick();if(document.activeElement!==$("q"))render()},60000);
+})();
+</script>
+</body>
+</html>

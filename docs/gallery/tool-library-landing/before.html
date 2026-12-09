@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple Street Tool Library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#2b2b2b;line-height:1.55;background:#fffaf0}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#d9822b;color:#fff;padding:60px 0}
+header h1{font-size:2.4rem;margin:0 0 12px;line-height:1.15}
+header p{font-size:1.15rem;max-width:560px;margin:0 0 24px}
+.btn{display:inline-block;background:#2b2b2b;color:#fff;padding:14px 26px;border-radius:6px;text-decoration:none;font-weight:bold}
+section{padding:44px 0}
+h2{font-size:1.6rem;margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.c{background:#fff;border:1px solid #e6d9bf;border-radius:8px;padding:18px}
+.c h3{margin:0 0 6px}
+.price{font-size:1.8rem;font-weight:bold;color:#b4600f}
+table{border-collapse:collapse;width:100%;max-width:420px}
+td{padding:8px 0;border-bottom:1px solid #e6d9bf}
+td:last-child{text-align:right}
+.alt{background:#f5ead2}
+form{display:grid;gap:12px;max-width:420px}
+input,select{padding:12px;font-size:1rem;border:1px solid #999;border-radius:6px;width:100%}
+button{padding:14px;font-size:1rem;background:#d9822b;color:#fff;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+#ok{display:none;font-weight:bold;color:#2d6a2d}
+footer{padding:24px 0;font-size:.9rem;color:#666}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Borrow the tool. Skip the purchase.</h1>
+<p>Maple Street Tool Library is run by neighborhood volunteers. Drills, ladders, saws, garden gear and more, free to borrow with a membership.</p>
+<a class="btn" href="#join">Sign up</a>
+</div></header>
+
+<section><div class="w">
+<h2>How borrowing works</h2>
+<div class="g">
+<div class="c"><h3>1. Join</h3><p>Sign up online and come to any open hour to show ID and pick up your card.</p></div>
+<div class="c"><h3>2. Pick a tool</h3><p>Browse the shelves or ask a volunteer. We will show you how to use it safely.</p></div>
+<div class="c"><h3>3. Borrow for a week</h3><p>Most tools go out for seven days. Renew once if nobody is waiting.</p></div>
+<div class="c"><h3>4. Return it clean</h3><p>Bring it back during open hours. Late returns pause your borrowing.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>Membership</h2>
+<div class="g">
+<div class="c"><h3>Individual</h3><div class="price">$30 / year</div><p>Up to 3 tools at a time.</p></div>
+<div class="c"><h3>Household</h3><div class="price">$45 / year</div><p>Up to 5 tools, shared by everyone at one address.</p></div>
+<div class="c"><h3>Volunteer</h3><div class="price">Free</div><p>Give four hours a month and borrow at no cost.</p></div>
+</div>
+<p>Cost is a barrier? Ask about a sliding scale. No one is turned away.</p>
+</div></section>
+
+<section><div class="w">
+<h2>Open hours</h2>
+<table>
+<tr><td>Tuesday</td><td>5:00 to 8:00 pm</td></tr>
+<tr><td>Thursday</td><td>5:00 to 8:00 pm</td></tr>
+<tr><td>Saturday</td><td>10:00 am to 3:00 pm</td></tr>
+<tr><td>Sunday to Monday</td><td>Closed</td></tr>
+</table>
+<p>Find us at the back of the Maple Street Community Hall, 412 Maple Street.</p>
+</div></section>
+
+<section class="alt" id="join"><div class="w">
+<h2>Join the library</h2>
+<form onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.reset()">
+<label>Name<input required autocomplete="name"></label>
+<label>Email<input type="email" required autocomplete="email"></label>
+<label>Membership<select><option>Individual, $30</option><option>Household, $45</option><option>Volunteer, free</option></select></label>
+<button type="submit">Sign up</button>
+<div id="ok" role="status">Thanks! We will email you the next steps.</div>
+</form>
+</div></section>
+
+<footer><div class="w">Maple Street Tool Library. Run entirely by volunteers.</div></footer>
+</body>
+</html>

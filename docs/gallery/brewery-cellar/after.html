@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellar: tanks needing attention</title>
+<style>
+:root {
+  --paper: #edf0ef;
+  --surface: #f7f9f8;
+  --tint: #f5f0e3;
+  --hover: #e1e7e6;
+  --ink: #182124;
+  --muted: #4f5f64;
+  --line: #c3cccd;
+  --primary: #8f4417;
+  --primary-ink: #fbf6f1;
+  --steel: #4a6670;
+  --track: #d3dbdc;
+  --due-bg: #f6e6b8;
+  --due-ink: #5a4000;
+  --due-line: #b58a1a;
+  --temp-bg: #f4d3ce;
+  --temp-ink: #7a1b12;
+  --temp-line: #b8453a;
+  --ready-bg: #d3e9de;
+  --ready-ink: #0f4f36;
+  --ready-line: #3f8f6b;
+  --font: "Bahnschrift", "DIN Alternate", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.4; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.bar .where { font-weight: 600; letter-spacing: 0.01em; }
+.bar .where span { color: var(--muted); font-weight: 400; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.primary { background: var(--primary); color: var(--primary-ink); border: 1px solid var(--primary); border-radius: 4px; min-height: 40px; padding: 0 18px; font-weight: 600; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
+.primary:hover { background: #7a3811; }
+.primary:active { transform: scale(0.97); }
+.primary[disabled] { opacity: 0.7; cursor: progress; }
+.quiet { background: transparent; border: 1px solid var(--line); border-radius: 4px; min-height: 32px; padding: 0 12px; transition: background-color var(--press) var(--ease-out), border-color var(--press) var(--ease-out); }
+.quiet:hover { background: var(--hover); border-color: var(--steel); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.head { padding: 28px 0 8px; }
+h1 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.005em; }
+.note { margin: 6px 0 0; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 18px 0 14px; }
+.filters .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; background: transparent; border: 1px solid var(--line); border-radius: 4px; min-height: 36px; padding: 6px 12px; transition: background-color var(--press) var(--ease-out); }
+.chip:hover { background: var(--hover); }
+.chip .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sort { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.sort select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-height: 36px; padding: 0 8px; }
+h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-top: 2px solid var(--ink); }
+thead th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th.num { text-align: right; }
+tbody th, tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; font-weight: 400; }
+tbody tr[data-flags]:not([data-flags=""]) { background: var(--tint); }
+tbody tr:hover { background: var(--hover); }
+td.num { text-align: right; }
+.tank { display: block; font-size: 17px; font-weight: 700; }
+.batch { display: block; font-weight: 600; }
+.sub { display: block; font-size: 13px; color: var(--muted); }
+.stage { display: block; font-weight: 600; margin-bottom: 4px; }
+.fig { display: block; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sub, td.num .sub { font-variant-numeric: tabular-nums; }
+.out .fig { color: var(--temp-ink); }
+progress { display: block; width: 100%; max-width: 190px; height: 8px; margin: 2px 0 4px; border: 0; border-radius: 2px; background: var(--track); appearance: none; -webkit-appearance: none; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--track); }
+progress::-webkit-progress-value { background: var(--steel); }
+progress::-moz-progress-bar { background: var(--steel); }
+tr[data-ready="1"] progress::-webkit-progress-value { background: var(--ready-line); }
+tr[data-ready="1"] progress::-moz-progress-bar { background: var(--ready-line); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 8px; border: 1px solid; border-radius: 3px; white-space: nowrap; }
+.badge.due { background: var(--due-bg); color: var(--due-ink); border-color: var(--due-line); }
+.badge.temp { background: var(--temp-bg); color: var(--temp-ink); border-color: var(--temp-line); }
+.badge.ready { background: var(--ready-bg); color: var(--ready-ink); border-color: var(--ready-line); }
+.none { color: var(--muted); }
+td.act { text-align: right; white-space: nowrap; }
+.empty { padding: 28px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.empty[hidden] { display: none; }
+.empty strong { display: block; font-size: 17px; }
+.empty p { margin: 4px 0 10px; color: var(--muted); }
+.live { min-height: 22px; margin: 12px 0 0; color: var(--ink); font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+dialog { width: min(420px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgba(24, 33, 36, 0.5); }
+dialog h2 { font-size: 20px; color: var(--ink); margin-bottom: 12px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input, .field select { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--steel); border-radius: 4px; min-height: 40px; padding: 0 10px; }
+.field input[aria-invalid="true"] { border-color: var(--temp-line); border-width: 2px; }
+.field .hint { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.field .err { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--temp-ink); }
+.field .err:empty { display: none; }
+.discard { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.discard[hidden] { display: none; }
+.discard p { margin: 0; font-weight: 600; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+
+@media (max-width: 820px) {
+  .wrap { padding: 0 16px 40px; }
+  h1 { font-size: 25px; }
+  .filters .chips { flex-basis: 100%; }
+  .sort { width: 100%; }
+  .sort select { flex: 1; }
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 12px; border-bottom: 1px solid var(--line); }
+  tbody th, tbody td { display: block; padding: 0; border: 0; text-align: left; }
+  tbody th { grid-column: 1; grid-row: 1; display: flex; align-items: baseline; gap: 10px; }
+  tbody td.act { grid-column: 2; grid-row: 1; text-align: right; }
+  tbody td.act:empty { display: none; }
+  tbody td[data-label="Batch"], tbody td[data-label="Progress"], tbody td[data-label="Attention"] { grid-column: 1 / -1; }
+  td.num { text-align: left; }
+  td.num[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
+  td[data-label="Attention"]:has(.none) { display: none; }
+  td[data-label="Attention"] .none { display: none; }
+  td.act .quiet { min-height: 36px; }
+  progress { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary, .quiet, .chip { transition: none; }
+  .primary:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="where">Sample brewery <span>Cellar</span></div>
+    <button type="button" class="primary" id="open-log">Log a reading</button>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1 id="headline">6 of 12 tanks need attention today</h1>
+      <p class="note">Sample data as of Tue 8 Dec, 07:30. Readings you log stay in this page.</p>
+    </div>
+
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filter tanks">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All tanks <span class="n">12</span></button>
+        <button type="button" class="chip" data-filter="attention" aria-pressed="false">Needs attention <span class="n">6</span></button>
+        <button type="button" class="chip" data-filter="due" aria-pressed="false">Gravity due <span class="n">3</span></button>
+        <button type="button" class="chip" data-filter="temp" aria-pressed="false">Temperature out of range <span class="n">2</span></button>
+        <button type="button" class="chip" data-filter="ready" aria-pressed="false">Ready to package <span class="n">2</span></button>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="tank">Tank number</option>
+          <option value="urgent">Most urgent first</option>
+          <option value="progress">Furthest along first</option>
+        </select>
+      </label>
+    </div>
+
+    <h2 id="listing">Showing 12 tanks</h2>
+    <table aria-labelledby="listing">
+      <thead>
+        <tr>
+          <th scope="col">Tank</th>
+          <th scope="col">Batch</th>
+          <th scope="col">Progress</th>
+          <th scope="col" class="num">Gravity</th>
+          <th scope="col" class="num">Temperature</th>
+          <th scope="col">Attention</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody id="tanks">
+<tr data-tank="FV-01" data-flags="" data-batch="B-2431" data-day="4" data-total="12" data-og="1.068" data-sg="1.034" data-fg="1.012" data-temp="67" data-min="66" data-max="68" data-hours="26" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-01</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2431</span><span class="sub">West coast IPA</span></td>
+<td data-label="Progress"><span class="stage">Active fermentation</span><progress max="12" value="4" aria-label="Day 4 of 12 for FV-01"></progress><span class="sub">Day 4 of 12</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.034</span><span class="sub">Target 1.012, read 26 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">67&deg;F</span><span class="sub">Range 66 to 68</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-01" aria-label="Log reading for FV-01">Log reading</button></td>
+</tr>
+<tr data-tank="FV-02" data-flags="" data-batch="B-2429" data-day="6" data-total="10" data-og="1.052" data-sg="1.021" data-fg="1.011" data-temp="68" data-min="66" data-max="68" data-hours="9" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-02</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2429</span><span class="sub">Pale ale</span></td>
+<td data-label="Progress"><span class="stage">Active fermentation</span><progress max="10" value="6" aria-label="Day 6 of 10 for FV-02"></progress><span class="sub">Day 6 of 10</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.021</span><span class="sub">Target 1.011, read 9 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">68&deg;F</span><span class="sub">Range 66 to 68</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-02" aria-label="Log reading for FV-02">Log reading</button></td>
+</tr>
+<tr data-tank="FV-03" data-flags="" data-batch="B-2427" data-day="8" data-total="14" data-og="1.060" data-sg="1.030" data-fg="1.016" data-temp="71" data-min="66" data-max="68" data-hours="11" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-03</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2427</span><span class="sub">Oatmeal stout</span></td>
+<td data-label="Progress"><span class="stage">Active fermentation</span><progress max="14" value="8" aria-label="Day 8 of 14 for FV-03"></progress><span class="sub">Day 8 of 14</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.030</span><span class="sub">Target 1.016, read 11 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">71&deg;F</span><span class="sub">Range 66 to 68</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-03" aria-label="Log reading for FV-03">Log reading</button></td>
+</tr>
+<tr data-tank="FV-04" data-flags="" data-batch="B-2425" data-day="11" data-total="21" data-og="1.048" data-sg="1.016" data-fg="1.010" data-temp="50" data-min="48" data-max="52" data-hours="19" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-04</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2425</span><span class="sub">Pilsner</span></td>
+<td data-label="Progress"><span class="stage">Lager rest</span><progress max="21" value="11" aria-label="Day 11 of 21 for FV-04"></progress><span class="sub">Day 11 of 21</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.016</span><span class="sub">Target 1.010, read 19 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">50&deg;F</span><span class="sub">Range 48 to 52</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-04" aria-label="Log reading for FV-04">Log reading</button></td>
+</tr>
+<tr data-tank="FV-05" data-flags="" data-batch="B-2433" data-day="2" data-total="8" data-og="1.050" data-sg="1.042" data-fg="1.012" data-temp="64" data-min="64" data-max="68" data-hours="3" data-every="12" data-ready="0">
+<th scope="row"><span class="tank">FV-05</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2433</span><span class="sub">Hefeweizen</span></td>
+<td data-label="Progress"><span class="stage">Active fermentation</span><progress max="8" value="2" aria-label="Day 2 of 8 for FV-05"></progress><span class="sub">Day 2 of 8</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.042</span><span class="sub">Target 1.012, read 3 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">64&deg;F</span><span class="sub">Range 64 to 68</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-05" aria-label="Log reading for FV-05">Log reading</button></td>
+</tr>
+<tr data-tank="FV-06" data-flags="" data-batch="B-2420" data-day="14" data-total="14" data-og="1.054" data-sg="1.012" data-fg="1.012" data-temp="38" data-min="36" data-max="40" data-hours="6" data-every="24" data-ready="1">
+<th scope="row"><span class="tank">FV-06</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2420</span><span class="sub">Amber ale</span></td>
+<td data-label="Progress"><span class="stage">Cold crash</span><progress max="14" value="14" aria-label="Day 14 of 14 for FV-06"></progress><span class="sub">Day 14 of 14</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.012</span><span class="sub">Target 1.012, read 6 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">38&deg;F</span><span class="sub">Range 36 to 40</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-06" aria-label="Log reading for FV-06">Log reading</button></td>
+</tr>
+<tr data-tank="FV-07" data-flags="" data-batch="B-2432" data-day="3" data-total="14" data-og="1.058" data-sg="1.050" data-fg="1.006" data-temp="79" data-min="76" data-max="82" data-hours="30" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-07</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2432</span><span class="sub">Saison</span></td>
+<td data-label="Progress"><span class="stage">Active fermentation</span><progress max="14" value="3" aria-label="Day 3 of 14 for FV-07"></progress><span class="sub">Day 3 of 14</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.050</span><span class="sub">Target 1.006, read 30 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">79&deg;F</span><span class="sub">Range 76 to 82</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-07" aria-label="Log reading for FV-07">Log reading</button></td>
+</tr>
+<tr data-tank="FV-08" data-flags="" data-batch="B-2424" data-day="10" data-total="12" data-og="1.056" data-sg="1.017" data-fg="1.015" data-temp="66" data-min="64" data-max="68" data-hours="12" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-08</span><span class="sub">15 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2424</span><span class="sub">Porter</span></td>
+<td data-label="Progress"><span class="stage">Conditioning</span><progress max="12" value="10" aria-label="Day 10 of 12 for FV-08"></progress><span class="sub">Day 10 of 12</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.017</span><span class="sub">Target 1.015, read 12 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">66&deg;F</span><span class="sub">Range 64 to 68</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-08" aria-label="Log reading for FV-08">Log reading</button></td>
+</tr>
+<tr data-tank="FV-09" data-flags="" data-batch="B-2418" data-day="19" data-total="21" data-og="1.046" data-sg="1.011" data-fg="1.010" data-temp="60" data-min="58" data-max="62" data-hours="10" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-09</span><span class="sub">30 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2418</span><span class="sub">Helles lager</span></td>
+<td data-label="Progress"><span class="stage">Diacetyl rest</span><progress max="21" value="19" aria-label="Day 19 of 21 for FV-09"></progress><span class="sub">Day 19 of 21</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.011</span><span class="sub">Target 1.010, read 10 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">60&deg;F</span><span class="sub">Range 58 to 62</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-09" aria-label="Log reading for FV-09">Log reading</button></td>
+</tr>
+<tr data-tank="FV-10" data-flags="" data-batch="B-2419" data-day="12" data-total="12" data-og="1.044" data-sg="1.011" data-fg="1.011" data-temp="39" data-min="36" data-max="40" data-hours="5" data-every="24" data-ready="1">
+<th scope="row"><span class="tank">FV-10</span><span class="sub">30 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2419</span><span class="sub">Session IPA</span></td>
+<td data-label="Progress"><span class="stage">Cold crash</span><progress max="12" value="12" aria-label="Day 12 of 12 for FV-10"></progress><span class="sub">Day 12 of 12</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.011</span><span class="sub">Target 1.011, read 5 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">39&deg;F</span><span class="sub">Range 36 to 40</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-10" aria-label="Log reading for FV-10">Log reading</button></td>
+</tr>
+<tr data-tank="FV-11" data-empty="1" data-flags="">
+<th scope="row"><span class="tank">FV-11</span><span class="sub">30 bbl</span></th>
+<td data-label="Batch"><span class="batch">No batch</span><span class="sub">Cleaned and sanitized</span></td>
+<td data-label="Progress"><span class="stage">Empty</span><span class="sub">Ready to fill</span></td>
+<td class="num" data-label="Gravity"><span class="fig">None</span></td>
+<td class="num" data-label="Temperature"><span class="fig">None</span></td>
+<td data-label="Attention"><span class="none">Nothing due</span></td>
+<td class="act"></td>
+</tr>
+<tr data-tank="FV-12" data-flags="" data-batch="B-2428" data-day="9" data-total="14" data-og="1.048" data-sg="1.020" data-fg="1.010" data-temp="57" data-min="60" data-max="64" data-hours="25" data-every="24" data-ready="0">
+<th scope="row"><span class="tank">FV-12</span><span class="sub">30 bbl</span></th>
+<td data-label="Batch"><span class="batch">B-2428</span><span class="sub">Kolsch</span></td>
+<td data-label="Progress"><span class="stage">Active fermentation</span><progress max="14" value="9" aria-label="Day 9 of 14 for FV-12"></progress><span class="sub">Day 9 of 14</span></td>
+<td class="num" data-label="Gravity"><span class="fig">1.020</span><span class="sub">Target 1.010, read 25 h ago</span></td>
+<td class="num" data-label="Temperature"><span class="fig">57&deg;F</span><span class="sub">Range 60 to 64</span></td>
+<td data-label="Attention"></td>
+<td class="act"><button type="button" class="quiet" data-log="FV-12" aria-label="Log reading for FV-12">Log reading</button></td>
+</tr>
+      </tbody>
+    </table>
+    <div class="empty" id="empty" hidden>
+      <strong id="empty-title"></strong>
+      <p id="empty-body"></p>
+      <button type="button" class="quiet" id="empty-reset">Show all tanks</button>
+    </div>
+    <p class="live" id="status" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<dialog id="log" aria-labelledby="log-title">
+  <form method="dialog" id="log-form" novalidate>
+    <h2 id="log-title">Log a reading</h2>
+    <div class="field">
+      <label for="f-tank">Tank</label>
+      <select id="f-tank"></select>
+    </div>
+    <div class="field">
+      <label for="f-sg">Specific gravity</label>
+      <input id="f-sg" inputmode="decimal" autocomplete="off" aria-describedby="e-sg h-sg">
+      <p class="hint" id="h-sg">Four digits, for example 1.024.</p>
+      <p class="err" id="e-sg"></p>
+    </div>
+    <div class="field">
+      <label for="f-temp">Temperature in &deg;F</label>
+      <input id="f-temp" inputmode="decimal" autocomplete="off" aria-describedby="e-temp">
+      <p class="err" id="e-temp"></p>
+    </div>
+    <div class="discard" id="discard" hidden role="alert">
+      <p>Discard the reading you typed for this tank?</p>
+      <div class="actions">
+        <button type="button" class="quiet" id="keep">Keep editing</button>
+        <button type="button" class="quiet" id="drop">Discard reading</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="quiet" id="log-cancel">Cancel</button>
+      <button type="submit" class="primary" id="log-save">Save reading</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var tbody = document.getElementById('tanks');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-tank]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sortEl = document.getElementById('sort');
+  var statusEl = document.getElementById('status');
+  var emptyEl = document.getElementById('empty');
+  var dlg = document.getElementById('log');
+  var form = document.getElementById('log-form');
+  var tankSel = document.getElementById('f-tank');
+  var sgEl = document.getElementById('f-sg');
+  var tempEl = document.getElementById('f-temp');
+  var saveBtn = document.getElementById('log-save');
+  var state = { filter: 'all', sort: 'tank' };
+  var LABELS = { due: 'Gravity due', temphigh: 'Temp high', templow: 'Temp low', ready: 'Ready to package' };
+  var EMPTY = {
+    attention: ['Every tank is on track.', 'No gravity readings are due, no temperatures are out of range and nothing is ready to package.'],
+    due: ['No gravity readings are due.', 'Every batch was read within its interval.'],
+    temp: ['No tank is out of range.', 'Every temperature is inside its batch range.'],
+    ready: ['Nothing is ready to package.', 'No batch has reached its target gravity and finished its crash.']
+  };
+
+  function flagsOf(r) {
+    var d = r.dataset, f = [];
+    if (d.empty) return f;
+    if (Number(d.hours) >= Number(d.every)) f.push('due');
+    if (Number(d.temp) > Number(d.max)) f.push('temphigh');
+    if (Number(d.temp) < Number(d.min)) f.push('templow');
+    if (d.ready === '1') f.push('ready');
+    return f;
+  }
+
+  function matches(r, filter) {
+    var f = flagsOf(r);
+    if (filter === 'all') return true;
+    if (filter === 'attention') return f.length > 0;
+    if (filter === 'temp') return f.indexOf('temphigh') > -1 || f.indexOf('templow') > -1;
+    return f.indexOf(filter) > -1;
+  }
+
+  function paint(r) {
+    var f = flagsOf(r);
+    r.dataset.flags = f.join(' ');
+    if (r.dataset.empty) return;
+    var cell = r.querySelector('td[data-label="Attention"]');
+    if (!f.length) {
+      cell.innerHTML = '<span class="none">On track</span>';
+    } else {
+      cell.innerHTML = '<span class="badges">' + f.map(function (k) {
+        var cls = k.indexOf('temp') === 0 ? 'temp' : k;
+        return '<span class="badge ' + cls + '">' + LABELS[k] + '</span>';
+      }).join('') + '</span>';
+    }
+    var d = r.dataset;
+    var g = r.querySelector('td[data-label="Gravity"]');
+    g.querySelector('.fig').textContent = d.sg;
+    g.querySelector('.sub').textContent = 'Target ' + d.fg + ', read ' + (Number(d.hours) === 0 ? 'just now' : d.hours + ' h ago');
+    var t = r.querySelector('td[data-label="Temperature"]');
+    t.querySelector('.fig').innerHTML = d.temp + '&deg;F';
+    var out = f.indexOf('temphigh') > -1 || f.indexOf('templow') > -1;
+    t.classList.toggle('out', out);
+    t.querySelector('.sub').textContent = (out ? (f.indexOf('temphigh') > -1 ? 'Above range ' : 'Below range ') : 'Range ') + d.min + ' to ' + d.max;
+  }
+
+  function rank(r) {
+    var f = flagsOf(r);
+    var s = 0;
+    if (f.indexOf('temphigh') > -1 || f.indexOf('templow') > -1) s += 4;
+    if (f.indexOf('due') > -1) s += 2;
+    if (f.indexOf('ready') > -1) s += 1;
+    return s;
+  }
+
+  function plural(n) { return n + (n === 1 ? ' tank' : ' tanks'); }
+
+  function render() {
+    var list = rows.slice();
+    list.sort(function (a, b) {
+      if (state.sort === 'urgent') {
+        var d = rank(b) - rank(a);
+        if (d) return d;
+      }
+      if (state.sort === 'progress') {
+        var pa = a.dataset.empty ? -1 : Number(a.dataset.day) / Number(a.dataset.total);
+        var pb = b.dataset.empty ? -1 : Number(b.dataset.day) / Number(b.dataset.total);
+        if (pa !== pb) return pb - pa;
+      }
+      return a.dataset.tank < b.dataset.tank ? -1 : 1;
+    });
+    var shown = 0;
+    list.forEach(function (r) {
+      var ok = matches(r, state.filter);
+      r.hidden = !ok;
+      if (ok) shown += 1;
+      tbody.appendChild(r);
+    });
+    var counts = { all: rows.length, attention: 0, due: 0, temp: 0, ready: 0 };
+    rows.forEach(function (r) {
+      ['attention', 'due', 'temp', 'ready'].forEach(function (k) { if (matches(r, k)) counts[k] += 1; });
+    });
+    chips.forEach(function (c) {
+      var k = c.dataset.filter;
+      c.setAttribute('aria-pressed', String(k === state.filter));
+      c.querySelector('.n').textContent = counts[k];
+    });
+    document.getElementById('headline').textContent = counts.attention + ' of ' + rows.length + ' tanks need attention today';
+    document.getElementById('listing').textContent = 'Showing ' + plural(shown);
+    if (!rows.length) {
+      document.getElementById('empty-title').textContent = 'No tanks are set up yet.';
+      document.getElementById('empty-body').textContent = 'Add the first fermentation tank to start tracking batches.';
+      document.getElementById('empty-reset').hidden = true;
+      emptyEl.hidden = false;
+    } else if (!shown) {
+      var e = EMPTY[state.filter];
+      document.getElementById('empty-title').textContent = e[0];
+      document.getElementById('empty-body').textContent = e[1];
+      document.getElementById('empty-reset').hidden = false;
+      emptyEl.hidden = false;
+    } else {
+      emptyEl.hidden = true;
+    }
+  }
+
+  function writeHash() {
+    var q = '?filter=' + state.filter + '&sort=' + state.sort;
+    if (location.search !== q) history.replaceState(null, '', q);
+  }
+
+  function readHash() {
+    var p = new URLSearchParams(location.search);
+    var f = p.get('filter'), s = p.get('sort');
+    state.filter = ['all', 'attention', 'due', 'temp', 'ready'].indexOf(f) > -1 ? f : 'all';
+    state.sort = ['tank', 'urgent', 'progress'].indexOf(s) > -1 ? s : 'tank';
+    sortEl.value = state.sort;
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { state.filter = c.dataset.filter; writeHash(); render(); });
+  });
+  sortEl.addEventListener('change', function () { state.sort = sortEl.value; writeHash(); render(); });
+  document.getElementById('empty-reset').addEventListener('click', function () { state.filter = 'all'; writeHash(); render(); });
+  window.addEventListener('popstate', function () { readHash(); render(); });
+
+  rows.filter(function (r) { return !r.dataset.empty; }).forEach(function (r) {
+    var o = document.createElement('option');
+    o.value = r.dataset.tank;
+    o.textContent = r.dataset.tank + ', ' + r.dataset.batch;
+    tankSel.appendChild(o);
+  });
+
+  var opener = null;
+  function openLog(tank, from) {
+    opener = from || null;
+    if (tank) tankSel.value = tank;
+    sgEl.value = '';
+    tempEl.value = '';
+    clearErrors();
+    discard.hidden = true;
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save reading';
+    dlg.showModal();
+    sgEl.focus();
+  }
+
+  function clearErrors() {
+    [['sg', sgEl], ['temp', tempEl]].forEach(function (p) {
+      document.getElementById('e-' + p[0]).textContent = '';
+      p[1].removeAttribute('aria-invalid');
+    });
+  }
+
+  function fail(key, el, msg) {
+    document.getElementById('e-' + key).textContent = msg;
+    el.setAttribute('aria-invalid', 'true');
+  }
+
+  document.getElementById('open-log').addEventListener('click', function (e) { openLog(null, e.currentTarget); });
+  tbody.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-log]');
+    if (b) openLog(b.dataset.log, b);
+  });
+  var discard = document.getElementById('discard');
+  function dirty() { return sgEl.value !== '' || tempEl.value !== ''; }
+  function askClose() {
+    if (!dirty()) { dlg.close(); return; }
+    discard.hidden = false;
+    document.getElementById('keep').focus();
+  }
+  document.getElementById('log-cancel').addEventListener('click', askClose);
+  document.getElementById('keep').addEventListener('click', function () { discard.hidden = true; sgEl.focus(); });
+  document.getElementById('drop').addEventListener('click', function () { discard.hidden = true; dlg.close(); });
+  dlg.addEventListener('cancel', function (e) {
+    if (dirty()) { e.preventDefault(); askClose(); }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) askClose(); });
+  dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+    var sg = parseFloat(sgEl.value);
+    var tp = parseFloat(tempEl.value);
+    var bad = false;
+    if (!/^\d\.\d{3}$/.test(sgEl.value.trim()) || sg < 1 || sg > 1.15) {
+      fail('sg', sgEl, 'Enter gravity as four digits between 1.000 and 1.150, for example 1.024.');
+      bad = true;
+    }
+    if (tempEl.value.trim() === '' || isNaN(tp) || tp < 20 || tp > 110) {
+      fail('temp', tempEl, 'Enter a temperature between 20 and 110 degrees F.');
+      bad = true;
+    }
+    if (bad) {
+      (form.querySelector('[aria-invalid="true"]')).focus();
+      return;
+    }
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving reading';
+    window.setTimeout(function () {
+      var r = tbody.querySelector('tr[data-tank="' + tankSel.value + '"]');
+      r.dataset.sg = sg.toFixed(3);
+      r.dataset.temp = String(tp);
+      r.dataset.hours = '0';
+      paint(r);
+      render();
+      dlg.close();
+      statusEl.textContent = r.dataset.tank + ' reading saved: ' + sg.toFixed(3) + ' at ' + tp + ' degrees F.';
+    }, 450);
+  });
+
+  readHash();
+  rows.forEach(paint);
+  render();
+})();
+</script>
+</body>
+</html>
