@@ -30,7 +30,7 @@
 
 ## What changed
 
-The before page is a tidy form in cards. The after page keeps the form and adds a race bib that stays in view and fills in as you type: name, distance, wave, the course's elevation profile and what you will pay. Archivo loads and renders. The before page named a face that did not render (`FC-RENDER-11`). Largest text to body text went from 2.5 to 9.07.
+The before page is a tidy form in cards. The after page keeps the form and adds a race bib that stays in view and fills in as you type: name, distance, wave, the course's elevation profile and what you will pay. Archivo loads and renders. The before page leads its stack with Segoe UI, which the audit machine does not have (`FC-RENDER-11`). Largest text to body text went from 2.5 to 9.07.
 
 ## Measured
 

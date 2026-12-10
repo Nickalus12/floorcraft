@@ -30,7 +30,7 @@
 
 ## What changed
 
-The before page is a checklist behind tabs. The after page is organised around the walk a page actually makes: six stack sections drawn as book spines in shelf order, with the count left in each, a rail for holds that expire today, and the table below. Atkinson Hyperlegible Next loads and renders. The before page named a face that did not render (`FC-RENDER-11`).
+The before page is a checklist behind tabs. The after page is organised around the walk a page actually makes: six stack sections drawn as book spines in shelf order, with the count left in each, a rail for holds that expire today, and the table below. Atkinson Hyperlegible Next loads and renders. The before page leads its stack with Palatino Linotype, which the audit machine does not have (`FC-RENDER-11`).
 
 ## Measured
 

@@ -37,6 +37,7 @@ Across the eight pairs the before pages have 57 source findings and 123 rendered
 - The judge is the same model grading itself. Each example lists the rubrics it scored low or left unanswered.
 - The before pages are not bad pages. Several are tidy and usable. The difference is mostly a typeface that renders, a color plan, and one drawn element that belongs to the product.
 - The rendered audit loads the page and measures it. It does not click through flows, so forms, dialogs and filters were not exercised.
+- `FC-RENDER-11` depends on the fonts installed where the audit ran, which was a Linux machine. Its five hits on the before pages are Georgia, Trebuchet MS, Palatino Linotype and Segoe UI, faces that ship with Windows or macOS. A visitor on Linux or Android sees the fallback, but on Windows several of those hits would not fire.
 - The four advisory metrics are counts. The graphic count misses some small drawn elements, which is why the envelope budget shows 0 on both sides.
 - A separate design linter flagged cramped padding on five after pages and a small sample label above the headline on the climbing page. Nothing was changed in response, because the pages are specimens.
 - Nobody outside this project has reviewed these pages. Whether an after page looks better is a judgment you can make from the screenshots.
@@ -73,7 +74,7 @@ The before page is twelve identical bordered cards on a dark background. The aft
 
 ### [Library holds desk](library-holds/README.md)
 
-The before page is a checklist behind tabs. The after page is organised around the walk a page actually makes: six stack sections drawn as book spines in shelf order, with the count left in each, a rail for holds that expire today, and the table below. Atkinson Hyperlegible Next loads and renders. The before page named a face that did not render (`FC-RENDER-11`).
+The before page is a checklist behind tabs. The after page is organised around the walk a page actually makes: six stack sections drawn as book spines in shelf order, with the count left in each, a rail for holds that expire today, and the table below. Atkinson Hyperlegible Next loads and renders. The before page leads its stack with Palatino Linotype, which the audit machine does not have (`FC-RENDER-11`).
 
 <table>
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
@@ -133,7 +134,7 @@ Both pages use a red on black palette, because the request asks for night vision
 
 ### [Race registration](race-registration/README.md)
 
-The before page is a tidy form in cards. The after page keeps the form and adds a race bib that stays in view and fills in as you type: name, distance, wave, the course's elevation profile and what you will pay. Archivo loads and renders. The before page named a face that did not render (`FC-RENDER-11`). Largest text to body text went from 2.5 to 9.07.
+The before page is a tidy form in cards. The after page keeps the form and adds a race bib that stays in view and fills in as you type: name, distance, wave, the course's elevation profile and what you will pay. Archivo loads and renders. The before page leads its stack with Segoe UI, which the audit machine does not have (`FC-RENDER-11`). Largest text to body text went from 2.5 to 9.07.
 
 <table>
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
