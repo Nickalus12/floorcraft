@@ -6,7 +6,7 @@ version: "0.5.2" # x-release-please-version
 
 # Floorcraft
 
-You are building a screen someone uses to get work done. Floorcraft sets a floor, not a style. Above the floor, the product's own world decides the look.
+You are building a screen someone uses to get work done. Floorcraft sets a floor, not a style. The floor removes the tells. It does not make the screen look made: that is the craft pass, and it is not optional. Above the floor, the product's own world decides the look.
 
 ## When to apply
 
@@ -28,10 +28,11 @@ Surface: admin | product | marketing
 Who: <the person at the screen>
 Job: <the one thing this screen is for>
 Dials: variance <1-10> / motion <1-10> / density <1-10>
-Palette: <a few named colors, each with its role and where it comes from>
-Type: <one family, or two that are clearly different, and why>
+Palette: <the plan (restrained, committed or drenched), then the named colors, each with its role and where it comes from>
+Type: <one family, or two that are clearly different, why, and how each one loads>
 Layout: <what scrolls, the primary action, what stays quiet>
 Decision: <the one choice this product owns, and what was cut>
+Signature: <the one authored element drawn for this product, and where it sits>
 Source: <existing system | 21st username/slug | shadcn fallback>
 Rejected: <the other two directions, one line each>
 ```
@@ -50,8 +51,8 @@ Starting dials when the brief does not move them. These are Floorcraft conventio
 
 Each line is the target first, then the short list of what it replaces.
 
-1. **Accent.** One solid accent from the product's world, on the primary action and almost nowhere else. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. (`FC-COLOR-01`, `05`, `06`, `07`)
-2. **Type.** One family, or two that are clearly different, chosen for this product. The model's default face only when the brand already uses it, allowlisted in `DESIGN.md`. (`FC-TYPE-03`, `05`)
+1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. (`FC-COLOR-01`, `05`, `06`, `07`)
+2. **Type.** One family, or two that are clearly different, chosen for this product and loaded by the page. A face you name and do not load is whatever the visitor's machine has. The model's default face only when the brand already uses it, allowlisted in `DESIGN.md`. (`FC-TYPE-03`, `05`, `FC-RENDER-11`)
 3. **Shape of an admin screen.** A shell with its own scroll, one figure with its comparison, then the table people scan and select. Not a hero, not a row of equal metric cards. (`FC-STRUCT-01`, `05`)
 4. **Headings carry the work.** A page heading says what is on screen: the scope, the filter, the count, or the record. Not the nav label again, not a greeting, not a subtitle that says the heading twice. (`FC-COPY-06`, `07`, `08`)
 5. **Honest content.** Real labels and sample data marked as sample. No invented people, companies, logos, quotes, or metrics, and no names copied from Floorcraft's examples. (`FC-HONEST-01`, `02`)
@@ -59,6 +60,19 @@ Each line is the target first, then the short list of what it replaces.
 7. **Every state.** A pending label on each async action, an empty state for a new account and a different one for a filter that matched nothing, a loading layout, and an error with a way out. (`FC-STATE-01`, `02`, `03`, `07`)
 8. **One primary.** One filled action per view. Destructive actions stay quiet until a confirm that names the record. (`FC-CHROME-04`, `FC-ACT-02`, `04`)
 9. **Motion is feedback.** Animate what the person changed: press, open, close, a value they edited. Nothing animates on load in an admin, figures render as values, and reduced motion is honored. (`FC-MOTION-03`, `04`, `07`)
+
+## Then add craft
+
+Cutting the tells leaves a correct page that can still look like a wireframe. Read [references/craft.md](references/craft.md) before you build and again when you look at the first render. In short:
+
+- **A face that renders**, set on a ladder with real size contrast: about 2 times body on an admin screen, 3 times or more on a marketing page.
+- **A color plan**: neutrals tinted toward the product's hue, three surface steps, three strengths of ink.
+- **Separation by space and tone first.** A hairline next, a two-layer shadow only for what floats. Not the same outlined box around every group.
+- **One authored element** drawn for this product: the day as a timeline, the ticket, the label, the artefact in the first screen. It is the `Signature:` line.
+- **The width used** and few left edges. Not one narrow column with empty sides.
+- **Browser surfaces set**: selection, caret, `accent-color`, focus offset, `color-scheme`.
+
+Spend it by surface. On an admin screen craft is precision and one data graphic, not decoration.
 
 ## The detector covers the rest
 
@@ -73,6 +87,8 @@ Commands below use `<skill>` for the folder that holds this SKILL.md, wherever t
 1. `node <skill>/scripts/detect.mjs <paths>` for the source.
 2. `node <skill>/scripts/render-audit.mjs <url>` for contrast, focus, overflow, target size, and what only a browser shows. See [references/rendered.md](references/rendered.md).
 3. `node <skill>/scripts/judge.mjs packet`, then write verdicts with a selector or `file:line` for each, then `node <skill>/scripts/judge.mjs verify <verdicts.json>`. See [references/judge.md](references/judge.md).
+
+4. The look pass in [references/craft.md](references/craft.md): open the desktop and phone screenshots and answer its eight questions. Report the answers.
 
 Stop after two repair rounds. Fix structure before polish. If the concept is wrong, go back to direct instead of patching.
 
@@ -129,6 +145,7 @@ Each example is one answer among many. Do not reuse its palette, its type, or it
 ## References
 
 - [Pattern catalog](catalog/patterns.md)
+- [Craft](references/craft.md)
 - [Motion](references/motion.md)
 - [Usability checks](references/usability.md)
 - [DESIGN.md template](templates/DESIGN.md)

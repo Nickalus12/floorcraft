@@ -119,6 +119,18 @@ export const renderRules = [
     exampleBad: '<header style="position:sticky;top:0;height:64px"></header><button style="margin-top:-40px">Save</button>',
     exampleGood: '<header style="position:sticky;top:0;height:64px"></header><button>Save</button>',
   },
+  {
+    id: "FC-RENDER-11",
+    tier: "reflex",
+    surfaces: ["admin", "product", "marketing"],
+    detect: "render",
+    message: "The named typeface did not render. The page drew its text in a fallback face.",
+    tell: "The first family in font-family is a name, not a system keyword, and the browser drew the text in some other face because the font is not installed and was never loaded.",
+    why: "Every screenshot and every user without that font sees the fallback. The type choices in the design never reach the screen, and nothing reports it.",
+    fix: "Load the face with the framework's font loader, a self-hosted file under @font-face, or an imported font package. Or start the stack with a system keyword such as system-ui when the system face is the choice.",
+    exampleBad: 'body { font-family: "Atkinson Hyperlegible", sans-serif; }',
+    exampleGood: '@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-display: swap; } body { font-family: "Atkinson Hyperlegible", sans-serif; }',
+  },
 ];
 
 export const renderFallbacks = {

@@ -86,7 +86,7 @@ Name 4 to 6 colors. Tint paper and ink toward the primary. Do not leave `#fff` o
 
 ## Typography
 
-One family, or two that are clearly different. Admin body can be 13 to 14px. Figures that line up use tabular numbers. Mono is for figures and code, not for labels.
+One family, or two that are clearly different. Say how each one loads. Admin body can be 13 to 14px. Figures that line up use tabular numbers. Mono is for figures and code, not for labels.
 
 ## Layout
 
@@ -94,7 +94,7 @@ Use a 4px scale. Name the steps this product uses. Do not invent a one-off on a 
 
 ## Elevation & Depth
 
-Prefer a hairline. If you need elevation, one shadow with an offset and a small blur. No glow.
+Separate by space first, then by tone: name the page, raised and sunken surfaces. A hairline next. A shadow only for what floats, in two low-alpha layers tinted from the ink. No glow.
 
 ## Shapes
 

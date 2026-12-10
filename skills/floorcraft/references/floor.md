@@ -2,7 +2,7 @@
 
 This is the index. Do not read the whole catalog. Find the rule in the table, then open its section in the tier file. Existing project tokens override a rule when DESIGN.md allowlists the exception.
 
-92 rules: 15 floor, 49 reflex, 18 finish, 10 rendered.
+93 rules: 15 floor, 49 reflex, 18 finish, 11 rendered.
 
 ## How tiers work
 
@@ -119,3 +119,4 @@ Check says who finds it. Static is the detector. Judge is a reader of the screen
 | [FC-RENDER-08](rendered.md) | reflex | render | no | An axe-core rule other than color contrast fails, such as a missing page language, image alt, or form label. |
 | [FC-RENDER-09](rendered.md) | floor | render | no | Rendered text shows a value the code never filled in, such as a cell that reads undefined or a heading with {{name}} in it. |
 | [FC-RENDER-10](rendered.md) | reflex | render | no | A button or link is visible, but a sticky bar, an overlay, or a sibling sits on top of most of it. |
+| [FC-RENDER-11](rendered.md) | reflex | render | no | The first family in font-family is a name, not a system keyword, and the browser drew the text in some other face because the font is not installed and was never loaded. |

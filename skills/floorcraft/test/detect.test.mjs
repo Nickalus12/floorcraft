@@ -78,10 +78,10 @@ test("list-rules prints the catalog", () => {
     JSON.parse(out.join("\n")).map((rule) => rule.id),
     [...patterns, ...renderRules].map((entry) => entry.id),
   );
-  assert.equal(patterns.length + renderRules.length, 92);
+  assert.equal(patterns.length + renderRules.length, 93);
   const text = [];
   assert.equal(runCli(["--list-rules"], { log: (line) => text.push(line), error: () => {}, cwd: root }), 0);
-  assert.equal(text.length, 92);
+  assert.equal(text.length, 93);
   assert.ok(text.some((line) => line.startsWith("FC-RENDER-10 ")));
 });
 
@@ -304,7 +304,7 @@ test("detect runs through a symlink into a directory whose name has a space", ()
     const link = path.join(spaced, "floorcraft");
     fs.symlinkSync(root, link, "dir");
     const out = execFileSync(process.execPath, [path.join(link, "scripts", "detect.mjs"), "--list-rules"], { encoding: "utf8" });
-    assert.equal(out.trim().split("\n").length, 92);
+    assert.equal(out.trim().split("\n").length, 93);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
