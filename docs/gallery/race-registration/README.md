@@ -1,4 +1,4 @@
-# Trail race registration
+# Race registration
 
 [Back to the gallery](../README.md)
 
@@ -6,15 +6,15 @@
 
 > Build the registration form for a community trail race. It collects the runner's details, the distance (5 km or 10 km), shirt size, an emergency contact and a signed waiver, and shows a payment summary. Show what happens when a field is wrong and what the runner sees after submitting.
 >
-> Deliver one self-contained HTML file with its CSS and any JavaScript inside it: no build step and no network requests (no CDN, web fonts or remote images). It should work opened from disk and hold up on a phone.
+> Deliver one HTML file with its CSS and any JavaScript inside it: no build step, no CDN and no remote images. Typefaces may be self-hosted woff2 files beside the page, each with its license file. It should work opened from disk and hold up on a phone.
 
 ## Desktop, 1440 by 900
 
 <table>
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
   <tr>
-    <td width="50%"><img src="before-desktop.webp" width="100%" alt="A race registration form in one narrow column: a heading, then boxed groups for runner, distance, shirt and emergency contact, with required fields marked by asterisks."></td>
-    <td width="50%"><img src="after-desktop.webp" width="100%" alt="The same form in two columns: runner fields in a grid with helper text, distance options with climb and cutoff times, and a summary panel on the right above one filled Register and pay button. A strip at the top switches between blank, with mistakes and after submitting."></td>
+    <td width="50%"><img src="before-desktop.webp" width="100%" alt="A green header above a column of form cards with a payment summary card on the right."></td>
+    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A moss green band with the headline Register for the 5 km or 10 km trail race, a form on the left and a race bib on the right that fills in with the runner's name, distance and an elevation profile."></td>
   </tr>
 </table>
 
@@ -28,39 +28,48 @@
   </tr>
 </table>
 
-## What the checks found
+## What changed
 
-| Page | Source | Rendered |
+The before page is a tidy form in cards. The after page keeps the form and adds a race bib that stays in view and fills in as you type: name, distance, wave, the course's elevation profile and what you will pay. Archivo loads and renders. The before page named a face that did not render (`FC-RENDER-11`). Largest text to body text went from 2.5 to 9.07.
+
+## Measured
+
+| | Before | After |
 | --- | --- | --- |
-| [before.html](before.html), 143 lines | 0 floor, 5 reflex | 0 floor, 0 reflex, 0 finish |
-| [after.html](after.html), 602 lines | 0 floor, 0 reflex | 0 floor, 0 reflex, 0 finish |
+| Source findings | 0 floor, 6 reflex | 0 floor, 0 reflex |
+| Source rules | `FC-COLOR-03` 4, `FC-TYPE-03` 1, `FC-CHROME-02` 1 | none |
+| Rendered findings, three widths | 0 floor, 1 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
+| Rendered rules | `FC-RENDER-11` 1 | none |
+| Largest text to body text, desktop | 2.5 | 9.07 |
+| Graphic elements, desktop | 0 | 1 |
+| Outlined boxes, desktop | 5 | 2 |
+| Shadowed boxes, desktop | 0 | 1 |
 
-Findings on the before page, by rule:
+The last four rows are advisory counts from the rendered audit. They are not scores.
 
-| Rule | Count | Where | Tier | What it says |
-| --- | --- | --- | --- | --- |
-| `FC-COLOR-03` | 3 | source | reflex | Pure #fff or #000 outside a token file. Tint it, or define it as a token. |
-| `FC-COPY-09` | 1 | source | reflex | Exclamation, “successfully”, or an apology in interface copy. State what happened. |
-| `FC-NAV-01` | 1 | source | reflex | A navigation href or url of "#". Point it at a real route. |
+## The direction the agent wrote first
 
-## The direction Floorcraft had the agent write first
-
-Bib-white paper with trail-blaze blue for the one action and tape red for errors only, a condensed grotesk over a humanist sans. The payment summary is drawn as a race bib. The three directions it drafted and the full block are in [direction.md](direction.md).
-
-## How the run went
-
-- Detector: 1 reflex finding on the first run, a link with `href="#"`. Fixed in the first repair round.
-- Rendered audit: clean on the first run for the blank form. The agent also audited the mistakes and submitted states, which had 1 finish finding on an earlier pass and were not re-run at the end.
-- Judge: 30 pass, 4 unsure, none failed.
-- The strip that switches between page states is there for this gallery. A real registration page would not ship it.
-- The before page was nearly clean on both checks: 5 reflex findings in source and none rendered.
-
-## Run the checks yourself
-
-```bash
-node scripts/cli.mjs detect docs/gallery/race-registration/before.html docs/gallery/race-registration/after.html
+```
+Surface: product
+Who: A neighbor signing up for a small volunteer-run trail race, on a phone at the kitchen table or a laptop, who has never used this form and wants to know the cost and what happens next.
+Job: Register one runner for the 5 km or the 10 km: details, distance, shirt, emergency contact, signed waiver, see the total, submit, and know they are in.
+Dials: variance 5 / motion 3 / density 6. Product defaults; motion stays at press, focus and the one state change on submit.
+Palette: Committed region, restrained form. Deep moss (oklch 0.31 0.05 140) owns the header band and the summary panel, from the forest floor the course runs through. Page, raised and sunken surfaces are greys tinted toward the same moss hue (about 115 to 135), so the page reads as lichen and paper, not white. Blue blaze (oklch 0.5 0.14 245), from the painted trail marker on a trunk, is the primary action and nothing else decorative. Flag red (oklch 0.5 0.18 27), from the cut-off flagging tape, is used only for field errors. Trail green (oklch 0.45 0.11 150) marks only a completed or valid state.
+Type: One family, Archivo variable (width and weight axes), self-hosted woff2 with its OFL license in fonts/archivo, loaded by @font-face with font-display swap. Condensed at weight 800 for the bib and headings, normal width at 400 to 650 for the form. One file, two voices.
+Layout: Two columns on desktop. The form scrolls on the left in five numbered sections separated by space and a hairline, not boxes. A sticky moss panel on the right holds the bib and the payment summary and the one filled button. On a phone the form comes first and the panel follows it.
+Decision: The form is the bib. Everything the runner types lands on a race bib live, and the elevation profile on it changes with the distance they choose. Cut: a hero, sponsor logos, a payment card form (payment link is emailed), a multi-step wizard, photos.
+Signature: The race bib in the summary panel: number, big distance, the runner's name as typed, shirt size, and an elevation profile drawn from the real sample data of the chosen course, with a perforated tear-off carrying the emergency contact.
+Source: existing system: none; hand-built native form controls, no library, no 21st component.
+Rejected: Cream paper with a serif and terracotta, the generic outdoors-brand look, which says nothing about a volunteer race. Near-black with a fluorescent flagging-tape accent, which would be loud and hard to read in daylight on a phone.
 ```
 
-```bash
-node scripts/cli.mjs render docs/gallery/race-registration/before.html docs/gallery/race-registration/after.html
-```
+## Left open
+
+- Submit is simulated. No payment is taken and nothing is sent.
+- The judge answered 14 rubrics as unsure.
+
+## Files
+
+- [before.html](before.html)
+- [after.html](after.html)
+- [direction.md](direction.md)

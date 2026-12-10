@@ -3,598 +3,1375 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trail race registration, 9 October 2027</title>
+<title>Register for the Ridgeline Hollow Trail Race, 5 km or 10 km</title>
+<meta name="description" content="Registration form for a community trail race: runner details, distance, shirt size, emergency contact, signed waiver and payment summary. Sample page with made-up data.">
 <style>
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo/archivo-latin-wdth-normal.woff2") format("woff2");
+}
+
 :root {
-  --paper: #fbfbf8;
-  --stone: #ecebe5;
-  --ink: #16302b;
-  --muted: #475a55;
-  --line: #c9ccc4;
-  --blaze: #0a5aa8;
-  --blaze-dark: #084a8a;
-  --blaze-ink: #f6f9fc;
-  --tint: #e6eef7;
-  --tape: #b3261e;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --press: 120ms;
-  --display: "Bahnschrift", "Franklin Gothic Medium", "DejaVu Sans Condensed", "Liberation Sans Narrow", sans-serif;
-  --text: "Gill Sans Nova", "Gill Sans", "Trebuchet MS", "Noto Sans", sans-serif;
   color-scheme: light;
+  --paper: oklch(0.96 0.014 118);
+  --raised: oklch(0.985 0.009 118);
+  --sunken: oklch(0.925 0.022 125);
+  --ink: oklch(0.25 0.03 135);
+  --ink-2: oklch(0.4 0.03 135);
+  --ink-3: oklch(0.47 0.03 135);
+  --line: oklch(0.25 0.03 135 / 0.18);
+  --line-strong: oklch(0.25 0.03 135 / 0.42);
+  --moss: oklch(0.31 0.05 140);
+  --moss-deep: oklch(0.25 0.045 140);
+  --moss-ink: oklch(0.97 0.015 120);
+  --moss-2: oklch(0.85 0.035 130);
+  --moss-line: oklch(0.97 0.015 120 / 0.2);
+  --blaze: oklch(0.5 0.14 245);
+  --blaze-hover: oklch(0.44 0.14 245);
+  --blaze-ink: oklch(0.99 0.005 245);
+  --err: oklch(0.5 0.18 27);
+  --err-bg: oklch(0.955 0.03 27);
+  --ok: oklch(0.45 0.11 150);
+  --ok-bg: oklch(0.95 0.035 150);
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 16px;
+  --shadow-lift: 0 1px 2px oklch(0.2 0.04 140 / 0.18), 0 14px 32px -12px oklch(0.2 0.04 140 / 0.45);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
+
 * { box-sizing: border-box; }
-html { background: var(--paper); }
-body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--text); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; }
-h1, h2, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
-fieldset { border: 0; min-width: 0; }
-[hidden] { display: none !important; }
-ul, ol { padding-left: 20px; }
-:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
-.states { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; background: var(--stone); border-bottom: 1px solid var(--line); font-size: 13px; }
-.states span { color: var(--muted); }
-.states button { min-height: 44px; padding: 6px 12px; font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 1px solid #77857f; border-radius: 6px; cursor: pointer; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
-.states button:hover { background: var(--paper); }
-.states button:active { transform: scale(0.97); }
-.states button[aria-pressed="true"] { border: 2px solid var(--blaze); background: var(--tint); font-weight: 700; }
-.page { max-width: 1040px; margin: 0 auto; padding: 24px 16px 56px; }
-.intro h1 { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
-.intro p { margin-top: 8px; color: var(--muted); max-width: 60ch; }
-.layout { display: grid; gap: 24px 48px; margin-top: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.sections { min-width: 0; }
-.sec { padding: 24px 0; border-top: 1px solid var(--line); }
-.sec:first-of-type { border-top: 0; padding-top: 0; }
-legend { float: left; width: 100%; }
-legend + * { clear: both; }
-legend, .sec h2 { font-family: var(--display); font-size: 16px; font-weight: 800; padding: 0; margin-bottom: 12px; }
-.note { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
-.row { display: grid; gap: 0 16px; grid-template-columns: minmax(0, 1fr); }
-.field { display: grid; gap: 4px; margin-bottom: 16px; align-content: start; }
-.field label, .field .lab { font-size: 13px; font-weight: 700; }
-.field .opt { font-weight: 400; color: var(--muted); }
-.field .hint { font-size: 13px; color: var(--muted); }
-.field .err, .err { font-size: 13px; font-weight: 700; color: var(--tape); }
-.err[hidden] { display: none; }
-input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  font: inherit;
-  color: var(--ink);
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+body {
+  margin: 0;
   background: var(--paper);
-  border: 1px solid #77857f;
-  border-radius: 6px;
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  accent-color: var(--blaze);
+  caret-color: var(--blaze);
 }
-input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(--tape); }
-.choices { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
-.choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 44px; padding: 12px; border: 1px solid #77857f; border-radius: 6px; cursor: pointer; }
-.choice:hover { background: var(--stone); }
-.choice:has(input:checked) { border: 2px solid var(--blaze); padding: 11px; background: var(--tint); }
-.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--blaze); }
-.choice .big { font-family: var(--display); font-size: 16px; font-weight: 800; }
-.choice .small { grid-column: 2 / 3; font-size: 13px; color: var(--muted); }
-.choice .price { grid-column: 3 / 4; grid-row: 1 / 3; font-weight: 700; }
-.sizes { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.size { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px; border: 1px solid #77857f; border-radius: 6px; cursor: pointer; font-weight: 700; }
-.size:hover { background: var(--stone); }
-.size:has(input:checked) { border: 2px solid var(--blaze); padding: 7px; background: var(--tint); }
-.size input { width: 18px; height: 18px; margin: 0; accent-color: var(--blaze); }
-.waiver { max-height: 168px; overflow: auto; padding: 12px; background: var(--stone); border-radius: 8px; font-size: 13px; }
-.sign { margin-top: 16px; }
-#e-shirt { margin-top: 8px; }
-.waiver p + p { margin-top: 8px; }
-.waiver ul { margin: 8px 0; }
-.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 16px 0 4px; min-height: 44px; cursor: pointer; }
-.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--blaze); }
-.check span { padding-top: 2px; }
-.errsum { margin-bottom: 24px; padding: 12px 16px; border: 2px solid var(--tape); border-radius: 8px; }
+
+::selection { background: oklch(0.5 0.14 245 / 0.22); color: var(--ink); }
+
+a { color: var(--blaze); text-underline-offset: 0.2em; }
+
+:focus-visible {
+  outline: 3px solid var(--blaze);
+  outline-offset: 2px;
+}
+
+.band :focus-visible, .panel :focus-visible {
+  outline-color: var(--moss-ink);
+}
+
+h1, h2, h3 {
+  font-stretch: 72%;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+.band {
+  background: var(--moss);
+  color: var(--moss-ink);
+}
+
+.band-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 36px;
+  display: grid;
+  gap: 18px;
+}
+
+.brandline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss-2);
+}
+
+.blaze {
+  display: inline-block;
+  width: 10px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--blaze);
+  box-shadow: 0 0 0 2px var(--moss-ink);
+  flex: none;
+}
+
+.band h1 {
+  font-size: clamp(2.5rem, 6.4vw, 3.5rem);
+  max-width: 18ch;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--moss-2);
+  font-size: 0.9375rem;
+}
+
+.facts strong { color: var(--moss-ink); font-weight: 650; }
+
+.sample-note {
+  font-size: 0.8125rem;
+  color: var(--moss-2);
+  border-top: 1px solid var(--moss-line);
+  padding-top: 12px;
+  max-width: 62ch;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 56px;
+  align-items: start;
+}
+
+.formcol { min-width: 0; max-width: 680px; }
+
+.errsum {
+  background: var(--err-bg);
+  border: 1px solid var(--err);
+  border-radius: var(--r-1);
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+
 .errsum[hidden] { display: none; }
-.errsum strong { color: var(--tape); }
-.errsum ul { margin-top: 8px; padding: 0; list-style: none; }
-.errsum button { min-height: 44px; padding: 4px 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.bib { padding: 16px; background: #fefefc; border: 2px solid var(--ink); border-radius: 8px; }
-.bib h2 { font-family: var(--display); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-.bib .num { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
-.bib .num.empty { font-size: 16px; font-weight: 700; color: var(--muted); }
-.bib dl { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #77857f; display: grid; gap: 4px; }
-.bib dl div { display: flex; justify-content: space-between; gap: 12px; }
-.bib dt { color: var(--muted); }
-.bib dd { text-align: right; font-weight: 700; }
-.bib .total { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #77857f; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.bib .total span { font-weight: 700; }
-.bib .total strong { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
-.bib .fine { margin-top: 8px; font-size: 13px; color: var(--muted); }
-button { font: inherit; }
-.primary { width: 100%; min-height: 48px; margin-top: 16px; padding: 10px 16px; color: var(--blaze-ink); background: var(--blaze); border: 1px solid var(--blaze); border-radius: 6px; font-weight: 700; cursor: pointer; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
-.primary:hover { background: var(--blaze-dark); }
-.primary:active { transform: scale(0.97); }
-.primary[aria-busy="true"] { cursor: progress; opacity: 0.85; }
-.quiet { min-height: 44px; padding: 8px 16px; color: var(--ink); background: transparent; border: 1px solid #77857f; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out); }
-.quiet:hover { background: var(--stone); }
-.quiet:active { transform: scale(0.97); }
-.done[hidden] { display: none; }
-.done { margin-top: 24px; max-width: 640px; }
-.done h2 { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
-.done .sample { margin-top: 8px; color: var(--muted); font-size: 13px; }
-.done .code { margin-top: 16px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.done .code strong { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1.1; }
-.done dl { margin-top: 16px; display: grid; gap: 8px; }
-.done dl div { display: grid; gap: 0 16px; grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.done dt { font-size: 13px; color: var(--muted); }
-.done dd { font-weight: 700; overflow-wrap: anywhere; }
-.done h3 { margin: 24px 0 8px; font-family: var(--display); font-size: 16px; font-weight: 800; }
-.done ol li + li { margin-top: 4px; }
-.done .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-@media (min-width: 560px) {
-  .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sizes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .done dl div { grid-template-columns: 200px minmax(0, 1fr); }
+
+.errsum h2 {
+  font-stretch: 100%;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--err);
+  margin-bottom: 8px;
 }
-@media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 1fr) 320px; }
-  .bib-col { position: sticky; top: 16px; }
+
+.errsum ul { margin: 0; padding-left: 20px; }
+.errsum li + li { margin-top: 4px; }
+.linkbtn {
+  font: inherit;
+  font-weight: 650;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  text-align: left;
 }
+
+.sect {
+  border: 0;
+  margin: 0;
+  padding: 36px 0 8px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.sect:first-of-type { border-top: 0; padding-top: 0; }
+
+.sect > legend, .sect-head {
+  padding: 0;
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.sect > legend + *, .sect-head + * { clear: both; }
+
+.num {
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--moss);
+  background: var(--sunken);
+  border-radius: 8px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-3px);
+}
+
+.sect h2 { font-size: 1.75rem; }
+
+.hint {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  margin: 0 0 20px 44px;
+  max-width: 58ch;
+}
+
+.sect-body { margin-left: 44px; display: grid; gap: 20px; }
+
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+
+.field > label, .gl {
+  font-weight: 650;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.opt { font-weight: 400; color: var(--ink-3); }
+
+.help { font-size: 0.875rem; color: var(--ink-2); }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-1);
+  min-height: 46px;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+  transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+}
+
+input:hover, select:hover { border-color: var(--ink-2); }
+
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--blaze);
+  outline-offset: 1px;
+  border-color: var(--blaze);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--err);
+  background: var(--err-bg);
+  border-width: 2px;
+  padding: 9px 11px;
+}
+
+.err {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--err);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.err[hidden] { display: none; }
+.err svg { flex: none; margin-top: 1px; }
+
+.choices {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choice { position: relative; display: block; }
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.choice .face {
+  display: grid;
+  gap: 2px;
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  padding: 16px 16px 14px;
+  min-height: 112px;
+  align-content: start;
+  transition: border-color 120ms var(--ease), background-color 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+
+.choice:hover .face { border-color: var(--ink-2); }
+
+.choice input:checked + .face {
+  border-color: var(--blaze);
+  background: oklch(0.96 0.025 245);
+  box-shadow: inset 0 0 0 1px var(--blaze);
+}
+
+.choice input:focus-visible + .face {
+  outline: 3px solid var(--blaze);
+  outline-offset: 2px;
+}
+
+.choices[aria-invalid="true"], .sizes[aria-invalid="true"] { border: 0; background: none; padding: 0; }
+.choices[aria-invalid="true"] .face { border-color: var(--err); }
+
+.dist {
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dist small {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-left: 4px;
+  letter-spacing: 0.04em;
+}
+
+.face .meta { font-size: 0.875rem; color: var(--ink-2); }
+.face .price { font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 6px; }
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sizes .face {
+  min-height: 48px;
+  padding: 10px 4px;
+  place-items: center;
+  font-weight: 650;
+  text-align: center;
+  border-radius: var(--r-1);
+}
+
+.sizes .choice input:checked + .face { font-weight: 800; }
+
+.waiver {
+  background: var(--sunken);
+  border-radius: var(--r-2);
+  padding: 16px 18px;
+  height: 188px;
+  overflow: auto;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  scrollbar-color: var(--ink-3) var(--sunken);
+}
+
+.waiver:focus-visible { outline-offset: 2px; }
+.waiver h3 { font-stretch: 100%; font-weight: 700; font-size: 0.9375rem; margin-bottom: 8px; }
+.waiver p + p { margin-top: 10px; }
+
+.check {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+  align-items: start;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.field > label.check { font-weight: 400; }
+
+.check input {
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  cursor: pointer;
+}
+
+.check span { font-size: 1rem; }
+.check .help { display: block; margin-top: 2px; }
+
+.sigline { display: grid; gap: 6px; }
+
+.sigline input {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-stretch: 100%;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 500;
+  min-height: 54px;
+}
+
+.sigdate { font-size: 0.875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.panel {
+  position: sticky;
+  top: 20px;
+  background: var(--moss);
+  color: var(--moss-ink);
+  border-radius: var(--r-3);
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+  box-shadow: var(--shadow-lift);
+}
+
+.bib {
+  --notch: 22px;
+  background: var(--raised);
+  color: var(--ink);
+  border-radius: var(--r-2);
+  position: relative;
+  padding: 18px 20px 0;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.bib::before, .bib::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--moss);
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.5);
+}
+
+.bib::before { left: 12px; }
+.bib::after { right: 12px; }
+
+.bib-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 14px;
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.bib-top .blaze { height: 16px; width: 8px; box-shadow: none; }
+
+.bib-no {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(6rem, 24vw, 8.5rem);
+  line-height: 0.82;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+  margin-top: 6px;
+  transition: color 160ms var(--ease);
+}
+
+.bib-no.ghost { color: oklch(0.6 0.03 135); }
+
+.bib-dist {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 3px solid var(--ink);
+  padding-top: 8px;
+}
+
+.bib-dist b {
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.bib-dist b.none { color: var(--ink-3); font-weight: 650; font-size: 1.25rem; font-stretch: 85%; }
+
+.bib-size {
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.bib-name {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  min-height: 1.65rem;
+}
+
+.bib-name.none { color: var(--ink-3); font-weight: 650; }
+
+.profile { display: grid; gap: 4px; }
+
+.profile svg { display: block; width: 100%; height: auto; }
+
+.profile-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tear {
+  margin: 4px -20px 0;
+  border-top: 2px dashed var(--line-strong);
+  padding: 12px 20px 14px;
+  background: var(--sunken);
+  display: grid;
+  gap: 2px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.tear b {
+  font-weight: 700;
+  font-stretch: 85%;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.sum h2 {
+  font-stretch: 100%;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moss-2);
+  margin-bottom: 10px;
+}
+
+.sum dl { margin: 0; display: grid; gap: 8px; }
+
+.sum .li[hidden] { display: none; }
+
+.sum .li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum dt { color: var(--moss-2); min-width: 0; }
+.sum dd { margin: 0; text-align: right; white-space: nowrap; }
+
+.sum .total {
+  border-top: 1px solid var(--moss-line);
+  padding-top: 12px;
+  margin-top: 4px;
+  align-items: baseline;
+}
+
+.sum .total dt { color: var(--moss-ink); font-weight: 650; }
+.sum .total dd {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.sum .due { font-size: 0.8125rem; color: var(--moss-2); margin-top: 10px; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--r-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 120ms var(--ease), transform 120ms var(--ease), border-color 120ms var(--ease);
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--blaze);
+  color: var(--blaze-ink);
+  width: 100%;
+  border-color: oklch(0.99 0.005 245 / 0.4);
+}
+
+.btn-primary:hover { background: var(--blaze-hover); }
+
+.btn-primary[aria-disabled="true"] { cursor: progress; background: var(--blaze-hover); }
+
+.btn-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-quiet:hover { border-color: var(--ink); }
+
+.spin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid oklch(0.99 0.005 245 / 0.35);
+  border-top-color: var(--blaze-ink);
+  animation: turn 800ms linear infinite;
+}
+
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.fineprint { font-size: 0.8125rem; color: var(--moss-2); text-align: center; }
+
+.neterr {
+  background: var(--err-bg);
+  color: var(--ink);
+  border-radius: var(--r-1);
+  padding: 12px 14px;
+  font-size: 0.9375rem;
+  border: 1px solid var(--err);
+}
+
+.neterr[hidden] { display: none; }
+.neterr b { color: var(--err); }
+
+.done {
+  display: grid;
+  gap: 28px;
+}
+
+.done[hidden], form[hidden] { display: none; }
+
+.done-head {
+  display: grid;
+  gap: 12px;
+  background: var(--ok-bg);
+  border-radius: var(--r-2);
+  padding: 24px;
+}
+
+.done-head .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ok);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.done-head h2 { font-size: clamp(2rem, 5vw, 2.75rem); }
+
+.code {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--sunken);
+  border-radius: var(--r-1);
+  padding: 2px 8px;
+}
+
+.next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  counter-reset: s;
+}
+
+.next li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.next li::before {
+  content: counter(s);
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--moss);
+  grid-row: span 2;
+  line-height: 1.1;
+}
+
+.next b { font-weight: 650; }
+.next b i { font-style: normal; }
+.next li > span { color: var(--ink-2); font-size: 0.9375rem; }
+
+.done-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.done-actions .btn { width: auto; }
+
+.swap { transition: opacity 160ms var(--ease); }
+
+@media (min-width: 961px) {
+  .panel { margin-top: -232px; background: var(--moss-deep); }
+  .band-inner { padding-bottom: 28px; }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 32px 20px 56px;
+  }
+  .panel { position: static; }
+  .band-inner { padding: 22px 20px 28px; }
+}
+
+@media (max-width: 560px) {
+  .row2 { grid-template-columns: minmax(0, 1fr); }
+  .sect-body, .hint { margin-left: 0; }
+  .sect > legend, .sect-head { margin-bottom: 6px; }
+  .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .choices { gap: 10px; }
+  .choice .face { padding: 14px 12px 12px; }
+  .dist { font-size: 2rem; }
+  .sect h2 { font-size: 1.5rem; }
+  .next li { grid-template-columns: 36px 1fr; }
+  .done-actions .btn { width: 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .spin { animation-duration: 2.4s; }
+  .btn:active { transform: none; }
 }
 </style>
 </head>
 <body>
-<div class="states" role="group" aria-label="Sample states of this page">
-  <span>Sample page states</span>
-  <button type="button" data-state="blank" aria-pressed="true">Blank form</button>
-  <button type="button" data-state="mistakes" aria-pressed="false">With mistakes</button>
-  <button type="button" data-state="submitted" aria-pressed="false">After submitting</button>
-</div>
+<header class="band">
+  <div class="band-inner">
+    <div class="brandline"><span class="blaze" aria-hidden="true"></span>Ridgeline Hollow Trail Race</div>
+    <h1>Register for the 5 km or 10 km trail race</h1>
+    <ul class="facts">
+      <li><strong>Sat 18 Oct 2026</strong>, 8:00 start</li>
+      <li>Hollow Creek Park, east lot</li>
+      <li><strong>38 of 150</strong> spots left</li>
+    </ul>
+    <p class="sample-note">Sample page. The race, park, people, dates and prices are made up, and nothing you type here is sent anywhere.</p>
+  </div>
+</header>
 
-<main class="page">
-  <header class="intro">
-    <h1>Trail race registration, Saturday 9 October 2027</h1>
-    <p>Sample event. 5 km and 10 km on forest trails, start at 8:00 am. Registration closes 1 October. All fields are required unless marked optional.</p>
-  </header>
+<div class="layout">
+  <div class="formcol" id="formcol">
+    <div class="done" id="done" hidden aria-live="polite">
+      <div class="done-head">
+        <span class="tag"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/><path d="M5.5 10.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Registration saved</span>
+        <h2 id="done-title">Registered for the 10 km, bib 214.</h2>
+        <p id="done-line">Confirmation <span class="code" id="done-code">RH-4F7K2</span> was sent to <b id="done-email">email</b>.</p>
+      </div>
+      <ol class="next">
+        <li><b>Pay <i id="done-total" >$0.00</i> by 10 Oct.</b><span>The payment link is in the confirmation email. Your spot is held until then, and released after that.</span></li>
+        <li><b>Pick up your bib and shirt on Fri 17 Oct, 4 to 7 pm.</b><span>Hollow Creek Park, east lot. Bring photo ID. Someone else can collect it if you send their name by 15 Oct.</span></li>
+        <li><b>Arrive by 7:30 on Saturday.</b><span>The 10 km starts at 8:00 and the 5 km at 8:15. A copy of your signed waiver is attached to the confirmation email.</span></li>
+      </ol>
+      <div class="done-actions">
+        <button type="button" class="btn btn-quiet" id="again">Register another runner</button>
+      </div>
+    </div>
 
-  <form class="layout" id="reg" novalidate>
-    <div class="sections">
-      <div class="errsum" id="errsum" role="alert" hidden></div>
+    <form id="reg" novalidate>
+      <div class="errsum" id="errsum" hidden tabindex="-1" role="alert">
+        <h2 id="errsum-title"></h2>
+        <ul id="errsum-list"></ul>
+      </div>
 
-      <fieldset class="sec" id="sec-runner">
-        <legend>Runner</legend>
-        <div class="row two">
-          <div class="field">
-            <label for="f-first">First name</label>
-            <input type="text" id="f-first" name="first" autocomplete="given-name" aria-describedby="e-first">
-            <p class="err" id="e-first" hidden></p>
+      <fieldset class="sect" id="s-runner">
+        <legend><span class="num" aria-hidden="true">1</span><h2>Runner</h2></legend>
+        <p class="hint">As it should print on your bib and in the results.</p>
+        <div class="sect-body">
+          <div class="row2">
+            <div class="field">
+              <label for="first">First name</label>
+              <input type="text" id="first" name="first" autocomplete="given-name" aria-describedby="first-err">
+              <p class="err" id="first-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="last">Last name</label>
+              <input type="text" id="last" name="last" autocomplete="family-name" aria-describedby="last-err">
+              <p class="err" id="last-err" hidden></p>
+            </div>
           </div>
           <div class="field">
-            <label for="f-last">Last name</label>
-            <input type="text" id="f-last" name="last" autocomplete="family-name" aria-describedby="e-last">
-            <p class="err" id="e-last" hidden></p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="email-help email-err">
+            <p class="help" id="email-help">Your confirmation and payment link go here.</p>
+            <p class="err" id="email-err" hidden></p>
           </div>
-        </div>
-        <div class="row two">
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" aria-describedby="h-email e-email">
-            <p class="hint" id="h-email">Your confirmation goes here.</p>
-            <p class="err" id="e-email" hidden></p>
+          <div class="row2">
+            <div class="field">
+              <label for="phone">Mobile <span class="opt">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-err">
+              <p class="err" id="phone-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input type="date" id="dob" name="dob" autocomplete="bday" min="1920-01-01" max="2026-10-18" aria-describedby="dob-help dob-err">
+              <p class="help" id="dob-help">Runners must be 14 or older on race day.</p>
+              <p class="err" id="dob-err" hidden></p>
+            </div>
           </div>
-          <div class="field">
-            <label for="f-phone">Mobile phone</label>
-            <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
-            <p class="err" id="e-phone" hidden></p>
-          </div>
-        </div>
-        <div class="row two">
-          <div class="field">
-            <label for="f-dob">Date of birth</label>
-            <input type="date" id="f-dob" name="dob" autocomplete="bday" min="1920-01-01" max="2026-12-31" aria-describedby="h-dob e-dob">
-            <p class="hint" id="h-dob">Runners must be 12 or older on race day.</p>
-            <p class="err" id="e-dob" hidden></p>
-          </div>
-          <div class="field">
-            <label for="f-club">Team or club <span class="opt">optional</span></label>
-            <input type="text" id="f-club" name="club" autocomplete="organization">
-          </div>
-        </div>
-        <div class="field" id="guardian-field" hidden>
-          <label for="f-guardian">Parent or guardian name</label>
-          <input type="text" id="f-guardian" name="guardian" aria-describedby="h-guardian e-guardian">
-          <p class="hint" id="h-guardian">Runners under 18 need a parent or guardian to sign for them.</p>
-          <p class="err" id="e-guardian" hidden></p>
         </div>
       </fieldset>
 
-      <fieldset class="sec" id="sec-distance" aria-describedby="e-distance">
-        <legend>Distance</legend>
-        <div class="choices">
-          <label class="choice"><input type="radio" name="distance" value="5"><span class="big">5 km</span><span class="small">Rolling forest road, 80 m climb, 1 hr 30 min cutoff</span><span class="price">$30.00</span></label>
-          <label class="choice"><input type="radio" name="distance" value="10"><span class="big">10 km</span><span class="small">Single track with two creek crossings, 260 m climb, 2 hr 30 min cutoff</span><span class="price">$45.00</span></label>
-        </div>
-        <p class="err" id="e-distance" hidden></p>
-      </fieldset>
-
-      <fieldset class="sec" id="sec-shirt" aria-describedby="h-shirt e-shirt">
-        <legend>Shirt size</legend>
-        <p class="note" id="h-shirt">Every entry includes one unisex technical shirt.</p>
-        <div class="sizes">
-          <label class="size"><input type="radio" name="shirt" value="XS">XS</label>
-          <label class="size"><input type="radio" name="shirt" value="S">S</label>
-          <label class="size"><input type="radio" name="shirt" value="M">M</label>
-          <label class="size"><input type="radio" name="shirt" value="L">L</label>
-          <label class="size"><input type="radio" name="shirt" value="XL">XL</label>
-          <label class="size"><input type="radio" name="shirt" value="2XL">2XL</label>
-        </div>
-        <p class="err" id="e-shirt" hidden></p>
-      </fieldset>
-
-      <fieldset class="sec" id="sec-contact">
-        <legend>Emergency contact</legend>
-        <p class="note">Someone who will be reachable during the race and is not running it.</p>
-        <div class="row two">
+      <fieldset class="sect" id="s-dist">
+        <legend><span class="num" aria-hidden="true">2</span><h2>Distance</h2></legend>
+        <p class="hint">Both courses are on the same loop trail. The 10 km runs it twice with the ridge climb added.</p>
+        <div class="sect-body">
           <div class="field">
-            <label for="f-ecname">Contact name</label>
-            <input type="text" id="f-ecname" name="ecname" autocomplete="off" aria-describedby="e-ecname">
-            <p class="err" id="e-ecname" hidden></p>
+            <div class="choices" id="dist-group" role="radiogroup" aria-label="Distance" aria-describedby="dist-err">
+              <label class="choice">
+                <input type="radio" name="dist" value="5">
+                <span class="face"><span class="dist">5<small>KM</small></span><span class="meta">Rolling loop, 8:15 start. Walkers welcome.</span><span class="price">$28</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="dist" value="10">
+                <span class="face"><span class="dist">10<small>KM</small></span><span class="meta">Adds the ridge climb, 8:00 start. 6 spots left.</span><span class="price">$38</span></span>
+              </label>
+            </div>
+            <p class="err" id="dist-err" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sect" id="s-shirt">
+        <legend><span class="num" aria-hidden="true">3</span><h2>Shirt size</h2></legend>
+        <p class="hint">Unisex cut, included in the fee. Your size is held until 10 Oct.</p>
+        <div class="sect-body">
+          <div class="field">
+            <div class="sizes" id="size-group" role="radiogroup" aria-label="Shirt size" aria-describedby="size-err">
+              <label class="choice"><input type="radio" name="size" value="XS"><span class="face">XS</span></label>
+              <label class="choice"><input type="radio" name="size" value="S"><span class="face">S</span></label>
+              <label class="choice"><input type="radio" name="size" value="M"><span class="face">M</span></label>
+              <label class="choice"><input type="radio" name="size" value="L"><span class="face">L</span></label>
+              <label class="choice"><input type="radio" name="size" value="XL"><span class="face">XL</span></label>
+              <label class="choice"><input type="radio" name="size" value="2XL"><span class="face">2XL</span></label>
+            </div>
+            <p class="err" id="size-err" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sect" id="s-emerg">
+        <legend><span class="num" aria-hidden="true">4</span><h2>Emergency contact</h2></legend>
+        <p class="hint">Someone who is not running and will pick up on race day. It prints on the tear-off strip of your bib.</p>
+        <div class="sect-body">
+          <div class="row2">
+            <div class="field">
+              <label for="ename">Contact name</label>
+              <input type="text" id="ename" name="ename" autocomplete="off" aria-describedby="ename-err">
+              <p class="err" id="ename-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="ephone">Contact mobile</label>
+              <input type="tel" id="ephone" name="ephone" autocomplete="off" inputmode="tel" aria-describedby="ephone-help ephone-err">
+              <p class="help" id="ephone-help">Include the area code.</p>
+              <p class="err" id="ephone-err" hidden></p>
+            </div>
           </div>
           <div class="field">
-            <label for="f-ecrel">Relationship</label>
-            <select id="f-ecrel" name="ecrel" aria-describedby="e-ecrel">
+            <label for="erel">Relationship <span class="opt">(optional)</span></label>
+            <select id="erel" name="erel">
               <option value="">Choose one</option>
-              <option>Parent</option>
               <option>Partner or spouse</option>
+              <option>Parent</option>
               <option>Sibling</option>
               <option>Friend</option>
               <option>Other</option>
             </select>
-            <p class="err" id="e-ecrel" hidden></p>
           </div>
         </div>
-        <div class="field">
-          <label for="f-ecphone">Contact phone</label>
-          <input type="tel" id="f-ecphone" name="ecphone" autocomplete="off" inputmode="tel" aria-describedby="e-ecphone">
-          <p class="err" id="e-ecphone" hidden></p>
+      </fieldset>
+
+      <fieldset class="sect" id="s-waiver">
+        <legend><span class="num" aria-hidden="true">5</span><h2>Waiver</h2></legend>
+        <p class="hint">Read the whole text, then sign by typing your full name.</p>
+        <div class="sect-body">
+          <div class="waiver" tabindex="0" role="region" aria-label="Release of liability, scrollable">
+            <h3>Release of liability and assumption of risk (sample text)</h3>
+            <p>I know that trail running and walking on uneven ground, roots, stream crossings and steep sections carries risk of injury, including serious injury, and I choose to take part.</p>
+            <p>I am fit to run the distance I chose. I will stop and ask for help if I am hurt or unwell, and I will follow the course marking and the instructions of volunteers.</p>
+            <p>I release the race organizers, volunteers and the park from claims arising from my taking part, except where the law does not allow it.</p>
+            <p>I allow race staff to give first aid and to call emergency services for me, and to use the emergency contact I gave on this form.</p>
+            <p>I will not run with headphones in both ears, and I will carry any medication I need.</p>
+            <p>This is made-up sample wording for this example page and is not a legal document.</p>
+          </div>
+          <div class="field">
+            <label class="check" for="agree">
+              <input type="checkbox" id="agree" name="agree" aria-describedby="agree-err">
+              <span>I have read the waiver and I accept it.</span>
+            </label>
+            <p class="err" id="agree-err" hidden></p>
+          </div>
+          <div class="field sigline">
+            <label for="sig">Signature, type your full name</label>
+            <input type="text" id="sig" name="sig" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="sig-help sig-err">
+            <p class="help sigdate" id="sig-help">Signed on <span id="signdate">9 Oct 2026</span>. Must match the name in section 1.</p>
+            <p class="err" id="sig-err" hidden></p>
+          </div>
+          <div class="field">
+            <label class="check" for="round">
+              <input type="checkbox" id="round" name="round">
+              <span>Add $2 to the trail fund<span class="help">Pays for tread repair on the loop. Optional.</span></span>
+            </label>
+          </div>
         </div>
       </fieldset>
 
-      <fieldset class="sec" id="sec-waiver">
-        <legend>Waiver</legend>
-        <div class="waiver" tabindex="0" role="region" aria-label="Waiver text, scrollable">
-          <p>Sample waiver text. The race organizer replaces this with its own approved wording.</p>
-          <p>I understand that trail running has risks, including uneven ground, creek crossings, weather, wildlife and falls, and that I take part at my own risk.</p>
-          <ul>
-            <li>I am in good enough health to run the distance I chose.</li>
-            <li>I will follow course marking, aid station volunteers and race officials.</li>
-            <li>I allow medical treatment if I cannot give consent during the race.</li>
-            <li>I will not run with headphones in both ears or with a dog.</li>
-          </ul>
-          <p>Entries are not transferable. Refunds are not given after 1 October, but a deferral to next year is allowed until race week.</p>
-        </div>
-        <label class="check" for="f-agree"><input type="checkbox" id="f-agree" name="agree" aria-describedby="e-agree"><span>I have read the waiver and I agree to it.</span></label>
-        <p class="err" id="e-agree" hidden></p>
-        <div class="field sign">
-          <label for="f-sign">Type your full name to sign</label>
-          <input type="text" id="f-sign" name="sign" autocomplete="off" aria-describedby="h-sign e-sign">
-          <p class="hint" id="h-sign">Signed on <span id="signed-on"></span>.</p>
-          <p class="err" id="e-sign" hidden></p>
-        </div>
-      </fieldset>
-    </div>
+      <div class="neterr" id="neterr" hidden role="alert"><b>Registration was not sent.</b> This device looks offline. Check the connection and press Register again. Nothing you typed has been lost.</div>
+    </form>
+  </div>
 
-    <aside class="bib-col" aria-labelledby="bib-h">
-      <div class="bib">
-        <h2 id="bib-h">Entry summary</h2>
-        <p class="num empty" id="bib-num">Choose a distance to see your total.</p>
-        <dl id="bib-lines" hidden>
-          <div><dt id="line-entry-name">Entry</dt><dd id="line-entry">$0.00</dd></div>
-          <div><dt>Shirt</dt><dd id="line-shirt">Choose a size</dd></div>
-          <div><dt>Online fee</dt><dd id="line-fee">$2.50</dd></div>
-        </dl>
-        <div class="total" id="bib-total" hidden aria-live="polite"><span>Total due</span><strong id="total">$0.00</strong></div>
-        <p class="fine">Payment is the last step. Nothing is charged when you press the button below.</p>
+  <aside class="panel" aria-label="Your bib and payment summary">
+    <div class="bib" id="bib">
+      <div class="bib-top"><span>Ridgeline Hollow</span><span class="blaze" aria-hidden="true"></span><span>Sample bib</span></div>
+      <div class="bib-no ghost" id="bib-no" aria-label="Bib number, assigned when you register">000</div>
+      <div class="bib-dist">
+        <b class="none" id="bib-dist">Pick a distance</b>
+        <span class="bib-size" id="bib-size">Shirt --</span>
       </div>
-      <button class="primary" type="submit" id="submit">Register and pay</button>
-    </aside>
-  </form>
-
-  <section class="done" id="done" aria-labelledby="done-h" hidden>
-    <h2 id="done-h">Registered. Payment is next.</h2>
-    <p class="sample">Sample page: nothing was sent and nothing was charged.</p>
-    <p class="code"><span>Confirmation code</span><strong id="done-code">TR-4F2K9</strong></p>
-    <dl id="done-list"></dl>
-    <h3>What happens next</h3>
-    <ol>
-      <li>Pay <span id="done-total"></span> with the link sent to <span id="done-email"></span>. Your spot is held for 48 hours.</li>
-      <li>Collect your bib and shirt at the park from 6:30 am on race day, with photo ID.</li>
-      <li>Need to change something? Use Change registration before you pay.</li>
-    </ol>
-    <div class="btns">
-      <button class="quiet" type="button" id="change">Change registration</button>
-      <button class="quiet" type="button" id="again">Register another runner</button>
+      <div class="bib-name none" id="bib-name">Your name</div>
+      <div class="profile">
+        <svg id="prof" viewBox="0 0 320 84" role="img" aria-labelledby="prof-t prof-d" preserveAspectRatio="none">
+          <title id="prof-t">Course elevation profile</title>
+          <desc id="prof-d">Sample elevation data.</desc>
+          <g id="prof-grid" stroke="oklch(0.25 0.03 135 / 0.14)" stroke-width="1">
+            <line x1="0" y1="21" x2="320" y2="21"/>
+            <line x1="0" y1="42" x2="320" y2="42"/>
+            <line x1="0" y1="63" x2="320" y2="63"/>
+          </g>
+          <path id="prof-fill" fill="oklch(0.5 0.14 245 / 0.16)" d=""/>
+          <path id="prof-line" fill="none" stroke="oklch(0.5 0.14 245)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d=""/>
+        </svg>
+        <div class="profile-cap"><span id="prof-a">Sample course, 10 km</span><span id="prof-b">Climb 0 m</span></div>
+      </div>
+      <div class="tear">
+        <span>If found hurt, call</span>
+        <b id="tear-who">Emergency contact not added</b>
+      </div>
     </div>
-  </section>
-</main>
+
+    <div class="sum">
+      <h2>Payment summary</h2>
+      <dl>
+        <div class="li"><dt id="l-fee">Entry fee</dt><dd id="v-fee">$0.00</dd></div>
+        <div class="li"><dt>Shirt</dt><dd>Included</dd></div>
+        <div class="li" id="row-round" hidden><dt>Trail fund</dt><dd>$2.00</dd></div>
+        <div class="li"><dt>Online handling</dt><dd id="v-proc">$0.00</dd></div>
+        <div class="li total"><dt>Total due</dt><dd id="v-total">$0.00</dd></div>
+      </dl>
+      <p class="due">Nothing is charged here. A payment link comes by email, due 10 Oct.</p>
+    </div>
+
+    <button type="submit" form="reg" class="btn btn-primary" id="submit"><span id="submit-label">Register</span></button>
+    <p class="fineprint" id="fine">Check the form once more. You can still change it before you press Register.</p>
+  </aside>
+</div>
 
 <script>
 (function () {
-  var RACE = new Date(2027, 9, 9);
-  var FEES = { "5": 3000, "10": 4500 };
-  var ONLINE = 250;
-  var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-  var dlong = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
-  var form = document.getElementById("reg");
-  var attempted = false;
+  var RACE = new Date(2026, 9, 18);
+  var TODAY = new Date(2026, 9, 9);
+  var FEES = { 5: 28, 10: 38 };
+  var HANDLING = 1.5;
+  var ROUND = 2;
+  var PROFILES = {
+    5: [310, 318, 336, 360, 388, 412, 396, 368, 342, 322, 312],
+    10: [310, 316, 330, 348, 371, 396, 418, 402, 379, 355, 338, 352, 376, 399, 381, 350, 328, 315, 309, 306, 308]
+  };
+  var LO = 296, HI = 430;
+
   var $ = function (id) { return document.getElementById(id); };
-  var fmt = function (c) { return money.format(c / 100); };
-  $("signed-on").textContent = dlong.format(new Date());
+  var form = $("reg");
+  var registered = false;
+  var submitting = false;
+  var touched = {};
 
-  function val(id) { return $(id).value.trim(); }
-  function radio(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
-  function digits(s) { return s.replace(/\D/g, ""); }
-  function normPhone(s) { var d = digits(s); return d.length === 11 && d.charAt(0) === "1" ? d.slice(1) : d; }
-  function ageOnRace(dobStr) {
-    var p = dobStr.split("-");
-    if (p.length !== 3) return null;
-    var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    var a = RACE.getFullYear() - d.getFullYear();
-    var m = RACE.getMonth() - d.getMonth();
-    if (m < 0 || (m === 0 && RACE.getDate() < d.getDate())) a--;
-    return a;
-  }
+  var money = function (n) {
+    return "$" + n.toFixed(2);
+  };
 
-  var order = ["first", "last", "email", "phone", "dob", "guardian", "distance", "shirt", "ecname", "ecrel", "ecphone", "agree", "sign"];
-  var labels = { first: "First name", last: "Last name", email: "Email", phone: "Mobile phone", dob: "Date of birth", guardian: "Parent or guardian", distance: "Distance", shirt: "Shirt size", ecname: "Contact name", ecrel: "Relationship", ecphone: "Contact phone", agree: "Waiver", sign: "Signature" };
-  var focusId = { first: "f-first", last: "f-last", email: "f-email", phone: "f-phone", dob: "f-dob", guardian: "f-guardian", ecname: "f-ecname", ecrel: "f-ecrel", ecphone: "f-ecphone", agree: "f-agree", sign: "f-sign" };
+  var val = function (id) { return $(id).value.trim(); };
+  var radio = function (name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : "";
+  };
 
-  function check(key) {
-    var runnerName = (val("f-first") + " " + val("f-last")).trim();
-    switch (key) {
-      case "first": return val("f-first") ? "" : "Enter the runner’s first name.";
-      case "last": return val("f-last") ? "" : "Enter the runner’s last name.";
-      case "email":
-        if (!val("f-email")) return "Enter an email address so we can send your confirmation.";
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("f-email")) ? "" : "That email is missing something. Use the form name@example.com.";
-      case "phone": return normPhone(val("f-phone")).length === 10 ? "" : "Enter a 10-digit phone number, like (555) 010-0142.";
-      case "dob":
-        if (!val("f-dob")) return "Choose the runner’s date of birth.";
-        var a = ageOnRace(val("f-dob"));
-        if (a === null || a < 0) return "That date of birth is not valid. Check the year.";
-        return a < 12 ? "Runners must be 12 or older on 9 October 2027. Check the date of birth." : "";
-      case "guardian":
-        if ($("guardian-field").hidden) return "";
-        return val("f-guardian") ? "" : "Enter the name of the parent or guardian who signs for this runner.";
-      case "distance": return radio("distance") ? "" : "Choose 5 km or 10 km.";
-      case "shirt": return radio("shirt") ? "" : "Choose a shirt size. Sizes are unisex.";
-      case "ecname": return val("f-ecname") ? "" : "Enter your emergency contact’s name.";
-      case "ecrel": return val("f-ecrel") ? "" : "Choose how this person is related to you.";
-      case "ecphone":
-        if (normPhone(val("f-ecphone")).length !== 10) return "Enter a 10-digit phone number for your contact, like (555) 010-0143.";
-        return normPhone(val("f-ecphone")) === normPhone(val("f-phone")) ? "This is the runner’s own number. Use a number for someone who is not running." : "";
-      case "agree": return $("f-agree").checked ? "" : "Check the box to confirm you have read the waiver.";
-      case "sign":
-        if (!val("f-sign")) return "Type your full name to sign the waiver.";
-        if (runnerName && val("f-sign").toLowerCase() !== runnerName.toLowerCase()) return "The signature must match the runner’s name: " + runnerName + ".";
-        return "";
+  var ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.2v4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1" fill="currentColor"/></svg>';
+
+  var fmtDate = function (d) {
+    return d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+  };
+  $("signdate").textContent = fmtDate(TODAY);
+
+  var rules = {
+    first: function () { return val("first") ? "" : "Enter your first name."; },
+    last: function () { return val("last") ? "" : "Enter your last name."; },
+    email: function () {
+      var v = val("email");
+      if (!v) return "Enter an email address. Your confirmation goes there.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "That email is missing something. It should look like name@example.com.";
+      return "";
+    },
+    phone: function () {
+      var v = val("phone");
+      if (!v) return "";
+      return v.replace(/\D/g, "").length >= 10 ? "" : "Enter all 10 digits, or leave this blank.";
+    },
+    dob: function () {
+      var v = $("dob").value;
+      if (!v) return "Enter your date of birth.";
+      var p = v.split("-");
+      var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (isNaN(d.getTime()) || p[0].length !== 4) return "That date is not valid. Use the date picker or type day, month, year.";
+      if (d > RACE) return "That date is after race day. Check the year.";
+      var age = RACE.getFullYear() - d.getFullYear();
+      if (RACE < new Date(RACE.getFullYear(), d.getMonth(), d.getDate())) age -= 1;
+      if (age < 14) return "Runners must be 14 or older on 18 Oct. For a younger runner, email the race director.";
+      if (age > 100) return "Check the year. That makes the runner over 100.";
+      return "";
+    },
+    dist: function () { return radio("dist") ? "" : "Choose the 5 km or the 10 km."; },
+    size: function () { return radio("size") ? "" : "Choose a shirt size."; },
+    ename: function () { return val("ename") ? "" : "Enter the name of your emergency contact."; },
+    ephone: function () {
+      var v = val("ephone");
+      if (!v) return "Enter a mobile number for your emergency contact.";
+      if (v.replace(/\D/g, "").length < 10) return "Enter all 10 digits, including the area code.";
+      if (val("phone") && v.replace(/\D/g, "") === val("phone").replace(/\D/g, "")) return "This is your own number. Give a number for someone who is not running.";
+      return "";
+    },
+    agree: function () { return $("agree").checked ? "" : "Tick the box to accept the waiver."; },
+    sig: function () {
+      var v = val("sig").replace(/\s+/g, " ");
+      if (!v) return "Type your full name to sign.";
+      var full = (val("first") + " " + val("last")).replace(/\s+/g, " ").trim();
+      if (full && v.toLowerCase() !== full.toLowerCase()) return "Your signature must match the name in section 1: " + full + ".";
+      return "";
     }
-    return "";
-  }
+  };
 
-  function fieldEl(key) {
-    if (key === "distance") return form.querySelector('input[name="distance"]');
-    if (key === "shirt") return form.querySelector('input[name="shirt"]');
-    return $(focusId[key]);
-  }
+  var order = ["first", "last", "email", "phone", "dob", "dist", "size", "ename", "ephone", "agree", "sig"];
+  var targets = {
+    first: "first", last: "last", email: "email", phone: "phone", dob: "dob",
+    dist: "dist-group", size: "size-group", ename: "ename", ephone: "ephone", agree: "agree", sig: "sig"
+  };
+  var summaryLabel = {
+    first: "First name", last: "Last name", email: "Email", phone: "Mobile", dob: "Date of birth",
+    dist: "Distance", size: "Shirt size", ename: "Emergency contact name", ephone: "Emergency contact mobile",
+    agree: "Waiver", sig: "Signature"
+  };
 
-  function paint(key, msg) {
-    var err = $("e-" + key);
-    if (!err) return;
-    err.textContent = msg;
-    err.hidden = !msg;
-    var el = fieldEl(key);
-    if (key === "distance" || key === "shirt") {
-      form.querySelectorAll('input[name="' + key + '"]').forEach(function (r) { if (msg) r.setAttribute("aria-invalid", "true"); else r.removeAttribute("aria-invalid"); });
-    } else if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
-  }
+  var setError = function (key, msg) {
+    var el = $(targets[key]);
+    var box = $(key + "-err");
+    if (msg) {
+      box.innerHTML = ICON + "<span></span>";
+      box.lastChild.textContent = msg;
+      box.hidden = false;
+      el.setAttribute("aria-invalid", "true");
+    } else {
+      box.hidden = true;
+      box.textContent = "";
+      el.removeAttribute("aria-invalid");
+    }
+  };
 
-  function summary(errors) {
-    var box = $("errsum");
-    box.textContent = "";
-    if (!errors.length) { box.hidden = true; return; }
-    var s = document.createElement("strong");
-    s.textContent = errors.length === 1 ? "1 field needs fixing before you can register." : errors.length + " fields need fixing before you can register.";
-    box.appendChild(s);
-    var ul = document.createElement("ul");
-    errors.forEach(function (e) {
+  var check = function (key) {
+    var msg = rules[key]();
+    setError(key, msg);
+    return msg;
+  };
+
+  var refreshSummaryList = function () {
+    var list = $("errsum-list");
+    if ($("errsum").hidden) return;
+    var items = [];
+    order.forEach(function (k) {
+      var m = rules[k]();
+      if (m) items.push([k, m]);
+    });
+    if (!items.length) {
+      $("errsum").hidden = true;
+      return;
+    }
+    renderSummary(items);
+  };
+
+  var renderSummary = function (items) {
+    var list = $("errsum-list");
+    list.innerHTML = "";
+    items.forEach(function (it) {
       var li = document.createElement("li");
       var a = document.createElement("button");
       a.type = "button";
-      a.textContent = labels[e.key] + ": " + e.msg;
-      a.addEventListener("click", function (ev) { ev.preventDefault(); fieldEl(e.key).focus(); });
+      a.className = "linkbtn";
+      a.textContent = summaryLabel[it[0]];
+      a.setAttribute("data-key", it[0]);
       li.appendChild(a);
-      ul.appendChild(li);
+      li.appendChild(document.createTextNode(": " + it[1]));
+      list.appendChild(li);
     });
-    box.appendChild(ul);
-    box.hidden = false;
-  }
+    $("errsum-title").textContent = items.length === 1 ? "Fix 1 thing before you register" : "Fix " + items.length + " things before you register";
+  };
 
-  function validateAll(focusFirst) {
-    var errors = [];
+  var focusTarget = function (key) {
+    var el = $(targets[key]);
+    if (key === "dist" || key === "size") {
+      var first = el.querySelector("input");
+      first.focus();
+    } else {
+      el.focus();
+    }
+    if (el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "auto" });
+  };
+
+  var profilePath = function (arr) {
+    var n = arr.length - 1;
+    var pts = arr.map(function (e, i) {
+      var x = (i / n) * 320;
+      var y = 78 - ((e - LO) / (HI - LO)) * 70;
+      return [x, y];
+    });
+    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    return { line: line, fill: line + " L320 84 L0 84 Z" };
+  };
+
+  var climb = function (arr) {
+    var g = 0;
+    for (var i = 1; i < arr.length; i++) if (arr[i] > arr[i - 1]) g += arr[i] - arr[i - 1];
+    return g;
+  };
+
+  var drawProfile = function (d) {
+    var k = d || "10";
+    var arr = PROFILES[k];
+    var p = profilePath(arr);
+    $("prof-line").setAttribute("d", p.line);
+    $("prof-fill").setAttribute("d", p.fill);
+    $("prof-a").textContent = "Sample course, " + k + " km";
+    $("prof-b").textContent = d ? "Climb " + climb(arr) + " m, high " + Math.max.apply(null, arr) + " m" : "Pick a distance";
+    $("prof-d").textContent = "Sample elevation data for the " + k + " km course. Climb " + climb(arr) + " metres, high point " + Math.max.apply(null, arr) + " metres.";
+  };
+
+  var update = function () {
+    var d = radio("dist");
+    var sz = radio("size");
+    var name = (val("first") + " " + val("last")).trim();
+    var bd = $("bib-dist");
+    if (d) {
+      bd.textContent = d + " km";
+      bd.className = "";
+    } else {
+      bd.textContent = "Pick a distance";
+      bd.className = "none";
+    }
+    $("bib-size").textContent = "Shirt " + (sz || "--");
+    var bn = $("bib-name");
+    if (name) { bn.textContent = name; bn.className = "bib-name"; }
+    else { bn.textContent = "Your name"; bn.className = "bib-name none"; }
+    var en = val("ename"), ep = val("ephone");
+    $("tear-who").textContent = en || ep ? (en + (en && ep ? ", " : "") + ep) : "Emergency contact not added";
+    drawProfile(d);
+
+    var fee = d ? FEES[d] : 0;
+    var round = $("round").checked ? ROUND : 0;
+    var proc = d ? HANDLING : 0;
+    $("l-fee").textContent = d ? "Entry fee, " + d + " km" : "Entry fee";
+    $("v-fee").textContent = money(fee);
+    $("row-round").hidden = !round;
+    $("v-proc").textContent = money(proc);
+    $("v-total").textContent = money(fee + round + proc);
+  };
+
+  form.addEventListener("input", function (e) {
+    update();
+    var id = e.target.id;
+    if (e.target.name === "dist") id = "dist";
+    if (e.target.name === "size") id = "size";
+    if (id === "first" || id === "last") { if (touched.sig) check("sig"); }
+    if (touched[id] && rules[id]) check(id);
+    refreshSummaryList();
+  });
+
+  form.addEventListener("change", function (e) {
+    var id = e.target.id;
+    if (e.target.name === "dist") id = "dist";
+    if (e.target.name === "size") id = "size";
+    if (id === "agree" || id === "dist" || id === "size") {
+      touched[id] = true;
+      if (rules[id]) check(id);
+      refreshSummaryList();
+    }
+  });
+
+  form.addEventListener("focusout", function (e) {
+    var id = e.target.id;
+    if (!rules[id] || id === "agree") return;
+    if (!e.target.value && !touched[id]) { return; }
+    touched[id] = true;
+    check(id);
+    refreshSummaryList();
+  });
+
+  $("errsum").addEventListener("click", function (e) {
+    var a = e.target.closest("button");
+    if (!a) return;
+    e.preventDefault();
+    focusTarget(a.getAttribute("data-key"));
+  });
+
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  var setBusy = function (on) {
+    submitting = on;
+    var b = $("submit");
+    if (on) {
+      b.setAttribute("aria-disabled", "true");
+      $("submit-label").textContent = "Registering";
+      b.insertAdjacentHTML("afterbegin", '<span class="spin" aria-hidden="true"></span>');
+      $("fine").textContent = "Saving your registration. Stay on this page.";
+    } else {
+      b.removeAttribute("aria-disabled");
+      var s = b.querySelector(".spin");
+      if (s) s.remove();
+      $("submit-label").textContent = "Register";
+      $("fine").textContent = "Check the form once more. You can still change it before you press Register.";
+    }
+  };
+
+  var send = function () {
+    return sleep(900).then(function () {
+      if (navigator.onLine === false) throw new Error("offline");
+    });
+  };
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    $("neterr").hidden = true;
+    var items = [];
     order.forEach(function (k) {
+      touched[k] = true;
       var m = check(k);
-      paint(k, m);
-      if (m) errors.push({ key: k, msg: m });
+      if (m) items.push([k, m]);
     });
-    summary(errors);
-    if (focusFirst && errors.length) fieldEl(errors[0].key).focus();
-    return errors;
-  }
-
-  function recheck() {
-    if (!attempted) return;
-    var errors = [];
-    order.forEach(function (k) {
-      var m = check(k);
-      paint(k, m);
-      if (m) errors.push({ key: k, msg: m });
-    });
-    summary(errors);
-  }
-
-  function updateGuardian() {
-    var a = val("f-dob") ? ageOnRace(val("f-dob")) : null;
-    var minor = a !== null && a >= 12 && a < 18;
-    $("guardian-field").hidden = !minor;
-  }
-
-  function updateBib() {
-    var d = radio("distance");
-    var n = $("bib-num");
-    if (!d) {
-      n.textContent = "Choose a distance to see your total.";
-      n.className = "num empty";
-      $("bib-lines").hidden = true;
-      $("bib-total").hidden = true;
-      $("submit").textContent = "Register and pay";
+    if (items.length) {
+      renderSummary(items);
+      $("errsum").hidden = false;
+      var t = $(targets[items[0][0]]);
+      (t.querySelector("input") || t).focus({ preventScroll: true });
+      $("errsum").scrollIntoView({ block: "start", behavior: "auto" });
       return;
     }
-    n.textContent = d + " km";
-    n.className = "num";
-    $("line-entry-name").textContent = d + " km entry";
-    $("line-entry").textContent = fmt(FEES[d]);
-    $("line-shirt").textContent = radio("shirt") ? "Size " + radio("shirt") + ", included" : "Choose a size";
-    $("line-fee").textContent = fmt(ONLINE);
-    var total = FEES[d] + ONLINE;
-    $("total").textContent = fmt(total);
-    $("bib-lines").hidden = false;
-    $("bib-total").hidden = false;
-    $("submit").textContent = "Register and pay " + fmt(total);
-  }
-
-  form.addEventListener("input", function () { updateGuardian(); updateBib(); recheck(); });
-  form.addEventListener("change", function () { updateGuardian(); updateBib(); recheck(); });
-
-  var pending = false;
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (pending) return;
-    attempted = true;
-    var errors = validateAll(true);
-    if (errors.length) return;
-    pending = true;
-    var btn = $("submit");
-    var idle = btn.textContent;
-    btn.textContent = "Registering…";
-    btn.setAttribute("aria-busy", "true");
-    btn.disabled = true;
-    setTimeout(function () {
-      pending = false;
-      btn.disabled = false;
-      btn.setAttribute("aria-busy", "false");
-      btn.textContent = idle;
-      showDone();
-    }, 600);
-  });
-
-  function row(dt, dd) {
-    var d = document.createElement("div");
-    var a = document.createElement("dt"); a.textContent = dt;
-    var b = document.createElement("dd"); b.textContent = dd;
-    d.appendChild(a); d.appendChild(b);
-    return d;
-  }
-
-  function showDone() {
-    var name = val("f-first") + " " + val("f-last");
-    var dist = radio("distance");
-    var total = FEES[dist] + ONLINE;
-    var list = $("done-list");
-    list.textContent = "";
-    list.appendChild(row("Runner", name));
-    list.appendChild(row("Email", val("f-email")));
-    list.appendChild(row("Distance", dist + " km, " + fmt(FEES[dist])));
-    list.appendChild(row("Shirt", "Size " + radio("shirt") + ", unisex"));
-    list.appendChild(row("Emergency contact", val("f-ecname") + ", " + val("f-ecrel").toLowerCase() + ", " + val("f-ecphone")));
-    list.appendChild(row("Waiver", "Signed by " + val("f-sign") + " on " + dlong.format(new Date())));
-    list.appendChild(row("Total due", fmt(total) + " including a " + fmt(ONLINE) + " online fee"));
-    $("done-total").textContent = fmt(total);
-    $("done-email").textContent = val("f-email");
-    form.hidden = true;
-    $("done").hidden = false;
-    $("done-h").setAttribute("tabindex", "-1");
-    $("done-h").focus();
-    window.scrollTo(0, 0);
-  }
-
-  function reset() {
-    form.reset();
-    attempted = false;
     $("errsum").hidden = true;
-    order.forEach(function (k) { paint(k, ""); });
-    updateGuardian();
-    updateBib();
-  }
+    setBusy(true);
+    send().then(function () {
+      finish();
+    }, function () {
+      setBusy(false);
+      $("neterr").hidden = false;
+      $("neterr").scrollIntoView({ block: "center", behavior: "auto" });
+    });
+  });
 
-  function setVal(id, v) { $(id).value = v; }
-  function pickRadio(name, v) { var r = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
+  var finish = function () {
+    var d = radio("dist");
+    var bibNo = d === "10" ? "214" : "087";
+    var total = FEES[d] + HANDLING + ($("round").checked ? ROUND : 0);
+    registered = true;
+    setBusy(false);
+    form.hidden = true;
+    var done = $("done");
+    done.hidden = false;
+    $("done-title").textContent = "Registered for the " + d + " km, bib " + bibNo + ".";
+    $("done-email").textContent = val("email");
+    $("done-total").textContent = money(total);
+    var bn = $("bib-no");
+    bn.textContent = bibNo;
+    bn.className = "bib-no";
+    bn.setAttribute("aria-label", "Bib number " + bibNo);
+    var btn = $("submit");
+    btn.hidden = true;
+    $("fine").textContent = "Registered. Bring photo ID to packet pickup.";
+    done.querySelector("h2").setAttribute("tabindex", "-1");
+    done.querySelector("h2").focus();
+    window.scrollTo(0, 0);
+  };
 
-  function applyState(s) {
-    document.querySelectorAll(".states button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.state === s ? "true" : "false"); });
+  $("again").addEventListener("click", function () {
+    form.reset();
+    touched = {};
+    registered = false;
+    order.forEach(function (k) { setError(k, ""); });
+    $("errsum").hidden = true;
+    $("neterr").hidden = true;
     $("done").hidden = true;
     form.hidden = false;
-    reset();
-    if (s === "mistakes") {
-      setVal("f-first", "Sample");
-      setVal("f-email", "sample.runner@example");
-      setVal("f-phone", "(555) 010-0142");
-      setVal("f-dob", "1991-05-14");
-      pickRadio("distance", "10");
-      setVal("f-ecname", "Sample Contact");
-      setVal("f-ecrel", "Friend");
-      setVal("f-ecphone", "555 010 0142");
-      updateGuardian();
-      updateBib();
-      attempted = true;
-      validateAll(false);
-    }
-    if (s === "submitted") {
-      setVal("f-first", "Sample");
-      setVal("f-last", "Runner");
-      setVal("f-email", "sample.runner@example.com");
-      setVal("f-phone", "(555) 010-0142");
-      setVal("f-dob", "1991-05-14");
-      pickRadio("distance", "10");
-      pickRadio("shirt", "M");
-      setVal("f-ecname", "Sample Contact");
-      setVal("f-ecrel", "Partner or spouse");
-      setVal("f-ecphone", "(555) 010-0143");
-      $("f-agree").checked = true;
-      setVal("f-sign", "Sample Runner");
-      updateGuardian();
-      updateBib();
-      showDone();
-      window.scrollTo(0, 0);
-    }
-    try {
-      var u = new URL(location.href);
-      if (s === "blank") u.searchParams.delete("state"); else u.searchParams.set("state", s);
-      history.replaceState(null, "", u);
-    } catch (x) {}
-  }
-
-  document.querySelectorAll(".states button").forEach(function (b) {
-    b.addEventListener("click", function () { applyState(b.dataset.state); });
+    $("submit").hidden = false;
+    $("fine").textContent = "Check the form once more. You can still change it before you press Register.";
+    var bn = $("bib-no");
+    bn.textContent = "000";
+    bn.className = "bib-no ghost";
+    bn.setAttribute("aria-label", "Bib number, assigned when you register");
+    update();
+    $("first").focus();
+    window.scrollTo(0, 0);
   });
-  $("change").addEventListener("click", function () {
-    $("done").hidden = true;
-    form.hidden = false;
-    $("f-first").focus();
-  });
-  $("again").addEventListener("click", function () { applyState("blank"); $("f-first").focus(); });
 
-  updateGuardian();
-  updateBib();
-  try {
-    var st = new URL(location.href).searchParams.get("state");
-    if (st === "mistakes" || st === "submitted") applyState(st);
-  } catch (x) {}
+  update();
 })();
 </script>
 </body>

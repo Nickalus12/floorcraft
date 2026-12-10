@@ -3,709 +3,722 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holds to pull this morning</title>
+<meta name="color-scheme" content="light">
+<title>Holds desk: 55 of 60 holds left to pull</title>
 <style>
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
-  --paper: #F2F4EF;
-  --surface: #FBFCFA;
-  --ink: #1B2620;
-  --muted: #55615A;
-  --line: #D2D9D0;
-  --accent: #1F5E46;
-  --accent-ink: #F6FAF7;
-  --accent-soft: #E1ECE5;
-  --warn: #7A4300;
-  --warn-bg: #FAEED6;
-  --bad: #9A2B2B;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --press: 120ms;
-  --text: Seravek, "Gill Sans Nova", "Gill Sans", Candara, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
+  --paper: oklch(0.965 0.008 255);
+  --raised: oklch(0.995 0.003 255);
+  --sunken: oklch(0.935 0.013 255);
+  --ink: oklch(0.24 0.035 255);
+  --ink-2: oklch(0.4 0.035 255);
+  --ink-3: oklch(0.48 0.03 255);
+  --line: oklch(0.24 0.035 255 / 0.13);
+  --line-strong: oklch(0.24 0.035 255 / 0.32);
+  --on-cloth: oklch(0.99 0.006 257);
+  --cloth: oklch(0.28 0.06 257);
+  --cloth-2: oklch(0.86 0.03 257);
+  --cloth-3: oklch(0.78 0.04 257);
+  --stamp: oklch(0.45 0.13 258);
+  --stamp-dark: oklch(0.38 0.12 258);
+  --stamp-tint: oklch(0.93 0.04 258);
+  --slip: oklch(0.45 0.1 60);
+  --slip-bg: oklch(0.96 0.05 82);
+  --slip-mark: oklch(0.8 0.15 75);
+  --missing: oklch(0.46 0.16 25);
+  --missing-bg: oklch(0.96 0.025 25);
+  --ready: oklch(0.42 0.1 155);
+  --shadow-edge: 0 1px 2px oklch(0.24 0.035 255 / 0.08);
+  --shadow-lift: 0 10px 28px -10px oklch(0.24 0.035 255 / 0.28);
+  --r-1: 6px;
+  --r-2: 10px;
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  color: var(--ink);
   background: var(--paper);
-  font-family: var(--text);
-  font-size: 14px;
-  line-height: 1.45;
-  padding-bottom: 96px;
+  color: var(--ink);
+  font: 400 14px/1.5 var(--font);
+  font-optical-sizing: auto;
+  accent-color: var(--stamp);
+  caret-color: var(--stamp);
 }
-h1, h2, p { margin: 0; }
-button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-[hidden] { display: none !important; }
-.sr { position: absolute; left: -9999px; top: auto; white-space: nowrap; }
-.skip { position: absolute; left: 8px; top: -48px; background: var(--surface); padding: 8px 12px; border: 1px solid var(--ink); z-index: 20; }
-.skip:focus { top: 8px; }
+::selection { background: var(--stamp); color: var(--on-cloth); }
+a { color: var(--stamp); text-underline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.band :focus-visible { outline-color: var(--on-cloth); }
+.num { font-variant-numeric: tabular-nums; }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 24px;
-  background: var(--surface);
+.band { background: var(--cloth); color: var(--on-cloth); }
+.band-in {
+  max-width: 1380px; margin: 0 auto; padding: 22px 24px 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end;
+}
+.band-kicker { color: var(--cloth-2); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.band h1 {
+  font-size: 30px; line-height: 1.12; font-weight: 750; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.band-cmp { color: var(--cloth-2); margin-top: 6px; }
+.band-side { text-align: right; color: var(--cloth-2); font-size: 13px; display: grid; gap: 4px; justify-items: end; }
+.tag-sample {
+  display: inline-block; padding: 2px 8px; border-radius: var(--r-1); font-weight: 700; font-size: 12px;
+  background: var(--slip-mark); color: oklch(0.25 0.05 60);
+}
+
+.page {
+  max-width: 1380px; margin: 0 auto; padding: 20px 24px 64px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start;
+}
+.main { min-width: 0; display: grid; gap: 16px; }
+.rail { position: sticky; top: 16px; display: grid; gap: 16px; }
+
+.walk { background: var(--raised); border-radius: var(--r-2); padding: 16px 16px 12px; box-shadow: var(--shadow-edge); }
+.walk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.walk h2 { font-size: 16px; font-weight: 700; }
+.walk-note { color: var(--ink-3); font-size: 13px; }
+.walk-line { display: block; width: 100%; height: 14px; margin-bottom: 8px; color: var(--ink-3); }
+.walk-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.walk-list li { display: flex; min-width: 0; }
+.sec {
+  flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; text-align: left;
+  width: 100%; min-height: 148px; padding: 10px; border: 0; border-radius: var(--r-1);
+  background: var(--sunken);
+}
+.sec:hover { background: oklch(0.915 0.02 255); }
+.sec[aria-pressed="true"] { background: var(--stamp-tint); box-shadow: inset 0 0 0 2px var(--stamp); }
+.sec-name { font-size: 13px; font-weight: 650; line-height: 1.2; color: var(--ink); }
+.sec-name b { display: inline-block; min-width: 1.3em; color: var(--stamp); }
+.sec-name span { white-space: nowrap; }
+.sec-count { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.spines { display: block; max-width: 100%; height: 60px; }
+.spines .shelf { fill: var(--ink-3); }
+.spine-todo { fill: var(--cloth); }
+.spine-ready { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.spine-missing { fill: var(--missing); }
+
+.exp-jump {
+  display: none; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: var(--r-1);
+  background: var(--slip-bg); color: var(--slip); font-weight: 650; text-decoration: none;
+}
+.exp-jump span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  min-height: 34px; padding: 4px 12px; border-radius: var(--r-1); border: 1px solid var(--line-strong);
+  background: var(--raised); font-weight: 600; display: inline-flex; gap: 6px; align-items: center;
+}
+.chip .n { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.chip:hover { background: var(--sunken); }
+.chip[aria-pressed="true"] { background: var(--stamp-tint); border-color: var(--stamp); box-shadow: inset 0 0 0 1px var(--stamp); color: var(--stamp-dark); }
+.chip[aria-pressed="true"] .n { color: var(--stamp-dark); }
+.search { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.search input {
+  width: 220px; min-height: 36px; padding: 4px 10px; border-radius: var(--r-1);
+  border: 1px solid var(--line-strong); background: var(--raised);
+}
+.search label { font-weight: 600; font-size: 13px; }
+.sortsel { display: none; }
+
+.table-wrap { background: var(--raised); border-radius: var(--r-2); box-shadow: var(--shadow-edge); }
+.selbar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px; background: var(--sunken); border-radius: var(--r-2) var(--r-2) 0 0;
   border-bottom: 1px solid var(--line);
 }
-.brand { font-weight: 650; min-width: 0; }
-.top-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); min-width: 0; }
-.tag { border: 1px solid var(--line); padding: 2px 8px; border-radius: 4px; color: var(--muted); white-space: nowrap; }
-
-main { max-width: 1120px; margin: 0 auto; padding: 24px; }
-h1 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
-h2 { font-size: 15px; font-weight: 700; }
-
-.progress { margin-top: 12px; display: grid; gap: 6px; max-width: 520px; }
-.progress p { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.progress strong { font-variant-numeric: tabular-nums; }
-progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; background: var(--line); overflow: hidden; display: block; }
-progress::-webkit-progress-bar { background: var(--line); }
-progress::-webkit-progress-value { background: var(--accent); }
-progress::-moz-progress-bar { background: var(--accent); }
-
-section { margin-top: 28px; }
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; }
-.sec-note { color: var(--muted); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
-
-.expiring { list-style: none; margin: 0; padding: 0; }
-.expiring li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); min-height: 52px; }
-.expiring li:first-child { border-top: 0; }
-.ex-title { font-weight: 600; overflow-wrap: anywhere; }
-.ex-meta { color: var(--muted); display: flex; gap: 4px 16px; flex-wrap: wrap; }
-.mono { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
-.flag { color: var(--warn); background: var(--warn-bg); padding: 1px 6px; border-radius: 3px; font-weight: 600; }
-.ex-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.ex-done { color: var(--muted); }
-
+.selbar.has-sel { background: var(--stamp-tint); }
+.sel-count { font-weight: 650; font-variant-numeric: tabular-nums; }
+.sel-hint { color: var(--ink-2); }
+.selbar .spacer { margin-left: auto; }
 .btn {
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: 5px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color var(--press) var(--ease-out), border-color var(--press) var(--ease-out), transform var(--press) var(--ease-out);
+  min-height: 36px; padding: 6px 14px; border-radius: var(--r-1); border: 1px solid var(--line-strong);
+  background: var(--raised); font-weight: 600; transition: background-color 120ms, border-color 120ms;
 }
-.btn:hover { background: var(--accent-soft); border-color: var(--accent); }
-.btn:active { transform: scale(0.97); }
-.btn[disabled] { cursor: progress; color: var(--muted); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.primary:hover { background: #174A37; border-color: #174A37; }
-.btn.primary[disabled] { background: #3D6F5B; color: var(--accent-ink); }
-.btn.danger { color: var(--bad); border-color: var(--bad); }
-.btn.danger:hover { background: #F6E4E2; border-color: var(--bad); }
+.btn:hover { background: var(--sunken); }
+.btn:active { background: oklch(0.9 0.02 255); }
+.btn-primary { background: var(--stamp); border-color: var(--stamp); color: var(--on-cloth); font-weight: 700; padding-inline: 18px; }
+.btn-primary:hover { background: var(--stamp-dark); }
+.btn-primary:active { background: oklch(0.32 0.11 258); }
+.btn:disabled { cursor: not-allowed; }
+.btn-primary:disabled { background: oklch(0.88 0.015 255); border-color: oklch(0.88 0.015 255); color: var(--ink-2); }
+.btn-danger { background: var(--missing); border-color: var(--missing); color: var(--on-cloth); font-weight: 700; }
+.btn-danger:hover { background: oklch(0.4 0.15 25); }
+.btn-sm { min-height: 32px; padding: 3px 10px; font-size: 13px; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); }
+.btn-quiet:hover { background: var(--sunken); color: var(--ink); }
 
-.toolbar { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.search { flex: 1 1 260px; min-width: 0; max-width: 380px; }
-.search input { width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid #8E9A92; border-radius: 5px; background: var(--paper); }
-.seg { display: flex; flex-wrap: wrap; gap: 4px; border: 0; padding: 0; margin: 0; }
-.seg label { position: relative; }
-.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.seg label > span { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-weight: 600; }
-.seg input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-.seg .n { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--muted); }
-.seg input:checked + span .n { color: var(--accent); }
-.hint { padding: 8px 16px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.alert {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--missing-bg);
+  border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.alert-body { flex: 1; min-width: 0; }
+.alert strong { color: var(--missing); }
 
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 0 12px; height: 40px; border-top: 1px solid var(--line); vertical-align: middle; }
-thead th { height: 36px; font-size: 13px; font-weight: 600; color: var(--muted); border-top: 0; border-bottom: 1px solid var(--line); }
-tbody:first-of-type tr:first-child th { border-top: 0; }
-th.sel, td.sel { width: 44px; padding: 0 0 0 8px; }
-tr.area th { background: var(--paper); font-weight: 700; padding: 0 12px 0 8px; }
-tr.area label { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
-tr.area .count { color: var(--muted); font-weight: 500; }
-tr.row.picked td { background: var(--accent-soft); }
-.hit { display: flex; align-items: center; justify-content: center; width: 36px; height: 40px; cursor: pointer; }
-input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-td.title { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-td.title .fmt { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
-.st-pull { color: var(--muted); }
-.st-ready { color: var(--accent); font-weight: 600; }
-.st-missing { color: var(--bad); font-weight: 700; }
-
-.empty { padding: 32px 16px; display: grid; gap: 8px; justify-items: start; }
-.empty strong { font-size: 15px; }
-.empty p { color: var(--muted); max-width: 56ch; }
-.skeleton { padding: 8px 16px; display: grid; gap: 8px; }
-.skeleton i { display: block; height: 24px; background: var(--line); border-radius: 4px; }
-.alert { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--bad); border-radius: 6px; background: #F6E4E2; display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
-.alert[hidden] { display: none; }
-.alert p { flex: 1 1 280px; }
-
-.bulk {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--ink);
-  padding: 10px 24px;
-  display: flex;
-  gap: 8px 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  z-index: 10;
+thead th {
+  text-align: left; font-size: 13px; font-weight: 650; color: var(--ink-2); padding: 8px 10px;
+  background: var(--sunken); border-bottom: 1px solid var(--line); white-space: nowrap;
 }
-.bulk[hidden] { display: none; }
-.bulk .count { font-weight: 700; margin-right: auto; min-width: 0; }
-.bulk .count span { font-weight: 400; color: var(--muted); }
+thead th.chk, tbody td.chk { width: 44px; padding-left: 14px; padding-right: 0; }
+.th-btn { border: 0; background: none; padding: 4px 6px; margin: -4px -6px; font-weight: 650; color: inherit; border-radius: var(--r-1); }
+.th-btn:hover { color: var(--ink); background: oklch(0.9 0.02 255); }
+.th-btn[data-on="true"] { color: var(--stamp); }
+tbody td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; height: 48px; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr[data-sel="true"] td { background: var(--stamp-tint); }
+tbody tr.is-ready td.title, tbody tr.is-ready td.call { color: var(--ink-3); }
+.chk input { width: 18px; height: 18px; margin: 0; vertical-align: middle; }
+.chk label { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; }
+.call { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0.01em; }
+.title { min-width: 0; }
+.title b { font-weight: 650; display: block; }
+.meta { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 0 12px; }
+.pat, .placed { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.status { white-space: nowrap; font-weight: 650; display: inline-flex; align-items: center; gap: 7px; }
+.status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.st-topull { color: var(--ink-2); }
+.st-topull::before { box-shadow: inset 0 0 0 2px var(--ink-3); }
+.st-ready { color: var(--ready); }
+.st-ready::before { background: var(--ready); }
+.st-missing { color: var(--missing); }
+.st-missing::before { background: var(--missing); border-radius: 2px; transform: rotate(45deg) scale(0.85); }
+.st-pending { color: var(--stamp); }
+.st-pending::before { box-shadow: inset 0 0 0 2px var(--stamp); border-style: dashed; }
+.acts { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+.th-act { text-align: right; }
 
-.toast { position: fixed; left: 24px; bottom: 80px; max-width: calc(100vw - 48px); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 6px; display: flex; gap: 12px; align-items: center; z-index: 12; }
-.toast[hidden] { display: none; }
-.toast button { background: transparent; border: 1px solid var(--paper); color: var(--paper); border-radius: 4px; min-height: 32px; padding: 4px 12px; font-weight: 600; cursor: pointer; }
+.empty { padding: 40px 24px 44px; display: grid; gap: 8px; justify-items: start; max-width: 520px; }
+.empty h3 { font-size: 18px; font-weight: 700; }
+.empty p { color: var(--ink-2); }
+.empty .btn { margin-top: 8px; }
 
-dialog { border: 1px solid var(--ink); border-radius: 8px; padding: 20px; background: var(--surface); color: var(--ink); max-width: min(440px, calc(100vw - 32px)); }
-dialog::backdrop { background: rgba(27, 38, 32, 0.45); }
-dialog h2 { font-size: 17px; }
-dialog p { margin-top: 8px; color: var(--muted); }
-dialog .actions { margin-top: 20px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.panel { background: var(--raised); border-radius: var(--r-2); box-shadow: var(--shadow-edge); overflow: hidden; }
+.panel-head { padding: 14px 16px 12px; background: var(--slip-bg); border-bottom: 1px solid var(--line); }
+.panel-head h2 { font-size: 16px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.panel-head h2::before { content: ""; width: 12px; height: 18px; background: var(--slip-mark); flex: none; }
+.panel-head p { color: var(--slip); margin-top: 2px; font-size: 13px; }
+.exp-list { list-style: none; margin: 0; padding: 0; }
+.exp-list li { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.exp-list li:last-child { border-bottom: 0; }
+.exp-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.exp-top b { font-weight: 650; }
+.exp-bin { font-weight: 700; color: var(--slip); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exp-next { color: var(--ink-2); font-size: 13px; }
+.exp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+.panel-empty { padding: 20px 16px 22px; display: grid; gap: 4px; }
+.panel-empty h3 { font-size: 16px; font-weight: 700; }
+.panel-empty p { color: var(--ink-2); }
+.note { padding: 12px 16px; color: var(--ink-2); font-size: 13px; background: var(--sunken); border-radius: var(--r-2); }
 
-@media (max-width: 720px) {
-  .top { padding: 10px 16px; }
-  main { padding: 16px; }
-  .bulk { padding: 10px 16px; }
-  .toast { left: 16px; max-width: calc(100vw - 32px); }
-  .expiring li { grid-template-columns: minmax(0, 1fr); }
-  .toolbar { padding: 12px; }
-  .search { max-width: none; flex-basis: 100%; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .seg label > span { width: 100%; justify-content: space-between; }
-  table, tbody, tr, td, th { display: block; }
-  thead { position: absolute; left: -9999px; top: auto; }
-  th, td { height: auto; border-top: 0; padding: 0; }
-  tr.area th { padding: 4px 12px 4px 4px; border-top: 1px solid var(--line); }
-  tr.row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto;
-    grid-template-areas: "sel title title" "sel call status" "sel hold card";
-    column-gap: 8px;
-    padding: 6px 12px 8px 0;
-    border-top: 1px solid var(--line);
+.toasts { position: fixed; left: 24px; bottom: 24px; z-index: 20; display: grid; gap: 8px; max-width: calc(100vw - 48px); }
+.toast {
+  display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; border-radius: var(--r-2);
+  background: var(--cloth); color: var(--on-cloth); box-shadow: var(--shadow-edge), var(--shadow-lift);
+}
+.toast .btn { background: transparent; border-color: var(--cloth-3); color: var(--on-cloth); min-height: 32px; padding-block: 3px; }
+.toast .btn:hover { background: oklch(0.36 0.06 257); }
+
+dialog {
+  border: 0; padding: 0; border-radius: var(--r-2); max-width: min(440px, calc(100vw - 32px)); width: 100%;
+  background: var(--raised); color: var(--ink); box-shadow: var(--shadow-edge), 0 16px 32px -12px oklch(0.2 0.05 257 / 0.4);
+}
+dialog::backdrop { background: oklch(0.2 0.05 257 / 0.5); }
+.dlg { padding: 20px 20px 16px; display: grid; gap: 10px; }
+.dlg h2 { font-size: 18px; font-weight: 700; }
+.dlg p { color: var(--ink-2); }
+.dlg p b { color: var(--ink); font-weight: 650; }
+.dlg-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; }
+  .exp-jump { display: flex; }
+}
+@media (max-width: 760px) {
+  .band-in { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 18px; }
+  .band h1 { font-size: 26px; }
+  .band-side { text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; justify-items: start; }
+  .page { padding: 12px 12px 96px; gap: 16px; }
+  .walk { padding: 12px; }
+  .walk-note { display: none; }
+  .walk-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .sec { min-height: 104px; padding: 8px 6px; gap: 4px; }
+  .spines { height: 36px; width: auto; }
+  .sec-name, .sec-count { font-size: 12px; }
+  .walk-line { margin-bottom: 6px; }
+  .search { margin-left: 0; width: 100%; }
+  .search input { flex: 1; width: auto; min-width: 0; }
+  .sortsel { display: flex; gap: 8px; align-items: center; width: 100%; }
+  .sortsel select { flex: 1; min-height: 36px; border-radius: var(--r-1); border: 1px solid var(--line-strong); background: var(--raised); padding: 4px 8px; }
+  .sortsel label { font-weight: 600; font-size: 13px; }
+  thead { display: none; }
+  table, tbody { display: block; }
+  tbody tr {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 12px;
+    border-bottom: 1px solid var(--line); align-items: center;
   }
-  tr.row.picked { background: var(--accent-soft); }
-  tr.row.picked td { background: transparent; }
-  td.sel { grid-area: sel; width: auto; padding: 0; align-self: start; }
-  td.title { grid-area: title; }
-  td.call { grid-area: call; }
-  td.hold { grid-area: hold; color: var(--muted); }
-  td.card { grid-area: card; color: var(--muted); text-align: right; }
-  td.status { grid-area: status; text-align: right; }
-  .hit { height: 44px; width: 44px; }
+  tbody tr:last-child { border-bottom: 0; }
+  tbody td { display: block; padding: 0; border: 0; height: auto; background: none !important; }
+  tbody tr[data-sel="true"] { background: var(--stamp-tint); }
+  td.chk { grid-row: 1 / span 3; grid-column: 1; width: auto; padding: 0 !important; }
+  td.call { grid-column: 2; grid-row: 1; }
+  td.status-cell { grid-column: 3; grid-row: 1; justify-self: end; }
+  td.title { grid-column: 2 / span 2; grid-row: 2; }
+  td.pat { grid-column: 2; grid-row: 3; }
+  td.placed { grid-column: 3; grid-row: 3; justify-self: end; }
+  td.act-cell { grid-column: 2 / span 2; grid-row: 4; margin-top: 6px; }
+  td.act-cell .acts { justify-content: flex-start; }
+  .btn-danger { background: var(--missing); border-color: var(--missing); color: var(--on-cloth); font-weight: 700; }
+.btn-danger:hover { background: oklch(0.4 0.15 25); }
+.btn-sm { min-height: 40px; padding-inline: 14px; }
+  .toasts { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  .selbar { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#pull">Skip to the pull list</a>
-<header class="top">
-  <span class="brand">Holds desk</span>
-  <div class="top-meta">
-    <span id="today"></span>
-    <span class="tag">Sample data</span>
+<header class="band">
+  <div class="band-in">
+    <div>
+      <p class="band-kicker">Holds desk, Tuesday 9 December</p>
+      <h1 id="h1">55 of 60 holds left to pull</h1>
+      <p class="band-cmp" id="cmp">Yesterday the pull finished at 11:40 with 54 holds (sample).</p>
+    </div>
+    <div class="band-side">
+      <span class="tag-sample">Sample data</span>
+      <span>Hold shelf clears at 6:00 pm</span>
+    </div>
   </div>
 </header>
-<main>
-  <h1>Holds to pull this morning</h1>
-  <div class="progress">
-    <p><span><strong id="readyCount">0</strong> of <strong id="totalCount">0</strong> holds ready for pickup</span><span id="leftCount"></span></p>
-    <progress id="bar" value="0" max="1" aria-label="Holds marked ready for pickup"></progress>
-  </div>
 
-  <div class="alert" id="err" role="alert" hidden>
-    <p id="errText"></p>
-    <button class="btn" type="button" id="retry">Try again</button>
-  </div>
-
-  <section aria-labelledby="exH" id="expiring">
-    <div class="sec-head">
-      <h2 id="exH">Expire today</h2>
-      <p class="sec-note" id="exNote"></p>
-    </div>
-    <div class="panel">
-      <ul class="expiring" id="exList"></ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="pullH" id="pull">
-    <div class="sec-head">
-      <h2 id="pullH">To pull, in walking order</h2>
-      <p class="sec-note">Grouped by shelf area, sorted by call number. Titles, cards and ids are made up.</p>
-    </div>
-    <div class="panel">
-      <div class="toolbar">
-        <div class="search">
-          <input type="search" id="q" aria-label="Search holds by title, call number, hold id or card" placeholder="Title, call number, hold or card">
-        </div>
-        <fieldset class="seg" id="seg">
-          <legend class="sr">Show holds that are</legend>
-        </fieldset>
+<div class="page">
+  <main class="main" id="main">
+    <a class="exp-jump" href="#exp" id="jump"></a>
+    <section class="walk" aria-labelledby="walk-h">
+      <div class="walk-head">
+        <h2 id="walk-h">Shelf walk</h2>
+        <span class="walk-note">From the entrance, in this order. Pick a section to show only its holds.</span>
       </div>
-      <p class="hint">Tick the holds you pulled, then mark them ready for pickup.</p>
-      <div id="loading" class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <noscript><div class="empty"><strong>This page needs JavaScript.</strong><p>Turn it on for this page to see the pull list.</p></div></noscript>
-      <div id="listWrap" hidden>
-        <table>
-          <caption class="sr">Holds to pull, grouped by shelf area</caption>
-          <thead>
-            <tr>
-              <th class="sel" scope="col"><span class="sr">Pulled</span></th>
-              <th scope="col">Title</th>
-              <th scope="col">Call number</th>
-              <th scope="col">Hold</th>
-              <th scope="col">Patron card</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <div class="empty" id="none" hidden></div>
+      <svg class="walk-line" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <circle cx="6" cy="7" r="5" fill="currentColor"></circle>
+        <line x1="12" y1="7" x2="588" y2="7" stroke="currentColor" stroke-width="1.5"></line>
+        <path d="M584 2 L594 7 L584 12" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+      </svg>
+      <ol class="walk-list" id="walk"></ol>
+    </section>
+
+    <div class="filters" role="group" aria-label="Filter holds">
+      <div class="chips" id="chips"></div>
+      <div class="search">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Title, call number, patron" autocomplete="off">
+      </div>
+      <div class="sortsel">
+        <label for="sortsel">Sort by</label>
+        <select id="sortsel">
+          <option value="shelf">Shelf order</option>
+          <option value="placed">Placed, oldest first</option>
+          <option value="title">Title</option>
+        </select>
       </div>
     </div>
-  </section>
-</main>
 
-<div class="bulk" id="bulk" role="region" aria-label="Selected holds" hidden>
-  <p class="count" id="bulkCount" aria-live="polite"></p>
-  <button class="btn" type="button" id="clear">Clear selection</button>
-  <button class="btn" type="button" id="missing">Not on shelf</button>
-  <button class="btn primary" type="button" id="ready">Mark ready for pickup</button>
+    <section class="table-wrap" aria-label="Holds">
+            <div class="selbar" id="selbar">
+        <span class="sel-count" id="selcount" aria-live="polite">0 selected</span>
+        <button class="btn btn-sm btn-quiet" type="button" id="clearsel" hidden>Clear selection</button>
+        <span class="sel-hint spacer" id="selhint">Tick holds to mark them ready.</span>
+        <button class="btn btn-primary" type="button" id="markbtn" aria-describedby="selhint" disabled>Mark ready</button>
+      </div>
+      <div id="alertbox"></div>
+      <table>
+        <thead>
+          <tr>
+            <th class="chk"><input id="all" type="checkbox" aria-label="Select all holds in view"></th>
+            <th aria-sort="ascending" id="th-shelf"><button class="th-btn" type="button" data-sort="shelf" data-on="true">Shelf</button></th>
+            <th id="th-title"><button class="th-btn" type="button" data-sort="title">Title</button></th>
+            <th>Patron</th>
+            <th id="th-placed"><button class="th-btn" type="button" data-sort="placed">Placed</button></th>
+            <th>Status</th>
+            <th class="th-act">Action</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty"></div>
+    </section>
+  </main>
+
+  <aside class="rail" aria-label="Holds that expire today">
+    <section class="panel" id="exp"></section>
+    <p class="note">Sample data. Titles, patron numbers and counts are invented for this page and nothing is saved when you close it.</p>
+  </aside>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <span id="toastText"></span>
-  <button type="button" id="undo">Undo</button>
-</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
-<dialog id="release" aria-labelledby="relH">
-  <form method="dialog">
-    <h2 id="relH"></h2>
-    <p id="relBody"></p>
-    <div class="actions">
-      <button class="btn" value="keep" autofocus>Keep hold</button>
-      <button class="btn danger" value="release" id="relGo">Release hold</button>
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form method="dialog" class="dlg" id="dlgform">
+    <h2 id="dlg-h"></h2>
+    <p id="dlg-body"></p>
+    <div class="dlg-acts">
+      <button class="btn" type="submit" value="keep" id="dlg-keep">Keep hold</button>
+      <button class="btn btn-danger" type="submit" value="release" id="dlg-ok">Release hold</button>
     </div>
   </form>
 </dialog>
 
 <script>
-(function () {
-  var AREAS = [
-    { id: "fic", name: "Fiction", n: 18 },
-    { id: "lp", name: "Large print", n: 6 },
-    { id: "non", name: "Nonfiction", n: 14 },
-    { id: "kid", name: "Children's", n: 12 },
-    { id: "dvd", name: "DVD", n: 10 }
-  ];
-  var FIC_ADJ = ["Salt", "Paper", "Winter", "Hollow", "Glass", "Quiet", "Burnt", "Slow"];
-  var FIC_NOUN = ["Orchard", "Lantern", "Harbor", "Ledger", "Meridian", "Orchestra", "Almanac", "Ferry"];
-  var KID_ADJ = ["Little", "Brave", "Sleepy", "Loud", "Tiny", "Muddy", "Lost", "Wild"];
-  var KID_NOUN = ["Otter", "Teapot", "Robot", "Moon", "Bus", "Mitten", "Lighthouse", "Kite"];
-  var TOPICS = [
-    ["Beekeeping", "638.1"], ["Bread baking", "641.8"], ["Bicycle repair", "629.2"], ["Tax basics", "336.2"],
-    ["Birdsong", "598.1"], ["Quilting", "746.4"], ["Home wiring", "621.3"], ["Composting", "631.8"]
-  ];
-  var FORMS = ["a first course", "field notes", "the plain guide", "for small spaces"];
+const SECTIONS=[{"id": 1, "name": "Fiction A-K"}, {"id": 2, "name": "Fiction L-Z"}, {"id": 3, "name": "Nonfiction 000-399"}, {"id": 4, "name": "Nonfiction 400-699"}, {"id": 5, "name": "Nonfiction 700-999"}, {"id": 6, "name": "Children’s"}];
+const HOLDS=[{"id": "H-2031", "t": "The Salt Road Almanac", "c": "FIC ABE", "s": 1, "p": "P-8585", "d": 6, "f": "", "st": "topull"}, {"id": "H-2033", "t": "Nine Lanterns for Marrow Street", "c": "FIC ADL", "s": 1, "p": "P-5376", "d": 3, "f": "", "st": "topull"}, {"id": "H-2034", "t": "A Winter at Fennick Hall", "c": "FIC BRA", "s": 1, "p": "P-1105", "d": 4, "f": "", "st": "topull"}, {"id": "H-2037", "t": "Copper in the Tidewater", "c": "FIC CAR", "s": 1, "p": "P-8597", "d": 6, "f": "", "st": "ready"}, {"id": "H-2038", "t": "The Quiet Cartographer", "c": "FIC DOV", "s": 1, "p": "P-6472", "d": 6, "f": "", "st": "topull"}, {"id": "H-2041", "t": "Brindle and the Night Ferry", "c": "FIC ELM", "s": 1, "p": "P-1670", "d": 7, "f": "Large print", "st": "topull"}, {"id": "H-2043", "t": "Orchard of Small Mercies", "c": "FIC FAR", "s": 1, "p": "P-3775", "d": 7, "f": "", "st": "topull"}, {"id": "H-2045", "t": "The Lamplighter’s Ledger", "c": "FIC GRE", "s": 1, "p": "P-7923", "d": 3, "f": "", "st": "topull"}, {"id": "H-2046", "t": "Glasshouse Summer", "c": "FIC HAL", "s": 1, "p": "P-4899", "d": 2, "f": "", "st": "topull"}, {"id": "H-2047", "t": "What the Ferryman Kept", "c": "FIC IRV", "s": 1, "p": "P-3169", "d": 6, "f": "", "st": "topull"}, {"id": "H-2050", "t": "The Hollow Calendar", "c": "FIC JEN", "s": 1, "p": "P-2037", "d": 8, "f": "", "st": "topull"}, {"id": "H-2053", "t": "Kestrel Weather", "c": "FIC KOV", "s": 1, "p": "P-7285", "d": 8, "f": "", "st": "topull"}, {"id": "H-2056", "t": "Low Tide at Larkmoor", "c": "FIC LAN", "s": 2, "p": "P-2665", "d": 4, "f": "", "st": "topull"}, {"id": "H-2057", "t": "The Mapmaker’s Third Daughter", "c": "FIC MOR", "s": 2, "p": "P-4674", "d": 7, "f": "", "st": "topull"}, {"id": "H-2059", "t": "Night Shift on the Linden Line", "c": "FIC NAS", "s": 2, "p": "P-2437", "d": 8, "f": "", "st": "ready"}, {"id": "H-2061", "t": "Plainsong for Strangers", "c": "FIC OAK", "s": 2, "p": "P-4438", "d": 5, "f": "", "st": "topull"}, {"id": "H-2063", "t": "The Quarry Bell", "c": "FIC PEL", "s": 2, "p": "P-6597", "d": 8, "f": "", "st": "topull"}, {"id": "H-2064", "t": "Rooftop Bees", "c": "FIC QUI", "s": 2, "p": "P-4268", "d": 7, "f": "Audio CD", "st": "topull"}, {"id": "H-2065", "t": "A Short History of Rain Gauges", "c": "FIC RAM", "s": 2, "p": "P-7736", "d": 2, "f": "", "st": "topull"}, {"id": "H-2067", "t": "The Tavern at Verge Hill", "c": "FIC SOL", "s": 2, "p": "P-9056", "d": 3, "f": "", "st": "topull"}, {"id": "H-2068", "t": "Weather for Wintering", "c": "FIC TAV", "s": 2, "p": "P-4878", "d": 5, "f": "", "st": "topull"}, {"id": "H-2071", "t": "The Clerk of Lower Gate", "c": "FIC WEX", "s": 2, "p": "P-2835", "d": 6, "f": "", "st": "topull"}, {"id": "H-2072", "t": "Reading the Room: Small Spaces", "c": "025.5 REA", "s": 3, "p": "P-2986", "d": 8, "f": "", "st": "missing"}, {"id": "H-2075", "t": "Sleeping Better in Seven Rules", "c": "155.9 SLE", "s": 3, "p": "P-4238", "d": 8, "f": "", "st": "topull"}, {"id": "H-2076", "t": "Mending the Local Economy", "c": "306.4 LOC", "s": 3, "p": "P-6410", "d": 2, "f": "", "st": "topull"}, {"id": "H-2077", "t": "Backyard Rain Barrels", "c": "333.9 BAR", "s": 3, "p": "P-3182", "d": 6, "f": "", "st": "topull"}, {"id": "H-2078", "t": "A Guide to Neighborhood Co-ops", "c": "338.7 COO", "s": 3, "p": "P-9205", "d": 2, "f": "", "st": "topull"}, {"id": "H-2081", "t": "The Slow Commute", "c": "363.7 COM", "s": 3, "p": "P-9138", "d": 6, "f": "", "st": "topull"}, {"id": "H-2082", "t": "Teaching Without Screens", "c": "371.3 TEA", "s": 3, "p": "P-7883", "d": 2, "f": "", "st": "topull"}, {"id": "H-2084", "t": "Folktales of the River Towns", "c": "398.2 RIV", "s": 3, "p": "P-4148", "d": 7, "f": "Large print", "st": "topull"}, {"id": "H-2085", "t": "Sentence Diagrams for Grown-Ups", "c": "428 SEN", "s": 4, "p": "P-3381", "d": 3, "f": "", "st": "topull"}, {"id": "H-2088", "t": "Fractions in the Kitchen", "c": "513.2 FRA", "s": 4, "p": "P-1675", "d": 2, "f": "", "st": "topull"}, {"id": "H-2090", "t": "Pond Life Field Notes", "c": "577.6 POU", "s": 4, "p": "P-3446", "d": 7, "f": "", "st": "topull"}, {"id": "H-2092", "t": "Ferns of the Wet Woods", "c": "587.3 FER", "s": 4, "p": "P-1560", "d": 2, "f": "", "st": "ready"}, {"id": "H-2095", "t": "Birds That Stay for Winter", "c": "598.1 BIR", "s": 4, "p": "P-7592", "d": 3, "f": "", "st": "topull"}, {"id": "H-2096", "t": "Your Heart, Plainly Explained", "c": "612.1 HEA", "s": 4, "p": "P-9272", "d": 2, "f": "", "st": "topull"}, {"id": "H-2099", "t": "One-Pot Weeknights", "c": "641.5 ONE", "s": 4, "p": "P-6995", "d": 8, "f": "", "st": "topull"}, {"id": "H-2102", "t": "Sourdough Without Fuss", "c": "641.8 SOU", "s": 4, "p": "P-9553", "d": 6, "f": "", "st": "topull"}, {"id": "H-2105", "t": "Running a Small Shop", "c": "658.1 SHO", "s": 4, "p": "P-2421", "d": 8, "f": "", "st": "topull"}, {"id": "H-2107", "t": "Paper Craft for Rainy Days", "c": "745.5 PAP", "s": 5, "p": "P-2801", "d": 8, "f": "", "st": "topull"}, {"id": "H-2110", "t": "Quilting from Scraps", "c": "746.4 QUI", "s": 5, "p": "P-6989", "d": 5, "f": "", "st": "topull"}, {"id": "H-2111", "t": "Small Rooms, Big Light", "c": "747 SMA", "s": 5, "p": "P-7589", "d": 3, "f": "DVD", "st": "topull"}, {"id": "H-2114", "t": "Darkroom Basics", "c": "770 DAR", "s": 5, "p": "P-1300", "d": 5, "f": "", "st": "topull"}, {"id": "H-2117", "t": "Songs for Singing Together", "c": "782.4 SON", "s": 5, "p": "P-6385", "d": 2, "f": "", "st": "topull"}, {"id": "H-2119", "t": "Day Hikes Near the City", "c": "796.5 DAY", "s": 5, "p": "P-2830", "d": 3, "f": "", "st": "topull"}, {"id": "H-2120", "t": "Poems for a Short Walk", "c": "811 POE", "s": 5, "p": "P-8274", "d": 4, "f": "", "st": "topull"}, {"id": "H-2122", "t": "Tracing Your Family Tree", "c": "929.1 TRA", "s": 5, "p": "P-2455", "d": 4, "f": "", "st": "topull"}, {"id": "H-2125", "t": "The Canal Years", "c": "973.8 CAN", "s": 5, "p": "P-5667", "d": 2, "f": "", "st": "ready"}, {"id": "H-2128", "t": "Pip and the Paper Boat", "c": "E PIP", "s": 6, "p": "P-1903", "d": 2, "f": "", "st": "topull"}, {"id": "H-2130", "t": "The Very Quiet Owl", "c": "E OWL", "s": 6, "p": "P-8022", "d": 5, "f": "", "st": "topull"}, {"id": "H-2132", "t": "Marlowe Counts Clouds", "c": "E MAR", "s": 6, "p": "P-5067", "d": 6, "f": "", "st": "topull"}, {"id": "H-2135", "t": "Where the Bus Goes at Night", "c": "E BUS", "s": 6, "p": "P-2085", "d": 5, "f": "", "st": "topull"}, {"id": "H-2138", "t": "Little Fox Learns to Whistle", "c": "E FOX", "s": 6, "p": "P-4783", "d": 2, "f": "Large print", "st": "topull"}, {"id": "H-2140", "t": "The Button Jar", "c": "E BUT", "s": 6, "p": "P-9353", "d": 4, "f": "", "st": "topull"}, {"id": "H-2143", "t": "Ten Muddy Boots", "c": "E BOO", "s": 6, "p": "P-7051", "d": 3, "f": "", "st": "topull"}, {"id": "H-2146", "t": "Grandpa’s Garden Hat", "c": "E HAT", "s": 6, "p": "P-5756", "d": 3, "f": "", "st": "topull"}, {"id": "H-2149", "t": "Starfish Tuesday", "c": "E STA", "s": 6, "p": "P-5242", "d": 2, "f": "", "st": "topull"}, {"id": "H-2150", "t": "The Dragon Who Hated Soup", "c": "E DRA", "s": 6, "p": "P-3830", "d": 4, "f": "", "st": "topull"}, {"id": "H-2151", "t": "How to Hug a Hedgehog Politely", "c": "E HED", "s": 6, "p": "P-2970", "d": 6, "f": "", "st": "topull"}, {"id": "H-2152", "t": "Moon in the Mailbox", "c": "E MOO", "s": 6, "p": "P-1194", "d": 2, "f": "", "st": "topull"}];
+const EXPIRING=[{"id": "H-2102", "t": "The Cedar Hour", "c": "FIC BRA", "bin": "C-12", "p": "P-3317", "next": "P-1190"}, {"id": "H-2104", "t": "Weekend Bread, Slowly", "c": "641.8 WEE", "bin": "A-03", "p": "P-5206", "next": null}, {"id": "H-2107", "t": "Stars Over the Reservoir", "c": "FIC STA", "bin": "C-14", "p": "P-2842", "next": "P-6075"}, {"id": "H-2109", "t": "Learning Welsh in Ninety Days", "c": "491.6 LEA", "bin": "B-08", "p": "P-7114", "next": null}, {"id": "H-2113", "t": "Cold Case at Pennywhistle Lane", "c": "FIC MIL", "bin": "C-15", "p": "P-4560", "next": "P-2231"}, {"id": "H-2116", "t": "Keeping Bees on a Balcony", "c": "638.1 KEE", "bin": "B-02", "p": "P-8023", "next": null}, {"id": "H-2118", "t": "Calm Dogs, Calm Homes", "c": "636.7 CAL", "bin": "A-11", "p": "P-1948", "next": "P-3390"}];
 
-  var seed = 4127;
-  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-  function pad(n, w) { var s = String(n); while (s.length < w) s = "0" + s; return s; }
-  function code(word) { return word.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase(); }
-  function pair(i, a, b, off) { var k = (i * 7 + off) % 64; return [a[k % 8], b[Math.floor(k / 8)]]; }
+const state = {
+  view: "topull", sec: 0, q: "", sort: "shelf",
+  sel: new Set(), pending: new Set(), released: new Set(), alert: null, lastClicked: null
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byId = new Map(HOLDS.map((h) => [h.id, h]));
+const secName = new Map(SECTIONS.map((s) => [s.id, s.name]));
+const shelfOrder = HOLDS.map((h) => h.id);
+const rank = new Map(shelfOrder.map((id, i) => [id, i]));
+const STATUS_LABEL = { topull: "To pull", ready: "Ready", missing: "Not on shelf" };
 
-  var holds = [];
-  var used = {};
-  function addHold(area, call, title, fmt) {
-    var id;
-    do { id = 41000 + Math.floor(rnd() * 900); } while (used[id]);
-    used[id] = true;
-    holds.push({ id: "H-" + id, area: area, call: call, title: title, fmt: fmt, card: pad(Math.floor(rnd() * 10000), 4), status: "pull" });
-  }
-  var i;
-  for (i = 0; i < 18; i++) { var p = pair(i, FIC_ADJ, FIC_NOUN, 3); addHold("fic", "FIC " + code(p[1]) + " " + pad(i % 5 + 1, 2), "The " + p[0] + " " + p[1], i % 6 === 0 ? "Book, paperback" : "Book"); }
-  for (i = 0; i < 6; i++) { var q = pair(i, FIC_ADJ, FIC_NOUN, 41); addHold("lp", "LP FIC " + code(q[0]) + " " + pad(i + 1, 2), "The " + q[0] + " " + q[1], "Large print book"); }
-  for (i = 0; i < 14; i++) { var t = TOPICS[i % 8]; addHold("non", t[1] + " " + code(FORMS[i % 4]), t[0] + ": " + FORMS[Math.floor(i / 4) % 4], "Book"); }
-  for (i = 0; i < 12; i++) { var c = pair(i, KID_ADJ, KID_NOUN, 9); addHold("kid", "J E " + code(c[0]) + " " + pad(i % 4 + 1, 2), c[0] + " " + c[1], i % 3 === 0 ? "Picture book, board" : "Picture book"); }
-  for (i = 0; i < 10; i++) { var d = pair(i, FIC_ADJ, FIC_NOUN, 20); addHold("dvd", "DVD " + pad(300 + i * 7, 3), "The " + d[0] + " " + d[1] + ", disc " + (i % 2 + 1), "DVD, 2 week loan"); }
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const v = p.get("view");
+  if (["topull", "ready", "missing", "all"].includes(v)) state.view = v;
+  const s = Number(p.get("sec"));
+  if (s >= 1 && s <= SECTIONS.length) state.sec = s;
+  state.q = p.get("q") || "";
+  const o = p.get("sort");
+  if (["shelf", "placed", "title"].includes(o)) state.sort = o;
+}
+function writeHash() {
+  const p = new URLSearchParams();
+  if (state.view !== "topull") p.set("view", state.view);
+  if (state.sec) p.set("sec", state.sec);
+  if (state.q) p.set("q", state.q);
+  if (state.sort !== "shelf") p.set("sort", state.sort);
+  const h = p.toString();
+  history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
+}
 
-  holds.sort(function (a, b) {
-    var ai = AREAS.findIndex(function (x) { return x.id === a.area; });
-    var bi = AREAS.findIndex(function (x) { return x.id === b.area; });
-    if (ai !== bi) return ai - bi;
-    return a.call.localeCompare(b.call, "en", { numeric: true });
+function counts() {
+  const c = { topull: 0, ready: 0, missing: 0, all: HOLDS.length };
+  HOLDS.forEach((h) => { c[h.st]++; });
+  return c;
+}
+function visibleHolds() {
+  const q = state.q.trim().toLowerCase();
+  let list = HOLDS.filter((h) => {
+    if (state.view !== "all" && h.st !== state.view) return false;
+    if (state.sec && h.s !== state.sec) return false;
+    if (q && !(h.t + " " + h.c + " " + h.p + " " + h.id).toLowerCase().includes(q)) return false;
+    return true;
   });
+  if (state.sort === "placed") list = list.slice().sort((a, b) => a.d - b.d || rank.get(a.id) - rank.get(b.id));
+  else if (state.sort === "title") list = list.slice().sort((a, b) => a.t.localeCompare(b.t));
+  else list = list.slice().sort((a, b) => rank.get(a.id) - rank.get(b.id));
+  return list;
+}
 
-  var expiring = [
-    { id: "H-40871", title: "The Ember Tide", bin: "Hold shelf B3", card: "2290", state: "open" },
-    { id: "H-40902", title: "Tiny Kite", bin: "Hold shelf C1", card: "7714", state: "open" },
-    { id: "H-40915", title: "Bread baking: field notes", bin: "Hold shelf B7", card: "0463", state: "open" },
-    { id: "H-40933", title: "The Hollow Meridian", bin: "Hold shelf A2", card: "9051", state: "open" },
-    { id: "H-40958", title: "The Quiet Orchestra, disc 1", bin: "Hold shelf D4", card: "3382", state: "open" },
-    { id: "H-40961", title: "Sleepy Teapot", bin: "Hold shelf C5", card: "6128", state: "open" }
-  ];
+function renderBand() {
+  const c = counts();
+  const done = HOLDS.length - c.topull;
+  $("h1").textContent = c.topull === 0 ? "All " + HOLDS.length + " holds are pulled" : c.topull + " of " + HOLDS.length + " holds left to pull";
+  $("cmp").textContent = "Yesterday the pull finished at 11:40 with 54 holds (sample). " + done + " done so far today.";
+  document.title = "Holds desk: " + $("h1").textContent;
+}
 
-  var today = new Date();
-  function fmtDate(d, long) {
-    return d.toLocaleDateString("en-US", long ? { weekday: "long", month: "long", day: "numeric" } : { weekday: "short", month: "short", day: "numeric" });
-  }
-  document.getElementById("today").textContent = fmtDate(today, true);
-  var extendTo = new Date(today.getTime() + 3 * 86400000);
-
-  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
-  function $(id) { return document.getElementById(id); }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-
-  var STATUS_LABEL = { pull: "To pull", ready: "Ready for pickup", missing: "Not on shelf" };
-  var FILTERS = [["pull", "To pull"], ["ready", "Ready"], ["missing", "Not on shelf"], ["all", "All"]];
-  var state = { show: "pull", q: "" };
-  var selected = {};
-  var busy = false;
-  var lastUndo = null;
-  var toastTimer = null;
-
-  function readHash() {
-    var params = new URLSearchParams(location.hash.slice(1));
-    var s = params.get("show");
-    if (s && FILTERS.some(function (f) { return f[0] === s; })) state.show = s;
-    state.q = params.get("q") || "";
-  }
-  function writeHash() {
-    var params = new URLSearchParams();
-    if (state.show !== "pull") params.set("show", state.show);
-    if (state.q) params.set("q", state.q);
-    var h = params.toString();
-    history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
-  }
-
-  function counts() {
-    var c = { pull: 0, ready: 0, missing: 0, all: holds.length };
-    holds.forEach(function (h) { c[h.status]++; });
-    return c;
-  }
-
-  function matches(h) {
-    if (state.show !== "all" && h.status !== state.show) return false;
-    if (!state.q) return true;
-    var hay = (h.title + " " + h.call + " " + h.id + " " + h.card).toLowerCase();
-    return hay.indexOf(state.q.toLowerCase()) !== -1;
-  }
-
-  function renderSeg() {
-    var c = counts();
-    var seg = $("seg");
-    Array.prototype.slice.call(seg.querySelectorAll("label")).forEach(function (n) { n.remove(); });
-    FILTERS.forEach(function (f) {
-      var label = el("label");
-      var input = el("input");
-      input.type = "radio";
-      input.name = "show";
-      input.value = f[0];
-      input.checked = state.show === f[0];
-      var span = el("span");
-      span.appendChild(document.createTextNode(f[1]));
-      span.appendChild(el("span", "n", String(c[f[0]])));
-      label.appendChild(input);
-      label.appendChild(span);
-      seg.appendChild(label);
-    });
-  }
-
-  function renderProgress() {
-    var c = counts();
-    $("readyCount").textContent = c.ready;
-    $("totalCount").textContent = c.all;
-    $("bar").max = c.all;
-    $("bar").value = c.ready;
-    var parts = [];
-    parts.push(plural(c.pull, "hold", "holds") + " still to pull");
-    if (c.missing) parts.push(c.missing + " not on shelf");
-    $("leftCount").textContent = parts.join(", ");
-  }
-
-  function renderBulk() {
-    var ids = Object.keys(selected);
-    var n = ids.length;
-    var bulk = $("bulk");
-    if (!n) { bulk.hidden = true; return; }
-    bulk.hidden = false;
-    var shown = holds.filter(function (h) { return selected[h.id] && matches(h); }).length;
-    var span = el("span", null, n > shown ? " (" + (n - shown) + " hidden by the current search or filter)" : "");
-    var count = $("bulkCount");
-    count.textContent = plural(n, "hold", "holds") + " selected";
-    count.appendChild(span);
-    $("ready").disabled = busy;
-    $("missing").disabled = busy;
-    $("clear").disabled = busy;
-    $("ready").textContent = busy ? "Marking " + n + " ready" : "Mark ready for pickup";
-  }
-
-  function areaState(list) {
-    var on = list.filter(function (h) { return selected[h.id]; }).length;
-    return { all: on === list.length && list.length > 0, some: on > 0 && on < list.length };
-  }
-
-  function renderList() {
-    var tbody = $("rows");
-    tbody.textContent = "";
-    var visible = holds.filter(matches);
-    var none = $("none");
-    $("loading").hidden = true;
-    $("listWrap").hidden = false;
-    document.querySelector("#listWrap table").hidden = visible.length === 0;
-    if (!visible.length) {
-      none.hidden = false;
-      none.textContent = "";
-      var c = counts();
-      if (state.q) {
-        var label = FILTERS.filter(function (f) { return f[0] === state.show; })[0][1].toLowerCase();
-        none.appendChild(el("strong", null, "No holds match “" + state.q + "”."));
-        none.appendChild(el("p", null, state.show === "all" ? "Check the spelling, or search by call number, hold id or card." : "The search covers holds marked “" + label + "” only. Show all holds to search everything."));
-        var b = el("button", "btn", "Clear search");
-        b.type = "button";
-        b.addEventListener("click", function () { state.q = ""; $("q").value = ""; update(); });
-        none.appendChild(b);
-      } else if (state.show === "pull") {
-        none.appendChild(el("strong", null, "Nothing left to pull."));
-        none.appendChild(el("p", null, "Every hold is ready for pickup or marked not on shelf."));
-      } else if (state.show === "ready") {
-        none.appendChild(el("strong", null, "No holds are ready yet."));
-        none.appendChild(el("p", null, "Tick the holds you pulled under To pull, then choose Mark ready for pickup."));
-      } else if (state.show === "missing") {
-        none.appendChild(el("strong", null, "No holds are marked not on shelf."));
-        none.appendChild(el("p", null, "A hold you cannot find on the shelf is listed here with its patron card."));
-      } else {
-        none.appendChild(el("strong", null, "No holds today."));
-        none.appendChild(el("p", null, "Holds appear here after the overnight request run."));
-      }
-      return;
-    }
-    none.hidden = true;
-    AREAS.forEach(function (a) {
-      var list = visible.filter(function (h) { return h.area === a.id; });
-      if (!list.length) return;
-      var tr = el("tr", "area");
-      var th = el("th");
-      th.colSpan = 6;
-      th.scope = "colgroup";
-      var label = el("label");
-      var cb = el("input");
-      cb.type = "checkbox";
-      cb.dataset.area = a.id;
-      var st = areaState(list);
-      cb.checked = st.all;
-      cb.indeterminate = st.some;
-      cb.setAttribute("aria-label", "Select all " + list.length + " shown in " + a.name);
-      label.appendChild(cb);
-      label.appendChild(document.createTextNode(a.name));
-      label.appendChild(el("span", "count", plural(list.length, "hold", "holds")));
-      th.appendChild(label);
-      tr.appendChild(th);
-      tbody.appendChild(tr);
-      list.forEach(function (h) {
-        var row = el("tr", "row" + (selected[h.id] ? " picked" : ""));
-        row.dataset.id = h.id;
-        var td0 = el("td", "sel");
-        var hit = el("label", "hit");
-        var box = el("input");
-        box.type = "checkbox";
-        box.dataset.id = h.id;
-        box.checked = !!selected[h.id];
-        box.setAttribute("aria-label", "Select " + h.title + ", " + h.call);
-        hit.appendChild(box);
-        td0.appendChild(hit);
-        var td1 = el("td", "title");
-        td1.appendChild(document.createTextNode(h.title));
-        td1.appendChild(el("span", "fmt", h.fmt));
-        var td2 = el("td", "call");
-        td2.appendChild(el("span", "mono", h.call));
-        var td3 = el("td", "hold");
-        td3.appendChild(el("span", "mono", h.id));
-        var td4 = el("td", "card");
-        td4.appendChild(el("span", "mono", "Card " + h.card));
-        var td5 = el("td", "status");
-        td5.appendChild(el("span", "st-" + h.status, STATUS_LABEL[h.status]));
-        [td0, td1, td2, td3, td4, td5].forEach(function (t) { row.appendChild(t); });
-        tbody.appendChild(row);
-      });
-    });
-  }
-
-  function renderExpiring() {
-    var list = $("exList");
-    list.textContent = "";
-    var open = expiring.filter(function (e) { return e.state === "open"; }).length;
-    $("exNote").textContent = open ? plural(open, "hold", "holds") + " still need a decision before close." : "Every expiring hold is settled.";
-    expiring.forEach(function (e) {
-      if (e.state === "released") return;
-      var li = el("li");
-      var left = el("div");
-      left.appendChild(el("p", "ex-title", e.title));
-      var meta = el("p", "ex-meta");
-      meta.appendChild(el("span", "mono", e.id));
-      meta.appendChild(el("span", null, e.bin));
-      meta.appendChild(el("span", null, "Card " + e.card));
-      if (e.state === "open") meta.appendChild(el("span", "flag", "Expires today"));
-      left.appendChild(meta);
-      li.appendChild(left);
-      var actions = el("div", "ex-actions");
-      if (e.state === "open") {
-        var ext = el("button", "btn", "Extend 3 days");
-        ext.type = "button";
-        ext.setAttribute("aria-label", "Extend 3 days, " + e.title);
-        ext.addEventListener("click", function () { extendHold(e); });
-        var rel = el("button", "btn danger", "Release hold");
-        rel.type = "button";
-        rel.setAttribute("aria-label", "Release hold " + e.id + " for " + e.title);
-        rel.addEventListener("click", function () { askRelease(e); });
-        actions.appendChild(ext);
-        actions.appendChild(rel);
-      } else {
-        actions.appendChild(el("p", "ex-done", "Extended to " + fmtDate(extendTo, false) + "."));
-      }
-      li.appendChild(actions);
-      list.appendChild(li);
-    });
-    if (!list.children.length) {
-      var li2 = el("li");
-      li2.appendChild(el("p", "ex-done", "No holds expire today. Nothing to settle."));
-      list.appendChild(li2);
-    }
-  }
-
-  function showToast(text, undo) {
-    $("toastText").textContent = text;
-    $("toast").hidden = false;
-    lastUndo = undo || null;
-    $("undo").hidden = !undo;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { $("toast").hidden = true; lastUndo = null; }, 9000);
-  }
-
-  function showError(text, retry) {
-    $("errText").textContent = text;
-    $("err").hidden = false;
-    $("retry").onclick = function () { $("err").hidden = true; retry(); };
-  }
-
-  function extendHold(e) {
-    e.state = "extended";
-    renderExpiring();
-    showToast("Extended " + e.title + " to " + fmtDate(extendTo, false) + ".", function () { e.state = "open"; renderExpiring(); });
-  }
-
-  var releasing = null;
-  function askRelease(e) {
-    releasing = e;
-    $("relH").textContent = "Release hold " + e.id + "?";
-    $("relBody").textContent = "“" + e.title + "” goes back to the shelf and card " + e.card + " is told the hold has ended.";
-    $("relGo").textContent = "Release hold " + e.id;
-    $("release").showModal();
-  }
-  $("release").addEventListener("close", function () {
-    var e = releasing;
-    releasing = null;
-    if (!e || $("release").returnValue !== "release") return;
-    e.state = "released";
-    renderExpiring();
-    showToast("Released hold " + e.id + ".", function () { e.state = "open"; renderExpiring(); });
-  });
-
-  function apply(newStatus) {
-    var ids = Object.keys(selected);
-    if (!ids.length || busy) return;
-    busy = true;
-    renderBulk();
-    setTimeout(function () {
-      if (navigator.onLine === false) {
-        busy = false;
-        renderBulk();
-        showError("Could not save " + plural(ids.length, "hold", "holds") + " to the catalog because this device is offline. Your selection is kept.", function () { apply(newStatus); });
-        return;
-      }
-      var before = {};
-      holds.forEach(function (h) { if (selected[h.id]) { before[h.id] = h.status; h.status = newStatus; } });
-      selected = {};
-      busy = false;
-      update();
-      var msg = newStatus === "ready" ? plural(ids.length, "hold", "holds") + " marked ready for pickup." : plural(ids.length, "hold", "holds") + " marked not on shelf.";
-      showToast(msg, function () {
-        holds.forEach(function (h) { if (before[h.id]) { h.status = before[h.id]; selected[h.id] = true; } });
-        update();
-      });
-    }, 450);
-  }
-
-  function update() {
-    writeHash();
-    renderSeg();
-    renderProgress();
-    renderList();
-    renderBulk();
-  }
-
-  $("rows").addEventListener("change", function (ev) {
-    var t = ev.target;
-    if (t.dataset.area) {
-      holds.filter(function (h) { return h.area === t.dataset.area && matches(h); }).forEach(function (h) {
-        if (t.checked) selected[h.id] = true; else delete selected[h.id];
-      });
-      renderList();
-      renderBulk();
-      var again = document.querySelector('input[data-area="' + t.dataset.area + '"]');
-      if (again) again.focus();
-      return;
-    }
-    if (t.dataset.id) {
-      if (t.checked) selected[t.dataset.id] = true; else delete selected[t.dataset.id];
-      var row = t.closest("tr");
-      row.classList.toggle("picked", t.checked);
-      var area = holds.filter(function (h) { return h.id === t.dataset.id; })[0].area;
-      var box = document.querySelector('input[data-area="' + area + '"]');
-      if (box) {
-        var st = areaState(holds.filter(function (h) { return h.area === area && matches(h); }));
-        box.checked = st.all;
-        box.indeterminate = st.some;
-      }
-      renderBulk();
-    }
-  });
-  $("seg").addEventListener("change", function (ev) {
-    if (ev.target.name === "show") { state.show = ev.target.value; update(); }
-  });
-  $("q").addEventListener("input", function (ev) { state.q = ev.target.value.trim(); update(); });
-  $("ready").addEventListener("click", function () { apply("ready"); });
-  $("missing").addEventListener("click", function () { apply("missing"); });
-  $("clear").addEventListener("click", function () { selected = {}; renderList(); renderBulk(); });
-  $("undo").addEventListener("click", function () {
-    var fn = lastUndo;
-    lastUndo = null;
-    $("toast").hidden = true;
-    if (fn) fn();
-  });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && !$("release").open && Object.keys(selected).length && !busy) {
-      selected = {};
-      renderList();
-      renderBulk();
-    }
-  });
-
-  readHash();
+function spines(sid) {
+  const list = HOLDS.filter((h) => h.s === sid);
+  const w = list.length * 11;
+  const bars = list.map((h, i) => {
+    const ht = 34 + ((i * 7 + sid * 3) % 5) * 5;
+    const y = 56 - ht;
+    const cls = h.st === "ready" ? "spine-ready" : h.st === "missing" ? "spine-missing" : "spine-todo";
+    const off = h.st === "ready" ? 0.5 : 0;
+    return '<rect class="' + cls + '" x="' + (i * 11 + off) + '" y="' + (y + off) + '" width="' + (h.st === "ready" ? 7 : 8) + '" height="' + (ht - (h.st === "ready" ? 1 : 0)) + '" rx="1"></rect>';
+  }).join("");
+  return '<svg class="spines" width="' + w + '" height="60" viewBox="0 0 ' + w + ' 60" aria-hidden="true" focusable="false">' + bars + '<rect class="shelf" x="0" y="57" width="' + w + '" height="3" rx="1"></rect></svg>';
+}
+function nameParts(n) {
+  const i = n.lastIndexOf(" ");
+  if (i < 0) return "<span>" + esc(n) + "</span>";
+  return "<span>" + esc(n.slice(0, i)) + "</span> <span>" + esc(n.slice(i + 1)) + "</span>";
+}
+function renderWalk() {
+  $("walk").innerHTML = SECTIONS.map((s) => {
+    const list = HOLDS.filter((h) => h.s === s.id);
+    const left = list.filter((h) => h.st !== "ready").length;
+    const label = left === 0 ? "All ready" : left + " to pull of " + list.length;
+    return '<li style="flex:' + list.length + ' 1 0"><button class="sec" type="button" data-sec="' + s.id + '" aria-pressed="' + (state.sec === s.id) + '">' +
+      spines(s.id) +
+      '<span class="sec-name"><b>' + s.id + '</b>' + nameParts(s.name) + '</span>' +
+      '<span class="sec-count">' + label + '</span></button></li>';
+  }).join("");
+}
+function renderChips() {
+  const c = counts();
+  const defs = [["topull", "To pull"], ["ready", "Ready"], ["missing", "Not on shelf"], ["all", "All holds"]];
+  $("chips").innerHTML = defs.map(([k, label]) =>
+    '<button class="chip" type="button" data-view="' + k + '" aria-pressed="' + (state.view === k) + '">' + label + ' <span class="n">' + c[k] + '</span></button>').join("");
   $("q").value = state.q;
-  renderExpiring();
-  update();
-})();
+  $("sortsel").value = state.sort;
+}
+const dayFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+function fmtDay(d) { return dayFmt.format(new Date(2026, 11, d)); }
+function statusCell(h) {
+  if (state.pending.has(h.id)) return '<span class="status st-pending">Marking…</span>';
+  return '<span class="status st-' + h.st + '">' + STATUS_LABEL[h.st] + '</span>';
+}
+function actionCell(h) {
+  const t = esc(h.t);
+  const busy = "";
+  if (h.st === "topull") {
+    return '<button class="btn btn-sm" type="button" data-act="ready" data-id="' + h.id + '" aria-label="Mark ready: ' + t + '"' + busy + '>Ready</button>' +
+      '<button class="btn btn-sm btn-quiet" type="button" data-act="missing" data-id="' + h.id + '" aria-label="Can’t find: ' + t + '"' + busy + '>Can’t find</button>';
+  }
+  if (h.st === "ready") {
+    return '<button class="btn btn-sm btn-quiet" type="button" data-act="unready" data-id="' + h.id + '" aria-label="Undo ready: ' + t + '"' + busy + '>Undo ready</button>';
+  }
+  return '<button class="btn btn-sm" type="button" data-act="found" data-id="' + h.id + '" aria-label="Found it: ' + t + '"' + busy + '>Found it</button>';
+}
+function renderTable() {
+  const list = visibleHolds();
+  $("rows").innerHTML = list.map((h) => {
+    const sel = state.sel.has(h.id);
+    return '<tr data-id="' + h.id + '" data-sel="' + sel + '" class="is-' + h.st + '">' +
+      '<td class="chk"><label><input type="checkbox" data-pick="' + h.id + '" aria-label="Select ' + esc(h.t) + '"' + (sel ? " checked" : "") + '></label></td>' +
+      '<td class="call">' + esc(h.c) + '</td>' +
+      '<td class="title"><b>' + esc(h.t) + '</b><span class="meta"><span>' + h.id + '</span>' + (h.f ? '<span>' + esc(h.f) + '</span>' : "") + '</span></td>' +
+      '<td class="pat">' + h.p + '</td>' +
+      '<td class="placed">' + fmtDay(h.d) + '</td>' +
+      '<td class="status-cell">' + statusCell(h) + '</td>' +
+      '<td class="act-cell"><div class="acts">' + actionCell(h) + '</div></td></tr>';
+  }).join("");
+  document.querySelector("table").hidden = list.length === 0;
+  const all = $("all");
+  const nSel = list.filter((h) => state.sel.has(h.id)).length;
+  all.checked = list.length > 0 && nSel === list.length;
+  all.indeterminate = nSel > 0 && nSel < list.length;
+  ["shelf", "title", "placed"].forEach((k) => {
+    const th = $("th-" + k);
+    const on = state.sort === k;
+    if (on) th.setAttribute("aria-sort", "ascending"); else th.removeAttribute("aria-sort");
+    th.querySelector("button").dataset.on = on;
+  });
+  renderEmpty(list.length);
+}
+function renderEmpty(n) {
+  const box = $("empty");
+  if (n > 0) { box.innerHTML = ""; return; }
+  const c = counts();
+  const filtered = state.q || state.sec || (state.view !== "topull" && state.view !== "all");
+  if (state.view === "topull" && !state.q && !state.sec && c.topull === 0) {
+    box.innerHTML = '<div class="empty"><h3>Every hold is pulled.</h3><p>' + c.ready + ' are ready for pickup and ' + c.missing + ' are marked not on shelf. Print the pickup slips for the ready ones, then check the hold shelf on the right.</p><button class="btn" type="button" data-go="ready">Show ready holds</button></div>';
+    return;
+  }
+  if (state.view === "missing" && !state.q && !state.sec) {
+    box.innerHTML = '<div class="empty"><h3>Nothing is marked not on shelf.</h3><p>When a copy is not where the catalog says, use Can’t find on its row and it will wait here for a second look.</p></div>';
+    return;
+  }
+  const bits = [];
+  if (state.view !== "all") bits.push(STATUS_LABEL[state.view].toLowerCase());
+  if (state.sec) bits.push(secName.get(state.sec));
+  if (state.q) bits.push("“" + state.q + "”");
+  box.innerHTML = '<div class="empty"><h3>No holds match ' + esc(bits.join(", ")) + '.</h3><p>' + (filtered ? "Clear the filters to see all " + HOLDS.length + " holds." : "Nothing to show.") + '</p><button class="btn" type="button" data-go="clear">Clear filters</button></div>';
+}
+function renderSelbar() {
+  const n = state.sel.size;
+  const busy = state.pending.size > 0;
+  $("selbar").classList.toggle("has-sel", n > 0);
+  $("selcount").textContent = n + " selected";
+  $("clearsel").hidden = n === 0;
+  const btn = $("markbtn");
+  btn.disabled = n === 0 || busy;
+  btn.textContent = busy ? "Marking " + state.pending.size + "…" : n > 0 ? "Mark " + n + " ready" : "Mark ready";
+  $("selhint").textContent = busy ? "Saving to the holds system." : n === 0 ? "Tick holds to mark them ready." : "Marks the ticked holds ready and prints nothing yet.";
+}
+function renderAlert() {
+  const a = state.alert;
+  $("alertbox").innerHTML = a ? '<div class="alert" role="alert"><div class="alert-body"><strong>' + esc(a.head) + '</strong> ' + esc(a.body) + '</div><button class="btn btn-sm btn-quiet" type="button" data-go="dismiss">Dismiss</button></div>' : "";
+}
+function renderRail() {
+  const left = EXPIRING.filter((e) => !state.released.has(e.id));
+  $("jump").innerHTML = "<span>" + left.length + (left.length === 1 ? " hold expires today" : " holds expire today") + "</span><span>Go to the list</span>";
+  const head = '<div class="panel-head"><h2>' + left.length + ' ' + (left.length === 1 ? "hold expires" : "holds expire") + ' today</h2><p>Pickup window ends 6:00 pm. Take them off the hold shelf.</p></div>';
+  if (left.length === 0) {
+    $("exp").innerHTML = head + '<div class="panel-empty"><h3>The hold shelf is clear.</h3><p>Every expiring hold has been released. Tomorrow’s list appears after the 6:00 pm sweep.</p></div>';
+    return;
+  }
+  $("exp").innerHTML = head + '<ul class="exp-list">' + left.map((e) => {
+    const nx = e.next ? "Next in queue: " + e.next + ". It goes to them." : "No one is waiting. It returns to the shelf.";
+    return '<li><div class="exp-top"><b>' + esc(e.t) + '</b><span class="exp-bin">Bin ' + e.bin + '</span></div>' +
+      '<span class="meta"><span>' + e.id + '</span><span>' + esc(e.c) + '</span><span>Patron ' + e.p + '</span></span>' +
+      '<span class="exp-next">' + nx + '</span>' +
+      '<div class="exp-foot"><span></span><button class="btn btn-sm" type="button" data-rel="' + e.id + '" aria-label="Release hold ' + e.id + ': ' + esc(e.t) + '">Release</button></div></li>';
+  }).join("") + '</ul>';
+}
+function renderAll() {
+  renderBand(); renderWalk(); renderChips(); renderTable(); renderSelbar(); renderAlert(); renderRail(); writeHash();
+}
+
+function toast(msg, undo) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button class="btn" type="button">Undo</button>' : "");
+  const box = $("toasts");
+  box.replaceChildren(el);
+  let timer = setTimeout(() => el.remove(), 9000);
+  if (undo) el.querySelector("button").addEventListener("click", () => { clearTimeout(timer); el.remove(); undo(); });
+}
+
+function markReady(ids) {
+  if (state.pending.size) return;
+  const targets = ids.map((id) => byId.get(id)).filter((h) => h.st !== "ready");
+  if (targets.length === 0) { state.sel.clear(); renderAll(); return; }
+  targets.forEach((h) => state.pending.add(h.id));
+  state.alert = null;
+  renderAll();
+  setTimeout(() => {
+    const done = [];
+    const blocked = [];
+    targets.forEach((h) => {
+      state.pending.delete(h.id);
+      if (h.st === "missing") blocked.push(h); else { h.st = "ready"; done.push(h.id); }
+      state.sel.delete(h.id);
+    });
+    if (blocked.length) {
+      blocked.forEach((h) => state.sel.add(h.id));
+      state.alert = {
+        head: blocked.length + (blocked.length === 1 ? " hold was" : " holds were") + " not marked ready.",
+        body: "The copy is marked not on shelf (" + blocked.map((h) => h.id).join(", ") + "). Search the returns cart, then use Found it on its row, or leave it for the desk lead."
+      };
+    }
+    renderAll();
+    if (done.length) {
+      toast(done.length + (done.length === 1 ? " hold marked ready." : " holds marked ready."), () => {
+        done.forEach((id) => { byId.get(id).st = "topull"; });
+        renderAll();
+      });
+    }
+  }, 600);
+}
+function setStatus(id, st, msg) {
+  const h = byId.get(id);
+  const was = h.st;
+  h.st = st;
+  state.sel.delete(id);
+  renderAll();
+  if (msg) toast(msg, () => { h.st = was; renderAll(); });
+}
+
+let relId = null;
+function askRelease(id) {
+  const e = EXPIRING.find((x) => x.id === id);
+  relId = id;
+  $("dlg-h").textContent = "Release hold " + e.id + "?";
+  $("dlg-body").innerHTML = "<b>" + esc(e.t) + "</b> is on bin " + e.bin + " for patron " + e.p + ". " +
+    (e.next ? "Patron " + e.next + " is next in the queue and will be notified." : "No one is waiting, so the copy goes back to the shelf at " + esc(e.c) + ".") +
+    " Patron " + e.p + " can no longer pick it up.";
+  $("dlg-ok").textContent = "Release " + e.id;
+  $("dlg").showModal();
+  $("dlg-keep").focus();
+}
+$("dlgform").addEventListener("submit", (ev) => {
+  const v = ev.submitter ? ev.submitter.value : "keep";
+  const id = relId;
+  relId = null;
+  if (v !== "release" || !id) return;
+  const e = EXPIRING.find((x) => x.id === id);
+  state.released.add(id);
+  renderRail();
+  toast("Hold " + e.id + " released. " + (e.next ? "Patron " + e.next + " was notified." : "The copy is going back to the shelf."), () => {
+    state.released.delete(id);
+    renderRail();
+  });
+});
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.sec) { const s = Number(t.dataset.sec); state.sec = state.sec === s ? 0 : s; renderAll(); return; }
+  if (t.dataset.view) { state.view = t.dataset.view; renderAll(); return; }
+  if (t.dataset.sort) { state.sort = t.dataset.sort; renderAll(); return; }
+  if (t.dataset.rel) { askRelease(t.dataset.rel); return; }
+  if (t.dataset.go === "clear") { state.view = "all"; state.sec = 0; state.q = ""; renderAll(); return; }
+  if (t.dataset.go === "ready") { state.view = "ready"; renderAll(); return; }
+  if (t.dataset.go === "dismiss") { state.alert = null; renderAlert(); return; }
+  if (t.dataset.act) {
+    const id = t.dataset.id;
+    const h = byId.get(id);
+    if (t.dataset.act === "ready") markReady([id]);
+    if (t.dataset.act === "missing") setStatus(id, "missing", "Marked " + h.id + " not on shelf.");
+    if (t.dataset.act === "unready") setStatus(id, "topull", h.id + " moved back to the pull list.");
+    if (t.dataset.act === "found") setStatus(id, "topull", h.id + " is back on the pull list.");
+    return;
+  }
+  if (t.id === "markbtn") markReady([...state.sel]);
+  if (t.id === "clearsel") { state.sel.clear(); renderAll(); }
+});
+document.addEventListener("change", (ev) => {
+  const t = ev.target;
+  if (t.id === "all") {
+    const list = visibleHolds();
+    list.forEach((h) => { if (t.checked) state.sel.add(h.id); else state.sel.delete(h.id); });
+    renderAll();
+    return;
+  }
+  if (t.id === "sortsel") { state.sort = t.value; renderAll(); return; }
+  if (t.dataset && t.dataset.pick) {
+    const id = t.dataset.pick;
+    if (t.checked) state.sel.add(id); else state.sel.delete(id);
+    state.lastClicked = id;
+    renderAll();
+  }
+});
+document.addEventListener("click", (ev) => {
+  const t = ev.target;
+  if (!(t instanceof HTMLInputElement) || !t.dataset.pick || !ev.shiftKey || !state.lastClicked) return;
+  const ids = visibleHolds().map((h) => h.id);
+  const a = ids.indexOf(state.lastClicked);
+  const b = ids.indexOf(t.dataset.pick);
+  if (a < 0 || b < 0) return;
+  const [lo, hi] = a < b ? [a, b] : [b, a];
+  ids.slice(lo, hi + 1).forEach((id) => state.sel.add(id));
+  state.lastClicked = t.dataset.pick;
+  setTimeout(renderAll, 0);
+});
+$("q").addEventListener("input", (ev) => { state.q = ev.target.value; renderTable(); renderChips0(); writeHash(); });
+function renderChips0() { $("sortsel").value = state.sort; }
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && !$("dlg").open && state.sel.size) { state.sel.clear(); renderAll(); }
+});
+window.addEventListener("hashchange", () => { readHash(); renderAll(); });
+
+readHash();
+renderAll();
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Envelope budget, month view
+# Envelope budget
 
 [Back to the gallery](../README.md)
 
@@ -6,15 +6,15 @@
 
 > Build the month view for a personal envelope budgeting app. The person sees what is left in each envelope, moves money from one envelope to another, and logs a purchase quickly.
 >
-> Deliver one self-contained HTML file with its CSS and any JavaScript inside it: no build step and no network requests (no CDN, web fonts or remote images). It should work opened from disk and hold up on a phone.
+> Deliver one HTML file with its CSS and any JavaScript inside it: no build step, no CDN and no remote images. Typefaces may be self-hosted woff2 files beside the page, each with its license file. It should work opened from disk and hold up on a phone.
 
 ## Desktop, 1440 by 900
 
 <table>
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
   <tr>
-    <td width="50%"><img src="before-desktop.webp" width="100%" alt="A budget month page with three equal total tiles, a filled Log purchase button beside an outlined Move money button, and six envelope cards each with a colored progress bar and an amount left."></td>
-    <td width="50%"><img src="after-desktop.webp" width="100%" alt="The same month view: one large figure for money left with the daily amount it allows, a line saying which envelope is over with a link to cover it, a ruled list of envelopes with a bar, an amount and a Move button each, and an open purchase form with one filled button."></td>
+    <td width="50%"><img src="before-desktop.webp" width="100%" alt="Three statistics cards above a grid of envelope cards with progress bars and a floating add purchase button."></td>
+    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A deep green band with the month's total and a pace meter, envelopes drawn with a flap and filled to the cash that is left, and a log purchase panel beside them."></td>
   </tr>
 </table>
 
@@ -28,42 +28,49 @@
   </tr>
 </table>
 
-## What the checks found
+## What changed
 
-| Page | Source | Rendered |
+The before page is stat cards and progress bars. The after page draws envelopes as envelopes, each with a flap and filled to the cash left in it, under a band that says where the month stands against the pace of the calendar. Schibsted Grotesk for text and Spline Sans Mono for figures both load. Outlined boxes went from 12 to 0 and shadowed boxes from 0 to 9.
+
+## Measured
+
+| | Before | After |
 | --- | --- | --- |
-| [before.html](before.html), 128 lines | 0 floor, 4 reflex | 0 floor, 0 reflex, 0 finish |
-| [after.html](after.html), 580 lines | 0 floor, 0 reflex | 0 floor, 0 reflex, 2 finish |
+| Source findings | 0 floor, 5 reflex | 0 floor, 0 reflex |
+| Source rules | `FC-COLOR-03` 3, `FC-TYPE-03` 1, `FC-CHROME-02` 1 | none |
+| Rendered findings, three widths | 3 floor, 1 reflex, 2 finish | 0 floor, 0 reflex, 0 finish |
+| Rendered rules | `FC-RENDER-01` 3, `FC-DATA-03` 2, `FC-RENDER-04` 1 | none |
+| Largest text to body text, desktop | 1.92 | 2.86 |
+| Graphic elements, desktop | 0 | 0 |
+| Outlined boxes, desktop | 12 | 0 |
+| Shadowed boxes, desktop | 0 | 9 |
 
-Findings on the before page, by rule:
+The last four rows are advisory counts from the rendered audit. They are not scores.
 
-| Rule | Count | Where | Tier | What it says |
-| --- | --- | --- | --- | --- |
-| `FC-COLOR-03` | 4 | source | reflex | Pure #fff or #000 outside a token file. Tint it, or define it as a token. |
+## The direction the agent wrote first
 
-Findings still on the after page, by rule:
-
-| Rule | Count | Where | Tier | What it says |
-| --- | --- | --- | --- | --- |
-| `FC-DATA-03` | 2 | rendered | finish | The same figure shows more than once in one view. Print it once, next to its comparison. |
-
-## The direction Floorcraft had the agent write first
-
-Ledger-green paper, a bottle-green accent, and rust red for overspent only, in one humanist sans with three sizes. The purchase form is always open because logging is the thing done most. The three directions it drafted and the full block are in [direction.md](direction.md).
-
-## How the run went
-
-- Detector: clean on the first run.
-- Rendered audit: 9 reflex and 3 finish findings on the first run. The last run has 2 finish findings, both `FC-DATA-03`: the same amount appears twice in the sample data. The agent left them, and they are in the table above.
-- Judge: the first pass failed 6 rubrics, including no prompt before discarding a half-filled move, hard-coded dates and eight font sizes. All 6 were fixed. The final pass has 31 pass and 3 unsure.
-- The before page was nearly clean on both checks: 4 reflex findings in source and none rendered.
-
-## Run the checks yourself
-
-```bash
-node scripts/cli.mjs detect docs/gallery/envelope-budget/before.html docs/gallery/envelope-budget/after.html
+```
+Surface: product
+Who: One person running a cash-envelope style budget on their phone or laptop, checking mid-month and again at the till.
+Job: See what is left in each envelope, move money between envelopes, and log a purchase in two taps and a number.
+Dials: variance 5 / motion 3 / density 6. Motion stays at the default for a product: press feedback and the envelope fill changing when the person changes it; nothing moves on load.
+Palette: Committed. The month band owns a deep ledger green, everything else is restrained green-tinted paper. Paper (oklch 0.955 0.018 140), raised (0.985 0.01 140) and sunken (0.925 0.025 140) come from green accounting ledger stock. Ink in three strengths (0.24, 0.40, 0.48 at hue 160) is the tint of the ledger rule lines. Band green (0.33 0.07 160) is the green cloth spine of a ledger. Primary is pen blue (0.42 0.15 255), blue-black fountain pen ink on ledger paper, used only for Log purchase. Fill tones show what is inside an envelope: leaf green when comfortable, amber when running low, a stamp red tint when over, always paired with words.
+Type: Two families, both self-hosted woff2 variable files beside the page with their OFL license files. Schibsted Grotesk for words, a news-desk grotesk with firm numerals-adjacent weight contrast (400 and 700). Spline Sans Mono for every amount, so cents line up in columns like a ledger. Both load through @font-face with font-display swap.
+Layout: Month band on top with the left-to-spend figure and a pace meter. Below, on wide screens, the envelopes fill the left and a rail on the right holds Log purchase (the primary action) above recent activity. On a phone the log form comes first, then the envelopes, then activity. Moving money is a quiet button on each envelope and on the band.
+Decision: The envelope is the unit of the whole page, and logging a purchase never leaves the page: no modal, amount field first, focus returns to it after each entry. Cut: charts of categories, month-over-month history, goals, account balances, any card of four equal totals.
+Signature: Each envelope is drawn as an envelope: a V flap in line, a body, and the remaining cash as a fill that rises inside it, drawn in inline SVG and CSS, sitting in the envelope grid. When the fill drops after a purchase the person sees it fall.
+Source: shadcn fallback not used; built by hand in one file with its own tokens (no external component source searched, no vendored code).
+Rejected: Kraft-brown paper with stamp red and a serif (cash envelope literal, but it is the cream-and-terracotta look and says nothing about this person's month). Bank-teal and white with a rounded sans (reads as every banking app, and teal is taken by other pages in this set).
 ```
 
-```bash
-node scripts/cli.mjs render docs/gallery/envelope-budget/before.html docs/gallery/envelope-budget/after.html
-```
+## Left open
+
+- The judge marked `FC-NAV-02` and `FC-ACT-03` as not met and scored `FC-JUDGE-03` at 1 of 3.
+- Logging a purchase and moving money between envelopes were not clicked through.
+- The graphic count reads 0 because the metric misses the small drawn envelopes.
+
+## Files
+
+- [before.html](before.html)
+- [after.html](after.html)
+- [direction.md](direction.md)

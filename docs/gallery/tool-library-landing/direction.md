@@ -1,26 +1,11 @@
-# tool-library-landing direction
-
-Surface read: marketing. A public landing page for neighbors deciding whether to join a volunteer-run lending library.
-
-## Three directions drafted
-
-1. Tape measure. Galvanized steel grey paper, forge black ink, one tape-measure yellow accent used as a fill. Condensed grotesk for headings and labels, a text serif for the explaining paragraphs. Traced to the yellow case of a tape measure, the grey of galvanized buckets and the black of a stamped tool label.
-2. Shadow board. A deep teal painted board with white tool outlines and one safety-orange accent. A slab-less geometric sans throughout. Would have cost: teal with orange is the most common two-color pairing on the web, and large teal fields make long reading text tiring.
-3. Chalk line. Clean white paper, chalk-line blue and navy ink, a humanist sans. Would have cost: it reads like a bank or a clinic, and the blue sits next to default link blue, so nothing says tools.
-
-Pick: Tape measure. The yellow is the one color every neighbor already associates with measuring and building, it takes dark text at high contrast so the sign-up button is readable at arm's length, and the serif body makes the rules read like a handbook rather than an ad.
-
-## Direction block
-
-```
 Surface: marketing
-Who: A neighbor who needs a tile saw twice a year, or a volunteer-curious person, reading on a phone in the evening and wary of paying for another membership.
-Job: Explain how borrowing works, what it costs and when the doors are open, and get a person to send a sign-up.
-Dials: variance 7 / motion 2 / density 4 (motion below the marketing start of 5: a lending library has no reason to perform; the only movement is press feedback and the FAQ opening)
-Palette: Paper #E7E9E8, galvanized steel, the page. Surface #F4F5F4, a painted tool-tag card, used for the form and the loan tag. Ink #15181A, the stamped black on tool labels, used for the hero block and all text. Muted #4A5258, shadow-board grey, secondary text. Line #C3C8CA, a pencil line on the bench. Accent #F2B300, tape-measure yellow, used as the fill of Join and Send buttons and the underline of the current hours row, never as text on paper. It also fills the selected plan in the form, underlines nav links on hover and fills the skip link. Error #A12A1E, used only on field errors.
-Type: Display and interface text in a condensed grotesk stack (Bahnschrift, DIN, Franklin Gothic, Liberation Sans Narrow), set big and tight like a stamped label. Reading text in a text serif stack (Charter, Sitka, Cambria, Georgia), so the paragraphs feel like a manual. Two clearly different families. No web fonts.
-Layout: A black hero block with the headline, the one yellow button, and a paper loan tag as the only picture. Then a long left-aligned column: borrowing as a four-step list beside the rules in a definition list, membership as a three-row table, hours as a table that marks today, a short FAQ, and the sign-up form last. Everything scrolls; the header only links to the sections. On a phone the tables become stacked rows.
-Decision: The hero picture is a real loan tag showing what a borrow looks like (tool, out, due, condition), instead of a stock photo or an icon row, and the page never states a number it cannot back: prices and hours are labeled as sample. Cut: icon tiles, testimonials, member counts, a newsletter box, a gradient, a second accent.
-Source: The 21st API key (API_21ST) is not available in this run, so no 21st search or install was done. This is one static HTML file, so no React, shadcn or registry install either. Markup written by hand.
-Rejected: Shadow board teal with orange, because it is the default pairing and teal fields tire the eye on long text. Chalk line blue on white, because it reads as a bank and sits near link blue.
-```
+Who: a neighbor who needs a drill once a year and is deciding whether to join a volunteer-run lending library
+Job: explain borrowing, cost and hours in one read, and get them to sign up (proposal, the brief names no one)
+Dials: variance 7 / motion 4 / density 4. Motion is one staged swing of the two "on loan" tags in the first screen, off under reduced motion; nothing else animates on load.
+Palette: committed. The first screen and the sign-up band are drenched in workshop enamel teal (oklch 0.36 0.06 195, from painted pegboard); page paper is mint-tinted grey (oklch 0.965 0.012 175) with raised (0.985) and sunken (0.925) steps; ink is deep teal-grey (oklch 0.24 0.03 200) in three strengths; the one accent is hang-tag yellow (oklch 0.86 0.17 92) used only for the primary action and the "on loan" tags, from the paper tags on borrowed tools.
+Type: one family, Bricolage Grotesque, variable woff2 (latin, opsz axis) self-hosted beside the page with its OFL license and loaded by @font-face with font-display swap. Chosen for its ink-trap, signwriter feel at weight 800 against a calm 400 body. Fallback system-ui.
+Layout: single page scrolls; first screen is headline left and the shadow board right; then four loan steps as a numbered strip, a pricing ledger beside its copy, a week of opening hours drawn as bars, and the sign-up band. Primary action: Join the library, in the hero and in the form. Quiet: nav, footer, sample notes.
+Decision: the shadow board is the explanation. An empty painted outline means a tool is out, which is the whole loan system in one picture. Cut: stock photos, testimonial carousel, feature icon grid, three equal pricing cards.
+Signature: the pegboard shadow board in the first screen, flat painted tool silhouettes in four present and two empty outlines with yellow "on loan" tags, drawn as inline SVG with a text equivalent.
+Source: shadcn fallback not used; hand-built semantic HTML and CSS, no component library.
+Rejected: (1) Hi-vis orange and charcoal with a condensed grotesk, rejected as the generic hardware-store flyer. (2) Library-card paper, ink blue and a book serif, rejected because it makes the tools look like books and hides the shop-floor feel.

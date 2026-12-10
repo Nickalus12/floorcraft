@@ -5,65 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holds Desk</title>
 <style>
+:root{--bg:#faf6ee;--ink:#2b2420;--muted:#6f655b;--line:#e3d9c7;--accent:#8c2f39;--accent2:#2f5d62;--card:#fffdf8;--warn:#c2410c;--ok:#2f7d4f}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#f4f1ea;color:#222}
-header{background:#274c43;color:#fff;padding:14px 16px}
-header h1{margin:0;font-size:1.3rem}
-header p{margin:4px 0 0;font-size:.9rem;opacity:.85}
-.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #ccc;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:2}
-.bar input{flex:1 1 180px;padding:9px;font-size:1rem;border:1px solid #999;border-radius:4px}
-.tabs button{padding:9px 12px;border:1px solid #274c43;background:#fff;color:#274c43;font-size:.9rem;cursor:pointer}
-.tabs button.on{background:#274c43;color:#fff}
-.stats{padding:10px 16px;font-size:.95rem}
-ul{list-style:none;margin:0;padding:0 16px 40px}
-li{background:#fff;border:1px solid #d6d0c2;border-left:6px solid #274c43;border-radius:4px;margin-bottom:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-li.today{border-left-color:#b3261e}
-li.ready{opacity:.6;border-left-color:#888}
-.info{flex:1 1 220px}
-.t{font-weight:bold}
-.m{font-size:.85rem;color:#555}
-.tag{display:inline-block;font-size:.75rem;background:#b3261e;color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px}
-.loc{font-family:monospace;background:#eee;padding:2px 6px;border-radius:3px}
-li button{padding:10px 14px;font-size:.95rem;border:0;background:#274c43;color:#fff;border-radius:4px;cursor:pointer}
-li.ready button{background:#777}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;line-height:1.45}
+header{padding:22px 24px 14px;border-bottom:3px double var(--accent)}
+header h1{margin:0;font-size:1.8rem;color:var(--accent)}
+header p{margin:4px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:4px;padding:0 24px;margin-top:14px;flex-wrap:wrap}
+.tab{font:inherit;background:transparent;border:1px solid var(--line);border-bottom:none;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:700;border-color:var(--accent)}
+.tab span{background:var(--accent2);color:#fff;border-radius:10px;padding:1px 8px;font-size:.8rem;margin-left:6px}
+.tab.exp span{background:var(--warn)}
+.panel{background:var(--card);border-top:1px solid var(--accent);padding:16px 24px 30px;min-height:60vh}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.tools input{flex:1 1 220px}
+.prog{color:var(--muted);font-size:.9rem;margin-left:auto}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}
+.item.done{opacity:.55}
+.item input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent2)}
+.title{font-weight:700;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.9rem}
+.call{display:inline-block;background:#efe6d3;border-radius:4px;padding:1px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;color:var(--ink)}
+.loc{font-weight:700;color:var(--accent2)}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:6px;font-family:system-ui,sans-serif}
+.tag.today{background:#ffedd5;color:var(--warn)}
+.tag.ill{background:#e0e7ff;color:#3730a3}
+.btn{font:inherit;font-size:.9rem;border:1px solid var(--accent2);background:var(--accent2);color:#fff;padding:7px 14px;border-radius:6px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--accent2)}
+.btn.red{background:#fff;color:var(--accent);border-color:var(--accent)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+.bulk{margin-bottom:12px}
+@media(max-width:640px){
+.item{grid-template-columns:28px 1fr}
+.actions{grid-column:2;justify-content:flex-start}
+header,.panel{padding-left:14px;padding-right:14px}
+.tabs{padding:0 14px}
+}
 </style>
 </head>
 <body>
-<header><h1>Holds Desk</h1><p id="d"></p></header>
-<div class="bar">
-<input id="q" type="search" placeholder="Search title, patron, barcode" aria-label="Search holds">
-<div class="tabs"><button data-f="pull" class="on">To pull</button><button data-f="today">Expiring today</button><button data-f="ready">Ready</button><button data-f="all">All</button></div>
+<header>
+<h1>Holds Desk</h1>
+<p id="date"></p>
+</header>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t-pull" aria-selected="true" data-t="pull">To pull<span id="n-pull">0</span></button>
+<button class="tab" role="tab" id="t-ready" aria-selected="false" data-t="ready">Ready for pickup<span id="n-ready">0</span></button>
+<button class="tab exp" role="tab" id="t-exp" aria-selected="false" data-t="exp">Expiring today<span id="n-exp">0</span></button>
 </div>
-<div class="stats" id="s"></div>
-<ul id="l"></ul>
+<div class="panel" id="panel"></div>
 <script>
-document.getElementById('d').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-var T=["The Light Between Oceans","Braiding Sweetgrass","Where the Crawdads Sing","Educated","Atomic Habits","The Midnight Library","Project Hail Mary","Piranesi","Lessons in Chemistry","Demon Copperhead","Tomorrow, and Tomorrow","The Overstory","Klara and the Sun","Circe","Station Eleven","Sapiens","Hamnet","The Hobbit","Dune","Matrix"];
-var N=["Alvarez","Brooks","Chen","Dlamini","Evans","Fischer","Garcia","Huang","Ibrahim","Jones","Kowalski","Lee","Morales","Nguyen","Okafor","Patel"];
-var H=[];
-for(var i=0;i<60;i++){H.push({id:i,title:T[i%T.length],patron:N[(i*7)%N.length]+" #"+(1000+i*37),shelf:String.fromCharCode(65+i%8)+"-"+(100+(i*13)%300),exp:i%9==0,ready:false})}
-var f="pull",ul=document.getElementById('l'),q=document.getElementById('q');
-function r(){
-var t=q.value.toLowerCase(),n=0,a=0,x=0;
-H.forEach(function(h){if(!h.ready){n++;if(h.exp)x++}});
-document.getElementById('s').textContent=n+" left to pull, "+x+" expire today, "+(H.length-n)+" ready";
-ul.innerHTML="";
-H.filter(function(h){
-if(t&&(h.title+h.patron).toLowerCase().indexOf(t)<0)return false;
-if(f=="pull")return !h.ready;if(f=="today")return h.exp&&!h.ready;if(f=="ready")return h.ready;return true;
-}).sort(function(a,b){return a.shelf<b.shelf?-1:1}).forEach(function(h){
-var li=document.createElement('li');li.className=(h.exp?'today ':'')+(h.ready?'ready':'');
-li.innerHTML='<div class="info"><div class="t"></div><div class="m"></div></div><span class="loc"></span><button></button>';
-li.querySelector('.t').textContent=h.title;
-if(h.exp){var s=document.createElement('span');s.className='tag';s.textContent='Expires today';li.querySelector('.t').appendChild(s)}
-li.querySelector('.m').textContent=h.patron;
-li.querySelector('.loc').textContent=h.shelf;
-var b=li.querySelector('button');b.textContent=h.ready?'Undo':'Mark ready';
-b.onclick=function(){h.ready=!h.ready;r()};
-ul.appendChild(li)});
+document.getElementById("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const titles=["The Salt Path","Remarkable Creatures","A Field Guide to Bees","Quiet Harbor","The Long Winter","Orchard Keepers","Letters From the Coast","Atlas of Small Rivers","Bread and Ashes","The Cartographer's Wife","Night Train to Wren","Kitchen Table Math","Understory","Paper Lanterns","The Last Ferry","Sourdough for Beginners","Garden in Shade","A History of Salt","River Maps","The Borrowed Year","Moth Season","Tiny Habits at Home","Lighthouse Keepers","Drawing the Birds","The Glass Orchard","Winter Soups","Echo Valley","Thread and Needle","The Weather Inside","Small Gods of the Sea","How to Read a Tree","The Quiet Hour","Copper Hills","Midnight Pantry","The Swim","Bicycle Atlas","Fieldnotes","The Painter's Garden","Woodworking Basics","Tidewater","Arrow of Dawn","A Kinder Economy","Stone Soup Stories","The Weaver's Daughter","North of Nowhere","Making Cheese at Home","Clocks and Seasons","The Hollow Oak","Ink and Iron","Sparrow Street","Mapping the Stars","The Salt Merchant","Radio Silence Club","Backyard Chickens","Grandmother's Almanac","Lantern Hill","The Dyer's Hand","Pocket Birds","Beneath the Pier","Trail Runner's Guide"];
+const authors=["Reyes","Halloran","Okonkwo","Bright","Sandoval","Mercer","Lindgren","Abara","Whitlock","Tanaka","Petrov","Greer","Navarro","Castellano","Dube","Fairweather"];
+const shelves=["FIC","NF","MYS","SCI","BIO","CKB","GDN","TRV"];
+const holds=titles.map((t,i)=>{
+const sh=shelves[(i*3)%shelves.length];
+const author=authors[(i*7)%authors.length];
+return{id:i,title:t,author:author,call:sh+" "+author.slice(0,3).toUpperCase(),aisle:"Aisle "+(1+(i*5)%9)+(["A","B","C"][i%3]),patron:"Card ending "+String(1000+(i*379)%9000).slice(-4),pos:i%2?"Branch shelf":"Branch shelf",ill:i%11===5,state:i%6===1?"ready":"pull",expires:i%9===4?0:1+i%6};
+});
+holds.forEach(h=>{if(h.state==="ready"&&h.expires===0)h.expires=2});
+let tab="pull",q="",sortBy="loc";
+const panel=document.getElementById("panel");
+function lists(){
+return{
+pull:holds.filter(h=>h.state==="pull"),
+ready:holds.filter(h=>h.state==="ready"),
+exp:holds.filter(h=>h.state!=="gone"&&h.expires===0)
+};
 }
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(function(c){c.classList.toggle('on',c==b)});r()}});
-q.oninput=r;r();
+function counts(){
+const l=lists();
+for(const k in l)document.getElementById("n-"+k).textContent=l[k].length;
+}
+function row(h){
+const tags=(h.expires===0?'<span class="tag today">Expires today</span>':"")+(h.ill?'<span class="tag ill">Interlibrary loan</span>':"");
+let acts="";
+if(tab==="pull")acts='<button class="btn" data-a="ready" data-id="'+h.id+'">Mark ready</button><button class="btn sec" data-a="miss" data-id="'+h.id+'">Not on shelf</button>';
+else if(tab==="ready")acts='<button class="btn sec" data-a="back" data-id="'+h.id+'">Undo</button>';
+else acts=(h.state==="ready"?'<button class="btn sec" data-a="extend" data-id="'+h.id+'">Extend 3 days</button>':"")+'<button class="btn red" data-a="release" data-id="'+h.id+'">Release hold</button>';
+return'<div class="item"><input type="checkbox" aria-label="Select '+h.title+'" data-sel="'+h.id+'"><div><div class="title">'+h.title+tags+'</div><div class="sub">'+h.author+' &middot; <span class="call">'+h.call+'</span> &middot; <span class="loc">'+h.aisle+'</span> &middot; '+h.patron+'</div></div><div class="actions">'+acts+'</div></div>';
+}
+function render(){
+counts();
+document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
+let list=lists()[tab].filter(h=>!q||(h.title+" "+h.author+" "+h.call).toLowerCase().includes(q));
+if(sortBy==="loc")list.sort((a,b)=>a.aisle.localeCompare(b.aisle)||a.call.localeCompare(b.call));
+else if(sortBy==="title")list.sort((a,b)=>a.title.localeCompare(b.title));
+else list.sort((a,b)=>a.expires-b.expires);
+const total=holds.filter(h=>h.state==="pull").length;
+let head='<div class="tools"><input type="search" id="q" placeholder="Search title, author or call number" value="'+q.replace(/"/g,"")+'" aria-label="Search"><label>Sort <select id="sort"><option value="loc"'+(sortBy==="loc"?" selected":"")+'>Shelf order</option><option value="title"'+(sortBy==="title"?" selected":"")+'>Title</option><option value="exp"'+(sortBy==="exp"?" selected":"")+'>Expiry</option></select></label>'+(tab==="pull"?'<span class="prog">'+(holds.filter(h=>h.state==="ready").length)+' pulled, '+total+' to go</span>':"")+'</div>';
+if(tab==="pull")head+='<div class="bulk"><button class="btn" id="bulkReady">Mark checked as ready</button> <button class="btn sec" id="all">Check all shown</button></div>';
+panel.innerHTML=head+(list.map(row).join("")||'<div class="empty">Nothing here.</div>');
+const qi=document.getElementById("q");
+if(document.activeElement===document.body&&q){qi.focus();qi.setSelectionRange(q.length,q.length);}
+}
+panel.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value.toLowerCase();render();const qi=document.getElementById("q");qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length);}});
+panel.addEventListener("change",e=>{if(e.target.id==="sort"){sortBy=e.target.value;render();}});
+panel.addEventListener("click",e=>{
+if(e.target.id==="all"){panel.querySelectorAll("[data-sel]").forEach(c=>c.checked=true);return;}
+if(e.target.id==="bulkReady"){
+panel.querySelectorAll("[data-sel]:checked").forEach(c=>{holds[c.dataset.sel].state="ready";});
+render();return;
+}
+const b=e.target.closest("[data-a]");
+if(!b)return;
+const h=holds[b.dataset.id];
+const a=b.dataset.a;
+if(a==="ready")h.state="ready";
+else if(a==="back")h.state="pull";
+else if(a==="miss"){h.state="gone";}
+else if(a==="release"){h.state="gone";}
+else if(a==="extend"){h.expires=3;}
+render();
+});
+document.querySelector(".tabs").addEventListener("click",e=>{
+const b=e.target.closest(".tab");
+if(!b)return;
+tab=b.dataset.t;
+render();
+});
+render();
 </script>
 </body>
 </html>

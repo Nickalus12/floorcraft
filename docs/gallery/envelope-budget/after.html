@@ -3,576 +3,738 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>March 2027 envelopes</title>
+<title>December 2026 envelopes</title>
 <style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("../fonts/spline-sans-mono/spline-sans-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
-  --paper: #eef2ee;
-  --panel: #f8faf7;
-  --ink: #17231d;
-  --muted: #4f5f55;
-  --line: #cbd5ce;
-  --track: #d9e2dc;
-  --bar: #3b5246;
-  --accent: #1f6b4a;
-  --accent-hover: #185a3d;
-  --accent-ink: #f4f8f5;
-  --warn: #9b2c1a;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --press: 120ms;
-  --font: "Avenir Next", "Segoe UI", "Noto Sans", "Helvetica Neue", sans-serif;
   color-scheme: light;
+  --paper: oklch(0.955 0.018 140);
+  --raised: oklch(0.987 0.01 140);
+  --sunken: oklch(0.925 0.025 140);
+  --ink: oklch(0.24 0.04 160);
+  --ink-2: oklch(0.38 0.035 160);
+  --ink-3: oklch(0.46 0.03 160);
+  --line: oklch(0.24 0.04 160 / 0.14);
+  --line-strong: oklch(0.24 0.04 160 / 0.32);
+  --band: oklch(0.33 0.07 160);
+  --band-deep: oklch(0.27 0.06 160);
+  --band-ink: oklch(0.97 0.015 140);
+  --band-2: oklch(0.84 0.05 150);
+  --band-line: oklch(0.97 0.015 140 / 0.28);
+  --pen: oklch(0.42 0.15 255);
+  --pen-hover: oklch(0.36 0.15 255);
+  --pen-ink: oklch(0.985 0.005 255);
+  --fill-ok: oklch(0.86 0.09 145);
+  --fill-low: oklch(0.88 0.11 85);
+  --over: oklch(0.46 0.16 28);
+  --over-tint: oklch(0.93 0.045 28);
+  --low-ink: oklch(0.42 0.09 70);
+  --ok-ink: oklch(0.38 0.09 150);
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 14px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-env: 0 1px 2px oklch(0.24 0.04 160 / 0.1), 0 10px 22px -14px oklch(0.24 0.04 160 / 0.3);
+  --shadow-float: 0 2px 4px oklch(0.24 0.04 160 / 0.12), 0 18px 40px -12px oklch(0.24 0.04 160 / 0.38);
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: "Spline Sans Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; accent-color: var(--pen); }
 body {
   margin: 0;
-  color: var(--ink);
   background: var(--paper);
-  font-family: var(--font);
+  color: var(--ink);
+  font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.5;
+  caret-color: var(--pen);
+  min-height: 100vh;
 }
-h1, h2, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
-.page {
-  max-width: 1080px;
+::selection { background: var(--pen); color: var(--pen-ink); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; }
+p { text-wrap: pretty; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.band :focus-visible, .band-bar :focus-visible { outline-color: var(--band-ink); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.band {
+  background: var(--band);
+  color: var(--band-ink);
+  padding: var(--s-6) var(--s-6) var(--s-6);
+}
+.band-in {
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
   display: grid;
-  gap: 24px 40px;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "summary" "log" "envelopes" "recent";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: var(--s-6) var(--s-7);
+  align-items: end;
 }
-.head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.head h1 { font-size: 16px; font-weight: 750; }
-.head p { color: var(--muted); font-size: 13px; }
-.summary { grid-area: summary; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.summary .figure { font-size: 40px; font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; }
-.summary .figure small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.summary .compare { margin-top: 8px; color: var(--muted); }
-.summary .compare strong { color: var(--ink); font-weight: 600; }
-.notice { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--warn); font-weight: 600; }
-.notice[hidden] { display: none; }
-.log { grid-area: log; }
-.envelopes { grid-area: envelopes; }
-.recent { grid-area: recent; }
-h2 { font-size: 16px; font-weight: 650; margin-bottom: 12px; }
-.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
-.field { display: grid; gap: 4px; margin-bottom: 12px; }
-.field label { font-size: 13px; font-weight: 600; }
-.field .hint { font-size: 13px; color: var(--muted); }
-.field .err { font-size: 13px; color: var(--warn); font-weight: 600; }
-.field .err[hidden] { display: none; }
-input, select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  font: inherit;
-  color: var(--ink);
-  background: var(--panel);
-  border: 1px solid #8a9a8f;
-  border-radius: 6px;
-}
-input[aria-invalid="true"] { border-color: var(--warn); border-width: 2px; }
-.amount-wrap { position: relative; }
-.amount-wrap span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-.amount-wrap input { padding-left: 26px; font-size: 16px; font-weight: 600; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-button {
-  font: inherit;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color var(--press) var(--ease-out), transform var(--press) var(--ease-out);
-}
-button:active { transform: scale(0.97); }
-.primary { width: 100%; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); font-weight: 650; }
-.primary:hover { background: var(--accent-hover); }
-.primary[aria-busy="true"] { cursor: progress; opacity: 0.85; }
-.quiet { color: var(--ink); background: transparent; border: 1px solid #8a9a8f; }
-.quiet:hover { background: var(--track); }
-.link { min-height: 44px; padding: 8px 4px; color: var(--accent); background: none; border: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.env-list { border-top: 1px solid var(--line); }
-.env {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name left" "bar bar" "meta move";
-  gap: 6px 12px;
+.dateline {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  gap: var(--s-2) var(--s-3);
+  font-size: 14px;
+  color: var(--band-2);
+  margin-top: var(--s-2);
 }
-.env .name { grid-area: name; font-weight: 600; overflow-wrap: anywhere; }
-.env .left { grid-area: left; text-align: right; font-size: 16px; font-weight: 650; }
-.env .left.over { color: var(--warn); }
-.env .bar { grid-area: bar; height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
-.env .bar i { display: block; height: 100%; width: 100%; background: var(--bar); transform-origin: left center; transition: transform 240ms var(--ease-out); }
-.env .bar i.over { background: var(--warn); }
-.env .meta { grid-area: meta; font-size: 13px; color: var(--muted); }
-.env .meta .over { color: var(--warn); font-weight: 600; }
-.env .move { grid-area: move; min-height: 44px; padding: 6px 14px; }
-.filter { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.filter h2 { margin: 0; }
-.pick { display: flex; align-items: center; gap: 8px; }
-.pick label { font-size: 13px; color: var(--muted); }
-.filter select { width: auto; min-width: 150px; }
-.buys { border-top: 1px solid var(--line); }
-.buys li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.buys .what { font-weight: 600; overflow-wrap: anywhere; }
-.buys .amt { text-align: right; font-weight: 600; }
-.buys .sub { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
-.empty { padding: 16px 0; color: var(--muted); }
-.empty strong { display: block; color: var(--ink); }
-.discard { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; }
-.discard[hidden] { display: none; }
+.sample {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--band-line);
+  border-radius: var(--r-1);
+  font-size: 13px;
+  color: var(--band-ink);
+}
+.band h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.005em; }
+.left-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); margin-top: var(--s-5); }
+.left-fig .big { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+.left-fig .cap { font-size: 16px; color: var(--band-2); }
+.pace { margin-top: var(--s-2); }
+.pace-head { display: flex; justify-content: space-between; gap: var(--s-3); font-size: 14px; color: var(--band-2); margin-bottom: var(--s-2); }
+.track { position: relative; height: 14px; background: var(--band-deep); border-radius: var(--r-2); }
+.track .spent { position: absolute; inset: 0 auto 0 0; background: var(--band-ink); border-radius: var(--r-2); min-width: 14px; }
+.track .today { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--fill-low); }
+.track-legend { display: flex; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-3); font-size: 13px; color: var(--band-2); }
+.pace-note { font-size: 14px; margin-top: var(--s-3); color: var(--band-ink); }
+.band-bar { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--pen); color: var(--pen-ink); border-color: var(--pen); }
+.btn.primary:hover { background: var(--pen-hover); }
+.btn.primary[aria-busy="true"] { cursor: progress; }
+.btn.ghost:hover { background: var(--sunken); }
+.btn.on-band { border-color: var(--band-line); color: var(--band-ink); }
+.btn.on-band:hover { background: var(--band-deep); }
+.btn.small { min-height: 40px; padding: 0 var(--s-3); font-size: 14px; }
+.btn.sunk { background: var(--sunken); border-color: transparent; }
+.btn.sunk:hover { background: oklch(0.9 0.03 140); }
+
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-6) var(--s-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  grid-template-areas: "envs log" "envs activity";
+  grid-template-rows: auto 1fr;
+  gap: var(--s-6) var(--s-7);
+  align-items: start;
+}
+.envs { grid-area: envs; min-width: 0; }
+.log { grid-area: log; min-width: 0; }
+.activity { grid-area: activity; min-width: 0; }
+
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
+.sec-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.005em; }
+.filters { display: flex; gap: var(--s-1); padding: 3px; background: var(--sunken); border-radius: var(--r-2); }
+.filters button {
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-1);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--raised); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px oklch(0.24 0.04 160 / 0.14); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: var(--s-4); }
+.env {
+  position: relative;
+  min-width: 0;
+  min-height: 236px;
+  background: var(--raised);
+  border-radius: 4px 4px var(--r-3) var(--r-3);
+  box-shadow: var(--shadow-env);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.env .level {
+  position: absolute;
+  inset: 0;
+  background: var(--fill-ok);
+  transform-origin: bottom;
+  transition: transform 320ms var(--ease-out);
+  z-index: -1;
+}
+.env.low .level { background: var(--fill-low); }
+.env.over { background: var(--over-tint); }
+.env.over .level { display: none; }
+.env .flap { display: block; width: 100%; height: 40px; flex: none; }
+.env .flap .f { fill: var(--sunken); }
+.env .flap .e { fill: none; stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.env.over .flap .f { fill: oklch(0.89 0.06 28); }
+.env-body { padding: var(--s-2) var(--s-4) var(--s-4); display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.env h3 { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.env .left { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; margin-top: var(--s-2); overflow-wrap: anywhere; }
+.env .of { font-size: 14px; color: var(--ink-2); margin-top: var(--s-1); }
+.env .status { font-size: 14px; font-weight: 700; margin-top: var(--s-2); color: var(--ok-ink); }
+.env.low .status { color: var(--low-ink); }
+.env.over .status { color: var(--over); }
+.env .moved { font-size: 13px; color: var(--ink-2); margin-top: var(--s-1); }
+.env-actions { margin-top: auto; padding-top: var(--s-3); display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.env-actions .btn { flex: 1 1 auto; background: oklch(0.987 0.01 140 / 0.7); }
+.env-actions .btn:hover { background: var(--raised); }
+
+.panel { background: var(--raised); border-radius: var(--r-3); padding: var(--s-5); box-shadow: var(--shadow-env); }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s-4); min-width: 0; }
+.field label { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.input {
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  width: 100%;
+  min-width: 0;
+}
+.input:focus-visible { outline-offset: 1px; border-color: var(--pen); }
+.input[aria-invalid="true"] { border-color: var(--over); background: var(--over-tint); }
+.money { position: relative; }
+.money span { position: absolute; left: var(--s-3); top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; font-family: var(--mono); }
+.money .input { padding-left: 28px; font-family: var(--mono); font-size: 22px; font-weight: 500; }
+.err { font-size: 14px; color: var(--over); font-weight: 600; }
+.hint { font-size: 14px; color: var(--ink-2); }
+.hint.warn { color: var(--over); font-weight: 600; }
+.row2 { display: grid; grid-template-columns: 1fr; gap: 0; }
+.log .btn.primary { width: 100%; min-height: 52px; font-size: 16px; }
+.log h2 { font-size: 22px; font-weight: 700; margin-bottom: var(--s-1); }
+.log .sub { font-size: 14px; color: var(--ink-2); margin-bottom: var(--s-4); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: var(--s-3); padding: var(--s-3) 0; border-top: 1px solid var(--line); align-items: baseline; }
+.list li:first-child { border-top: 0; }
+.list .d { font-size: 14px; color: var(--ink-2); }
+.list .t { min-width: 0; overflow-wrap: anywhere; }
+.list .t b { font-weight: 600; display: block; }
+.list .t span { font-size: 14px; color: var(--ink-2); }
+.list .a { text-align: right; font-size: 16px; white-space: nowrap; }
+.list .a.mv { color: var(--ink-2); }
+.list li.skel .bar { height: 14px; background: var(--sunken); border-radius: 4px; }
+.list li.skel .bar.w { width: 70%; }
+.activity .sec-head { margin-bottom: var(--s-2); }
+.empty { padding: var(--s-5); border: 1px dashed var(--line-strong); border-radius: var(--r-3); text-align: left; }
+.empty h3 { font-size: 16px; font-weight: 700; margin-bottom: var(--s-2); }
+.empty p { color: var(--ink-2); margin-bottom: var(--s-4); max-width: 52ch; }
+.alert { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); padding: var(--s-4); background: var(--over-tint); color: var(--over); border-radius: var(--r-2); font-weight: 600; margin-bottom: var(--s-4); }
+.alert .btn { color: var(--over); border-color: var(--over); }
+.skel-env { min-height: 236px; border-radius: 4px 4px var(--r-3) var(--r-3); background: var(--sunken); }
+.foot { max-width: 1360px; margin: 0 auto; padding: 0 var(--s-6) var(--s-6); font-size: 14px; color: var(--ink-3); }
+
 dialog {
-  width: min(440px, calc(100vw - 24px));
-  padding: 20px;
+  border: 0;
+  padding: var(--s-5);
+  border-radius: var(--r-3);
+  background: var(--raised);
   color: var(--ink);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  width: min(460px, calc(100vw - 24px));
+  box-shadow: var(--shadow-float);
 }
-dialog::backdrop { background: rgb(23 35 29 / 0.45); }
-dialog h2 { font-size: 16px; }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-.actions .primary { width: auto; }
+dialog::backdrop { background: oklch(0.24 0.04 160 / 0.5); }
+dialog h2 { font-size: 22px; font-weight: 700; margin-bottom: var(--s-1); }
+dialog .sub { color: var(--ink-2); font-size: 14px; margin-bottom: var(--s-4); }
+.preview { background: var(--sunken); border-radius: var(--r-2); padding: var(--s-3) var(--s-4); margin-bottom: var(--s-4); font-size: 14px; display: grid; gap: var(--s-1); }
+.preview div { display: flex; justify-content: space-between; gap: var(--s-3); }
+.dlg-actions { display: flex; gap: var(--s-3); justify-content: flex-end; flex-wrap: wrap; }
+
 .toast {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  max-width: 460px;
-  margin: 0 auto;
+  left: 50%;
+  bottom: var(--s-5);
+  transform: translateX(-50%);
+  max-width: calc(100vw - 24px);
+  background: var(--band-deep);
+  color: var(--band-ink);
+  border-radius: var(--r-2);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 8px 8px 16px;
-  color: var(--accent-ink);
-  background: var(--ink);
-  border-radius: 8px;
+  gap: var(--s-3);
+  box-shadow: var(--shadow-float);
+  z-index: 10;
 }
-.toast[hidden] { display: none; }
-.toast button { color: var(--accent-ink); background: transparent; border: 1px solid #8fa397; }
-.toast button:hover { background: #2b3b32; }
-@media (min-width: 860px) {
-  .page {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    grid-template-areas: "head head" "summary summary" "envelopes log" "envelopes recent";
-    align-items: start;
-    padding-top: 32px;
-  }
-  .env { grid-template-columns: minmax(0, 1fr) 160px 112px 80px; grid-template-areas: "name bar left move" "meta bar left move"; column-gap: 16px; }
+.toast .btn { color: var(--band-ink); border-color: var(--band-line); min-height: 40px; }
+.toast .btn:hover { background: var(--band); }
+
+@media (max-width: 1100px) {
+  .wrap { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-5) var(--s-5); padding-inline: var(--s-5); }
+  .band { padding-inline: var(--s-5); }
+}
+@media (max-width: 860px) {
+  .band-in { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "log" "envs" "activity"; grid-template-rows: auto; padding: var(--s-5) var(--s-4) var(--s-6); }
+  .band { padding: var(--s-5) var(--s-4); }
+  .foot { padding-inline: var(--s-4); }
+  .left-fig .big { font-size: 36px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .env .left { font-size: 22px; }
+  .env-body { padding-inline: var(--s-3); }
+  .panel { padding: var(--s-4); }
+  .toast { bottom: var(--s-3); }
+  .band-bar .btn { flex: 1 1 auto; }
+}
+@media (max-width: 380px) {
+  .env-actions .btn { padding: 0 var(--s-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.01ms !important; }
+  .env .level, .btn { transition: none; }
+  .btn:active { transform: none; }
 }
 </style>
 </head>
 <body>
-<main class="page">
-  <header class="head">
-    <h1>March 2027 envelopes</h1>
-    <p>Sample data. Nothing leaves this page.</p>
-  </header>
+<header class="band">
+  <div class="band-in">
+    <div>
+      <h1 id="h1">December 2026, 8 envelopes</h1>
+      <p class="dateline"><span class="sample">Sample data</span><span id="daysline">Day 9 of 31</span></p>
+      <div class="left-fig">
+        <span class="big num" id="leftfig">$0.00</span>
+        <span class="cap" id="leftcap">left to spend</span>
+      </div>
+      <div class="band-bar">
+        <button type="button" class="btn on-band" id="moveTop">Move money between envelopes</button>
+      </div>
+    </div>
+    <div class="pace" id="pace">
+      <div class="pace-head"><span id="paceL">Spent so far</span><span id="paceR" class="num"></span></div>
+      <div class="track" aria-hidden="true"><div class="spent" id="spentBar"></div><div class="today" id="todayTick"></div></div>
+      <div class="track-legend"><span>Bar: share of budget spent</span><span>Gold mark: share of month gone</span></div>
+      <p class="pace-note" id="paceNote"></p>
+    </div>
+  </div>
+</header>
 
-  <section class="summary" aria-label="Left this month">
-    <p class="figure"><span id="total-left">$0.00</span> <small>left across all envelopes</small></p>
-    <p class="compare" id="compare"></p>
-    <p class="notice" id="notice" hidden><span id="notice-text"></span><button class="link" type="button" id="cover">Cover</button></p>
+<main class="wrap">
+  <section class="envs" aria-labelledby="envh">
+    <div class="sec-head">
+      <h2 id="envh">Envelopes</h2>
+      <div class="filters" role="group" aria-label="Filter envelopes">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="low" aria-pressed="false">Running low</button>
+        <button type="button" data-f="over" aria-pressed="false">Over</button>
+      </div>
+    </div>
+    <div id="alert" hidden></div>
+    <div class="grid" id="grid"></div>
+    <div id="envEmpty" hidden></div>
   </section>
 
-  <section class="log" aria-labelledby="log-h">
-    <h2 id="log-h">Log a purchase</h2>
-    <form class="sheet" id="log-form" novalidate>
+  <section class="log panel" aria-labelledby="logh">
+    <h2 id="logh">Log a purchase</h2>
+    <p class="sub">Today, Wednesday 9 December</p>
+    <form id="logForm" novalidate>
       <div class="field">
-        <label for="log-amount">Amount</label>
-        <div class="amount-wrap"><span aria-hidden="true">$</span><input id="log-amount" name="amount" inputmode="decimal" autocomplete="off" aria-describedby="log-amount-err"></div>
-        <p class="err" id="log-amount-err" hidden></p>
+        <label for="amt">Amount</label>
+        <div class="money"><span aria-hidden="true">$</span><input class="input" id="amt" name="amt" inputmode="decimal" autocomplete="off" aria-describedby="amtMsg" placeholder="0.00"></div>
+        <p class="err" id="amtErr" hidden></p>
+        <p class="hint" id="amtMsg"></p>
       </div>
       <div class="field">
-        <label for="log-env">Envelope</label>
-        <select id="log-env" name="env"></select>
+        <label for="env">Envelope</label>
+        <select class="input" id="env" name="env"></select>
       </div>
       <div class="field">
-        <label for="log-note">Note <span class="hint">optional</span></label>
-        <input id="log-note" name="note" maxlength="40" autocomplete="off" placeholder="For example, corner market">
+        <label for="note">Note, optional</label>
+        <input class="input" id="note" name="note" autocomplete="off" maxlength="60">
       </div>
-      <button class="primary" type="submit" id="log-btn">Log purchase</button>
+      <button type="submit" class="btn primary" id="logBtn">Log purchase</button>
     </form>
   </section>
 
-  <section class="envelopes" aria-labelledby="env-h">
-    <h2 id="env-h">Envelopes</h2>
-    <ul class="env-list" id="env-list"></ul>
-  </section>
-
-  <section class="recent" aria-labelledby="rec-h">
-    <div class="filter">
-      <h2 id="rec-h">Recent purchases</h2>
-      <div class="pick">
-        <label for="filter">Show</label>
-        <select id="filter"></select>
-      </div>
-    </div>
-    <ul class="buys" id="buys"></ul>
-    <div class="empty" id="buys-empty" hidden></div>
+  <section class="activity" aria-labelledby="acth">
+    <div class="sec-head"><h2 id="acth">Recent activity</h2></div>
+    <ul class="list" id="list"></ul>
+    <div id="actEmpty" hidden></div>
   </section>
 </main>
 
-<dialog id="move-dialog" aria-labelledby="move-h">
-  <form id="move-form" novalidate>
-    <h2 id="move-h">Move money between envelopes</h2>
+<p class="foot">Every name, amount and date on this page is sample data for a demonstration. Nothing is saved when you close the page.</p>
+
+<dialog id="moveDlg" aria-labelledby="mvh">
+  <form id="moveForm" novalidate>
+    <h2 id="mvh">Move money</h2>
+    <p class="sub">Shifts budget from one envelope to another for December.</p>
     <div class="field">
-      <label for="move-from">From</label>
-      <select id="move-from"></select>
-      <p class="hint" id="move-from-hint"></p>
+      <label for="mvFrom">From</label>
+      <select class="input" id="mvFrom"></select>
     </div>
     <div class="field">
-      <label for="move-to">To</label>
-      <select id="move-to"></select>
+      <label for="mvTo">To</label>
+      <select class="input" id="mvTo"></select>
     </div>
     <div class="field">
-      <label for="move-amount">Amount</label>
-      <div class="amount-wrap"><span aria-hidden="true">$</span><input id="move-amount" inputmode="decimal" autocomplete="off" aria-describedby="move-err"></div>
-      <p class="err" id="move-err" hidden></p>
+      <label for="mvAmt">Amount</label>
+      <div class="money"><span aria-hidden="true">$</span><input class="input" id="mvAmt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="mvErr"></div>
+      <p class="err" id="mvErr" hidden></p>
     </div>
-    <div class="discard" id="discard" role="alert" hidden><span>Discard the amount you typed?</span><button class="link" type="button" id="keep">Keep editing</button><button class="link" type="button" id="discard-yes">Discard</button></div>
-    <div class="actions">
-      <button class="quiet" type="button" id="move-cancel">Cancel</button>
-      <button class="primary" type="submit" id="move-btn">Move money</button>
+    <div class="preview num" id="mvPreview" aria-live="polite"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="mvCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="mvGo">Move money</button>
     </div>
   </form>
 </dialog>
 
-<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Undo</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function () {
-  var DAYS_LEFT = 13;
-  var fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-  var dfmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
-  var state = {
+  var TODAY = 9, DAYS = 31;
+  var base = {
     envs: [
-      { id: "rent", name: "Rent", budget: 145000, spent: 145000 },
-      { id: "groceries", name: "Groceries", budget: 62000, spent: 41235 },
-      { id: "fuel", name: "Fuel", budget: 16000, spent: 11640 },
-      { id: "eating", name: "Eating out", budget: 18000, spent: 19640 },
-      { id: "utilities", name: "Utilities", budget: 24000, spent: 18722 },
-      { id: "clothing", name: "Clothing", budget: 9000, spent: 2400 },
-      { id: "pets", name: "Pet care", budget: 7500, spent: 4110 },
-      { id: "savings", name: "Savings", budget: 30000, spent: 15000 }
+      { id: "groc", name: "Groceries", budget: 48000 },
+      { id: "fuel", name: "Gas and transit", budget: 14000 },
+      { id: "eat", name: "Eating out", budget: 12000 },
+      { id: "util", name: "Utilities", budget: 16000 },
+      { id: "gift", name: "Gifts", budget: 25000 },
+      { id: "fun", name: "Fun", budget: 9000 },
+      { id: "cloth", name: "Clothing", budget: 6000 },
+      { id: "car", name: "Car repairs", budget: 10000 }
     ],
-    buys: [
-      { id: 1, env: "groceries", amount: 5418, note: "Corner market", day: new Date(2027, 2, 17) },
-      { id: 2, env: "eating", amount: 2260, note: "Noodle counter", day: new Date(2027, 2, 16) },
-      { id: 3, env: "fuel", amount: 3875, note: "Fill-up", day: new Date(2027, 2, 14) },
-      { id: 4, env: "pets", amount: 4110, note: "Vet visit", day: new Date(2027, 2, 12) },
-      { id: 5, env: "utilities", amount: 9420, note: "Power bill", day: new Date(2027, 2, 9) }
-    ],
-    nextId: 6
+    items: [
+      { id: 9, kind: "p", env: "eat", amt: 3850, note: "Pizza night", day: 9 },
+      { id: 8, kind: "p", env: "groc", amt: 6240, note: "Weekly shop", day: 8 },
+      { id: 7, kind: "p", env: "fuel", amt: 4130, note: "Fuel", day: 7 },
+      { id: 6, kind: "p", env: "gift", amt: 3800, note: "Wrapping and cards", day: 6 },
+      { id: 5, kind: "p", env: "fun", amt: 5240, note: "Movie tickets", day: 5 },
+      { id: 4, kind: "p", env: "util", amt: 8800, note: "Electric bill", day: 4 },
+      { id: 3, kind: "p", env: "eat", amt: 9325, note: "Dinner with friends", day: 3 },
+      { id: 2, kind: "p", env: "groc", amt: 15220, note: "Stock-up shop", day: 2 },
+      { id: 1, kind: "p", env: "fuel", amt: 5300, note: "Fuel", day: 1 }
+    ]
   };
-  var undoFn = null;
-  var toastTimer = null;
+  var S = { envs: [], items: [], adj: {}, filter: "all", state: "ok", nextId: 100, undo: null, timer: null };
   var $ = function (id) { return document.getElementById(id); };
-
-  function money(c) { return fmt.format(c / 100); }
-  function find(id) { return state.envs.filter(function (e) { return e.id === id; })[0]; }
-  function left(e) { return e.budget - e.spent; }
-  function parse(v) {
+  var fmtC = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  function money(c) { return (c < 0 ? "-" : "") + fmtC.format(Math.abs(c) / 100); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
+  var dfmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  function dayLabel(d) { return dfmt.format(new Date(2026, 11, d)); }
+  function reset() {
+    S.envs = base.envs.map(function (e) { return { id: e.id, name: e.name, budget: e.budget }; });
+    S.items = base.items.map(function (i) { return Object.assign({}, i); });
+    S.adj = {};
+  }
+  function envById(id) { return S.envs.filter(function (e) { return e.id === id; })[0]; }
+  function spent(id) { return S.items.reduce(function (t, i) { return t + (i.kind === "p" && i.env === id ? i.amt : 0); }, 0); }
+  function budgetOf(e) { return e.budget + (S.adj[e.id] || 0); }
+  function leftOf(e) { return budgetOf(e) - spent(e.id); }
+  function statusOf(e) {
+    var l = leftOf(e), b = budgetOf(e);
+    if (l < 0) return "over";
+    if (l === 0 || (b > 0 && l / b <= 0.2)) return "low";
+    return "ok";
+  }
+  function parseAmt(v) {
     var s = String(v).replace(/[$,\s]/g, "");
-    if (!/^\d+(\.\d{1,2})?$/.test(s)) return NaN;
-    return Math.round(parseFloat(s) * 100);
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+    var c = Math.round(parseFloat(s) * 100);
+    return c > 0 ? c : null;
   }
-  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
+  function readHash() {
+    var h = location.hash.replace(/^#/, ""), o = {};
+    h.split("&").forEach(function (p) { var k = p.split("="); if (k[0]) o[k[0]] = k[1] || ""; });
+    if (o.filter === "low" || o.filter === "over") S.filter = o.filter; else S.filter = "all";
+    S.state = o.state === "empty" || o.state === "error" || o.state === "loading" ? o.state : "ok";
+  }
+  function writeHash() {
+    var p = [];
+    if (S.filter !== "all") p.push("filter=" + S.filter);
+    if (S.state !== "ok") p.push("state=" + S.state);
+    history.replaceState(null, "", location.pathname + location.search + (p.length ? "#" + p.join("&") : ""));
   }
 
-  function renderSummary() {
-    var b = 0, s = 0, over = [];
-    state.envs.forEach(function (e) {
-      b += e.budget; s += e.spent;
-      if (left(e) < 0) over.push(e);
-    });
-    var l = b - s;
-    $("total-left").textContent = money(l);
-    var perDay = Math.max(0, Math.round(l / DAYS_LEFT));
-    $("compare").innerHTML = "";
-    var c = $("compare");
-    c.appendChild(document.createTextNode("Of " + money(b) + " budgeted, " + money(s) + " spent. "));
-    var st = el("strong", "", DAYS_LEFT + " days left, about " + money(perDay) + " a day.");
-    c.appendChild(st);
-    var n = $("notice");
-    if (over.length) {
-      var worst = over.sort(function (a, z) { return left(a) - left(z); })[0];
-      $("notice-text").textContent = (over.length === 1 ? worst.name + " is over by " : over.length + " envelopes are over. " + worst.name + " is over by ") + money(-left(worst)) + ".";
-      $("cover").dataset.id = worst.id;
-      $("cover").textContent = "Cover " + worst.name;
-      n.hidden = false;
-    } else {
-      n.hidden = true;
-    }
+  function renderBand() {
+    var envs = S.state === "ok" ? S.envs : [];
+    var tb = 0, ts = 0;
+    envs.forEach(function (e) { tb += budgetOf(e); ts += spent(e.id); });
+    var left = tb - ts;
+    $("h1").textContent = "December 2026, " + envs.length + (envs.length === 1 ? " envelope" : " envelopes");
+    $("leftfig").textContent = money(left);
+    $("leftcap").textContent = envs.length ? "left to spend of " + money(tb) : "nothing budgeted yet";
+    $("daysline").textContent = "Day " + TODAY + " of " + DAYS + ", " + (DAYS - TODAY) + " days to go";
+    var sp = tb > 0 ? Math.min(1, ts / tb) : 0, cp = TODAY / DAYS;
+    $("spentBar").style.width = (sp * 100).toFixed(1) + "%";
+    $("todayTick").style.left = (cp * 100).toFixed(1) + "%";
+    $("paceL").textContent = "Spent so far";
+    $("paceR").textContent = money(ts) + " (" + Math.round(sp * 100) + "%)";
+    var diff = Math.round((sp - cp) * 100);
+    var note;
+    if (!envs.length) note = "Add envelopes to see how spending compares with the calendar.";
+    else if (diff > 5) note = Math.round(cp * 100) + "% of the month is gone and " + Math.round(sp * 100) + "% of the budget is spent: " + diff + " points ahead of the calendar.";
+    else if (diff < -5) note = Math.round(cp * 100) + "% of the month is gone and " + Math.round(sp * 100) + "% of the budget is spent: " + Math.abs(diff) + " points under the calendar.";
+    else note = "Spending is level with the calendar: " + Math.round(sp * 100) + "% spent, " + Math.round(cp * 100) + "% of the month gone.";
+    $("paceNote").textContent = note;
+  }
+
+  function envCard(e) {
+    var st = statusOf(e), l = leftOf(e), b = budgetOf(e), a = S.adj[e.id] || 0;
+    var frac = b > 0 ? Math.max(0, Math.min(1, l / b)) : 0;
+    var label = st === "over" ? "Over by " + money(-l) : st === "low" ? (l === 0 ? "Spent out" : "Running low") : "Plenty left";
+    var moved = a ? '<p class="moved num">' + (a > 0 ? "+" : "") + money(a) + " moved " + (a > 0 ? "in" : "out") + "</p>" : "";
+    return '<article class="env ' + st + '" aria-labelledby="h-' + e.id + '">' +
+      '<div class="level" style="transform:scaleY(' + frac.toFixed(3) + ')"></div>' +
+      '<svg class="flap" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 0 L50 38 L100 0 Z"/><path class="e" d="M0 0 L50 38 L100 0"/></svg>' +
+      '<div class="env-body"><h3 id="h-' + e.id + '">' + esc(e.name) + '</h3>' +
+      '<p class="left num">' + money(l) + '</p>' +
+      '<p class="of num">of ' + money(b) + '</p>' +
+      '<p class="status">' + label + '</p>' + moved +
+      '<div class="env-actions">' +
+      '<button type="button" class="btn small" data-log="' + e.id + '" aria-label="Log here, in ' + esc(e.name) + '">Log here</button>' +
+      '<button type="button" class="btn small" data-move="' + e.id + '" aria-label="Move money out of ' + esc(e.name) + '">Move</button>' +
+      '</div></div></article>';
   }
 
   function renderEnvs() {
-    var ul = $("env-list");
-    clear(ul);
-    state.envs.forEach(function (e) {
-      var l = left(e);
-      var li = el("li", "env");
-      li.appendChild(el("span", "name", e.name));
-      var lf = el("span", "left" + (l < 0 ? " over" : ""), money(l));
-      li.appendChild(lf);
-      var bar = el("div", "bar");
-      bar.setAttribute("aria-hidden", "true");
-      var fill = el("i", l < 0 ? "over" : "");
-      var ratio = e.budget > 0 ? Math.min(1, Math.max(0, l < 0 ? 1 : l / e.budget)) : 0;
-      fill.style.transform = "scaleX(" + ratio + ")";
-      bar.appendChild(fill);
-      li.appendChild(bar);
-      var meta = el("span", "meta");
-      if (l < 0) {
-        var o = el("span", "over", "Over budget");
-        meta.appendChild(o);
-        meta.appendChild(document.createTextNode(". Spent " + money(e.spent) + " of " + money(e.budget)));
-      } else if (l === 0 && e.budget > 0) {
-        meta.textContent = "Used up. Spent " + money(e.spent) + " of " + money(e.budget);
-      } else {
-        meta.textContent = "Spent " + money(e.spent) + " of " + money(e.budget);
-      }
-      li.appendChild(meta);
-      var mv = el("button", "quiet move", "Move");
-      mv.type = "button";
-      mv.dataset.id = e.id;
-      mv.setAttribute("aria-label", "Move money for " + e.name);
-      li.appendChild(mv);
-      ul.appendChild(li);
-    });
-  }
-
-  function fillSelect(sel, withAll, keep) {
-    var cur = keep ? sel.value : "";
-    clear(sel);
-    if (withAll) {
-      var a = el("option", "", "All envelopes");
-      a.value = "all";
-      sel.appendChild(a);
+    var grid = $("grid"), empty = $("envEmpty"), alertEl = $("alert");
+    alertEl.hidden = true; empty.hidden = true; grid.hidden = false;
+    document.querySelectorAll(".filters button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-f") === S.filter)); });
+    if (S.state === "loading") {
+      grid.innerHTML = '<div class="skel-env" aria-hidden="true"></div>'.repeat(6);
+      grid.setAttribute("aria-busy", "true");
+      return;
     }
-    state.envs.forEach(function (e) {
-      var o = el("option", "", e.name);
-      o.value = e.id;
-      sel.appendChild(o);
+    grid.removeAttribute("aria-busy");
+    if (S.state === "error") {
+      grid.hidden = true;
+      alertEl.hidden = false;
+      alertEl.className = "alert";
+      alertEl.setAttribute("role", "alert");
+      alertEl.innerHTML = '<span>Could not load December. Your envelopes are safe, but the page could not reach them. Check the connection and try again.</span><button type="button" class="btn small" id="retry">Try again</button>';
+      return;
+    }
+    if (S.state === "empty" || !S.envs.length) {
+      grid.hidden = true; empty.hidden = false;
+      empty.innerHTML = '<div class="empty"><h3>No envelopes for December yet</h3><p>An envelope holds a limit for one kind of spending. Once you have one, it shows here with what is left in it.</p><button type="button" class="btn" id="loadSample">Load the sample envelopes</button></div>';
+      return;
+    }
+    var shown = S.envs.filter(function (e) {
+      var st = statusOf(e);
+      return S.filter === "all" || S.filter === st;
     });
-    if (cur) sel.value = cur;
+    if (!shown.length) {
+      grid.hidden = true; empty.hidden = false;
+      empty.innerHTML = '<div class="empty"><h3>' + (S.filter === "over" ? "No envelope is over its limit" : "No envelope is running low") + '</h3><p>Every envelope has more than a fifth of its budget left. Check again after your next purchase.</p><button type="button" class="btn" id="showAll">Show all envelopes</button></div>';
+      return;
+    }
+    grid.innerHTML = shown.map(envCard).join("");
   }
 
-  function renderBuys() {
-    var f = $("filter").value || "all";
-    var ul = $("buys");
-    var empty = $("buys-empty");
-    clear(ul);
-    var rows = state.buys.filter(function (b) { return f === "all" || b.env === f; });
-    rows.forEach(function (b) {
-      var li = el("li");
-      li.appendChild(el("span", "what", b.note || "Purchase"));
-      li.appendChild(el("span", "amt", "-" + money(b.amount)));
-      li.appendChild(el("span", "sub", find(b.env).name + ", " + dfmt.format(b.day)));
-      ul.appendChild(li);
-    });
-    clear(empty);
-    if (!rows.length) {
-      empty.hidden = false;
-      if (!state.buys.length) {
-        empty.appendChild(el("strong", "", "No purchases this month."));
-        empty.appendChild(document.createTextNode("Log the first one above and it shows here."));
-      } else {
-        empty.appendChild(el("strong", "", "No purchases in " + find(f).name + "."));
-        empty.appendChild(document.createTextNode("The other " + state.buys.length + " are under other envelopes. "));
-        var all = el("button", "link", "Show all envelopes");
-        all.type = "button";
-        all.addEventListener("click", function () { $("filter").value = "all"; $("filter").dispatchEvent(new Event("change")); $("filter").focus(); });
-        empty.appendChild(all);
-      }
+  function renderSelects() {
+    var cur = $("env").value;
+    var opts = S.envs.map(function (e) { return '<option value="' + e.id + '">' + esc(e.name) + " (" + money(leftOf(e)) + " left)</option>"; }).join("");
+    $("env").innerHTML = opts || '<option value="">No envelopes yet</option>';
+    if (cur && envById(cur)) $("env").value = cur;
+    var disabled = !S.envs.length || S.state !== "ok";
+    $("env").disabled = disabled; $("amt").disabled = disabled; $("note").disabled = disabled;
+    $("moveTop").disabled = S.envs.length < 2 || S.state !== "ok";
+    $("moveTop").textContent = $("moveTop").disabled ? "Move money: needs two envelopes" : "Move money between envelopes";
+    updateHint();
+  }
+
+  function updateHint() {
+    var e = envById($("env").value), c = parseAmt($("amt").value), h = $("amtMsg");
+    h.className = "hint";
+    if (S.state !== "ok" || !e) { h.textContent = S.state === "ok" ? "Create an envelope to log purchases." : "Available once December has loaded."; return; }
+    if (c !== null && c > leftOf(e)) {
+      h.className = "hint warn";
+      h.textContent = e.name + " will be " + money(c - leftOf(e)) + " over after this purchase.";
+    } else if (c !== null) {
+      h.textContent = e.name + " will have " + money(leftOf(e) - c) + " left.";
     } else {
-      empty.hidden = true;
+      h.textContent = "Enter the amount spent from " + e.name + ".";
     }
+  }
+
+  function envName(id) { var e = envById(id); return e ? e.name : "Removed envelope"; }
+
+  function renderList(pending) {
+    var ul = $("list"), em = $("actEmpty");
+    em.hidden = true; ul.hidden = false;
+    if (S.state === "loading") {
+      ul.innerHTML = [0, 1, 2, 3].map(function () { return '<li class="skel" aria-hidden="true"><span class="bar"></span><span class="bar w"></span><span class="bar"></span></li>'; }).join("");
+      return;
+    }
+    var items = S.state === "ok" ? S.items.slice().sort(function (a, b) { return b.day - a.day || b.id - a.id; }) : [];
+    if (!items.length && !pending) {
+      ul.hidden = true; em.hidden = false;
+      em.innerHTML = '<div class="empty"><h3>No purchases logged in December</h3><p>Log one with the form and it appears here, newest first.</p></div>';
+      return;
+    }
+    var html = pending ? '<li class="skel" aria-hidden="true"><span class="bar"></span><span class="bar w"></span><span class="bar"></span></li>' : "";
+    html += items.slice(0, 12).map(function (i) {
+      if (i.kind === "m") {
+        return '<li><span class="d">' + dayLabel(i.day) + '</span><span class="t"><b>Moved money</b><span>' + esc(envName(i.from)) + " to " + esc(envName(i.to)) + '</span></span><span class="a mv num">' + money(i.amt) + '</span></li>';
+      }
+      return '<li><span class="d">' + dayLabel(i.day) + '</span><span class="t"><b>' + esc(i.note || "Purchase") + '</b><span>' + esc(envName(i.env)) + '</span></span><span class="a num">-' + money(i.amt) + '</span></li>';
+    }).join("");
+    ul.innerHTML = html;
   }
 
   function renderAll() {
-    renderSummary();
-    renderEnvs();
-    renderBuys();
+    renderBand(); renderEnvs(); renderSelects(); renderList(false);
   }
 
-  function toast(text, undo) {
-    $("toast-text").textContent = text;
-    undoFn = undo || null;
-    $("toast-undo").hidden = !undo;
-    $("toast").hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { $("toast").hidden = true; undoFn = null; }, 9000);
+  function toast(msg, undo) {
+    var t = $("toast");
+    clearTimeout(S.timer);
+    t.innerHTML = "<span>" + esc(msg) + "</span>" + (undo ? '<button type="button" class="btn" id="undoBtn">Undo</button>' : "");
+    t.hidden = false;
+    S.undo = undo || null;
+    S.timer = setTimeout(function () { t.hidden = true; S.undo = null; }, 8000);
   }
 
-  function showErr(input, errNode, msg) {
-    if (msg) {
-      errNode.textContent = msg;
-      errNode.hidden = false;
-      input.setAttribute("aria-invalid", "true");
-      input.focus();
-    } else {
-      errNode.hidden = true;
-      errNode.textContent = "";
-      input.removeAttribute("aria-invalid");
-    }
-  }
-
-  function setPending(btn, on, idle, busy) {
-    btn.setAttribute("aria-busy", on ? "true" : "false");
-    btn.disabled = on;
-    btn.textContent = on ? busy : idle;
-  }
-
-  $("log-form").addEventListener("submit", function (ev) {
+  $("logForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var amt = parse($("log-amount").value);
-    var errNode = $("log-amount-err");
-    if ($("log-amount").value.trim() === "") { showErr($("log-amount"), errNode, "Enter the amount you spent, like 12.50."); return; }
-    if (isNaN(amt) || amt <= 0) { showErr($("log-amount"), errNode, "Use numbers only, like 12.50. The amount must be more than $0."); return; }
-    showErr($("log-amount"), errNode, "");
-    var btn = $("log-btn");
-    setPending(btn, true, "Log purchase", "Logging purchase…");
-    var id = $("log-env").value;
-    var note = $("log-note").value.trim();
-    setTimeout(function () {
-      var e = find(id);
-      var buy = { id: state.nextId++, env: id, amount: amt, note: note, day: new Date(2027, 2, 18) };
-      e.spent += amt;
-      state.buys.unshift(buy);
-      renderAll();
-      setPending(btn, false, "Log purchase", "Logging purchase…");
-      $("log-amount").value = "";
-      $("log-note").value = "";
-      $("log-amount").focus();
-      var l = left(e);
-      var msg = "Logged " + money(amt) + " to " + e.name + ". " + (l < 0 ? "It is now over by " + money(-l) + "." : money(l) + " left.");
-      toast(msg, function () {
-        e.spent -= amt;
-        state.buys = state.buys.filter(function (b) { return b.id !== buy.id; });
-        renderAll();
-        toast("Purchase removed.");
-      });
-    }, 350);
-  });
-
-  var dlg = $("move-dialog");
-  var dirty = false;
-  function requestClose() {
-    if (dirty) { $("discard").hidden = false; $("keep").focus(); } else dlg.close();
-  }
-  $("move-form").addEventListener("input", function () { dirty = true; });
-  $("move-form").addEventListener("change", function () { dirty = true; });
-  dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); requestClose(); });
-  $("keep").addEventListener("click", function () { $("discard").hidden = true; $("move-amount").focus(); });
-  $("discard-yes").addEventListener("click", function () { $("discard").hidden = true; dirty = false; dlg.close(); });
-  function updateFromHint() {
-    var e = find($("move-from").value);
-    $("move-from-hint").textContent = e ? e.name + " has " + money(left(e)) + " left." : "";
-  }
-  function openMove(from, to, amount) {
-    fillSelect($("move-from"), false);
-    fillSelect($("move-to"), false);
-    if (from) $("move-from").value = from;
-    if (to) $("move-to").value = to;
-    else {
-      var other = state.envs.filter(function (e) { return e.id !== $("move-from").value; })[0];
-      $("move-to").value = other.id;
+    var btn = $("logBtn");
+    if (btn.getAttribute("aria-busy") === "true") return;
+    var c = parseAmt($("amt").value), e = envById($("env").value), err = $("amtErr");
+    if (c === null || !e) {
+      err.hidden = false;
+      err.textContent = !e ? "Pick an envelope first." : "Enter an amount above zero, like 12.40.";
+      $("amt").setAttribute("aria-invalid", "true");
+      $("amt").setAttribute("aria-describedby", "amtErr amtMsg");
+      $("amt").focus();
+      return;
     }
-    $("move-amount").value = amount ? (amount / 100).toFixed(2) : "";
-    showErr($("move-amount"), $("move-err"), "");
-    updateFromHint();
-    dirty = false;
-    $("discard").hidden = true;
+    err.hidden = true;
+    $("amt").removeAttribute("aria-invalid");
+    $("amt").setAttribute("aria-describedby", "amtMsg");
+    var note = $("note").value.trim();
+    btn.setAttribute("aria-busy", "true");
+    btn.textContent = "Logging…";
+    renderList(true);
+    setTimeout(function () {
+      var item = { id: S.nextId++, kind: "p", env: e.id, amt: c, note: note, day: TODAY };
+      S.items.push(item);
+      btn.removeAttribute("aria-busy");
+      btn.textContent = "Log purchase";
+      $("amt").value = ""; $("note").value = "";
+      renderAll();
+      var after = leftOf(e);
+      toast("Logged " + money(c) + " to " + e.name + ". " + (after < 0 ? "It is now " + money(-after) + " over." : money(after) + " left."), function () {
+        S.items = S.items.filter(function (i) { return i.id !== item.id; });
+        renderAll();
+        toast("Purchase removed. " + e.name + " is back to " + money(leftOf(e)) + ".");
+      });
+      $("amt").focus();
+    }, 420);
+  });
+  $("amt").addEventListener("input", function () {
+    $("amtErr").hidden = true; $("amt").removeAttribute("aria-invalid"); $("amt").setAttribute("aria-describedby", "amtMsg");
+    updateHint();
+  });
+  $("env").addEventListener("change", updateHint);
+
+  var dlg = $("moveDlg");
+  function fillMoveSelects(from) {
+    var o = S.envs.map(function (e) { return '<option value="' + e.id + '">' + esc(e.name) + "</option>"; }).join("");
+    $("mvFrom").innerHTML = o; $("mvTo").innerHTML = o;
+    $("mvFrom").value = from || S.envs[0].id;
+    var other = S.envs.filter(function (e) { return e.id !== $("mvFrom").value; })[0];
+    $("mvTo").value = other.id;
+  }
+  function openMove(from) {
+    if (S.envs.length < 2 || S.state !== "ok") return;
+    fillMoveSelects(from);
+    $("mvAmt").value = ""; $("mvErr").hidden = true; $("mvAmt").removeAttribute("aria-invalid");
+    updatePreview();
     dlg.showModal();
-    $("move-amount").focus();
+    $("mvAmt").focus();
   }
-  $("env-list").addEventListener("click", function (ev) {
-    var b = ev.target.closest("button.move");
-    if (!b) return;
-    var e = find(b.dataset.id);
-    if (left(e) > 0) openMove(e.id, null, 0);
-    else {
-      var donor = state.envs.filter(function (x) { return left(x) > 0 && x.id !== e.id; })[0];
-      openMove(donor ? donor.id : e.id, e.id, left(e) < 0 ? -left(e) : 0);
+  function updatePreview() {
+    var f = envById($("mvFrom").value), t = envById($("mvTo").value), c = parseAmt($("mvAmt").value) || 0;
+    if (!f || !t) return;
+    $("mvPreview").innerHTML = "<div><span>" + esc(f.name) + "</span><span>" + money(leftOf(f)) + " to " + money(leftOf(f) - c) + "</span></div>" +
+      "<div><span>" + esc(t.name) + "</span><span>" + money(leftOf(t)) + " to " + money(leftOf(t) + c) + "</span></div>";
+    $("mvGo").textContent = c ? "Move " + money(c) : "Move money";
+  }
+  ["mvFrom", "mvTo", "mvAmt"].forEach(function (id) { $(id).addEventListener("input", function () { $("mvErr").hidden = true; $("mvAmt").removeAttribute("aria-invalid"); updatePreview(); }); });
+  $("mvCancel").addEventListener("click", function () { dlg.close(); });
+  $("moveForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = envById($("mvFrom").value), t = envById($("mvTo").value), c = parseAmt($("mvAmt").value), err = $("mvErr");
+    var msg = "";
+    if (f.id === t.id) msg = "Pick two different envelopes.";
+    else if (c === null) msg = "Enter an amount above zero, like 40.00.";
+    else if (c > leftOf(f)) msg = f.name + " has only " + money(leftOf(f)) + " left. Enter " + money(leftOf(f)) + " or less, or pick another envelope to move from.";
+    if (msg) { err.hidden = false; err.textContent = msg; $("mvAmt").setAttribute("aria-invalid", "true"); $("mvAmt").focus(); return; }
+    var item = { id: S.nextId++, kind: "m", from: f.id, to: t.id, amt: c, day: TODAY };
+    S.adj[f.id] = (S.adj[f.id] || 0) - c;
+    S.adj[t.id] = (S.adj[t.id] || 0) + c;
+    S.items.push(item);
+    dlg.close();
+    renderAll();
+    toast("Moved " + money(c) + " from " + f.name + " to " + t.name + ".", function () {
+      S.adj[f.id] += c; S.adj[t.id] -= c;
+      S.items = S.items.filter(function (i) { return i.id !== item.id; });
+      renderAll();
+      toast("Move undone. " + f.name + " is back to " + money(leftOf(f)) + ".");
+    });
+  });
+  $("moveTop").addEventListener("click", function () { openMove(null); });
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("button");
+    if (!t) return;
+    if (t.hasAttribute("data-move")) openMove(t.getAttribute("data-move"));
+    else if (t.hasAttribute("data-log")) { $("env").value = t.getAttribute("data-log"); updateHint(); $("amt").focus(); $("amt").scrollIntoView({ block: "center" }); }
+    else if (t.hasAttribute("data-f")) { S.filter = t.getAttribute("data-f"); writeHash(); renderEnvs(); }
+    else if (t.id === "showAll") { S.filter = "all"; writeHash(); renderEnvs(); }
+    else if (t.id === "undoBtn" && S.undo) { var u = S.undo; S.undo = null; u(); }
+    else if (t.id === "loadSample") { reset(); S.state = "ok"; writeHash(); renderAll(); }
+    else if (t.id === "retry") {
+      S.state = "loading"; renderAll();
+      setTimeout(function () { S.state = "ok"; writeHash(); renderAll(); }, 700);
     }
   });
-  $("cover").addEventListener("click", function () {
-    var e = find(this.dataset.id);
-    var donor = state.envs.filter(function (x) { return left(x) > 0 && x.id !== e.id; }).sort(function (a, z) { return left(z) - left(a); })[0];
-    openMove(donor ? donor.id : e.id, e.id, -left(e));
-  });
-  $("move-from").addEventListener("change", updateFromHint);
-  $("move-cancel").addEventListener("click", requestClose);
-  $("move-form").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var from = find($("move-from").value);
-    var to = find($("move-to").value);
-    var inp = $("move-amount");
-    var errNode = $("move-err");
-    var amt = parse(inp.value);
-    if (inp.value.trim() === "") { showErr(inp, errNode, "Enter how much to move, like 25.00."); return; }
-    if (isNaN(amt) || amt <= 0) { showErr(inp, errNode, "Use numbers only, like 25.00. The amount must be more than $0."); return; }
-    if (from.id === to.id) { showErr(inp, errNode, "Pick two different envelopes. From and To are both " + from.name + "."); return; }
-    if (amt > left(from)) { showErr(inp, errNode, from.name + " has " + money(Math.max(0, left(from))) + " left. Move that much or less."); return; }
-    showErr(inp, errNode, "");
-    var btn = $("move-btn");
-    setPending(btn, true, "Move money", "Moving money…");
-    setTimeout(function () {
-      from.budget -= amt;
-      to.budget += amt;
-      renderAll();
-      setPending(btn, false, "Move money", "Moving money…");
-      dirty = false;
-      dlg.close();
-      toast("Moved " + money(amt) + " from " + from.name + " to " + to.name + ".", function () {
-        from.budget += amt;
-        to.budget -= amt;
-        renderAll();
-        toast("Move undone.");
-      });
-    }, 300);
-  });
+  window.addEventListener("hashchange", function () { readHash(); renderAll(); });
 
-  $("toast-undo").addEventListener("click", function () {
-    var fn = undoFn;
-    undoFn = null;
-    $("toast").hidden = true;
-    if (fn) fn();
-  });
-
-  $("filter").addEventListener("change", function () {
-    try {
-      var u = new URL(location.href);
-      if (this.value === "all") u.searchParams.delete("envelope"); else u.searchParams.set("envelope", this.value);
-      history.replaceState(null, "", u);
-    } catch (x) {}
-    renderBuys();
-  });
-
-  fillSelect($("log-env"), false);
-  $("log-env").value = "groceries";
-  fillSelect($("filter"), true);
-  try {
-    var q = new URL(location.href).searchParams.get("envelope");
-    if (q && find(q)) $("filter").value = q;
-  } catch (x) {}
-  renderAll();
+  reset(); readHash(); renderAll();
 })();
 </script>
 </body>

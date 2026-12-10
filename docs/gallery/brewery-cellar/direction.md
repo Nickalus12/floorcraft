@@ -1,22 +1,11 @@
-# brewery-cellar direction
-
-## Three directions drafted
-
-1. Stainless and copper. Cold steel-grey paper from the tanks and cellar floor, a copper-brown accent from the kettle, a DIN-style tank-label face. Status tones are amber, brick red and tank-valve green.
-2. Chalkboard taproom. Slate green board, chalk off-white ink, hop-green accent, a rounded hand-lettered display face. Built for a wall, not for a brewer reading twelve rows at 7 a.m.
-3. Kraft and ink. Kraft cardboard paper from grain sacks and case boxes, malt-amber accent, navy stamp-ink text, a slab serif like carton stencils.
-
-Chosen: 1, because the brewer reads stainless tank tags all day and copper is the one warm color in a steel room, so it can mark the single action. Direction 2 would have cost legibility of figures on a pale tablet in a bright cellar; direction 3 would have put the accent too close to the amber "due" status.
-
-```
-Surface: admin
-Who: The brewer at the start of the shift, standing in the cellar with a phone or at a desk with the full table
-Job: See all twelve fermentation tanks, their batch and progress, and which need action today: gravity due, temperature out of range, ready to package
-Dials: variance 4 / motion 2 / density 8
-Palette: Steel paper #edf0ef (cellar floor and tank skin), ink #182124 (tank-tag lettering), muted #4f5f64 (secondary figures), line #c3cccd (weld seam), copper #8f4417 (kettle, the one primary action), amber #f6e6b8 / brick #f4d3ce / valve green #d3e9de (status tints, always paired with a text label)
-Type: One family stack, Bahnschrift then DIN Alternate then system sans, because DIN-style lettering is what tank tags and cellar signage use; tabular figures for gravity and temperature. No web fonts.
-Layout: Slim top bar with the one filled action, a headline that states the count, filter chips that double as the attention summary, one table of twelve tanks that scrolls with the page; under 820px each tank becomes a compact stacked row with the action beside the tank id
-Decision: The attention counts are the filters, so the headline, the chips and the table never disagree; cut the metric cards, charts and sidebar because twelve tanks fit on one screen
-Source: shadcn fallback in spirit only. 21st API key not available, no React or shadcn install or registry in a single static HTML file, so the markup is built by hand
-Rejected: Chalkboard taproom (hard to read figures, display mood over tool), Kraft and ink (accent collides with the amber due status)
-```
+Surface: product
+Who: the head brewer walking into a small craft brewery's cellar at the start of the day, with a phone in hand at the tanks and a desktop in the office (proposal, the brief names no one)
+Job: see which of the twelve fermentation tanks need attention today (gravity reading due, temperature out of range, batch ready to package) and log a reading
+Dials: variance 5 / motion 2 / density 7. Density moves up from the product default because twelve tanks must fit one screen; motion stays at feedback only.
+Palette: committed. A header band owns the top of the page in cold-room steel (oklch 0.27 0.05 240, from tank stainless in shade); page paper is steel-tinted grey (oklch 0.955 0.01 225) with raised (0.985) and sunken (0.92) steps; ink is deep blue-grey (oklch 0.22 0.03 235) in three strengths; the one accent is cold-liquor blue (oklch 0.42 0.09 235), from the glycol that runs the jackets, and its only job is the primary action. Three status families with their own job, each always paired with a word and a shape: amber for a reading due, red for temperature out of range, green for ready to package. Liquid colors in the tank drawings come from the beers themselves (pale gold to near black).
+Type: one family, Archivo, a variable woff2 with width and weight axes (latin), self-hosted beside the page with its OFL license and loaded by @font-face with font-display swap. The width axis gives a condensed, stenciled weight for tank numbers and headings, like the paint on a tank skirt, against a normal-width 400 body. Fallback system-ui.
+Layout: the document scrolls under a steel band that holds the headline count and the one primary action, Log a reading. Below, a left column "Do first" lists each tank needing attention with its reason, ordered temperature, ready, reading due; the wide column is the cellar, twelve tanks in a grid, with a filter for all, needs attention, ready, empty. On a phone the list comes first and the tanks stack as rows. Quiet: filters, meta lines, the sample note.
+Decision: the tank is drawn, not tabulated. Each tank shows its beer's color in the vessel, a krausen cap when fermentation is active, and a thermometer strip with the allowed band, so out of range is seen before it is read. Cut: a metrics row of totals, a glycol chiller panel, a calendar, charts on every card.
+Signature: the cylindroconical tank drawing with its band thermometer, repeated twelve times as inline SVG, one per tank card, plus a gravity trend with the target line in the tank detail; all carry a text equivalent beside them.
+Source: existing system none; hand-built semantic HTML and CSS with a native dialog, no component library.
+Rejected: (1) Hop-green and kraft paper with a slab serif, rejected as the default craft beer label and it would make the page a menu, not a work screen. (2) Dark control-room theme with amber readouts, rejected because it is the generic dashboard look and reads poorly in a bright cellar on a phone.

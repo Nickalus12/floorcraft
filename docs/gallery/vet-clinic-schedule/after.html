@@ -3,626 +3,870 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Front desk, Tuesday 8 December</title>
+<title>Front desk, Wednesday 9 December</title>
 <style>
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
-  --paper: #f4f6f5;
-  --surface: #fbfcfb;
-  --ink: #1d2b2e;
-  --muted: #536368;
-  --line: #d3dbd9;
-  --line-strong: #aab7b4;
-  --accent: #0d6a5c;
-  --accent-ink: #fbfcfb;
-  --red: #a4261d;
-  --red-bg: #fbeceb;
-  --amber: #7a4b00;
-  --amber-bg: #fbf1dc;
-  --blue: #1f4f7a;
-  --blue-bg: #e8f0f7;
-  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --duration-press: 120ms;
-  --radius: 4px;
+  --paper: oklch(0.972 0.007 195);
+  --raised: oklch(0.996 0.003 195);
+  --sunken: oklch(0.94 0.014 195);
+  --ink: oklch(0.24 0.03 215);
+  --ink-2: oklch(0.38 0.03 215);
+  --ink-3: oklch(0.47 0.028 215);
+  --line: oklch(0.24 0.03 215 / 0.13);
+  --line-strong: oklch(0.24 0.03 215 / 0.3);
+  --scrub: oklch(0.4 0.085 192);
+  --scrub-deep: oklch(0.29 0.06 200);
+  --scrub-tint: oklch(0.925 0.04 190);
+  --band-ink: oklch(0.97 0.012 190);
+  --band-2: oklch(0.84 0.045 190);
+  --band-line: oklch(0.97 0.012 190 / 0.22);
+  --miss: oklch(0.5 0.17 30);
+  --miss-tint: oklch(0.94 0.045 30);
+  --vax: oklch(0.46 0.1 70);
+  --vax-tint: oklch(0.935 0.07 88);
+  --vax-dot: oklch(0.78 0.16 80);
+  --r-1: 4px;
+  --r-2: 8px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --shadow-lift: 0 1px 2px oklch(0.24 0.03 215 / 0.1), 0 8px 24px -10px oklch(0.24 0.03 215 / 0.25);
 }
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font: 14px/1.4 var(--font);
-  color: var(--ink);
   background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  accent-color: var(--scrub);
+  caret-color: var(--scrub);
+}
+::selection { background: var(--scrub); color: var(--band-ink); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; }
+p { text-wrap: pretty; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--scrub); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+.band {
+  background: var(--scrub-deep);
+  color: var(--band-ink);
+  padding: var(--s-5) var(--s-5) var(--s-5);
+}
+.band :focus-visible { outline-color: var(--band-ink); }
+.band-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-4) var(--s-6);
+  align-items: end;
+}
+.dateline {
+  color: var(--band-2);
+  font-size: 13px;
+  font-weight: 560;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  margin-top: var(--s-3);
+}
+.dateline .sample-tag {
+  background: var(--band-line);
+  color: var(--band-ink);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-1);
+}
+h1 {
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+}
+.tally {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+  margin: var(--s-2) 0 0;
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--band-line);
+  list-style: none;
+}
+.tally li { display: grid; grid-template-columns: auto auto; column-gap: var(--s-2); align-items: baseline; }
+.tally b { font-size: 26px; font-weight: 650; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.tally span { color: var(--band-2); font-size: 13px; }
+.tally .alert b { color: oklch(0.86 0.1 50); }
+.tally .alert-vax b { color: oklch(0.9 0.12 90); }
+
+.primary {
+  background: var(--band-ink);
+  color: var(--scrub-deep);
+  border: 0;
+  border-radius: var(--r-2);
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  transition: background-color 120ms ease-out;
+}
+.primary:hover { background: oklch(1 0 0); }
+.primary:active { background: var(--scrub-tint); }
+.primary[disabled] { background: var(--band-line); color: var(--band-2); cursor: default; }
+.primary small { font-weight: 500; font-size: 13px; color: var(--ink-3); }
+
+.shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: var(--s-5);
+  display: grid;
+  gap: var(--s-6);
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s-5);
+  align-items: stretch;
+}
+.panel {
+  background: var(--raised);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-lift);
+  min-width: 0;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  padding: var(--s-4) var(--s-4) var(--s-3);
+}
+h2 { font-size: 17px; font-weight: 650; }
+.meta { color: var(--ink-3); font-size: 13px; }
+
+.tl-scroll { overflow-x: auto; padding: 0 var(--s-4) var(--s-2); scrollbar-color: var(--line-strong) transparent; }
+.tl { min-width: 860px; position: relative; }
+.tl-axis, .tl-lane { display: grid; grid-template-columns: 96px minmax(0, 1fr); }
+.tl-axis { height: 44px; }
+.tl-axis .ticks { position: relative; }
+.tl-axis .ticks span {
+  position: absolute;
+  top: 26px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
-button, input, select { font: inherit; color: inherit; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tl-axis .ticks span:first-child { transform: none; }
+.tl-axis .ticks span:last-child { transform: translateX(-100%); }
+.tl-lane { height: 56px; align-items: stretch; }
+.tl-lane + .tl-lane { margin-top: var(--s-2); }
+.tl-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--raised);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 650;
+  padding-right: var(--s-2);
+}
+.tl-label small { color: var(--ink-3); font-weight: 450; font-size: 12px; }
+.track {
+  position: relative;
+  background: var(--sunken);
+  border-radius: var(--r-1);
+}
+.hr { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.blk {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border: 0;
+  border-radius: 3px;
+  padding: 0 var(--s-1);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.blk:hover { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.blk.s-upcoming { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.blk.s-seen { background: oklch(0.88 0.02 195); color: var(--ink-2); }
+.blk.s-vet { background: var(--scrub); color: var(--band-ink); }
+.blk.s-waiting { background: var(--scrub-tint); color: var(--scrub-deep); box-shadow: inset 0 0 0 2px var(--scrub); }
+.blk.s-late { background: var(--vax-tint); color: var(--ink); box-shadow: inset 0 0 0 2px var(--vax-dot); }
+.blk.s-missed {
+  color: var(--miss);
+  background: var(--miss-tint);
+  border: 1px dashed var(--miss);
+  padding: 0 3px;
+}
+.blk.vx::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vax-dot);
+  box-shadow: 0 0 0 1px oklch(0.24 0.03 215 / 0.45);
+}
+.tl-overlay { position: absolute; top: 0; bottom: 0; left: 96px; right: 0; pointer-events: none; z-index: 2; }
+.now-line { position: absolute; top: 22px; bottom: 0; width: 2px; background: var(--ink); transform: translateX(-1px); }
+.now-line span {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--raised);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-1);
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) var(--s-4) var(--s-3);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 16px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.s-upcoming { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sw.s-seen { background: oklch(0.88 0.02 195); }
+.sw.s-vet { background: var(--scrub); }
+.sw.s-waiting { background: var(--scrub-tint); box-shadow: inset 0 0 0 2px var(--scrub); }
+.sw.s-late { background: var(--vax-tint); box-shadow: inset 0 0 0 2px var(--vax-dot); }
+.sw.s-missed { background: var(--miss-tint); border: 1px dashed var(--miss); }
+.sw.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--vax-dot); box-shadow: 0 0 0 1px oklch(0.24 0.03 215 / 0.45); }
+.basis { padding: 0 var(--s-4) var(--s-4); color: var(--ink-3); font-size: 12px; }
 
-.shell { display: flex; flex-direction: column; min-height: 100dvh; }
-.top {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+.attn { display: flex; flex-direction: column; height: 0; min-height: 100%; }
+.attn-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--s-4) var(--s-3); scrollbar-color: var(--line-strong) transparent; }
+.attn h3 { font-size: 13px; font-weight: 650; color: var(--ink-2); margin: var(--s-3) 0 var(--s-2); }
+.attn ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.attn li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--s-3);
+  align-items: center;
+  padding: var(--s-2) 0;
 }
-.top h1 { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 650; flex: 1 1 16rem; min-width: 0; }
-.top .note { color: var(--muted); font-size: 13px; }
-.search { flex: 0 1 18rem; min-width: 12rem; }
-.search input {
-  width: 100%; min-height: 36px; padding: 0 10px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper);
-}
+.attn li + li { border-top: 1px solid var(--line); }
+.attn .who { font-weight: 600; }
+.attn .why { color: var(--ink-2); font-size: 13px; grid-column: 1; }
+.attn .why.miss { color: var(--miss); }
+.attn .why.vax { color: var(--vax); }
+.attn li .btn { grid-row: 1 / span 2; grid-column: 2; }
+.attn-empty { color: var(--ink-2); padding: var(--s-2) 0 var(--s-3); }
+
 .btn {
-  min-height: 36px; padding: 0 12px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius);
-  background: var(--surface); cursor: pointer; white-space: nowrap;
-  transition: background-color var(--duration-press) var(--ease-out), transform var(--duration-press) var(--ease-out);
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-1);
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 560;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
 }
-.btn:hover { background: var(--paper); }
-.btn:active { transform: scale(0.97); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.btn.primary:hover { background: #0a5a4e; }
-.btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
-.btn.quiet { border-color: transparent; color: var(--muted); background: transparent; text-decoration: underline; }
+.btn:hover { background: var(--scrub-tint); border-color: var(--scrub); }
+.btn:active { background: oklch(0.89 0.05 190); }
+.btn[disabled] { color: var(--ink-3); background: var(--sunken); cursor: default; }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--ink-2); }
+.btn.quiet:hover { background: var(--sunken); border-color: transparent; }
 
-.bar {
-  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+.sched { overflow: hidden; }
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding: 0 var(--s-4) var(--s-3);
 }
-.group { display: flex; gap: 2px; overflow-x: auto; max-width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 34px; padding: 0 10px;
-  border: 0; border-bottom: 2px solid transparent; background: transparent;
-  color: var(--muted); cursor: pointer; white-space: nowrap;
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: 16px;
+  border: 0;
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 560;
+  transition: background-color 120ms ease-out;
 }
-.chip:hover { color: var(--ink); }
-.chip[aria-pressed="true"] { color: var(--ink); font-weight: 650; border-bottom-color: var(--accent); }
-.chip .n { color: var(--muted); font-weight: 400; }
-.chip.warn .n { color: var(--red); font-weight: 650; }
-.chip.amber .n { color: var(--amber); font-weight: 650; }
+.chip:hover { background: oklch(0.9 0.025 195); }
+.chip[aria-pressed="true"] { background: var(--scrub); color: var(--band-ink); }
+.chip .c { font-variant-numeric: tabular-nums; opacity: 0.85; margin-left: 6px; }
+.search { margin-left: auto; position: relative; min-width: 220px; flex: 0 1 280px; }
+.search input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-1);
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+}
+.search input::placeholder { color: var(--ink-3); }
 
-.work { flex: 1 1 auto; min-height: 0; }
-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-thead th {
-  position: sticky; top: 0; z-index: 1;
-  text-align: left; font-weight: 600; font-size: 12px; color: var(--muted);
-  padding: 8px 10px; background: var(--paper); border-bottom: 1px solid var(--line-strong);
+.cols, .row {
+  display: grid;
+  grid-template-columns: 64px minmax(150px, 1.3fr) minmax(90px, 0.8fr) minmax(130px, 1.2fr) 76px minmax(120px, 1fr) 112px 128px;
+  gap: 0 var(--s-3);
+  align-items: center;
+  padding: 0 var(--s-4);
 }
-tbody td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--line); background: var(--surface); }
-tbody tr.done td { background: var(--paper); color: var(--muted); }
-tbody tr.late td { background: var(--red-bg); }
-.c-time { width: 4.5rem; }
-.c-vet { width: 5rem; }
-.c-status { width: 8.5rem; }
-.c-act { width: 10rem; }
-.c-pat { width: 22%; }
-.c-reason { width: 20%; }
-.c-vax { width: 20%; }
-.time { font-weight: 600; }
-.pet { font-weight: 650; }
-.sub { color: var(--muted); font-size: 13px; }
-tr.done .sub { color: var(--muted); }
-.tag {
-  display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: var(--radius);
-  font-size: 13px; font-weight: 600;
+.cols {
+  min-height: 36px;
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
 }
-.tag.waiting { color: var(--ink); border-color: var(--line-strong); background: var(--surface); }
-.tag.room { color: var(--blue); border-color: var(--blue); background: var(--blue-bg); }
-.tag.late, .tag.noshow { color: var(--red); border-color: var(--red); background: var(--red-bg); }
-.tag.sched { color: var(--muted); border-color: var(--line-strong); background: transparent; font-weight: 500; }
-.tag.finished { color: var(--muted); border-color: var(--line); background: transparent; font-weight: 500; }
-.vax-over { display: inline-block; padding: 1px 8px; border: 1px solid var(--amber); border-radius: var(--radius); background: var(--amber-bg); color: var(--amber); font-weight: 600; font-size: 13px; }
-.acts { display: flex; flex-wrap: wrap; gap: 6px; }
-.nowrow td { padding: 0; border-bottom: 2px solid var(--accent); background: var(--paper); font-size: 12px; font-weight: 650; color: var(--accent); }
-.nowrow span { display: block; padding: 3px 10px; }
-.msg { padding: 32px 16px; max-width: 40rem; }
-.msg strong { display: block; font-size: 16px; margin-bottom: 4px; }
-.msg p { margin: 0 0 12px; color: var(--muted); }
+.rows { margin: 0; padding: 0; list-style: none; max-height: 760px; overflow-y: auto; scrollbar-color: var(--line-strong) transparent; }
+.row { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row.flash { animation: flash 1400ms ease-out; }
+@keyframes flash { from { background: var(--scrub-tint); } to { background: transparent; } }
+.row .time { font-weight: 650; font-variant-numeric: tabular-nums; }
+.row .pet b { font-weight: 650; }
+.row .sub { display: block; color: var(--ink-3); font-size: 12px; }
+.row > div { min-width: 0; }
+.row .act { display: flex; justify-content: flex-end; gap: var(--s-1); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 1px var(--s-2);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.pill.p-seen { background: var(--sunken); color: var(--ink-2); }
+.pill.p-vet { background: var(--scrub); color: var(--band-ink); }
+.pill.p-waiting { background: var(--scrub-tint); color: var(--scrub-deep); }
+.pill.p-upcoming { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.pill.p-late { background: var(--vax-tint); color: var(--vax); }
+.pill.p-missed { background: var(--miss-tint); color: var(--miss); }
+.vaxcell { font-size: 13px; color: var(--ink-2); }
+.vaxcell.over { color: var(--vax); font-weight: 600; }
+.vaxcell.over::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vax-dot);
+  box-shadow: 0 0 0 1px oklch(0.24 0.03 215 / 0.45);
+  margin-right: 6px;
+}
+.row.is-missed { background: oklch(0.985 0.01 30); }
+.row.is-seen { color: var(--ink-2); }
 
-.toast {
-  position: fixed; left: 16px; bottom: 16px; z-index: 5;
-  display: flex; align-items: center; gap: 12px;
-  padding: 8px 12px; border-radius: var(--radius);
-  background: var(--ink); color: var(--paper);
-  max-width: calc(100vw - 32px);
+.empty { padding: var(--s-6) var(--s-4); display: grid; gap: var(--s-2); justify-items: start; }
+.empty strong { font-size: 15px; }
+.empty p { color: var(--ink-2); max-width: 60ch; }
+.skel { padding: var(--s-2) var(--s-4) var(--s-4); display: grid; gap: var(--s-3); }
+.skel i { display: block; height: 36px; border-radius: var(--r-1); background: var(--sunken); }
+.skel i:nth-child(2n) { width: 92%; }
+.skel i:nth-child(3n) { width: 85%; }
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  background: var(--miss-tint);
+  color: oklch(0.36 0.12 30);
+  padding: var(--s-3) var(--s-5);
+  font-weight: 560;
 }
-.toast[hidden] { display: none; }
-.toast .btn { background: transparent; color: var(--paper); border-color: var(--line-strong); min-height: 30px; }
+.notice[hidden] { display: none; }
+.notice .btn { border-color: var(--miss); }
+.status-line { padding: 0 var(--s-4) var(--s-3); color: var(--ink-2); min-height: 22px; font-size: 13px; }
 
-dialog {
-  width: min(26rem, calc(100vw - 24px)); padding: 16px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius);
-  background: var(--surface); color: var(--ink);
+@media (max-width: 1180px) {
+  .tl-label { position: static; }
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .attn { height: auto; min-height: 0; }
+  .attn-body { max-height: 420px; }
 }
-dialog::backdrop { background: #1d2b2e66; }
-dialog h2 { margin: 0 0 12px; font-size: 16px; }
-.field { display: block; margin-bottom: 12px; }
-.field > span { display: block; font-weight: 600; margin-bottom: 4px; }
-.field input, .field select {
-  width: 100%; min-height: 36px; padding: 0 10px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper);
-}
-.field .err { display: block; margin-top: 4px; color: var(--red); font-size: 13px; }
-.field input[aria-invalid="true"] { border-color: var(--red); }
-.dlg-acts { display: flex; justify-content: flex-end; gap: 8px; }
-
-@media (min-width: 900px) and (min-height: 560px) {
-  .shell { height: 100dvh; }
-  .work { overflow: auto; }
-}
-
-@media (max-width: 899px) {
-  .top { padding: 10px 12px; }
-  .search { flex: 1 1 100%; }
-  .bar { padding: 4px 12px; gap: 0 16px; }
-  .btn, .chip { min-height: 44px; }
-  .btn.small { min-height: 44px; }
-  .top .btn.primary { flex: 1 1 100%; }
-  table, tbody { display: block; }
-  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  tbody tr {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+@media (max-width: 900px) {
+  .cols { display: none; }
+  .rows { max-height: none; }
+  .row {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
     grid-template-areas:
-      "time patient status"
-      ". reason reason"
-      ". vax vax"
-      ". vet vet"
-      ". act act";
-    gap: 2px 8px; align-items: start;
-    padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
+      "time pet status"
+      "time reason reason"
+      "time vet vax"
+      "act act act";
+    gap: 2px var(--s-3);
+    padding-top: var(--s-3);
+    padding-bottom: var(--s-3);
   }
-  tbody tr.done { background: var(--paper); }
-  tbody tr.late { background: var(--red-bg); }
-  tbody td { display: block; width: auto !important; padding: 0; border: 0; background: transparent !important; }
-  td.c-time { grid-area: time; }
-  td.c-pat { grid-area: patient; }
-  td.c-reason { grid-area: reason; }
-  td.c-vax { grid-area: vax; }
-  td.c-vet { grid-area: vet; color: var(--muted); }
-  td.c-status { grid-area: status; width: auto; justify-self: end; }
-  td.c-act { grid-area: act; margin-top: 4px; }
-  tbody tr.nowrow { display: block; padding: 0; border-bottom: 2px solid var(--accent); background: var(--paper); }
-  tbody tr.nowrow td { display: block; }
+  .row .time { grid-area: time; align-self: start; }
+  .row .pet { grid-area: pet; }
+  .row .owner { display: none; }
+  .row .reason { grid-area: reason; color: var(--ink-2); }
+  .row .vet { grid-area: vet; color: var(--ink-3); font-size: 13px; }
+  .row .vaxcell { grid-area: vax; justify-self: end; }
+  .row .status { grid-area: status; justify-self: end; }
+  .row .act { grid-area: act; justify-content: flex-start; margin-top: var(--s-2); }
+  .row .act .btn { min-height: 44px; padding: 0 var(--s-4); }
 }
-
+@media (max-width: 640px) {
+  .band { padding: var(--s-4); }
+  .band-inner { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 28px; }
+  .tally { gap: var(--s-3) var(--s-5); }
+  .tally b { font-size: 22px; }
+  .primary { width: 100%; justify-content: center; }
+  .shell { padding: var(--s-3); gap: var(--s-4); }
+  .tools { padding-inline: var(--s-3); }
+  .search { margin-left: 0; flex: 1 1 100%; }
+  .chip { min-height: 40px; }
+  .attn li .btn { min-height: 44px; }
+  .panel-head, .legend, .basis, .status-line { padding-inline: var(--s-3); }
+  .tl-scroll { padding-inline: var(--s-3); }
+  .row { padding-inline: var(--s-3); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
-  .btn:active { transform: none; }
+  .row.flash { animation: none; background: var(--scrub-tint); }
+  * { transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="top">
-    <h1 id="title">Tuesday 8 December</h1>
-    <span class="note">Sample data. Clock fixed at 11:20.</span>
-    <div class="search">
-      <input id="q" type="search" aria-label="Search by pet name or client number" placeholder="Pet or client number" autocomplete="off">
-    </div>
-    <button class="btn primary" id="walkin" type="button">Add walk-in</button>
-  </header>
+<div class="notice" id="offline" role="alert" hidden>
+  <span id="offline-msg">The schedule server is not reachable. This is the last schedule that loaded. Check the front desk network, then retry.</span>
+  <button class="btn" type="button" id="retry">Retry</button>
+</div>
 
-  <div class="bar">
-    <div class="group" role="group" aria-label="Show appointments" id="f-status"></div>
-    <div class="group" role="group" aria-label="Show vet" id="f-vet"></div>
+<header class="band">
+  <div class="band-inner">
+    <div>
+      <h1>Wednesday 9 December: 40 appointments across 3 vets</h1>
+      <p class="dateline">
+        <span class="sample-tag">Sample data</span>
+        <span>Front desk</span>
+        <span class="num" id="clock-note">Clock 10:42, starts at 10:42 and runs live</span>
+      </p>
+    </div>
+    <button class="primary" type="button" id="next-btn"><span id="next-label">Check in next patient</span></button>
+    <ul class="tally" aria-label="Day totals">
+      <li><b id="t-seen">0</b><span>seen</span></li>
+      <li><b id="t-vet">0</b><span>with a vet</span></li>
+      <li><b id="t-wait">0</b><span>waiting</span></li>
+      <li class="alert"><b id="t-miss">0</b><span>no-shows</span></li>
+      <li class="alert-vax"><b id="t-vax">0</b><span>overdue vaccinations today</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="top">
+    <section class="panel" aria-labelledby="tl-h">
+      <div class="panel-head">
+        <h2 id="tl-h">Today by vet, 08:00 to 18:00</h2>
+        <p class="meta">Select a block to jump to its row</p>
+      </div>
+      <div class="tl-scroll" tabindex="0" role="region" aria-label="Day timeline, scrolls sideways on narrow screens">
+        <div class="tl" id="tl"></div>
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="sw s-seen"></span>Seen</li>
+        <li><span class="sw s-vet"></span>With vet</li>
+        <li><span class="sw s-waiting"></span>Checked in, waiting</li>
+        <li><span class="sw s-late"></span>Due now, not here yet</li>
+        <li><span class="sw s-upcoming"></span>Upcoming</li>
+        <li><span class="sw s-missed"></span>No-show</li>
+        <li><span class="sw dot"></span>Vaccination overdue</li>
+      </ul>
+      <p class="basis">Basis: 40 sample appointments. A patient who has not checked in 15 minutes after the start time counts as a no-show. The table below lists the same appointments as text.</p>
+    </section>
+
+    <section class="panel attn" aria-labelledby="at-h">
+      <div class="panel-head">
+        <h2 id="at-h">Needs attention</h2>
+        <p class="meta num" id="at-count"></p>
+      </div>
+      <div class="attn-body" id="attn"></div>
+    </section>
   </div>
 
-  <main class="work" id="work" tabindex="-1">
-    <table aria-label="Appointments for today, by time">
-      <thead>
-        <tr>
-          <th scope="col" class="c-time">Time</th>
-          <th scope="col" class="c-pat">Patient</th>
-          <th scope="col" class="c-vet">Vet</th>
-          <th scope="col" class="c-reason">Reason</th>
-          <th scope="col" class="c-vax">Vaccine</th>
-          <th scope="col" class="c-status">Status</th>
-          <th scope="col" class="c-act">Action</th>
-        </tr>
-      </thead>
-      <tbody id="rows">
-        <tr><td colspan="7"><div class="msg"><strong>Loading today’s schedule…</strong><p>This takes a moment.</p></div></td></tr>
-      </tbody>
-    </table>
-    <noscript><div class="msg"><strong>The schedule needs JavaScript.</strong><p>Turn on JavaScript for this page and reload it.</p></div></noscript>
-  </main>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <span id="toast-text"></span>
-  <button class="btn small" id="toast-undo" type="button">Undo</button>
-</div>
-
-<dialog id="dlg" aria-labelledby="dlg-title">
-  <form method="dialog" id="walkin-form" novalidate>
-    <h2 id="dlg-title">Add a walk-in</h2>
-    <label class="field"><span>Pet name</span>
-      <input id="w-pet" name="pet" autocomplete="off" aria-describedby="w-pet-err">
-      <span class="err" id="w-pet-err" hidden>Enter the pet’s name.</span>
-    </label>
-    <label class="field"><span>Species and breed</span>
-      <input id="w-kind" name="kind" autocomplete="off" placeholder="Dog, beagle">
-    </label>
-    <label class="field"><span>Reason for visit</span>
-      <input id="w-reason" name="reason" autocomplete="off" aria-describedby="w-reason-err">
-      <span class="err" id="w-reason-err" hidden>Enter the reason for the visit.</span>
-    </label>
-    <label class="field"><span>Vet</span>
-      <select id="w-vet" name="vet">
-        <option value="A">Vet A</option>
-        <option value="B">Vet B</option>
-        <option value="C">Vet C</option>
-      </select>
-    </label>
-    <div class="dlg-acts">
-      <button class="btn" type="button" id="w-cancel">Cancel</button>
-      <button class="btn primary" type="submit" id="w-save">Add and check in</button>
+  <section class="panel sched" aria-labelledby="sc-h">
+    <div class="panel-head">
+      <h2 id="sc-h">All appointments</h2>
+      <p class="meta num" id="sc-count"></p>
     </div>
-  </form>
-</dialog>
+    <div class="tools">
+      <div class="chips" role="group" aria-label="Filter appointments" id="chips"></div>
+      <label class="search"><input type="search" id="q" aria-label="Search patient, owner or reason" placeholder="Search patient, owner or reason" autocomplete="off"></label>
+    </div>
+    <p class="status-line" id="live" role="status" aria-live="polite"></p>
+    <div class="cols" aria-hidden="true">
+      <div>Time</div><div>Patient</div><div>Owner</div><div>Reason</div><div>Vet</div><div>Vaccination</div><div>Status</div><div></div>
+    </div>
+    <div id="skel" class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <ul class="rows" id="rows" hidden></ul>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+</main>
 
 <script>
 (function () {
-  var NOW = 11 * 60 + 20;
-  var TODAY = Date.UTC(2026, 11, 8);
-  var LATE_AFTER = 15;
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-  var raw = [
-    ["08:00", "Biscuit", "Dog, beagle", "4821", "A", "Annual exam", ["Rabies", "2027-03-02"], "done"],
-    ["08:00", "Juniper", "Cat, domestic shorthair", "3307", "B", "Dental recheck", ["FVRCP", "2027-01-15"], "done"],
-    ["08:15", "Moose", "Dog, Newfoundland", "5590", "C", "Limp, left hind leg", ["Rabies", "2026-10-12"], "done"],
-    ["08:30", "Pickle", "Rabbit, lop", "2284", "A", "Nail trim and weigh-in", null, "done"],
-    ["08:30", "Willow", "Cat, Siamese", "4102", "B", "Vaccine booster", ["FVRCP", "2026-11-20"], "done"],
-    ["08:45", "Otis", "Dog, pug", "6013", "C", "Skin check", ["Bordetella", "2027-02-09"], "done"],
-    ["09:00", "Clementine", "Dog, border collie", "1976", "A", "Puppy visit, vaccine 2", ["DHPP", "2027-01-05"], "done"],
-    ["09:00", "Mochi", "Cat, ragdoll", "3841", "B", "Bloodwork follow-up", null, "done"],
-    ["09:15", "Ziggy", "Dog, whippet", "5127", "C", "Ear infection", ["Rabies", "2026-09-30"], "done"],
-    ["09:30", "Bean", "Guinea pig", "2750", "A", "Health check", null, "done"],
-    ["09:30", "Hazel", "Dog, labrador", "4466", "B", "Annual exam", ["Bordetella", "2026-11-01"], "done"],
-    ["09:45", "Fig", "Cat, tabby", "6208", "C", "Spay recheck", null, "done"],
-    ["10:00", "Rocket", "Dog, greyhound", "3092", "A", "Lump check", ["Rabies", "2027-05-20"], "done"],
-    ["10:00", "Nori", "Cat, Bengal", "1534", "B", "Urinary signs", ["FVRCP", "2026-08-14"], "done"],
-    ["10:15", "Tucker", "Dog, boxer", "5873", "C", "Vaccine booster", ["Leptospirosis", "2026-11-25"], "done"],
-    ["10:30", "Poppy", "Dog, dachshund", "2619", "A", "Dental clean", ["Rabies", "2027-01-30"], "done"],
-    ["10:30", "Sage", "Cat, Maine coon", "4930", "B", "Weight check", null, "done"],
-    ["10:30", "Daisy", "Dog, spaniel", "2903", "B", "Suture removal", null, "noshow"],
-    ["10:45", "Banjo", "Dog, corgi", "3715", "C", "Annual exam", ["Rabies", "2026-12-01"], "room"],
-    ["10:45", "Kiwi", "Parrot", "3469", "A", "Wing and beak check", null, "scheduled"],
-    ["11:00", "Luna", "Dog, husky", "6144", "A", "Vomiting since last night", ["Bordetella", "2027-03-18"], "room"],
-    ["11:00", "Pepper", "Cat, black domestic", "2057", "B", "Annual exam", ["Rabies", "2026-10-27"], "room"],
-    ["11:00", "Dash", "Dog, terrier mix", "4388", "C", "Wound recheck", null, "waiting"],
-    ["11:00", "Rusty", "Dog, retriever mix", "6671", "C", "Limp, right front leg", ["Rabies", "2026-10-05"], "scheduled"],
-    ["11:15", "Maple", "Cat, tortoiseshell", "1821", "A", "Vaccine booster", ["FVRCP", "2026-11-30"], "waiting"],
-    ["11:15", "Gus", "Dog, bulldog", "5302", "B", "Allergy visit", ["Rabies", "2027-02-14"], "scheduled"],
-    ["11:30", "Shadow", "Cat, Russian blue", "4215", "A", "Annual exam", ["Rabies", "2026-11-11"], "scheduled"],
-    ["11:30", "Waffles", "Dog, beagle mix", "1680", "C", "Vaccine booster", ["Bordetella", "2026-12-02"], "scheduled"],
-    ["11:45", "Olive", "Cat, calico", "5046", "B", "Dental recheck", ["FVRCP", "2027-04-03"], "scheduled"],
-    ["11:45", "Teddy", "Dog, golden retriever", "3128", "A", "Hip pain", ["Rabies", "2027-06-11"], "scheduled"],
-    ["13:00", "Coco", "Dog, poodle", "2476", "C", "Annual exam", ["Rabies", "2026-09-18"], "scheduled"],
-    ["13:00", "Mango", "Cat, orange tabby", "6390", "B", "Weight check", null, "scheduled"],
-    ["13:15", "Bruno", "Dog, rottweiler", "4777", "A", "Vaccine booster", ["Leptospirosis", "2026-10-22"], "scheduled"],
-    ["13:30", "Pearl", "Rabbit, Rex", "1359", "C", "Dental check", null, "scheduled"],
-    ["13:45", "Finn", "Dog, shepherd mix", "5921", "B", "Annual exam", ["Rabies", "2027-01-08"], "scheduled"],
-    ["14:00", "Misty", "Cat, grey domestic", "3604", "A", "Kidney recheck", ["FVRCP", "2026-12-03"], "scheduled"],
-    ["14:30", "Rufus", "Dog, setter", "2185", "C", "Post-op check", null, "scheduled"],
-    ["15:00", "Ginger", "Dog, kelpie", "6032", "B", "Puppy visit, vaccine 3", ["DHPP", "2026-12-05"], "scheduled"],
-    ["16:00", "Zoey", "Dog, chihuahua", "3950", "A", "Dental clean", ["Rabies", "2027-02-02"], "scheduled"],
-    ["16:30", "Atlas", "Dog, mastiff", "5418", "C", "Annual exam", ["Bordetella", "2026-11-14"], "scheduled"]
+  var TODAY = Date.UTC(2026, 11, 9);
+  var START_NOW = 10 * 60 + 42;
+  var booted = Date.now();
+  var VETS = [
+    { id: "A", name: "Dr. Ash", role: "Small animal" },
+    { id: "B", name: "Dr. Birch", role: "Small animal" },
+    { id: "C", name: "Dr. Cedar", role: "Exotics and dental" }
   ];
-
-  var nextId = 1;
-  var rows = raw.map(function (r) {
-    return { id: nextId++, time: r[0], pet: r[1], kind: r[2], client: r[3], vet: r[4], reason: r[5], vax: r[6], st: r[7], at: null };
-  });
-
-  var state = { status: "all", vet: "all", q: "" };
-  var undoFn = null;
-  var toastTimer = null;
-
-  var els = {
-    title: document.getElementById("title"),
-    rows: document.getElementById("rows"),
-    work: document.getElementById("work"),
-    fStatus: document.getElementById("f-status"),
-    fVet: document.getElementById("f-vet"),
-    q: document.getElementById("q"),
-    toast: document.getElementById("toast"),
-    toastText: document.getElementById("toast-text"),
-    toastUndo: document.getElementById("toast-undo"),
-    dlg: document.getElementById("dlg"),
-    form: document.getElementById("walkin-form")
+  var SLOTS = {
+    A: [["08:00",30],["08:30",20],["09:00",30],["09:40",20],["10:00",30],["10:30",30],["11:00",40],["11:45",15],["13:00",30],["13:30",30],["14:15",30],["15:00",45],["16:00",30],["16:40",20]],
+    B: [["08:15",30],["09:00",30],["09:30",30],["10:00",20],["10:30",30],["11:15",30],["12:00",30],["13:00",45],["14:00",30],["14:30",30],["15:15",30],["16:00",30],["17:00",20]],
+    C: [["08:00",20],["08:30",30],["09:15",30],["10:00",30],["10:45",30],["11:30",30],["13:15",30],["14:00",20],["14:45",30],["15:30",30],["16:15",30],["17:00",30],["17:30",30]]
   };
-
-  function mins(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function clock(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
-  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
-
-  function effective(r) {
-    if (r.st === "scheduled" && mins(r.time) <= NOW - LATE_AFTER) { return "late"; }
-    return r.st;
-  }
-  function overdueDays(r) {
-    if (!r.vax) { return 0; }
-    var p = r.vax[1].split("-");
-    var due = Date.UTC(+p[0], +p[1] - 1, +p[2]);
-    return due < TODAY ? Math.round((TODAY - due) / 86400000) : 0;
-  }
-  function active(r) { var s = effective(r); return s !== "done" && s !== "noshow"; }
-
-  var statusFilters = [
-    { id: "all", label: "All", test: function () { return true; } },
-    { id: "missing", label: "Late or no-show", cls: "warn", test: function (r) { var s = effective(r); return s === "late" || s === "noshow"; } },
-    { id: "waiting", label: "Waiting", test: function (r) { return r.st === "waiting"; } },
-    { id: "room", label: "In room", test: function (r) { return r.st === "room"; } },
-    { id: "vax", label: "Vaccine overdue", cls: "amber", test: function (r) { return active(r) && overdueDays(r) > 0; } }
+  var PETS = [
+    ["Biscuit","Dog","Beagle","Vance"],["Marlo","Cat","Domestic shorthair","Okonkwo-Hale"],["Pepper","Dog","Border collie","Lindqvist"],
+    ["Juniper","Cat","Maine coon","Abara"],["Waffles","Rabbit","Holland lop","Tran"],["Otis","Dog","Basset hound","Marchetti"],
+    ["Clementine","Cat","Siamese","Dubois"],["Bruno","Dog","Boxer","Kessler"],["Pip","Guinea pig","Abyssinian","Novak"],
+    ["Daisy","Dog","Labrador","Ferreira"],["Mochi","Cat","Ragdoll","Sato-Wells"],["Rocket","Dog","Whippet","Adeyemi"],
+    ["Fig","Cat","Domestic longhair","Brandt"],["Tilly","Dog","Cavalier","Moreau"],["Gus","Dog","Bulldog","Petrov"],
+    ["Poppy","Cat","Bengal","Haddad"],["Nugget","Hamster","Syrian","Lund"],["Willow","Dog","Greyhound","Castellan"],
+    ["Hank","Dog","Dachshund","Yilmaz"],["Sage","Cat","Domestic shorthair","Pruitt"],["Bean","Dog","Pug","Oduya"],
+    ["Ziggy","Bird","Cockatiel","Rowe"],["Maple","Dog","Golden retriever","Nakamura-Cole"],["Opal","Cat","Russian blue","Teague"],
+    ["Cooper","Dog","Corgi","Alvarez"],["Pickle","Dog","Terrier mix","Brannigan"],["Luna","Cat","Domestic shorthair","Iwu"],
+    ["Moose","Dog","Newfoundland","Stahl"],["Truffle","Rabbit","Mini rex","Bellamy"],["Ember","Cat","Tabby","Quist"],
+    ["Archie","Dog","Spaniel","Rahman"],["Nori","Cat","Scottish fold","Delacroix"],["Penny","Dog","Shih tzu","Ibarra"],
+    ["Toast","Dog","Mixed breed","Wennerstrom"],["Sprout","Rabbit","Dutch","Mbeki"],["Birdie","Cat","Domestic shorthair","Fontaine"],
+    ["Ranger","Dog","German shepherd","Halvorsen"],["Coco","Dog","Poodle","Ngata"],["Smudge","Cat","Calico","Reinhart"],
+    ["Wren","Dog","Husky","Soto-Lin"]
   ];
-  var vets = [
-    { id: "all", label: "All vets" },
-    { id: "A", label: "Vet A" },
-    { id: "B", label: "Vet B" },
-    { id: "C", label: "Vet C" }
-  ];
+  var REASONS = ["Annual exam","Booster vaccination","Dental check","Limping, left hind leg","Skin rash","Weight check","Post-surgery recheck","Ear infection","Microchip","Senior blood panel","Nail trim and anal glands","New puppy visit","Vomiting since Monday","Eye discharge","Lump check","Itching and scratching","Diet advice","Suture removal","Cough","Behavior consult"];
+  var VAXES = ["Rabies","DHPP","FVRCP","Bordetella","Leptospirosis"];
+  var OFFS = [-212,-41,160,-9,92,230,-130,18,305,-77,140,260,-3,47,88,-196,120,201,-58,330,75,270,-24,150,95,210,-367,40,180,-15,110,245,60,-88,300,135,25,190,-6,165];
+  var MISSING = { 3: 1, 8: 1, 11: 1, 14: 1 };
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) { e.className = cls; }
-    if (text !== undefined) { e.textContent = text; }
-    return e;
-  }
+  function toMin(s) { return parseInt(s.slice(0, 2), 10) * 60 + parseInt(s.slice(3), 10); }
+  function fmt(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
 
-  function readHash() {
-    var h = location.hash.replace(/^#/, "");
-    h.split("&").forEach(function (kv) {
-      var p = kv.split("=");
-      if (p[0] === "show" && statusFilters.some(function (f) { return f.id === p[1]; })) { state.status = p[1]; }
-      if (p[0] === "vet" && vets.some(function (v) { return v.id === p[1]; })) { state.vet = p[1]; }
-      if (p[0] === "q") { state.q = decodeURIComponent(p[1] || ""); }
-    });
-    els.q.value = state.q;
-  }
-  function writeHash() {
-    var parts = [];
-    if (state.status !== "all") { parts.push("show=" + state.status); }
-    if (state.vet !== "all") { parts.push("vet=" + state.vet); }
-    if (state.q) { parts.push("q=" + encodeURIComponent(state.q)); }
-    try { history.replaceState(null, "", parts.length ? "#" + parts.join("&") : location.pathname + location.search); } catch (e) { return; }
-  }
-
-  function matchesBase(r) {
-    if (state.vet !== "all" && r.vet !== state.vet) { return false; }
-    var q = state.q.trim().toLowerCase();
-    if (q && r.pet.toLowerCase().indexOf(q) < 0 && r.client.indexOf(q) < 0) { return false; }
-    return true;
-  }
-
-  function renderFilters() {
-    els.fStatus.textContent = "";
-    statusFilters.forEach(function (f) {
-      var n = rows.filter(function (r) { return matchesBase(r) && f.test(r); }).length;
-      var b = el("button", "chip " + (f.cls || ""));
-      b.type = "button";
-      b.setAttribute("aria-pressed", state.status === f.id ? "true" : "false");
-      b.appendChild(el("span", "", f.label));
-      b.appendChild(el("span", "n", String(n)));
-      b.addEventListener("click", function () { state.status = f.id; update(); });
-      els.fStatus.appendChild(b);
-    });
-    els.fVet.textContent = "";
-    vets.forEach(function (v) {
-      var b = el("button", "chip", v.label);
-      b.type = "button";
-      b.setAttribute("aria-pressed", state.vet === v.id ? "true" : "false");
-      b.addEventListener("click", function () { state.vet = v.id; update(); });
-      els.fVet.appendChild(b);
-    });
-  }
-
-  function setStatus(r, next, message) {
-    var prev = { st: r.st, at: r.at };
-    r.st = next;
-    r.at = clock(NOW);
-    undoFn = function () { r.st = prev.st; r.at = prev.at; update(); hideToast(); };
-    showToast(message);
-    update();
-  }
-
-  function actionButton(label, pet, handler, quiet) {
-    var b = el("button", "btn small" + (quiet ? " quiet" : ""), label);
-    b.type = "button";
-    b.setAttribute("aria-label", label + ", " + pet);
-    b.addEventListener("click", handler);
-    return b;
-  }
-
-  function statusTag(r) {
-    var s = effective(r);
-    var map = {
-      scheduled: ["sched", "Booked"],
-      late: ["late", plural(NOW - mins(r.time), "min", "min") + " late"],
-      noshow: ["noshow", "No-show"],
-      waiting: ["waiting", "Waiting" + (r.at ? " since " + r.at : "")],
-      room: ["room", "In room"],
-      done: ["finished", "Finished"]
-    };
-    var m = map[s];
-    return el("span", "tag " + m[0], m[1]);
-  }
-
-  function vaxCell(r) {
-    var td = el("td", "c-vax");
-    if (!r.vax) { td.appendChild(el("span", "sub", "Not tracked")); return td; }
-    var d = overdueDays(r);
-    if (d > 0) {
-      td.appendChild(el("span", "vax-over", r.vax[0] + " overdue " + plural(d, "day", "days")));
-    } else {
-      var p = r.vax[1].split("-");
-      td.appendChild(el("span", "sub", r.vax[0] + " current to " + (+p[2]) + " " + MONTHS[+p[1] - 1] + " " + p[0]));
-    }
-    return td;
-  }
-
-  function actionsCell(r) {
-    var td = el("td", "c-act");
-    var box = el("div", "acts");
-    var s = effective(r);
-    if (s === "scheduled" || s === "late") {
-      box.appendChild(actionButton("Check in", r.pet, function () { setStatus(r, "waiting", r.pet + " checked in at " + clock(NOW) + "."); }));
-    }
-    if (s === "late") {
-      box.appendChild(actionButton("Mark no-show", r.pet, function () { setStatus(r, "noshow", r.pet + " marked as a no-show."); }, true));
-    }
-    if (s === "noshow") {
-      box.appendChild(actionButton("Check in", r.pet, function () { setStatus(r, "waiting", r.pet + " checked in at " + clock(NOW) + "."); }));
-    }
-    if (s === "waiting") {
-      box.appendChild(actionButton("Send to room", r.pet, function () { setStatus(r, "room", r.pet + " sent to the exam room."); }));
-    }
-    if (s === "room") {
-      box.appendChild(actionButton("Finish visit", r.pet, function () { setStatus(r, "done", r.pet + "’s visit finished."); }));
-    }
-    td.appendChild(box);
-    return td;
-  }
-
-  function rowEl(r) {
-    var s = effective(r);
-    var tr = el("tr", s === "done" ? "done" : s === "late" ? "late" : "");
-    tr.appendChild(el("td", "c-time time", r.time));
-    var pat = el("td", "c-pat");
-    pat.appendChild(el("div", "pet", r.pet));
-    pat.appendChild(el("div", "sub", r.kind + ", client " + r.client));
-    tr.appendChild(pat);
-    tr.appendChild(el("td", "c-vet", "Vet " + r.vet));
-    tr.appendChild(el("td", "c-reason", r.reason));
-    tr.appendChild(vaxCell(r));
-    var st = el("td", "c-status");
-    st.appendChild(statusTag(r));
-    tr.appendChild(st);
-    tr.appendChild(actionsCell(r));
-    return tr;
-  }
-
-  function nowRow() {
-    var tr = el("tr", "nowrow");
-    var td = el("td");
-    td.colSpan = 7;
-    td.id = "now-line";
-    td.appendChild(el("span", "", "Now, " + clock(NOW)));
-    tr.appendChild(td);
-    return tr;
-  }
-
-  function messageRow(title, body, resetLabel, onClick) {
-    var tr = el("tr");
-    var td = el("td");
-    td.colSpan = 7;
-    var box = el("div", "msg");
-    box.appendChild(el("strong", "", title));
-    box.appendChild(el("p", "", body));
-    if (resetLabel) {
-      var b = el("button", "btn", resetLabel);
-      b.type = "button";
-      b.addEventListener("click", onClick);
-      box.appendChild(b);
-    }
-    td.appendChild(box);
-    tr.appendChild(td);
-    return tr;
-  }
-
-  function renderRows() {
-    els.rows.textContent = "";
-    if (rows.length === 0) {
-      els.rows.appendChild(messageRow("No appointments are booked today.", "Add a walk-in to start the day."));
-      return;
-    }
-    var f = statusFilters.filter(function (x) { return x.id === state.status; })[0];
-    var list = rows.filter(function (r) { return matchesBase(r) && f.test(r); });
-    list.sort(function (a, b) { return mins(a.time) - mins(b.time) || a.id - b.id; });
-    if (list.length === 0) {
-      els.rows.appendChild(messageRow("Nothing matches these filters.", "Clear the filters to see all of today’s appointments.", "Clear filters", function () { state.status = "all"; state.vet = "all"; state.q = ""; els.q.value = ""; update(); }));
-      return;
-    }
-    var showNow = state.status === "all";
-    var placed = false;
-    list.forEach(function (r) {
-      if (showNow && !placed && mins(r.time) > NOW) { els.rows.appendChild(nowRow()); placed = true; }
-      els.rows.appendChild(rowEl(r));
-    });
-    if (showNow && !placed) { els.rows.appendChild(nowRow()); }
-  }
-
-  function update() {
-    els.title.textContent = "Tuesday 8 December, " + plural(rows.length, "appointment", "appointments");
-    renderFilters();
-    renderRows();
-    writeHash();
-  }
-
-  function showToast(text) {
-    els.toastText.textContent = text;
-    els.toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, 7000);
-  }
-  function hideToast() { els.toast.hidden = true; undoFn = null; }
-  els.toastUndo.addEventListener("click", function () { if (undoFn) { undoFn(); } });
-
-  els.q.addEventListener("input", function () { state.q = els.q.value; update(); });
-
-  function setErr(inputId, errId, show) {
-    var input = document.getElementById(inputId);
-    var err = document.getElementById(errId);
-    err.hidden = !show;
-    if (show) { input.setAttribute("aria-invalid", "true"); } else { input.removeAttribute("aria-invalid"); }
-  }
-  document.getElementById("walkin").addEventListener("click", function () {
-    els.form.reset();
-    setErr("w-pet", "w-pet-err", false);
-    setErr("w-reason", "w-reason-err", false);
-    els.dlg.showModal();
-    document.getElementById("w-pet").focus();
+  var appts = [];
+  var n = 0;
+  VETS.forEach(function (v) {
+    SLOTS[v.id].forEach(function (s) { appts.push({ vet: v.id, start: toMin(s[0]), dur: s[1] }); });
   });
-  document.getElementById("w-cancel").addEventListener("click", function () { els.dlg.close(); });
-  els.form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var pet = document.getElementById("w-pet").value.trim();
-    var reason = document.getElementById("w-reason").value.trim();
-    setErr("w-pet", "w-pet-err", !pet);
-    setErr("w-reason", "w-reason-err", !reason);
-    if (!pet || !reason) { document.getElementById(!pet ? "w-pet" : "w-reason").focus(); return; }
-    var r = {
-      id: nextId++, time: clock(NOW), pet: pet,
-      kind: document.getElementById("w-kind").value.trim() || "Species not entered",
-      client: "walk-in", vet: document.getElementById("w-vet").value,
-      reason: reason, vax: null, st: "waiting", at: clock(NOW)
-    };
-    rows.push(r);
-    els.dlg.close();
-    undoFn = function () { rows = rows.filter(function (x) { return x.id !== r.id; }); update(); hideToast(); };
-    showToast(pet + " added and checked in at " + clock(NOW) + ".");
-    update();
+  appts.sort(function (a, b) { return a.start - b.start || (a.vet < b.vet ? -1 : 1); });
+  appts.forEach(function (a, i) {
+    var p = PETS[i];
+    a.id = "a" + i;
+    a.pet = p[0];
+    a.species = p[1];
+    a.breed = p[2];
+    a.owner = p[3];
+    a.reason = REASONS[(i * 7 + 3) % REASONS.length];
+    a.vax = VAXES[(i * 3 + 1) % VAXES.length];
+    a.vaxOffset = OFFS[i];
+    a.vaxDue = new Date(TODAY + OFFS[i] * 86400000);
+    a.overdue = OFFS[i] < 0;
+    if (MISSING[i]) a.checkedIn = false;
+    else if (a.start <= START_NOW) a.checkedIn = true;
+    else a.checkedIn = a.start <= START_NOW + 25 && i % 2 === 1;
   });
 
   try {
-    readHash();
-    update();
-    var line = document.getElementById("now-line");
-    if (line && window.matchMedia("(min-width: 900px) and (min-height: 560px)").matches) {
-      els.work.scrollTop = Math.max(0, line.offsetTop - els.work.clientHeight / 3);
-    }
-  } catch (e) {
-    els.rows.textContent = "";
-    els.rows.appendChild(messageRow("The schedule could not be shown.", "Your last change may not have saved. Reload to try again; if it keeps happening, tell the clinic manager.", "Reload", function () { location.reload(); }));
+    var saved = JSON.parse(localStorage.getItem("vet-front-desk-sample-v1") || "{}");
+    appts.forEach(function (a) { if (saved[a.id] === 1) a.checkedIn = true; if (saved[a.id] === 0) a.checkedIn = false; });
+  } catch (e) {}
+  function persist() {
+    try {
+      var o = {};
+      appts.forEach(function (a) { o[a.id] = a.checkedIn ? 1 : 0; });
+      localStorage.setItem("vet-front-desk-sample-v1", JSON.stringify(o));
+    } catch (e) {}
   }
-}());
+
+  function nowMin() { return START_NOW + Math.floor((Date.now() - booted) / 60000); }
+
+  function stateOf(a, now) {
+    var end = a.start + a.dur;
+    if (a.checkedIn) {
+      if (now >= end) return "seen";
+      if (now >= a.start) return "vet";
+      return "waiting";
+    }
+    if (now >= end) return "missed";
+    if (now >= a.start + 15) return "missed";
+    if (now >= a.start) return "late";
+    return "upcoming";
+  }
+  var LABEL = { seen: "Seen", vet: "With vet", waiting: "Waiting", late: "Due now", upcoming: "Upcoming", missed: "No-show" };
+  var BLK = { seen: "s-seen", vet: "s-vet", waiting: "s-waiting", late: "s-late", upcoming: "s-upcoming", missed: "s-missed" };
+
+  var vetName = {};
+  VETS.forEach(function (v) { vetName[v.id] = v.name; });
+
+  function vaxText(a) {
+    var d = Math.abs(a.vaxOffset);
+    if (a.overdue) return a.vax + " overdue " + (d >= 60 ? Math.round(d / 30) + " mo" : d + " d");
+    if (d < 60) return a.vax + " due in " + d + " d";
+    return a.vax + " due " + a.vaxDue.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  var filter = "all";
+  var query = "";
+  var pending = {};
+  var rowsEl = document.getElementById("rows");
+  var emptyEl = document.getElementById("empty");
+  var skel = document.getElementById("skel");
+  var live = document.getElementById("live");
+
+  function matches(a, st) {
+    if (filter === "attention" && !(st === "missed" || st === "late" || (a.overdue && st !== "seen"))) return false;
+    if (filter === "notin" && (a.checkedIn || st === "seen")) return false;
+    if (filter.indexOf("vet-") === 0 && a.vet !== filter.slice(4)) return false;
+    if (query) {
+      var hay = (a.pet + " " + a.owner + " " + a.reason + " " + a.breed + " " + a.species).toLowerCase();
+      if (hay.indexOf(query) === -1) return false;
+    }
+    return true;
+  }
+
+  function actions(a, st) {
+    if (pending[a.id]) return '<button class="btn" type="button" disabled>' + pending[a.id] + "</button>";
+    if (a.checkedIn && st !== "seen" && st !== "vet") return '<button class="btn quiet" type="button" data-act="undo" data-id="' + a.id + '" aria-label="Undo check-in for ' + a.pet + '">Undo</button>';
+    if (!a.checkedIn) return '<button class="btn" type="button" data-act="in" data-id="' + a.id + '" aria-label="Check in ' + a.pet + ", " + fmt(a.start) + '">Check in</button>';
+    return "";
+  }
+
+  function renderRows() {
+    var now = nowMin();
+    var shown = appts.filter(function (a) { return matches(a, stateOf(a, now)); });
+    document.getElementById("sc-count").textContent = shown.length + " of " + appts.length + " shown";
+    if (!appts.length) {
+      rowsEl.hidden = true;
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = "<strong>No appointments booked for today.</strong><p>Book the first appointment from the practice system, then reload this page.</p>";
+      return;
+    }
+    if (!shown.length) {
+      rowsEl.hidden = true;
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = '<strong>No appointments match these filters.</strong><p>' + (query ? "Nothing matches “" + query.replace(/[<>&]/g, "") + "”" : "The filter removed all 40 appointments") + '. Clear the filters to see the full day.</p><button class="btn" type="button" data-act="clear">Clear filters</button>';
+      return;
+    }
+    emptyEl.hidden = true;
+    rowsEl.hidden = false;
+    rowsEl.innerHTML = shown.map(function (a) {
+      var st = stateOf(a, now);
+      return '<li class="row is-' + st + '" id="r-' + a.id + '" tabindex="-1">' +
+        '<div class="time">' + fmt(a.start) + "</div>" +
+        '<div class="pet"><b>' + a.pet + '</b><span class="sub">' + a.species + ", " + a.breed + "</span></div>" +
+        '<div class="owner">' + a.owner + "</div>" +
+        '<div class="reason">' + a.reason + "</div>" +
+        '<div class="vet">' + vetName[a.vet].replace("Dr. ", "") + "</div>" +
+        '<div class="vaxcell' + (a.overdue ? " over" : "") + '">' + vaxText(a) + "</div>" +
+        '<div class="status"><span class="pill p-' + st + '">' + LABEL[st] + "</span></div>" +
+        '<div class="act">' + actions(a, st) + "</div></li>";
+    }).join("");
+  }
+
+  function renderChips() {
+    var now = nowMin();
+    var c = { all: appts.length, attention: 0, notin: 0 };
+    VETS.forEach(function (v) { c["vet-" + v.id] = 0; });
+    appts.forEach(function (a) {
+      var st = stateOf(a, now);
+      if (st === "missed" || st === "late" || (a.overdue && st !== "seen")) c.attention++;
+      if (!a.checkedIn && st !== "seen") c.notin++;
+      c["vet-" + a.vet]++;
+    });
+    var defs = [["all", "All"], ["attention", "Needs attention"], ["notin", "Not checked in"]].concat(VETS.map(function (v) { return ["vet-" + v.id, v.name]; }));
+    document.getElementById("chips").innerHTML = defs.map(function (d) {
+      return '<button class="chip" type="button" data-f="' + d[0] + '" aria-pressed="' + (filter === d[0]) + '">' + d[1] + '<span class="c">' + c[d[0]] + "</span></button>";
+    }).join("");
+  }
+
+  function renderTimeline() {
+    var now = nowMin();
+    var pct = function (m) { return ((m - 480) / 600) * 100; };
+    var ticks = "";
+    for (var h = 8; h <= 18; h++) ticks += '<span style="left:' + pct(h * 60) + '%">' + String(h).padStart(2, "0") + "</span>";
+    var html = '<div class="tl-axis"><div></div><div class="ticks" aria-hidden="true">' + ticks + "</div></div>";
+    var grid = "";
+    for (var g = 9; g <= 17; g++) grid += '<i class="hr" style="left:' + pct(g * 60) + '%"></i>';
+    VETS.forEach(function (v) {
+      var blocks = appts.filter(function (a) { return a.vet === v.id; }).map(function (a) {
+        var st = stateOf(a, now);
+        return '<button type="button" class="blk ' + BLK[st] + (a.overdue && st !== "seen" ? " vx" : "") + '" data-jump="' + a.id + '" style="left:' + pct(a.start) + "%;width:calc(" + (a.dur / 6) + '% - 2px)" aria-label="' + fmt(a.start) + " " + a.pet + ", " + LABEL[st] + (a.overdue ? ", vaccination overdue" : "") + '" title="' + fmt(a.start) + " " + a.pet + ", " + a.reason + ", " + LABEL[st] + '">' + a.pet + "</button>";
+      }).join("");
+      html += '<div class="tl-lane"><div class="tl-label">' + v.name + "<small>" + v.role + '</small></div><div class="track">' + grid + blocks + "</div></div>";
+    });
+    var clamp = Math.min(Math.max(now, 480), 1080);
+    html += '<div class="tl-overlay" aria-hidden="true"><div class="now-line" style="left:' + pct(clamp) + '%"><span>' + fmt(now) + "</span></div></div>";
+    document.getElementById("tl").innerHTML = html;
+  }
+
+  function renderAttention() {
+    var now = nowMin();
+    var miss = [], late = [], vax = [];
+    appts.forEach(function (a) {
+      var st = stateOf(a, now);
+      if (st === "missed") miss.push(a);
+      else if (st === "late") late.push(a);
+      else if (a.overdue && st !== "seen" && st !== "vet") vax.push(a);
+    });
+    vax.sort(function (x, y) { return x.vaxOffset - y.vaxOffset; });
+    function item(a, why, cls, btn) {
+      return "<li><div><span class=\"who\">" + a.pet + '</span> <span class="meta num">' + fmt(a.start) + ", " + vetName[a.vet] + '</span></div><div class="why ' + cls + '">' + why + "</div>" + (btn ? '<button class="btn" type="button" data-act="in" data-id="' + a.id + '" aria-label="Check in ' + a.pet + ' now">Check in</button>' : "") + "</li>";
+    }
+    var h = "";
+    h += "<h3>No-shows and late arrivals</h3>";
+    var lateAll = late.concat(miss);
+    h += lateAll.length ? "<ul>" + lateAll.map(function (a) {
+      var st = stateOf(a, now);
+      var mins = now - a.start;
+      return item(a, st === "late" ? "Due " + mins + " min ago, not here yet" : "No-show, " + mins + " min past start. Call " + a.owner + ".", st === "late" ? "" : "miss", true);
+    }).join("") + "</ul>" : '<p class="attn-empty">Everyone due so far has arrived.</p>';
+    h += "<h3>Overdue vaccination, still to be seen</h3>";
+    h += vax.length ? "<ul>" + vax.map(function (a) {
+      return item(a, vaxText(a) + ". Offer it at this visit.", "vax", false);
+    }).join("") + "</ul>" : '<p class="attn-empty">No overdue vaccinations among the patients still to come.</p>';
+    document.getElementById("attn").innerHTML = h;
+    document.getElementById("at-count").textContent = lateAll.length + " late, " + vax.length + " vaccination";
+  }
+
+  function renderTally() {
+    var now = nowMin();
+    var t = { seen: 0, vet: 0, waiting: 0, missed: 0 }, vx = 0, toCheck = 0;
+    appts.forEach(function (a) {
+      var st = stateOf(a, now);
+      if (t[st] !== undefined) t[st]++;
+      if (a.overdue && st !== "seen") vx++;
+      if (!a.checkedIn && a.start < 720 && st !== "missed") toCheck++;
+    });
+    document.getElementById("t-seen").textContent = t.seen;
+    document.getElementById("t-vet").textContent = t.vet;
+    document.getElementById("t-wait").textContent = t.waiting;
+    document.getElementById("t-miss").textContent = t.missed;
+    document.getElementById("t-vax").textContent = vx;
+    var next = null;
+    appts.forEach(function (a) {
+      var st = stateOf(a, now);
+      if (!next && !a.checkedIn && (st === "late" || st === "upcoming")) next = a;
+    });
+    var btn = document.getElementById("next-btn");
+    if (next) {
+      btn.disabled = false;
+      btn.dataset.id = next.id;
+      document.getElementById("next-label").innerHTML = "Check in " + next.pet + " <small>" + fmt(next.start) + ", " + vetName[next.vet] + "</small>";
+    } else {
+      btn.disabled = true;
+      btn.dataset.id = "";
+      document.getElementById("next-label").textContent = "Nobody left to check in";
+    }
+    document.getElementById("clock-note").textContent = "Clock " + fmt(now) + ", started at 10:42 and runs live";
+  }
+
+  function renderAll() { renderTally(); renderTimeline(); renderAttention(); renderChips(); renderRows(); }
+
+  function checkIn(id, undo) {
+    var a = appts.filter(function (x) { return x.id === id; })[0];
+    if (!a || pending[id]) return;
+    pending[id] = undo ? "Undoing..." : "Checking in...";
+    renderAll();
+    setTimeout(function () {
+      delete pending[id];
+      a.checkedIn = !undo;
+      persist();
+      live.textContent = undo ? "Check-in undone for " + a.pet + "." : "Checked in " + a.pet + ", " + fmt(a.start) + " with " + vetName[a.vet] + ".";
+      renderAll();
+    }, 550);
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.act === "in") checkIn(t.dataset.id, false);
+    else if (t.dataset.act === "undo") checkIn(t.dataset.id, true);
+    else if (t.dataset.act === "clear") { filter = "all"; query = ""; document.getElementById("q").value = ""; renderChips(); renderRows(); }
+    else if (t.dataset.f) { filter = t.dataset.f; renderChips(); renderRows(); }
+    else if (t.id === "next-btn" && t.dataset.id) checkIn(t.dataset.id, false);
+    else if (t.dataset.jump) {
+      filter = "all"; query = ""; document.getElementById("q").value = "";
+      renderChips(); renderRows();
+      var r = document.getElementById("r-" + t.dataset.jump);
+      if (r) {
+        r.scrollIntoView({ block: "center", behavior: "auto" });
+        r.focus({ preventScroll: true });
+        r.classList.remove("flash");
+        void r.offsetWidth;
+        r.classList.add("flash");
+      }
+    }
+  });
+  document.getElementById("q").addEventListener("input", function (e) { query = e.target.value.trim().toLowerCase(); renderRows(); });
+
+  var off = document.getElementById("offline");
+  function setOffline(v) { off.hidden = !v; }
+  window.addEventListener("offline", function () { setOffline(true); });
+  window.addEventListener("online", function () { setOffline(false); });
+  document.getElementById("retry").addEventListener("click", function () {
+    var b = this;
+    b.disabled = true;
+    b.textContent = "Retrying...";
+    setTimeout(function () {
+      b.disabled = false;
+      b.textContent = "Retry";
+      if (navigator.onLine) { setOffline(false); live.textContent = "Schedule refreshed."; renderAll(); }
+    }, 700);
+  });
+  if (navigator.onLine === false) setOffline(true);
+
+  renderTally(); renderTimeline(); renderAttention(); renderChips();
+  setTimeout(function () { skel.hidden = true; renderRows(); }, 120);
+  setInterval(function () { renderAll(); }, 30000);
+})();
 </script>
 </body>
 </html>

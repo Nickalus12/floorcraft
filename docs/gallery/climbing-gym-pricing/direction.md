@@ -1,22 +1,11 @@
-# climbing-gym-pricing direction
-
-## Three directions drafted
-
-1. Wall and route tape. Deep crash-pad navy as the page, chalk off-white text, route-tape yellow as the one accent, a wide geometric display face over a bookish serif body. Dark scheme, bold blocks.
-2. Granite crag. Warm granite grey and lichen green with a sandstone accent, a rugged serif display. Reads outdoors, not like an indoor gym with plastic holds.
-3. Hold-color rainbow. White gym wall with a different hold color per plan (pink, teal, orange, purple), a rounded friendly sans. Playful, but four accents break the one-accent rule.
-
-Chosen: 1, because the gym's own surfaces are padded navy mats and yellow route tape, so the page can look like the wall and the plan to pick gets the tape. Direction 2 would have cost the indoor identity; direction 3 would have cost the one-accent focus on the monthly plan.
-
-```
 Surface: marketing
-Who: A first-time or occasional climber on a phone deciding what to buy before they arrive
-Job: Show what each of four plans includes, what gear rental costs, and how cancelling works, so the visitor can pick a plan and know the total
-Dials: variance 7 / motion 3 / density 4
-Palette: Wall navy #0e2043 (padded mat and wall behind the climbs), panel navy #17305f (raised pads), chalk #f2f0e8 (climbing chalk, all text), muted #bcc7de (secondary text), line #34508a (seams between pads), tape yellow #f7c600 (route tape, the monthly card, check marks and the filled action only)
-Type: Two families that differ clearly. Display: Futura then Century Gothic then Avenir Next, heavy and geometric like route numbers on the wall. Body: Charter then Iowan Old Style then Georgia, a plain reading serif for the rules and policies. Tabular figures for prices. No web fonts.
-Layout: Asymmetric hero with a per-visit cost ladder beside the headline; a plans block where monthly is a tall tape-yellow card beside three stacked plans; gear rental as a short table with a live total; cancelling as three steps beside the rules for each plan type. Everything scrolls as one page; the one filled action is Choose monthly
-Decision: Monthly is the only yellow object and carries the break-even table against day passes; the other plans stay quiet and every number is shown as a plain price with its comparison
-Source: shadcn fallback in spirit only. 21st API key not available, no React or shadcn install or registry in a single static HTML file, so the markup is built by hand
-Rejected: Granite crag (outdoor mood, wrong for an indoor gym), Hold-color rainbow (four accents instead of one)
-```
+Who: someone who has climbed once or twice and is deciding how to pay, plus a regular working out whether monthly is worth it (proposal, the brief names no one)
+Job: show what each of the four passes includes, what gear costs and how cancelling works, and let the visitor see which pass is cheapest for how often they climb
+Dials: variance 6 / motion 2 / density 5. Motion is lowered from the marketing start of 5: this is a page people compare prices on, so the only movement is the marker and dots following the slider; nothing animates on load.
+Palette: committed. The first screen is drenched in crash-pad navy (oklch 0.29 0.055 262, from the pad under the wall) with a lifted panel step (0.35) carrying a bolt-hole grid like a real climbing wall; page paper is chalk-blue grey (oklch 0.965 0.008 255) with raised (0.985) and sunken (0.925) steps; ink is deep navy-grey (0.24 0.035 262) in three strengths. The one accent is route-setting tape orange (oklch 0.72 0.17 52), used for the primary action and the Monthly series. Four tape colors have one job, naming the four passes in the chart, the ledger edge and the swatches: day pass chalk white, ten-visit card tape yellow, monthly tape orange, student tape sky.
+Type: two families. Big Shoulders Display (variable woff2, latin, wght axis) for headings, prices and chart labels, because it is the condensed signage lettering of a gym wall and gives 3x or more contrast against the body. Hanken Grotesk (variable woff2, latin, wght axis) for body and figures, a plain readable grotesk with tabular numerals. Both self-hosted beside the page with their OFL licenses, loaded by @font-face with font-display swap. Fallbacks Arial Narrow then system-ui, and system-ui.
+Layout: one page that scrolls. First screen: headline left, the wall chart with a visits slider and its cost table right. Then a ledger of the four passes as rows with a tape-colored edge, a sunken band for gear rental beside its table, and a cancelling section as four numbered steps beside a card for the other passes. Primary action: Compare what each pass includes, once in the first screen. Quiet: nav, plan buttons (tone-filled, not accent), footer.
+Decision: the page prices by the visit, not by the sticker. The chart answers "which one is cheaper for me" before the visitor reads a row. Cut: a "most popular" badge, a testimonial strip, equal pricing cards, a photo hero and any sale countdown.
+Signature: the wall chart in the first screen, a climbing wall drawn with a bolt-hole grid whose four routes are strips of route-setting tape, one per pass, with a dashed marker and a hold on each line that move with the visits slider. It has a title, a description, a stated basis and a live text table as its equivalent.
+Source: hand-built semantic HTML and CSS, no component library.
+Rejected: (1) Concrete grey and safety yellow with a heavy condensed face, rejected as the generic fitness-gym flyer and because it hides the four-tape color coding. (2) Pale rock-and-sky photo-style palette with a rounded sans, rejected because it needs photography the brief forbids and reads as outdoor travel, not an indoor gym.

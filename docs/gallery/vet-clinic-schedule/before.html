@@ -3,138 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Front Desk - Maple Street Animal Clinic</title>
+<title>Front Desk - Today's Schedule</title>
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--ink:#1d2a27;--mute:#5f6e6a;--line:#d9e0dd;--brand:#1f6f5c;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--ok:#166534;--okbg:#dcfce7;--info:#1e40af;--infobg:#dbeafe}
+:root{--bg:#f4f7f6;--card:#fff;--ink:#1d2b2a;--muted:#5d6e6c;--line:#dbe4e2;--teal:#0f766e;--teal-d:#0b5a54;--red:#b42318;--amber:#b45309;--green:#157f3b;--blue:#1d4ed8}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;position:sticky;top:0;z-index:5}
-header h1{font-size:18px;margin:0}
-#clock{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
-#date{opacity:.9}
-main{max-width:1000px;margin:0 auto;padding:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.stat b{display:block;font-size:22px}
-.stat span{color:var(--mute);font-size:13px}
-.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tools input,.tools select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:44px}
-.tools input{flex:1 1 200px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li.appt{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:70px 1fr auto;gap:4px 12px;align-items:center}
-li.appt.noshow{border-left-color:var(--bad)}
-li.appt.arrived{border-left-color:var(--info)}
-li.appt.done{border-left-color:var(--ok);opacity:.75}
-li.appt.late{border-left-color:var(--warn)}
-.time{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
-.pet b{font-size:16px}
-.meta{color:var(--mute);font-size:13px}
-.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2f0}
-.tag.vax{background:var(--warnbg);color:var(--warn)}
-.tag.noshow{background:var(--badbg);color:var(--bad)}
-.tag.arrived{background:var(--infobg);color:var(--info)}
-.tag.done{background:var(--okbg);color:var(--ok)}
-.tag.late{background:var(--warnbg);color:var(--warn)}
-.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-button.act{font:inherit;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
-button.act.alt{background:#fff;color:var(--brand)}
-button.act.danger{background:#fff;color:var(--bad);border-color:var(--bad)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.empty{padding:24px;text-align:center;color:var(--mute)}
-@media(max-width:600px){
-li.appt{grid-template-columns:60px 1fr}
-.acts{grid-column:1/-1;justify-content:stretch}
-.acts button{flex:1}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+header{background:var(--teal-d);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.25rem}
+header .date{opacity:.85;font-size:.95rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:8px;font-size:.85rem}
+.stat b{font-size:1.1rem;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;align-items:center;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.controls input[type=search]{flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{padding:16px 20px;max-width:1200px;margin:0 auto}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.alert{border-left:5px solid var(--red);background:#fff;padding:10px 14px;border-radius:8px}
+.alert.warn{border-left-color:var(--amber)}
+.alert h2{margin:0 0 4px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.alert ul{margin:0;padding-left:18px;font-size:.92rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 12px;background:#eef3f2}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle;font-size:.95rem}
+tr.noshow td{background:#fdf1f0}
+tr.done td{opacity:.6}
+.time{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pet small{display:block;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:600;margin:1px 2px 1px 0}
+.b-sched{background:#e5e7eb;color:#374151}
+.b-in{background:#dbeafe;color:var(--blue)}
+.b-room{background:#dcfce7;color:var(--green)}
+.b-no{background:#fee2e2;color:var(--red)}
+.b-vax{background:#fef3c7;color:var(--amber)}
+.b-done{background:#e5e7eb;color:#4b5563}
+button.act{padding:7px 12px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-size:.88rem;cursor:pointer}
+button.act.sec{background:#fff;color:var(--teal)}
+button.act.danger{background:#fff;color:var(--red);border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:760px){
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+tr{border-top:1px solid var(--line);padding:10px 12px}
+td{border:0;padding:3px 0}
+td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.8rem}
+main,header,.controls{padding-left:12px;padding-right:12px}
 }
 </style>
 </head>
 <body>
 <header>
-<h1>Maple Street Animal Clinic - Front Desk</h1>
-<div><span id="date"></span> <span id="clock"></span></div>
-</header>
-<main>
-<section class="stats" id="stats" aria-label="Summary"></section>
-<div class="tools">
-<input id="q" type="search" placeholder="Search pet, owner or phone" aria-label="Search appointments">
-<select id="vet" aria-label="Filter by vet"><option value="">All vets</option><option>Dr. Patel</option><option>Dr. Nguyen</option><option>Dr. Okafor</option></select>
+<div>
+<h1>Front Desk Schedule</h1>
+<div class="date" id="today"></div>
 </div>
-<div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
-<ul id="list" aria-live="polite"></ul>
+<div class="stats">
+<div class="stat"><b id="sTotal">0</b>appointments</div>
+<div class="stat"><b id="sIn">0</b>checked in</div>
+<div class="stat"><b id="sNo">0</b>no-shows</div>
+<div class="stat"><b id="sVax">0</b>overdue vaccines</div>
+</div>
+</header>
+<div class="controls">
+<input type="search" id="q" placeholder="Search pet or owner" aria-label="Search pet or owner">
+<div class="chips" id="vets">
+<button class="chip" data-v="all" aria-pressed="true">All vets</button>
+<button class="chip" data-v="Dr. Okafor" aria-pressed="false">Dr. Okafor</button>
+<button class="chip" data-v="Dr. Lindqvist" aria-pressed="false">Dr. Lindqvist</button>
+<button class="chip" data-v="Dr. Tran" aria-pressed="false">Dr. Tran</button>
+</div>
+<div class="chips" id="filters">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="waiting" aria-pressed="false">Not arrived</button>
+<button class="chip" data-f="noshow" aria-pressed="false">No-shows</button>
+<button class="chip" data-f="vax" aria-pressed="false">Overdue vaccine</button>
+</div>
+</div>
+<main>
+<section class="alerts" id="alerts"></section>
+<table>
+<thead><tr><th>Time</th><th>Patient</th><th>Owner</th><th>Reason</th><th>Vet</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="empty" id="empty" hidden>No appointments match.</div>
 </main>
 <script>
-(function(){
-var VETS=["Dr. Patel","Dr. Nguyen","Dr. Okafor"];
-var pets=[["Biscuit","Dog","Labrador","Hartman"],["Luna","Cat","Tabby","Reyes"],["Max","Dog","Beagle","Chen"],["Mochi","Cat","Siamese","Tanaka"],["Cooper","Dog","Corgi","Walsh"],["Willow","Cat","Maine Coon","Adeyemi"],["Rocky","Dog","Boxer","Dubois"],["Daisy","Dog","Poodle","Kowalski"],["Oliver","Cat","Shorthair","Singh"],["Bella","Dog","Retriever","Moreno"],["Pepper","Rabbit","Holland Lop","Fischer"],["Zeus","Dog","Shepherd","Brooks"],["Milo","Cat","Bengal","Patterson"],["Ruby","Dog","Dachshund","Lopez"],["Nala","Cat","Ragdoll","Ahmed"],["Bear","Dog","Husky","Johansson"],["Coco","Dog","Pug","Nakamura"],["Simba","Cat","Tabby","Rivera"],["Penny","Dog","Terrier","O'Neil"],["Teddy","Dog","Spaniel","Baker"],["Shadow","Cat","Black","Grant"],["Maggie","Dog","Beagle","Silva"],["Oreo","Rabbit","Dutch","Park"],["Finn","Dog","Collie","Murphy"],["Lily","Cat","Persian","Hassan"],["Duke","Dog","Mastiff","Ivanov"],["Sophie","Dog","Bulldog","Carter"],["Gus","Cat","Tabby","Nowak"],["Hazel","Dog","Greyhound","Diaz"],["Tucker","Dog","Pointer","Evans"],["Misty","Cat","Calico","Larsen"],["Rex","Dog","Rottweiler","Okonkwo"],["Piper","Dog","Sheltie","Bauer"],["Jasper","Cat","Tuxedo","Cho"],["Stella","Dog","Mixed","Ford"],["Buddy","Dog","Golden","Perry"],["Ginger","Cat","Orange","Santos"],["Moose","Dog","Newfoundland","Hale"],["Poppy","Guinea pig","Abyssinian","Wells"],["Atlas","Dog","Doberman","Kim"]];
-var reasons=["Annual exam","Vaccines","Dental check","Limping","Skin rash","Recheck","Spay/neuter consult","Ear infection","Weight check","Post-op","Senior bloodwork","Vomiting"];
-var d=new Date();d.setSeconds(0,0);
-var base=new Date(d.getFullYear(),d.getMonth(),d.getDate(),8,0).getTime();
-var now0=Date.now();
-var appts=pets.map(function(p,i){
-var t=base+i*15*60000;
-var vaxDays=(i*37)%400-20;
-var overdue=vaxDays>200?vaxDays-200:0;
-var st="scheduled";
-if(t<now0-30*60000)st=(i%7===3)?"noshow":(i%5===0?"arrived":"done");
-if(t<now0-30*60000&&st==="done"&&i%11===0)st="arrived";
-return{id:i,time:t,pet:p[0],species:p[1],breed:p[2],owner:p[3],phone:"555-01"+(10+i*2%90),vet:VETS[i%3],reason:reasons[(i*5)%reasons.length],overdue:p[1]==="Rabbit"||p[1]==="Guinea pig"?0:overdue,status:st,arrivedAt:null};
+const names=[["Biscuit","Dog","Labrador","Moreno"],["Mochi","Cat","Shorthair","Patel"],["Duke","Dog","Beagle","Hanson"],["Luna","Cat","Siamese","Whitfield"],["Pepper","Dog","Terrier","Garcia"],["Ziggy","Cat","Tabby","Nguyen"],["Bella","Dog","Poodle","Kowalski"],["Rocky","Dog","Boxer","Adeyemi"],["Olive","Cat","Maine Coon","Brandt"],["Teddy","Dog","Corgi","Sato"],["Nala","Cat","Shorthair","Fischer"],["Cooper","Dog","Retriever","Ellis"],["Maple","Rabbit","Holland Lop","Duarte"],["Gus","Dog","Bulldog","Lambert"],["Pip","Bird","Cockatiel","Rowe"],["Daisy","Dog","Spaniel","Oyelaran"],["Smokey","Cat","Russian Blue","Chen"],["Waffles","Dog","Dachshund","Brooks"],["Hazel","Cat","Tortoiseshell","Vance"],["Bear","Dog","Shepherd","Ibrahim"],["Fig","Cat","Shorthair","Laurent"],["Scout","Dog","Husky","Mackey"],["Clover","Rabbit","Mini Rex","Pruitt"],["Ruby","Dog","Pit mix","Salazar"],["Oreo","Cat","Tuxedo","Hughes"],["Finn","Dog","Collie","Berg"],["Juniper","Cat","Calico","Alvarez"],["Max","Dog","Rottweiler","Kim"],["Poppy","Dog","Pug","Walsh"],["Sage","Cat","Shorthair","Ortiz"],["Tank","Dog","Mastiff","Reeves"],["Willow","Cat","Ragdoll","Novak"],["Milo","Dog","Beagle","Farah"],["Coco","Dog","Chihuahua","Jensen"],["Birdie","Bird","Parakeet","Quinn"],["Harley","Dog","Setter","Castillo"],["Tilly","Cat","Shorthair","Abbott"],["Rufus","Dog","Hound","Kaplan"],["Penny","Dog","Terrier","Moss"],["Jasper","Cat","Bengal","Ruiz"]];
+const reasons=["Annual exam","Vaccines","Dental cleaning","Limping","Skin check","Recheck","Ear infection","Weight check","Lab results","Booster shot","Post-op check","Itchy skin"];
+const vets=["Dr. Okafor","Dr. Lindqvist","Dr. Tran"];
+const vaxNames=["Rabies","DHPP","Bordetella","FVRCP","Leptospirosis"];
+let appts=names.map((n,i)=>{
+const mins=8*60+Math.floor(i*540/40/5)*5+(i%3)*0;
+const h=Math.floor(mins/60),m=mins%60;
+return{id:i,time:mins,pet:n[0],species:n[1],breed:n[2],owner:n[3],reason:reasons[(i*5)%reasons.length],vet:vets[i%3],status:"scheduled",vax:(i%7===2||i%11===4)?vaxNames[i%5]:null,overdueDays:(i%7===2||i%11===4)?10+(i*13)%120:0};
 });
-var filter="all",chipsDef=[["all","All"],["scheduled","Upcoming"],["arrived","Checked in"],["noshow","No-shows"],["vax","Vaccine overdue"],["done","Done"]];
-var $=function(id){return document.getElementById(id)};
-function fmt(t){return new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}
-function isLate(a){return a.status==="scheduled"&&Date.now()>a.time+15*60000}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function matches(a){
-var q=$("q").value.trim().toLowerCase(),v=$("vet").value;
-if(v&&a.vet!==v)return false;
-if(q&&(a.pet+" "+a.owner+" "+a.phone).toLowerCase().indexOf(q)<0)return false;
-if(filter==="all")return true;
-if(filter==="vax")return a.overdue>0;
-if(filter==="scheduled")return a.status==="scheduled";
-return a.status===filter;
-}
+const now=new Date();
+const nowMin=11*60+10;
+appts.forEach(a=>{
+if(a.time<nowMin-45&&a.id%9!==4&&a.id%13!==6)a.status="done";
+else if(a.time<nowMin-15&&a.id%9===4)a.status="noshow";
+else if(a.time<nowMin-15&&a.id%13===6)a.status="noshow";
+else if(a.time<nowMin&&a.time>=nowMin-45)a.status=a.id%2?"room":"in";
+else if(a.time<nowMin+20&&a.id%4===0)a.status="in";
+});
+let vetF="all",stF="all",query="";
+const fmt=t=>{let h=Math.floor(t/60),m=t%60,ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap};
+document.getElementById("today").textContent=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" - clinic time "+fmt(nowMin);
+const label={scheduled:["Scheduled","b-sched"],in:["Checked in","b-in"],room:["In exam room","b-room"],noshow:["No-show","b-no"],done:["Completed","b-done"]};
 function render(){
-var c={tot:appts.length,arr:0,ns:0,vax:0,late:0,done:0};
-appts.forEach(function(a){if(a.status==="arrived")c.arr++;if(a.status==="noshow")c.ns++;if(a.status==="done")c.done++;if(a.overdue>0)c.vax++;if(isLate(a))c.late++});
-$("stats").innerHTML='<div class="stat"><b>'+c.tot+'</b><span>Appointments</span></div><div class="stat"><b>'+c.arr+'</b><span>Checked in</span></div><div class="stat warn"><b>'+c.late+'</b><span>Running late</span></div><div class="stat bad"><b>'+c.ns+'</b><span>No-shows</span></div><div class="stat warn"><b>'+c.vax+'</b><span>Vaccine overdue</span></div><div class="stat"><b>'+c.done+'</b><span>Completed</span></div>';
-var ch=$("chips");ch.innerHTML="";
-chipsDef.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x[1];b.setAttribute("aria-pressed",filter===x[0]);b.onclick=function(){filter=x[0];render()};ch.appendChild(b)});
-var rows=appts.filter(matches);
-$("list").innerHTML=rows.length?rows.map(function(a){
-var late=isLate(a),cls=a.status+(late?" late":"");
-var tags='';
-if(a.status==="noshow")tags+='<span class="tag noshow">No-show</span>';
-if(a.status==="arrived")tags+='<span class="tag arrived">Checked in '+esc(a.arrivedAt||"")+'</span>';
-if(a.status==="done")tags+='<span class="tag done">Done</span>';
-if(late)tags+='<span class="tag late">Late - not arrived</span>';
-if(a.overdue>0)tags+='<span class="tag vax">Vaccine overdue '+a.overdue+' days</span>';
-var acts='';
-if(a.status==="scheduled"){acts='<button class="act" data-a="in" data-id="'+a.id+'" aria-label="Check in '+esc(a.pet)+'">Check in</button>'+(late?'<button class="act danger" data-a="ns" data-id="'+a.id+'" aria-label="Mark '+esc(a.pet)+' no-show">No-show</button>':'')}
-else if(a.status==="arrived"){acts='<button class="act alt" data-a="undo" data-id="'+a.id+'">Undo</button><button class="act" data-a="done" data-id="'+a.id+'">Done</button>'}
-else if(a.status==="noshow"){acts='<button class="act alt" data-a="in" data-id="'+a.id+'">Arrived late</button>'}
-return'<li class="appt '+cls+'"><div class="time">'+fmt(a.time)+'</div><div class="pet"><b>'+esc(a.pet)+'</b> <span class="meta">'+esc(a.species)+', '+esc(a.breed)+'</span><div class="meta">'+esc(a.owner)+' - '+esc(a.phone)+' - '+esc(a.vet)+' - '+esc(a.reason)+'</div><div class="tags">'+tags+'</div></div><div class="acts">'+acts+'</div></li>'
-}).join(""):'<li class="empty">No appointments match.</li>';
+const tb=document.getElementById("rows");
+const list=appts.filter(a=>{
+if(vetF!=="all"&&a.vet!==vetF)return false;
+if(stF==="waiting"&&a.status!=="scheduled")return false;
+if(stF==="noshow"&&a.status!=="noshow")return false;
+if(stF==="vax"&&!a.vax)return false;
+if(query&&!(a.pet+" "+a.owner).toLowerCase().includes(query))return false;
+return true;
+});
+tb.innerHTML=list.map(a=>{
+const [t,c]=label[a.status];
+let act="";
+if(a.status==="scheduled"){
+const late=a.time<nowMin-10;
+act='<button class="act" data-a="in" data-id="'+a.id+'">Check in</button>'+(late?' <button class="act danger" data-a="noshow" data-id="'+a.id+'">No-show</button>':"");
+}else if(a.status==="in")act='<button class="act sec" data-a="room" data-id="'+a.id+'">To exam room</button>';
+else if(a.status==="room")act='<button class="act sec" data-a="done" data-id="'+a.id+'">Complete</button>';
+else if(a.status==="noshow")act='<button class="act sec" data-a="in" data-id="'+a.id+'">Arrived late</button>';
+else act="";
+return'<tr class="'+(a.status==="noshow"?"noshow":a.status==="done"?"done":"")+'"><td class="time" data-l="Time">'+fmt(a.time)+'</td><td class="pet" data-l="Patient"><b>'+a.pet+'</b><small>'+a.species+", "+a.breed+'</small></td><td data-l="Owner">'+a.owner+'</td><td data-l="Reason">'+a.reason+(a.vax?'<br><span class="badge b-vax">'+a.vax+' overdue '+a.overdueDays+'d</span>':"")+'</td><td data-l="Vet">'+a.vet+'</td><td data-l="Status"><span class="badge '+c+'">'+t+'</span></td><td>'+act+'</td></tr>';
+}).join("");
+document.getElementById("empty").hidden=list.length>0;
+document.getElementById("sTotal").textContent=appts.length;
+document.getElementById("sIn").textContent=appts.filter(a=>a.status==="in"||a.status==="room").length;
+document.getElementById("sNo").textContent=appts.filter(a=>a.status==="noshow").length;
+document.getElementById("sVax").textContent=appts.filter(a=>a.vax&&a.status!=="done").length;
+const ns=appts.filter(a=>a.status==="noshow");
+const vx=appts.filter(a=>a.vax&&a.status!=="done");
+document.getElementById("alerts").innerHTML='<div class="alert"><h2>No-shows to call</h2><ul>'+(ns.map(a=>"<li>"+fmt(a.time)+" "+a.pet+" ("+a.owner+")</li>").join("")||"<li>None</li>")+'</ul></div><div class="alert warn"><h2>Overdue vaccines, still to be seen</h2><ul>'+(vx.slice(0,6).map(a=>"<li>"+a.pet+": "+a.vax+", "+a.overdueDays+" days</li>").join("")||"<li>None</li>")+'</ul></div>';
 }
-$("list").addEventListener("click",function(e){
-var b=e.target.closest("button[data-a]");if(!b)return;
-var a=appts[+b.dataset.id],k=b.dataset.a;
-if(k==="in"){a.status="arrived";a.arrivedAt=fmt(Date.now())}
-else if(k==="ns")a.status="noshow";
-else if(k==="undo"){a.status="scheduled";a.arrivedAt=null}
-else if(k==="done")a.status="done";
+document.getElementById("rows").addEventListener("click",e=>{
+const b=e.target.closest("button[data-a]");
+if(!b)return;
+const a=appts.find(x=>x.id==b.dataset.id);
+a.status=b.dataset.a;
 render();
 });
-$("q").addEventListener("input",render);
-$("vet").addEventListener("change",render);
-function tick(){var n=new Date();$("clock").textContent=n.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});$("date").textContent=n.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"})}
-tick();render();
-setInterval(function(){tick();if(document.activeElement!==$("q"))render()},60000);
-})();
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
+function group(id,fn){
+document.getElementById(id).addEventListener("click",e=>{
+const b=e.target.closest(".chip");
+if(!b)return;
+document.querySelectorAll("#"+id+" .chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+b.setAttribute("aria-pressed","true");
+fn(b);
+render();
+});
+}
+group("vets",b=>vetF=b.dataset.v);
+group("filters",b=>stF=b.dataset.f);
+render();
 </script>
 </body>
 </html>

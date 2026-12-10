@@ -1,4 +1,4 @@
-# Veterinary clinic front desk
+# Vet clinic schedule
 
 [Back to the gallery](../README.md)
 
@@ -6,15 +6,15 @@
 
 > Build the front-desk page for a small veterinary clinic. Staff keep it open all day to see today's appointments, check patients in, and spot no-shows and pets with an overdue vaccination. The clinic has three vets and about forty appointments a day.
 >
-> Deliver one self-contained HTML file with its CSS and any JavaScript inside it: no build step and no network requests (no CDN, web fonts or remote images). It should work opened from disk and hold up on a phone.
+> Deliver one HTML file with its CSS and any JavaScript inside it: no build step, no CDN and no remote images. Typefaces may be self-hosted woff2 files beside the page, each with its license file. It should work opened from disk and hold up on a phone.
 
 ## Desktop, 1440 by 900
 
 <table>
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
   <tr>
-    <td width="50%"><img src="before-desktop.webp" width="100%" alt="A clinic front-desk page with a dark green header, six equal count tiles, pill filters, and appointments stacked as rounded cards with a colored left edge and small pale status tags."></td>
-    <td width="50%"><img src="after-desktop.webp" width="100%" alt="The same front desk as one table: a heading with the date and count, filter tabs with counts, columns for time, patient, vet, reason, vaccine and status, a row tinted for a late patient, a line marking the current time, and one filled button for adding a walk-in."></td>
+    <td width="50%"><img src="before-desktop.webp" width="100%" alt="A teal header with four count chips, two outlined notice lists and a plain appointments table."></td>
+    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A dark teal header with the day's counts and a check-in button, three vet lanes drawn as a timeline with a line at the current time, and a rail of patients that need attention."></td>
   </tr>
 </table>
 
@@ -24,44 +24,54 @@
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
   <tr>
     <td width="50%"><img src="before-mobile.webp" width="100%" alt="The before page at phone width."></td>
-    <td width="50%"><img src="after-mobile.webp" width="100%" alt="The after page at phone width, each appointment stacked as a short entry."></td>
+    <td width="50%"><img src="after-mobile.webp" width="100%" alt="The after page at phone width."></td>
   </tr>
 </table>
 
-## What the checks found
+## What changed
 
-| Page | Source | Rendered |
+The before page is a header, two bordered lists and a table. The after page puts the day on a timeline: one lane per vet from 08:00 to 18:00 with a line at the current time, a rail for what needs attention, and the full table of 40 appointments below with filters. Instrument Sans loads and renders. Rendered findings went from 30 to 0, all of them `FC-RENDER-01`.
+
+## Measured
+
+| | Before | After |
 | --- | --- | --- |
-| [before.html](before.html), 141 lines | 0 floor, 10 reflex | 30 floor, 0 reflex, 1 finish |
-| [after.html](after.html), 629 lines | 0 floor, 0 reflex | 0 floor, 0 reflex, 0 finish |
+| Source findings | 0 floor, 12 reflex | 0 floor, 0 reflex |
+| Source rules | `FC-COLOR-03` 8, `FC-RADIUS-01` 2, `FC-TYPE-03` 1, `FC-CHROME-06` 1 | none |
+| Rendered findings, three widths | 30 floor, 0 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
+| Rendered rules | `FC-RENDER-01` 30 | none |
+| Largest text to body text, desktop | 1.32 | 2.83 |
+| Graphic elements, desktop | 0 | 0 |
+| Outlined boxes, desktop | 1 | 0 |
+| Shadowed boxes, desktop | 0 | 3 |
 
-Findings on the before page, by rule:
+The last four rows are advisory counts from the rendered audit. They are not scores.
 
-| Rule | Count | Where | Tier | What it says |
-| --- | --- | --- | --- | --- |
-| `FC-COLOR-03` | 7 | source | reflex | Pure #fff or #000 outside a token file. Tint it, or define it as a token. |
-| `FC-RADIUS-01` | 2 | source | reflex | Very large radius on controls or surfaces. Pick one radius per role. |
-| `FC-CHROME-06` | 1 | source | reflex | Colored stripe down one edge of a rounded card or callout. Say the state in words, or use a full hairline. |
-| `FC-RENDER-01` | 30 | rendered |  |  |
-| `FC-DATA-03` | 1 | rendered | finish | The same figure shows more than once in one view. Print it once, next to its comparison. |
+## The direction the agent wrote first
 
-## The direction Floorcraft had the agent write first
-
-Scrub green on cool exam-room paper with one teal accent and a system sans with tabular figures. The agent rejected a manila chart-folder palette with a serif, and a dark kennel-board palette with orange. The three directions it drafted and the full block are in [direction.md](direction.md).
-
-## How the run went
-
-- Detector: clean on the first run.
-- Rendered audit: 6 reflex findings on the first run, all clipped or overlapping text. A first fix made the phone layout worse before it got better. Clean after two repair rounds.
-- Judge: 26 pass, 2 fail, 6 unsure. The agent failed itself on `FC-ACT-03` (the walk-in dialog closes without asking when text has been typed) and on `FC-JUDGE-03` (five font sizes). Both were left open because the two repair rounds were used.
-- The clock is fixed at a sample time so the late and no-show flags do not change between loads.
-
-## Run the checks yourself
-
-```bash
-node scripts/cli.mjs detect docs/gallery/vet-clinic-schedule/before.html docs/gallery/vet-clinic-schedule/after.html
+```
+Surface: admin
+Who: The receptionist at a three-vet small-animal clinic, who keeps this open all day while answering the phone and the door.
+Job: See today's 40 appointments by vet, check patients in, and spot no-shows and overdue vaccinations before the vet asks.
+Dials: variance 4 / motion 2 / density 7. Density is one below the admin default because the page is glanced at from a standing desk, so rows are 52px and targets are large.
+Palette: Committed header band, restrained below. Scrub deep teal (oklch 0.29 0.06 200) owns the header band, from surgical scrubs. Page, raised and sunken surfaces are greys tinted toward the same teal hue. Scrub teal (0.4 0.085 192) marks patients with a vet and the active filter. Vermilion (0.5 0.17 30), from a vaccine-vial cap and stop signage, is used only for no-shows. Amber (0.46 0.1 70 text, 0.78 0.16 80 dot), from the colour-coded vaccine record card, is used only for overdue vaccinations.
+Type: One family, Instrument Sans variable, self-hosted woff2 with its OFL license in fonts/instrument-sans, loaded by @font-face with font-display swap. Weights 400 to 700 from one file.
+Layout: The page does not scroll in two directions. The timeline and a Needs attention list sit side by side on top, the full appointment table below. The primary action is one filled button in the band that checks in the next patient. Row actions stay outlined.
+Decision: The clinic owns the no-show rule: 15 minutes past start and not checked in. Cut: revenue cards, a calendar month view, owner photos, a sidebar.
+Signature: The day as three vet lanes from 08:00 to 18:00 with a live now line, each appointment a block whose fill is its state and a dot for an overdue vaccination, in the first screen.
+Source: shadcn fallback patterns by hand; no 21st component used, no library.
+Rejected: Warm cream with a serif and a paw-print mark, which is the generic pet-clinic look and says nothing about the desk job. Near-black dispatch board with amber, which suits a depot and would be hard to read in a bright waiting room.
 ```
 
-```bash
-node scripts/cli.mjs render docs/gallery/vet-clinic-schedule/before.html docs/gallery/vet-clinic-schedule/after.html
-```
+## Left open
+
+- Only 4 of the 34 judge rubrics were answered.
+- Short appointments make narrow blocks on the timeline, and some labels are clipped.
+- At phone width the timeline scrolls sideways.
+- Owner surnames are invented sample data.
+
+## Files
+
+- [before.html](before.html)
+- [after.html](after.html)
+- [direction.md](direction.md)

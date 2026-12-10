@@ -1,26 +1,11 @@
-# library-holds direction
-
-Surface read: admin. A staff desk tool, used standing at a cart with a tablet or a monitor, sixty rows a morning.
-
-## Three directions drafted
-
-1. Banker's lamp. Cool grey-green paper, graphite ink, one deep lamp-shade green accent. Humanist sans for text, monospace for call numbers. Traced to the green glass lamps on reading-room tables and the spine labels they light.
-2. Shelf tag. Warm white, charcoal ink, one amber accent taken from the yellow shelf-end tags and Dewey range signs. A grotesk sans with tight figures. Would have cost: amber fights the "expires today" warning, so the one accent could no longer mean "act here" alone.
-3. Date-due stamp. Off-white card stock, navy ink, one stamp-ink violet-blue accent from the due-date stamp, and a slab serif for titles. Would have cost: a serif at 14px in a dense table reads worse, and the stamp blue sits close to default link blue.
-
-Pick: Banker's lamp. Green is not used by any status here, so it can mean only "do this", and the monospace call number is what staff read while walking the stacks.
-
-## Direction block
-
-```
 Surface: admin
-Who: A circulation clerk at the holds desk before opening, walking the stacks with a printed route or a tablet, then back at the desk to mark books ready.
-Job: Pull today's requested books in shelf order, mark them ready for pickup, and settle every hold that expires today.
-Dials: variance 3 / motion 1 / density 8 (variance and motion one lower than the admin start because the work is repeated sixty times a morning; density at the admin start)
-Palette: Paper #F2F4EF cool grey-green, the reading-room wall. Surface #FBFCFA, the card-stock slip. Ink #1B2620, graphite pencil on a call slip. Muted #55615A, the spine-label grey. Line #D2D9D0, the shelf edge. Primary #1F5E46, lamp-shade green, used only on Mark ready for pickup, the focus ring and the checked boxes. Warn #7A4300 on #FAEED6, the amber expiry flag, text only. Alert #9A2B2B, used only on Not on shelf.
-Type: Humanist sans system stack (Seravek, Gill Sans, Candara, Segoe UI) for text, because its open counters hold at 14px; a monospace stack for call numbers and hold ids, because those are read character by character and must line up. No web fonts.
-Layout: One page that scrolls. Header with the date, a progress line (how many of the sixty are ready), the short Expire today list with Extend and Release, then the pull list grouped by shelf area in call-number order with a search and four status filters. Selecting rows raises a bottom bar holding the one filled button. On a phone each row becomes a three-line slip, no sideways scroll.
-Decision: The list is sorted and grouped in walking order by shelf area and call number, with select-all per area, because the clerk pulls by route, not by patron or by request time. Cut: stat cards, charts, a sidebar of pages that do not exist, patron names.
-Source: shadcn fallback in spirit only. This is one static HTML file, so no React, shadcn or registry install is possible. The 21st API key (API_21ST) is not available, so no 21st search or install was run. Markup is written by hand to the shadcn table and toolbar structure.
-Rejected: Shelf tag amber, because the accent would collide with the expiry warning. Date-due stamp navy with a slab serif, because a serif in dense rows reads worse and the blue lands near default link blue.
-```
+Who: The circulation clerk opening the branch at 8:30, pulling requested books from the stacks onto a cart with a phone or tablet in the other hand.
+Job: Work through about sixty holds in shelf order, mark each one ready for pickup or flag it as not on the shelf, and release the holds whose pickup window ends today.
+Dials: variance 4 / motion 2 / density 7. Density is one under the admin default because the page is read while walking and reaching, so rows are 48px and targets are large; motion is press feedback only.
+Palette: Committed header band, restrained below. Bookcloth navy (oklch 0.28 0.06 257) owns the header band, from the cloth on library bindings. Page, raised and sunken surfaces are greys tinted toward the same hue. Stamp blue (oklch 0.45 0.13 258) is the primary action and the active filter, from date-due ink. Hold-slip amber (oklch 0.45 0.1 60 text, 0.8 0.15 75 mark), from the bright slip tucked into a book that must leave the shelf today, is used only for holds that expire today. Spine-label red (oklch 0.46 0.16 25) is used only for not on shelf and for the confirm button that releases a hold. Ready green (oklch 0.42 0.1 155) is used only for ready.
+Type: One family, Atkinson Hyperlegible Next variable, chosen because it was drawn to keep 1, l, I and 0, O apart in hold numbers and call numbers for low-vision readers, which a public library serves. Self-hosted woff2 with its OFL license in fonts/atkinson-hyperlegible-next, loaded by @font-face with font-display swap. Weights 400 to 750 from one file.
+Layout: The page scrolls as one document with a sticky selection bar. A shelf strip sits on top of the table in the main column, the holds table below it in shelf order; a rail on the right holds the list of holds that expire today. The one filled button, Mark ready, sits in the selection bar. Row actions are outlined and the release action is quiet until a dialog names the book.
+Decision: The table is in the order a person walks the stacks, not the order holds were placed, and sorting by placed date is the exception. Cut: a sidebar, metric cards, patron photos, a month calendar, a hero.
+Signature: The shelf walk, a row of six stack sections in walking order from the entrance, each drawn as book spines, one spine per hold, solid while it still has to be pulled and hollow once it is ready, in the first screen above the table. Each section is a filter.
+Source: shadcn fallback patterns by hand; no 21st component used, no library.
+Rejected: Oxblood leather and rose-tinted paper, which reads as a rare-books room and puts a warm red beside the red that must mean not on shelf. Sodium-lamp yellow and black stack-end signage, which is loud over sixty rows at 8:30 and collides with the amber that marks expiring holds.

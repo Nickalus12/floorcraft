@@ -3,83 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memberships and Pricing - Granite Yard Climbing</title>
+<title>Passes and Pricing | Granite Yard Climbing</title>
 <style>
-:root{--bg:#fafaf7;--ink:#1d2024;--mut:#5d636b;--line:#dcdcd4;--accent:#d9541e;--dark:#23272d}
+:root{--ink:#16202b;--muted:#5a6672;--bg:#ffffff;--soft:#f3f5f7;--orange:#e8590c;--orange-d:#c24807;--navy:#12263a;--line:#dde2e7}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.hero{background:var(--dark);color:#fff;padding:40px 16px;text-align:center}
-.hero h1{margin:0 0 8px;font-size:2rem}
-.hero p{margin:0 auto;max-width:560px;color:#cfd3d8}
-main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
-h2{font-size:1.4rem;margin:36px 0 12px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.plan{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
-.plan.pop{border:2px solid var(--accent)}
-.tag{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;min-height:1.2em}
-.plan h3{margin:2px 0 4px;font-size:1.2rem}
-.price{font-size:2rem;font-weight:800}
-.price small{font-size:.9rem;font-weight:400;color:var(--mut)}
-.plan ul{padding-left:18px;margin:12px 0;flex:1;font-size:.93rem}
-.plan li{margin-bottom:4px}
-.btn{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:12px;border-radius:6px;font-weight:600}
-.btn.alt{background:var(--dark)}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.95rem}
-th{background:#f0efe8}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{background:var(--navy);color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:8px}
+nav strong{font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:.95rem}
+.hero{background:linear-gradient(135deg,#12263a,#2b4a66);color:#fff;padding:56px 0}
+.hero h1{margin:0 0 10px;font-size:2.4rem;line-height:1.15}
+.hero p{margin:0;max-width:560px;font-size:1.1rem;opacity:.92}
+section{padding:44px 0}
+section.alt{background:var(--soft)}
+h2{margin:0 0 6px;font-size:1.7rem}
+.lead{color:var(--muted);margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;display:flex;flex-direction:column}
+.card.best{border:2px solid var(--orange);position:relative}
+.ribbon{position:absolute;top:-12px;left:18px;background:var(--orange);color:#fff;font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.card h3{margin:0;font-size:1.15rem}
+.price{font-size:2.4rem;font-weight:800;margin:8px 0 0}
+.price small{font-size:.95rem;font-weight:500;color:var(--muted)}
+.per{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.card ul{padding-left:18px;margin:0 0 18px;flex:1;font-size:.95rem}
+.card li{margin-bottom:5px}
+.btn{display:block;text-align:center;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:12px;border-radius:8px}
+.btn:hover{background:var(--orange-d)}
+.btn.sec{background:#fff;color:var(--orange-d);border:2px solid var(--orange)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
 td:last-child,th:last-child{text-align:right}
-.note{color:var(--mut);font-size:.9rem}
-details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.note{background:#fff7ed;border-left:4px solid var(--orange);padding:12px 16px;border-radius:6px;font-size:.92rem;margin-top:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+.compare th:first-child,.compare td:first-child{text-align:left}
+.compare td,.compare th{text-align:center}
+.compare td:first-child{font-weight:600}
+footer{background:var(--navy);color:#cbd5df;padding:28px 0;font-size:.9rem}
+@media(max-width:760px){
+.hero h1{font-size:1.8rem}
+.two{grid-template-columns:1fr}
+.compare{font-size:.82rem}
+th,td{padding:9px 8px}
+nav a{margin-left:10px}
+}
 </style>
 </head>
 <body>
-<div class="hero">
-<h1>Memberships and Pricing</h1>
-<p>Granite Yard Climbing. Pick what fits how often you climb. Every option includes access to all walls, bouldering and the training area.</p>
+<nav><div class="wrap"><strong>Granite Yard</strong><div><a href="#passes">Passes</a><a href="#rental">Gear rental</a><a href="#cancel">Cancelling</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<h1>Climb more. Pay less.</h1>
+<p>Four ways to get on the wall, from a single drop-in to an unlimited monthly membership. Every option includes all bouldering and rope walls, plus the training area.</p>
+</div></header>
+<section id="passes"><div class="wrap">
+<h2>Choose your pass</h2>
+<p class="lead">All prices in US dollars, tax not included.</p>
+<div class="cards">
+<div class="card"><h3>Day Pass</h3><div class="price">$24<small> / visit</small></div><div class="per">Good for one day, any hours</div>
+<ul><li>All walls and the training area</li><li>Free intro safety walkthrough</li><li>Come back any time, no sign-up</li></ul>
+<a class="btn sec" href="#buy-day">Buy day pass</a></div>
+<div class="card"><h3>10-Visit Punch Card</h3><div class="price">$200<small> / 10 visits</small></div><div class="per">$20 a visit, valid 12 months</div>
+<ul><li>Share it with a friend</li><li>Never expires within the year</li><li>Save $40 against day passes</li></ul>
+<a class="btn sec" href="#buy-punch">Buy punch card</a></div>
+<div class="card best"><span class="ribbon">Best value</span><h3>Monthly Membership</h3><div class="price">$89<small> / month</small></div><div class="per">Unlimited visits, billed monthly</div>
+<ul><li>Unlimited climbing, open to close</li><li>Two free guest passes a month</li><li>10% off classes and the shop</li><li>Freeze for up to 2 months a year</li></ul>
+<a class="btn" href="#buy-month">Join now</a></div>
+<div class="card"><h3>Student Rate</h3><div class="price">$69<small> / month</small></div><div class="per">With a valid student ID</div>
+<ul><li>Same access as a monthly membership</li><li>Day pass for students is $17</li><li>Show ID at first visit and each semester</li></ul>
+<a class="btn sec" href="#buy-student">Get student rate</a></div>
 </div>
-<main>
-<section aria-labelledby="p">
-<h2 id="p">Ways to climb</h2>
-<div class="plans">
-<div class="plan"><div class="tag">&nbsp;</div><h3>Day Pass</h3><div class="price">$24 <small>/ visit</small></div>
-<ul><li>One full day of climbing</li><li>All walls and bouldering</li><li>Free belay check on first visit</li><li>Gear rental extra</li></ul>
-<a class="btn alt" href="#">Buy a day pass</a></div>
-<div class="plan"><div class="tag">&nbsp;</div><h3>10-Visit Card</h3><div class="price">$190 <small>/ card</small></div>
-<ul><li>Ten visits, $19 each</li><li>Never expires</li><li>Shareable with friends</li><li>Gear rental extra</li></ul>
-<a class="btn alt" href="#">Buy a card</a></div>
-<div class="plan pop"><div class="tag">Best for regulars</div><h3>Monthly</h3><div class="price">$79 <small>/ month</small></div>
-<ul><li>Unlimited visits</li><li>Free harness and shoe rental</li><li>2 guest passes each month</li><li>10% off classes and shop</li></ul>
-<a class="btn" href="#">Join monthly</a></div>
-<div class="plan"><div class="tag">&nbsp;</div><h3>Student</h3><div class="price">$59 <small>/ month</small></div>
-<ul><li>Same as Monthly, unlimited visits</li><li>Valid student ID required</li><li>Free harness and shoe rental</li><li>Student day pass $18</li></ul>
-<a class="btn alt" href="#">Join as a student</a></div>
-</div>
-</section>
-
-<section aria-labelledby="g">
-<h2 id="g">Gear rental</h2>
+</div></section>
+<section class="alt"><div class="wrap">
+<h2>What is included</h2>
+<p class="lead">A quick side by side.</p>
+<table class="compare">
+<thead><tr><th></th><th>Day</th><th>Punch</th><th>Monthly</th><th>Student</th></tr></thead>
+<tbody>
+<tr><td>Bouldering and rope walls</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Training area</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Unlimited visits</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Guest passes</td><td>No</td><td>Shareable</td><td>2 a month</td><td>1 a month</td></tr>
+<tr><td>Class discount</td><td>No</td><td>No</td><td>10%</td><td>10%</td></tr>
+<tr><td>Freeze option</td><td>n/a</td><td>n/a</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+</div></section>
+<section id="rental"><div class="wrap two">
+<div>
+<h2>Gear rental</h2>
+<p class="lead">Never owned a harness? You do not need to.</p>
 <table>
 <thead><tr><th>Item</th><th>Price</th></tr></thead>
 <tbody>
 <tr><td>Climbing shoes</td><td>$6</td></tr>
 <tr><td>Harness</td><td>$5</td></tr>
-<tr><td>Belay device</td><td>$3</td></tr>
-<tr><td>Chalk bag</td><td>$3</td></tr>
-<tr><td>Full set (shoes, harness, belay device)</td><td>$12</td></tr>
+<tr><td>Chalk bag with chalk</td><td>$3</td></tr>
+<tr><td>Belay device</td><td>$4</td></tr>
+<tr><td>Full set (shoes, harness, chalk, belay)</td><td>$12</td></tr>
 </tbody>
 </table>
-<p class="note">Monthly and Student members rent harnesses and shoes free. Bouldering only needs shoes and chalk.</p>
-</section>
-
-<section aria-labelledby="c">
-<h2 id="c">Cancelling and changes</h2>
-<details open><summary>How do I cancel my monthly membership?</summary><p>Cancel at the front desk or from your account page. Cancel before your billing date and you will not be charged again. You keep access until the end of the month you have paid for.</p></details>
-<details><summary>Is there a cancellation fee?</summary><p>No. There is no fee and no minimum term.</p></details>
-<details><summary>Can I freeze my membership?</summary><p>Yes, for up to 3 months per year, for $10 a month. Ask at the desk.</p></details>
-<details><summary>Refunds on passes and cards?</summary><p>Day passes and unused 10-visit cards can be refunded within 14 days of purchase if no visits have been used.</p></details>
-</section>
-</main>
+</div>
+<div>
+<div class="note"><strong>Members rent for less.</strong> Monthly and student members get shoes and chalk free. Harness and belay device stay at the prices listed.</div>
+<div class="note">New to belaying? Our free intro class is held daily at 6 pm. You need to pass the belay check before using the rope walls.</div>
+</div>
+</div></section>
+<section id="cancel" class="alt"><div class="wrap">
+<h2>How cancelling works</h2>
+<p class="lead">No phone calls and no penalty fees.</p>
+<details open><summary>Cancel a monthly membership</summary><p>Cancel any time from your account page or at the front desk. Your membership stays active until the end of the billing period you already paid for. There is no cancellation fee.</p></details>
+<details><summary>Freeze instead of cancelling</summary><p>Going away or injured? Freeze your membership for 1 to 2 months a year. You are not billed while it is frozen.</p></details>
+<details><summary>Punch cards and day passes</summary><p>Day passes and punch cards are not refundable but punch cards are valid for 12 months from the first use. Unused day passes can be used on any later date.</p></details>
+<details><summary>Student rate</summary><p>Student memberships cancel the same way. If you graduate or stop being a student, we move you to the monthly rate at your next renewal.</p></details>
+</div></section>
+<footer><div class="wrap">Granite Yard Climbing. Open daily, 6 am to 11 pm weekdays, 8 am to 8 pm weekends. Questions? Ask at the front desk.</div></footer>
 </body>
 </html>

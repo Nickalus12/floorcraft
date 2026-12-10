@@ -3,112 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cellar - Tank Overview</title>
+<title>Cellar Board</title>
 <style>
-:root{--bg:#f6f1e7;--ink:#2a2118;--mut:#6f6455;--card:#fffdf8;--line:#e0d6c3;--amber:#b8741a;--red:#b3392b;--green:#3d7a4a;--blue:#2f6f8f}
+:root{--bg:#1c1a17;--panel:#2a2723;--panel2:#34302b;--ink:#f2ead9;--muted:#a89f8c;--amber:#e0a030;--red:#e5534b;--green:#6fbf73;--blue:#6aa8d8;--line:#443f37}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.4}
-header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
-h1{margin:0;font-size:1.7rem}
-.sub{color:var(--mut);font-family:system-ui,sans-serif;font-size:.9rem}
-main{max-width:1100px;margin:0 auto;padding:8px 16px 32px}
-.today{background:#fff3df;border:1px solid #e8c88f;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:system-ui,sans-serif}
-.today h2{margin:0 0 6px;font-size:1rem}
-.today ul{margin:0;padding-left:18px;font-size:.92rem}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;font-family:system-ui,sans-serif}
-.filters button{border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:20px;font-size:.85rem;cursor:pointer;min-height:40px}
-.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.tank{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:system-ui,sans-serif;position:relative}
-.tank.attn{border-left:5px solid var(--red)}
-.tank.empty{opacity:.7;border-style:dashed}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-.id{font-weight:700;font-size:1.1rem}
-.stage{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.batch{margin:4px 0 8px;font-size:.95rem}
-.batch small{color:var(--mut)}
-.bar{height:8px;background:#eadfc9;border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--amber)}
-.meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin-top:4px}
-.stats{display:flex;gap:16px;margin:10px 0 0;font-size:.88rem}
-.stats b{display:block;font-size:1.05rem}
-.flags{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.flag{font-size:.78rem;font-weight:600;padding:3px 8px;border-radius:4px;color:#fff}
-.f-grav{background:var(--blue)}.f-temp{background:var(--red)}.f-pack{background:var(--green)}
-.ok{font-size:.8rem;color:var(--mut);margin-top:10px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.4}
+h1,h2,h3,.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px;border-bottom:2px solid var(--amber);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}
+header p{margin:2px 0 0;color:var(--muted)}
+.summary{display:flex;gap:18px;font-family:system-ui,sans-serif}
+.summary div{text-align:center}
+.summary b{display:block;font-size:1.6rem;color:var(--amber)}
+.summary span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bar{padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.bar button{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:.9rem}
+.bar button[aria-pressed=true]{background:var(--amber);color:#1c1a17;border-color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:6px 24px 30px}
+.tank{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tank.attn{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tank.empty{opacity:.65}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-family:system-ui,sans-serif}
+.top h2{margin:0;font-size:1.1rem}
+.vol{color:var(--muted);font-size:.8rem}
+.beer{font-size:1.15rem;font-weight:700}
+.meta{color:var(--muted);font-size:.85rem;font-family:system-ui,sans-serif}
+.prog{height:10px;background:var(--panel2);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue)}
+.prog.ready i{background:var(--green)}
+.pl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-family:system-ui,sans-serif}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:system-ui,sans-serif}
+.read div{background:var(--panel2);padding:8px;border-radius:6px}
+.read small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+.read b{font-size:1.15rem}
+.read .bad b{color:var(--red)}
+.flags{display:flex;gap:6px;flex-wrap:wrap;min-height:24px}
+.flag{font-family:system-ui,sans-serif;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:4px}
+.f-grav{background:var(--amber);color:#1c1a17}
+.f-temp{background:var(--red);color:#fff}
+.f-pack{background:var(--green);color:#10260f}
+.f-ok{background:transparent;color:var(--muted);font-weight:400;padding-left:0}
+.tank button{font-family:system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--muted);padding:7px;border-radius:6px;cursor:pointer}
+.tank button:hover{background:var(--panel2)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{padding:0 24px 24px;color:var(--muted);font-size:.85rem;font-family:system-ui,sans-serif}
+@media(max-width:600px){header{padding:14px}.bar,.grid,.note{padding-left:14px;padding-right:14px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<h1>Cellar</h1>
-<div class="sub" id="date"></div>
+<div>
+<h1>Cellar Board</h1>
+<p id="date"></p>
+</div>
+<div class="summary">
+<div><b id="cAttn">0</b><span>need attention</span></div>
+<div><b id="cPack">0</b><span>ready to package</span></div>
+<div><b id="cFree">0</b><span>empty</span></div>
+</div>
 </header>
-<main>
-<section class="today" aria-labelledby="th">
-<h2 id="th">Needs attention today</h2>
-<ul id="todo"></ul>
-</section>
-<div class="filters" id="filters" role="group" aria-label="Filter tanks">
+<div class="bar" id="bar">
 <button data-f="all" aria-pressed="true">All 12</button>
-<button data-f="attn" aria-pressed="false">Needs attention</button>
+<button data-f="attn" aria-pressed="false">Attention today</button>
 <button data-f="grav" aria-pressed="false">Gravity due</button>
 <button data-f="temp" aria-pressed="false">Temp out of range</button>
 <button data-f="pack" aria-pressed="false">Ready to package</button>
 </div>
-<section class="grid" id="grid" aria-label="Fermentation tanks"></section>
-</main>
+<div class="grid" id="grid"></div>
+<p class="note">Gravity in specific gravity. Temperatures in degrees F. Logging a reading clears the due flag.</p>
 <script>
-var tanks=[
-{id:"FV-01",batch:"Harbor Lager",no:"B-2411",style:"Helles",day:9,total:14,temp:10.2,lo:9,hi:11,og:1.048,sg:1.014,tg:1.011,grav:true},
-{id:"FV-02",batch:"Hazy Lantern",no:"B-2413",style:"New England IPA",day:5,total:10,temp:19.8,lo:18,hi:20,og:1.062,sg:1.028,tg:1.014},
-{id:"FV-03",batch:"Copper Ridge",no:"B-2408",style:"Amber Ale",day:12,total:12,temp:18.5,lo:17,hi:20,og:1.054,sg:1.013,tg:1.013,pack:true},
-{id:"FV-04",batch:"Night Shift",no:"B-2410",style:"Oatmeal Stout",day:7,total:13,temp:22.6,lo:18,hi:21,og:1.058,sg:1.024,tg:1.016,temp_bad:true},
-{id:"FV-05",batch:null},
-{id:"FV-06",batch:"Saison du Quai",no:"B-2414",style:"Saison",day:3,total:14,temp:24.0,lo:22,hi:26,og:1.050,sg:1.034,tg:1.006},
-{id:"FV-07",batch:"Pale Tide",no:"B-2409",style:"Pale Ale",day:10,total:10,temp:18.9,lo:18,hi:20,og:1.052,sg:1.012,tg:1.012,pack:true,grav:true},
-{id:"FV-08",batch:"Pilsner No. 4",no:"B-2412",style:"Czech Pilsner",day:16,total:28,temp:8.4,lo:9,hi:11,og:1.050,sg:1.012,tg:1.010,temp_bad:true},
-{id:"FV-09",batch:"Gose Garden",no:"B-2415",style:"Gose",day:2,total:8,temp:21.0,lo:20,hi:23,og:1.044,sg:1.030,tg:1.008},
-{id:"FV-10",batch:"Black Anchor",no:"B-2406",style:"Porter",day:13,total:14,temp:19.1,lo:18,hi:20,og:1.060,sg:1.017,tg:1.016,grav:true},
-{id:"FV-11",batch:"Brut Dry IPA",no:"B-2416",style:"Brut IPA",day:1,total:9,temp:19.6,lo:18,hi:21,og:1.058,sg:1.052,tg:1.002},
-{id:"FV-12",batch:null}
+const today=new Date();
+document.getElementById("date").textContent=today.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+const T=[
+{id:"FV-01",vol:"15 bbl",beer:"Harbor Lager",style:"Helles",day:9,total:14,og:1.048,fg:1.010,sg:1.012,temp:50,lo:48,hi:52,lastRead:1},
+{id:"FV-02",vol:"15 bbl",beer:"Copper Ridge Amber",style:"American Amber",day:6,total:12,og:1.054,fg:1.013,sg:1.024,temp:66,lo:64,hi:68,lastRead:2},
+{id:"FV-03",vol:"15 bbl",beer:"Hazy Compass",style:"New England IPA",day:5,total:10,og:1.065,fg:1.014,sg:1.030,temp:71,lo:66,hi:69,lastRead:1},
+{id:"FV-04",vol:"15 bbl",beer:"Night Shift Stout",style:"Oatmeal Stout",day:13,total:14,og:1.058,fg:1.016,sg:1.016,temp:65,lo:64,hi:68,lastRead:1},
+{id:"FV-05",vol:"30 bbl",beer:"Saltwater Pilsner",style:"German Pils",day:18,total:21,og:1.047,fg:1.009,sg:1.010,temp:46,lo:44,hi:50,lastRead:2},
+{id:"FV-06",vol:"30 bbl",beer:"Hazy Compass",style:"New England IPA",day:2,total:10,og:1.065,fg:1.014,sg:1.052,temp:67,lo:66,hi:69,lastRead:1},
+{id:"FV-07",vol:"30 bbl",beer:"Red Door Rye",style:"Rye Pale Ale",day:8,total:11,og:1.056,fg:1.012,sg:1.018,temp:67,lo:64,hi:68,lastRead:3},
+{id:"FV-08",vol:"30 bbl",beer:"Orchard Saison",style:"Saison",day:11,total:14,og:1.050,fg:1.005,sg:1.007,temp:77,lo:72,hi:80,lastRead:1},
+{id:"FV-09",vol:"7 bbl",beer:"Pilot: Brett Pale",style:"Experimental",day:20,total:42,og:1.052,fg:1.006,sg:1.011,temp:68,lo:64,hi:70,lastRead:4},
+{id:"FV-10",vol:"7 bbl",beer:null},
+{id:"FV-11",vol:"15 bbl",beer:"Brown Bridge Porter",style:"Robust Porter",day:12,total:12,og:1.060,fg:1.015,sg:1.015,temp:64,lo:63,hi:68,lastRead:1},
+{id:"FV-12",vol:"15 bbl",beer:null}
 ];
-var d=new Date();
-document.getElementById("date").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+" - 12 tanks, 10 in use";
 function flags(t){
-var f=[];
-if(!t.batch)return f;
-if(t.grav)f.push({k:"grav",t:"Gravity reading due"});
-if(t.temp_bad)f.push({k:"temp",t:"Temp "+t.temp.toFixed(1)+"°C, range "+t.lo+"-"+t.hi});
-if(t.pack)f.push({k:"pack",t:"Ready to package"});
-return f;
+if(!t.beer)return{g:false,t:false,p:false};
+const g=t.lastRead>=2&&t.sg>t.fg+0.0005||t.lastRead>=3;
+const tm=t.temp<t.lo||t.temp>t.hi;
+const p=t.sg<=t.fg+0.002&&t.day>=t.total;
+return{g:g&&!p,t:tm,p:p};
 }
-var grid=document.getElementById("grid"),todo=document.getElementById("todo");
-tanks.forEach(function(t){
-var fl=flags(t),el=document.createElement("article");
-el.className="tank"+(fl.length?" attn":"")+(t.batch?"":" empty");
-el.dataset.k=fl.map(function(x){return x.k}).join(" ")+(fl.length?" attn":"");
-if(!t.batch){
-el.innerHTML='<div class="top"><span class="id">'+t.id+'</span><span class="stage">Empty</span></div><p class="batch"><small>Clean and ready to fill.</small></p>';
-grid.appendChild(el);return;
+let filter="all";
+function render(){
+const grid=document.getElementById("grid");
+let attn=0,pack=0,free=0;
+const html=T.map((t,i)=>{
+if(!t.beer){free++;
+return{show:filter==="all",h:'<div class="tank empty"><div class="top"><h2>'+t.id+'</h2><span class="vol">'+t.vol+'</span></div><div class="beer">Empty, clean</div><div class="meta">Available for the next brew</div></div>'};
 }
-var pct=Math.min(100,Math.round(t.day/t.total*100));
-var stage=t.pack?"Ready":(pct<30?"Primary":pct<80?"Fermenting":"Finishing");
-el.innerHTML='<div class="top"><span class="id">'+t.id+'</span><span class="stage">'+stage+'</span></div>'+
-'<div class="batch"><strong>'+t.batch+'</strong><br><small>'+t.style+' &middot; '+t.no+'</small></div>'+
-'<div class="bar" role="img" aria-label="Day '+t.day+' of '+t.total+'"><i style="width:'+pct+'%"></i></div>'+
-'<div class="meta"><span>Day '+t.day+' of '+t.total+'</span><span>'+pct+'%</span></div>'+
-'<div class="stats"><div><b>'+t.temp.toFixed(1)+'°C</b>temp</div><div><b>'+t.sg.toFixed(3)+'</b>gravity</div><div><b>'+t.tg.toFixed(3)+'</b>target</div></div>'+
-(fl.length?'<div class="flags">'+fl.map(function(x){return '<span class="flag f-'+x.k+'">'+x.t+'</span>'}).join("")+'</div>':'<div class="ok">On track</div>');
-grid.appendChild(el);
-fl.forEach(function(x){var li=document.createElement("li");li.textContent=t.id+" "+t.batch+": "+x.t;todo.appendChild(li)});
+const f=flags(t);
+const a=f.g||f.t||f.p;
+if(a)attn++;
+if(f.p)pack++;
+const pct=Math.min(100,Math.round(t.day/t.total*100));
+const att=(t.og-t.sg)/(t.og-t.fg);
+const fl=[];
+if(f.g)fl.push('<span class="flag f-grav">Gravity due</span>');
+if(f.t)fl.push('<span class="flag f-temp">Temp '+(t.temp>t.hi?"high":"low")+'</span>');
+if(f.p)fl.push('<span class="flag f-pack">Ready to package</span>');
+if(!a)fl.push('<span class="flag f-ok">On track</span>');
+const show=filter==="all"||(filter==="attn"&&a)||(filter==="grav"&&f.g)||(filter==="temp"&&f.t)||(filter==="pack"&&f.p);
+return{show,h:'<div class="tank'+(a?" attn":"")+'"><div class="top"><h2>'+t.id+'</h2><span class="vol">'+t.vol+'</span></div><div><div class="beer">'+t.beer+'</div><div class="meta">'+t.style+'</div></div><div><div class="prog'+(f.p?" ready":"")+'"><i style="width:'+pct+'%"></i></div><div class="pl"><span>Day '+t.day+' of '+t.total+'</span><span>'+pct+'%</span></div></div><div class="read"><div><small>Gravity</small><b>'+t.sg.toFixed(3)+'</b></div><div class="'+(f.t?"bad":"")+'"><small>Temp</small><b>'+t.temp+'°F</b></div><div><small>Target FG</small><b>'+t.fg.toFixed(3)+'</b></div><div><small>Attenuation</small><b>'+Math.round(att*100)+'%</b></div></div><div class="flags">'+fl.join("")+'</div><div class="meta">Last gravity reading '+(t.lastRead===1?"yesterday":t.lastRead+" days ago")+'</div>'+(f.g?'<button data-log="'+i+'">Log gravity reading</button>':"")+(f.p?'<button data-pack="'+i+'">Mark packaged</button>':"")+'</div>'};
 });
-if(!todo.children.length)todo.innerHTML="<li>Nothing today.</li>";
-document.getElementById("filters").addEventListener("click",function(e){
-var b=e.target.closest("button");if(!b)return;
-[].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});
-var f=b.dataset.f;
-[].forEach.call(grid.children,function(c){c.hidden=!(f==="all"||c.dataset.k.split(" ").indexOf(f)>-1)});
+grid.innerHTML=html.filter(x=>x.show).map(x=>x.h).join("")||'<p class="meta">Nothing matches this filter.</p>';
+document.getElementById("cAttn").textContent=attn;
+document.getElementById("cPack").textContent=pack;
+document.getElementById("cFree").textContent=free;
+}
+document.getElementById("bar").addEventListener("click",e=>{
+const b=e.target.closest("button");
+if(!b)return;
+document.querySelectorAll("#bar button").forEach(x=>x.setAttribute("aria-pressed","false"));
+b.setAttribute("aria-pressed","true");
+filter=b.dataset.f;
+render();
 });
+document.getElementById("grid").addEventListener("click",e=>{
+const l=e.target.closest("[data-log]");
+const p=e.target.closest("[data-pack]");
+if(l){
+const t=T[l.dataset.log];
+const v=prompt("Gravity reading for "+t.id+" ("+t.beer+")",t.sg.toFixed(3));
+const n=parseFloat(v);
+if(n>0.99&&n<1.2){t.sg=n;t.lastRead=0;render();}
+}
+if(p){
+const t=T[p.dataset.pack];
+if(confirm("Mark "+t.id+" packaged and empty the tank?")){
+T[p.dataset.pack]={id:t.id,vol:t.vol,beer:null};
+render();
+}
+}
+});
+render();
 </script>
 </body>
 </html>
