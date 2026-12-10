@@ -384,7 +384,95 @@ export function coveredFindings(items) {
   return items.map((item) => makeFinding("FC-RENDER-10", item.selector, `${item.covered} of ${item.sampled} points covered by ${item.by}`));
 }
 
-export function mergeAcrossViewports(entries, ids = ["FC-RENDER-05", "FC-RENDER-09", "FC-RENDER-10"]) {
+const GENERIC_FAMILIES = new Set([
+  "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded",
+  "emoji", "math", "fangsong", "-apple-system", "blinkmacsystemfont",
+]);
+
+const METRIC_ALIASES = {
+  arial: ["liberation sans", "arimo", "nimbus sans"],
+  helvetica: ["liberation sans", "arimo", "nimbus sans"],
+  "times new roman": ["liberation serif", "tinos", "nimbus roman"],
+  times: ["liberation serif", "tinos", "nimbus roman"],
+  "courier new": ["liberation mono", "cousine", "nimbus mono ps"],
+  courier: ["liberation mono", "cousine", "nimbus mono ps"],
+};
+
+const FONT_SAMPLE_CAP = 6;
+
+export function firstFamily(value) {
+  const match = /^\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^,]+))/.exec(String(value || ""));
+  if (!match) return "";
+  return (match[1] ?? match[2] ?? match[3] ?? "").replace(/\\(.)/g, "$1").trim();
+}
+
+export function normalizeFamily(name) {
+  return String(name || "").replace(/^\s*["']|["']\s*$/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+export function isGenericFamily(name) {
+  return GENERIC_FAMILIES.has(normalizeFamily(name));
+}
+
+export function fontRendered(declared, platformFonts, loadedFaces = []) {
+  const wanted = normalizeFamily(declared);
+  const fonts = [...platformFonts].sort((a, b) => (b.glyphCount || 0) - (a.glyphCount || 0));
+  const named = fonts.length ? fonts[0].familyName : "";
+  if (loadedFaces.some((face) => normalizeFamily(face) === wanted)) return { rendered: true, name: named };
+  const accepted = [wanted, ...(METRIC_ALIASES[wanted] || [])];
+  const hit = fonts.some((font) => !font.isCustomFont && accepted.includes(normalizeFamily(font.familyName)));
+  return { rendered: hit, name: named };
+}
+
+export function pickFontSamples(candidates, cap = FONT_SAMPLE_CAP) {
+  const usable = candidates.filter((item) => {
+    const family = firstFamily(item.fontFamily);
+    return family && !isGenericFamily(family) && item.textLength > 0;
+  });
+  const groups = new Map();
+  for (const item of usable) {
+    const key = normalizeFamily(firstFamily(item.fontFamily));
+    const group = groups.get(key) || { total: 0, best: item };
+    group.total += item.textLength;
+    if (item.textLength > group.best.textLength) group.best = item;
+    groups.set(key, group);
+  }
+  const anchors = [];
+  const body = candidates.reduce((best, item) => (item.textLength > (best ? best.textLength : 0) ? item : best), null);
+  if (body) anchors.push(body);
+  const headings = candidates.filter((item) => item.heading);
+  const h1 = headings.find((item) => item.tag === "h1");
+  const loudest = headings.reduce((best, item) => (item.fontSize > (best ? best.fontSize : 0) ? item : best), null);
+  if (h1) anchors.push(h1);
+  if (loudest) anchors.push(loudest);
+  const picked = [];
+  const seen = new Set();
+  const take = (item) => {
+    const key = normalizeFamily(firstFamily(item.fontFamily));
+    if (!groups.has(key) || seen.has(key) || picked.length >= cap) return;
+    seen.add(key);
+    picked.push({ ...item, declared: firstFamily(item.fontFamily) });
+  };
+  for (const item of anchors) take(item);
+  for (const group of [...groups.values()].sort((a, b) => b.total - a.total)) take(group.best);
+  return picked;
+}
+
+export function fontFindings(samples) {
+  return samples
+    .filter((sample) => !sample.rendered)
+    .map((sample) => makeFinding("FC-RENDER-11", sample.selector, `declared "${sample.declared}", ${sample.name ? `rendered "${sample.name}"` : "rendered a fallback"}`));
+}
+
+function mergeKey(finding) {
+  if (finding.id === "FC-RENDER-11") {
+    const declared = /^declared "([^"]*)"/.exec(finding.detail || "");
+    if (declared) return `${finding.id}|${normalizeFamily(declared[1])}`;
+  }
+  return `${finding.id}|${finding.selector}`;
+}
+
+export function mergeAcrossViewports(entries, ids = ["FC-RENDER-05", "FC-RENDER-09", "FC-RENDER-10", "FC-RENDER-11"]) {
   const seen = new Map();
   for (const entry of entries) {
     const kept = [];
@@ -393,7 +481,7 @@ export function mergeAcrossViewports(entries, ids = ["FC-RENDER-05", "FC-RENDER-
         kept.push(finding);
         continue;
       }
-      const key = `${finding.id}|${finding.selector}`;
+      const key = mergeKey(finding);
       const first = seen.get(key);
       if (!first) {
         const name = entry.viewport.name;
@@ -677,11 +765,32 @@ export function deepProbe() {
   const radii = new Set();
   const sizes = new Set();
   const spacing = new Set();
+  const BLOCKS = /^(block|flex|grid|flow-root|list-item|table|inline-block|inline-flex|inline-grid)$/;
+  const CONTROLS = new Set(["INPUT", "SELECT", "TEXTAREA", "BUTTON", "IMG", "VIDEO", "CANVAS"]);
+  const edgeVisible = (style, side) => style["border" + side + "Style"] !== "none" && style["border" + side + "Style"] !== "hidden" && parseFloat(style["border" + side + "Width"]) > 0 && !/(rgba\(.*,\s*0\)|transparent)\s*$/.test(style["border" + side + "Color"]);
+  let largest = 0;
+  let bodySize = 0;
+  let bodyLength = 0;
+  let graphicCount = 0;
+  let borderedBoxes = 0;
+  let shadowedBoxes = 0;
   for (const el of visibleEls) {
     const style = getComputedStyle(el);
-    if (ownText(el)) {
-      edges.add(Math.round(el.getBoundingClientRect().left / 2) * 2);
+    const rect = el.getBoundingClientRect();
+    const own = ownText(el);
+    if (own) {
+      edges.add(Math.round(rect.left / 2) * 2);
       sizes.add(style.fontSize);
+      largest = Math.max(largest, parseFloat(style.fontSize) || 0);
+      if (own.length > bodyLength) {
+        bodyLength = own.length;
+        bodySize = parseFloat(style.fontSize) || 0;
+      }
+    }
+    if (rect.width > 48 && rect.height > 48 && style.backgroundImage !== "none" && /url\(|gradient\(/.test(style.backgroundImage)) graphicCount += 1;
+    if (rect.width > 120 && rect.height > 40 && BLOCKS.test(style.display) && !CONTROLS.has(el.tagName)) {
+      if (["Top", "Right", "Bottom", "Left"].every((side) => edgeVisible(style, side))) borderedBoxes += 1;
+      if (style.boxShadow !== "none") shadowedBoxes += 1;
     }
     if (style.borderRadius && style.borderRadius !== "0px") radii.add(style.borderRadius);
     for (const key of ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginRight", "marginBottom", "marginLeft", "rowGap", "columnGap"]) {
@@ -689,7 +798,22 @@ export function deepProbe() {
       if (value && value !== "0px" && value !== "normal" && value !== "auto") spacing.add(value);
     }
   }
-  const stats = { distinctLeftEdges: edges.size, distinctRadii: radii.size, distinctFontSizes: sizes.size, distinctSpacing: spacing.size };
+  for (const el of document.body.querySelectorAll("img,picture,svg,canvas,video")) {
+    if (el.tagName === "IMG" && el.parentElement && el.parentElement.tagName === "PICTURE") continue;
+    if (el.tagName === "svg" && el.parentElement && el.parentElement.closest("svg")) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width > 48 && rect.height > 48 && visible(el)) graphicCount += 1;
+  }
+  const stats = {
+    distinctLeftEdges: edges.size,
+    distinctRadii: radii.size,
+    distinctFontSizes: sizes.size,
+    distinctSpacing: spacing.size,
+    largestToBodyRatio: bodySize > 0 ? Math.round((largest / bodySize) * 100) / 100 : 0,
+    graphicCount,
+    borderedBoxes,
+    shadowedBoxes,
+  };
 
   return { pathname: location.pathname, protocol: location.protocol, targets, unbound, navs, h1, hover, figures, elements, stats };
 }
@@ -754,6 +878,94 @@ export function coveredProbe() {
   }
   window.scrollTo(0, 0);
   return found;
+}
+
+export function fontCandidatesProbe() {
+  const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "HEAD", "META", "LINK", "TITLE", "SVG"]);
+  const selectorOf = (el) => {
+    const parts = [];
+    let node = el;
+    while (node && node.nodeType === 1 && node !== document.documentElement && parts.length < 4) {
+      let part = node.tagName.toLowerCase();
+      if (node.id) {
+        parts.unshift(part + "#" + CSS.escape(node.id));
+        break;
+      }
+      const first = node.classList[0];
+      if (first) part += "." + CSS.escape(first);
+      const same = node.parentElement ? [...node.parentElement.children].filter((child) => child.tagName === node.tagName) : [];
+      if (same.length > 1) part += ":nth-of-type(" + (same.indexOf(node) + 1) + ")";
+      parts.unshift(part);
+      node = node.parentElement;
+    }
+    return parts.join(" > ");
+  };
+  const elements = [];
+  const found = [];
+  for (const el of document.body.querySelectorAll("*")) {
+    if (found.length >= 1500) break;
+    if (SKIP.has(el.tagName.toUpperCase()) || el.closest("svg")) continue;
+    const text = [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join(" ").replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    const rect = el.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) continue;
+    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, opacityProperty: true, visibilityProperty: true })) continue;
+    const style = getComputedStyle(el);
+    const tag = el.tagName.toLowerCase();
+    elements.push(el);
+    found.push({
+      index: elements.length - 1,
+      selector: selectorOf(el),
+      fontFamily: style.fontFamily,
+      fontSize: parseFloat(style.fontSize) || 0,
+      textLength: text.length,
+      tag,
+      heading: /^h[1-6]$/.test(tag) || el.getAttribute("role") === "heading",
+    });
+  }
+  window.__fcFontElements = elements;
+  return found;
+}
+
+export function fontMarkProbe(indexes) {
+  const elements = window.__fcFontElements || [];
+  indexes.forEach((index) => elements[index] && elements[index].setAttribute("data-fc-font-probe", String(index)));
+  return [...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family);
+}
+
+export function fontCleanProbe() {
+  for (const el of document.querySelectorAll("[data-fc-font-probe]")) el.removeAttribute("data-fc-font-probe");
+  delete window.__fcFontElements;
+}
+
+export async function fontProbe(page) {
+  let session;
+  try {
+    const candidates = await page.evaluate(fontCandidatesProbe);
+    const picked = pickFontSamples(candidates);
+    if (!picked.length) return [];
+    const loaded = await page.evaluate(fontMarkProbe, picked.map((item) => item.index));
+    session = await page.context().newCDPSession(page);
+    await session.send("DOM.enable");
+    await session.send("CSS.enable");
+    const { root } = await session.send("DOM.getDocument", { depth: 0 });
+    const samples = [];
+    for (const item of picked) {
+      const { nodeId } = await session.send("DOM.querySelector", { nodeId: root.nodeId, selector: `[data-fc-font-probe="${item.index}"]` });
+      if (!nodeId) continue;
+      const { fonts } = await session.send("CSS.getPlatformFontsForNode", { nodeId });
+      if (!fonts || !fonts.length) continue;
+      samples.push({ selector: item.selector, declared: item.declared, ...fontRendered(item.declared, fonts, loaded) });
+    }
+    return samples;
+  } catch {
+    return [];
+  } finally {
+    try {
+      await page.evaluate(fontCleanProbe);
+    } catch {}
+    if (session) await session.detach().catch(() => {});
+  }
 }
 
 export async function pixelMetrics(base64) {
@@ -881,6 +1093,7 @@ async function auditPage(browser, deps, url, viewport, outDir, slug) {
       findings.push(...repeatedFigureFindings(deep.figures));
     }
     findings.push(...coveredFindings(await page.evaluate(coveredProbe)));
+    findings.push(...fontFindings(await fontProbe(page)));
     findings.push(...consoleFindings(consoleEntries));
 
     await page.evaluate(() => {
