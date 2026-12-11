@@ -284,6 +284,10 @@ test("fontRendered compares the declared family with what drew the text", () => 
   assert.equal(fontRendered("Broken One", [platform("Other File", { isCustomFont: true })], ["Other"]).rendered, false);
   assert.equal(fontRendered("Broken One", [platform("Liberation Serif", { glyphCount: 3 }), platform("Noto Sans", { glyphCount: 9 })], []).name, "Noto Sans");
   assert.equal(fontRendered("X", [], []).name, "");
+  const custom = platform("Brand Sans Bold File", { isCustomFont: true });
+  assert.deepEqual(fontRendered("Brand Sans", [platform("Liberation Sans")], ["Brand Sans"]), { rendered: false, name: "Liberation Sans" });
+  assert.equal(fontRendered("Brand Sans", [platform("Liberation Sans", { glyphCount: 30 }), custom], ["Brand Sans"]).rendered, true);
+  assert.equal(fontRendered("Brand Sans", [custom], []).rendered, false);
 });
 
 test("font samples cover the body, the heading and other families, capped", () => {
@@ -446,6 +450,8 @@ test("each rendered rule fires on its bad fixture and stays quiet on its good on
     }
     const loadedFont = await lookup("font-loaded-good");
     assert.ok(!loadedFont.has("FC-RENDER-11"), "a face from a working @font-face should not fire FC-RENDER-11");
+    const missingWeight = await lookup("font-weight-missing-bad");
+    assert.ok(missingWeight.has("FC-RENDER-11"), "a family whose sampled weight fails to load should fire FC-RENDER-11 even when another weight loaded");
     const brokenFace = await lookup("font-broken-face-bad");
     assert.ok(brokenFace.has("FC-RENDER-11"), "a @font-face whose file fails to load should fire FC-RENDER-11");
     const fontReport = JSON.parse(fs.readFileSync(path.join(out, "font-bad", "report.json"), "utf8"));
@@ -463,6 +469,23 @@ test("each rendered rule fires on its bad fixture and stays quiet on its good on
     assert.ok(waived.length > 0 && waived.every((finding) => finding.waived && finding.waiver));
     const strict = await runCli([path.join(waivedDir, "page.html"), "--strict", "--out", path.join(waivedDir, "strict")], io);
     assert.equal(strict, 2);
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("advisory metrics match a fixture with known values", { skip, timeout: 120000 }, async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "fc-render-metrics-"));
+  const io = { log() {}, error() {}, cwd: process.cwd() };
+  try {
+    await runCli([path.join(fixtures, "metrics-known.html"), "--out", out, "--viewports", "desktop"], io);
+    const report = JSON.parse(fs.readFileSync(path.join(out, "report.json"), "utf8"));
+    assert.equal(report.targets.length, 1);
+    const { metrics } = report.targets[0];
+    assert.equal(metrics.largestToBodyRatio, 3);
+    assert.equal(metrics.borderedBoxes, 2);
+    assert.equal(metrics.shadowedBoxes, 1);
+    assert.equal(metrics.graphicCount, 1);
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }

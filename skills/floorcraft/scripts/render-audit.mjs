@@ -399,6 +399,7 @@ const METRIC_ALIASES = {
 };
 
 const FONT_SAMPLE_CAP = 6;
+const FONT_SETTLE_MS = 3000;
 
 export function firstFamily(value) {
   const match = /^\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^,]+))/.exec(String(value || ""));
@@ -418,10 +419,10 @@ export function fontRendered(declared, platformFonts, loadedFaces = []) {
   const wanted = normalizeFamily(declared);
   const fonts = [...platformFonts].sort((a, b) => (b.glyphCount || 0) - (a.glyphCount || 0));
   const named = fonts.length ? fonts[0].familyName : "";
-  if (loadedFaces.some((face) => normalizeFamily(face) === wanted)) return { rendered: true, name: named };
   const accepted = [wanted, ...(METRIC_ALIASES[wanted] || [])];
-  const hit = fonts.some((font) => !font.isCustomFont && accepted.includes(normalizeFamily(font.familyName)));
-  return { rendered: hit, name: named };
+  const installed = fonts.some((font) => !font.isCustomFont && accepted.includes(normalizeFamily(font.familyName)));
+  const webFont = fonts.some((font) => font.isCustomFont) && loadedFaces.some((face) => normalizeFamily(face) === wanted);
+  return { rendered: installed || webFont, name: named };
 }
 
 export function pickFontSamples(candidates, cap = FONT_SAMPLE_CAP) {
@@ -760,17 +761,20 @@ export function deepProbe() {
     });
   }
 
-  const visibleEls = [...document.body.querySelectorAll("*")].filter((el) => !SKIP.has(el.tagName) && !(el instanceof SVGElement) && visible(el)).slice(0, 3000);
+  const visibleEls = [];
+  for (const el of document.body.querySelectorAll("*")) {
+    if (visibleEls.length >= 3000) break;
+    if (!SKIP.has(el.tagName) && !(el instanceof SVGElement) && visible(el)) visibleEls.push(el);
+  }
   const edges = new Set();
   const radii = new Set();
   const sizes = new Set();
   const spacing = new Set();
   const BLOCKS = /^(block|flex|grid|flow-root|list-item|table|inline-block|inline-flex|inline-grid)$/;
   const CONTROLS = new Set(["INPUT", "SELECT", "TEXTAREA", "BUTTON", "IMG", "VIDEO", "CANVAS"]);
-  const edgeVisible = (style, side) => style["border" + side + "Style"] !== "none" && style["border" + side + "Style"] !== "hidden" && parseFloat(style["border" + side + "Width"]) > 0 && !/(rgba\(.*,\s*0\)|transparent)\s*$/.test(style["border" + side + "Color"]);
+  const edgeVisible = (style, side) => style["border" + side + "Style"] !== "none" && style["border" + side + "Style"] !== "hidden" && parseFloat(style["border" + side + "Width"]) > 0 && !/(^\s*transparent\s*$|rgba\([^)]*,\s*0(\.0+)?\s*\)\s*$|\/\s*0(\.0+)?%?\s*\)\s*$)/.test(style["border" + side + "Color"]);
   let largest = 0;
-  let bodySize = 0;
-  let bodyLength = 0;
+  const textBySize = new Map();
   let graphicCount = 0;
   let borderedBoxes = 0;
   let shadowedBoxes = 0;
@@ -782,10 +786,8 @@ export function deepProbe() {
       edges.add(Math.round(rect.left / 2) * 2);
       sizes.add(style.fontSize);
       largest = Math.max(largest, parseFloat(style.fontSize) || 0);
-      if (own.length > bodyLength) {
-        bodyLength = own.length;
-        bodySize = parseFloat(style.fontSize) || 0;
-      }
+      const bucket = Math.round((parseFloat(style.fontSize) || 0) * 2) / 2;
+      textBySize.set(bucket, (textBySize.get(bucket) || 0) + own.length);
     }
     if (rect.width > 48 && rect.height > 48 && style.backgroundImage !== "none" && /url\(|gradient\(/.test(style.backgroundImage)) graphicCount += 1;
     if (rect.width > 120 && rect.height > 40 && BLOCKS.test(style.display) && !CONTROLS.has(el.tagName)) {
@@ -803,6 +805,14 @@ export function deepProbe() {
     if (el.tagName === "svg" && el.parentElement && el.parentElement.closest("svg")) continue;
     const rect = el.getBoundingClientRect();
     if (rect.width > 48 && rect.height > 48 && visible(el)) graphicCount += 1;
+  }
+  let bodySize = 0;
+  let bodyLength = 0;
+  for (const [size, length] of textBySize) {
+    if (length > bodyLength) {
+      bodyLength = length;
+      bodySize = size;
+    }
   }
   const stats = {
     distinctLeftEdges: edges.size,
@@ -882,6 +892,33 @@ export function coveredProbe() {
 
 export function fontCandidatesProbe() {
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "HEAD", "META", "LINK", "TITLE", "SVG"]);
+  const elements = [];
+  const found = [];
+  for (const el of document.body.querySelectorAll("*")) {
+    if (found.length >= 1500) break;
+    if (SKIP.has(el.tagName.toUpperCase()) || el.closest("svg")) continue;
+    const text = [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join(" ").replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    const rect = el.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) continue;
+    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, opacityProperty: true, visibilityProperty: true })) continue;
+    const style = getComputedStyle(el);
+    const tag = el.tagName.toLowerCase();
+    elements.push(el);
+    found.push({
+      index: elements.length - 1,
+      fontFamily: style.fontFamily,
+      fontSize: parseFloat(style.fontSize) || 0,
+      textLength: text.length,
+      tag,
+      heading: /^h[1-6]$/.test(tag) || el.getAttribute("role") === "heading",
+    });
+  }
+  window.__fcFontElements = elements;
+  return found;
+}
+
+export function fontMarkProbe(indexes) {
   const selectorOf = (el) => {
     const parts = [];
     let node = el;
@@ -900,37 +937,18 @@ export function fontCandidatesProbe() {
     }
     return parts.join(" > ");
   };
-  const elements = [];
-  const found = [];
-  for (const el of document.body.querySelectorAll("*")) {
-    if (found.length >= 1500) break;
-    if (SKIP.has(el.tagName.toUpperCase()) || el.closest("svg")) continue;
-    const text = [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join(" ").replace(/\s+/g, " ").trim();
-    if (!text) continue;
-    const rect = el.getBoundingClientRect();
-    if (!(rect.width > 0 && rect.height > 0)) continue;
-    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, opacityProperty: true, visibilityProperty: true })) continue;
-    const style = getComputedStyle(el);
-    const tag = el.tagName.toLowerCase();
-    elements.push(el);
-    found.push({
-      index: elements.length - 1,
-      selector: selectorOf(el),
-      fontFamily: style.fontFamily,
-      fontSize: parseFloat(style.fontSize) || 0,
-      textLength: text.length,
-      tag,
-      heading: /^h[1-6]$/.test(tag) || el.getAttribute("role") === "heading",
-    });
-  }
-  window.__fcFontElements = elements;
-  return found;
+  const elements = window.__fcFontElements || [];
+  const selectors = {};
+  indexes.forEach((index) => {
+    if (!elements[index]) return;
+    elements[index].setAttribute("data-fc-font-probe", String(index));
+    selectors[index] = selectorOf(elements[index]);
+  });
+  return { loaded: [...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family), selectors };
 }
 
-export function fontMarkProbe(indexes) {
-  const elements = window.__fcFontElements || [];
-  indexes.forEach((index) => elements[index] && elements[index].setAttribute("data-fc-font-probe", String(index)));
-  return [...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family);
+export function fontsSettled(limit) {
+  return Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, limit))]).then(() => true);
 }
 
 export function fontCleanProbe() {
@@ -941,10 +959,11 @@ export function fontCleanProbe() {
 export async function fontProbe(page) {
   let session;
   try {
+    await page.evaluate(fontsSettled, FONT_SETTLE_MS);
     const candidates = await page.evaluate(fontCandidatesProbe);
     const picked = pickFontSamples(candidates);
     if (!picked.length) return [];
-    const loaded = await page.evaluate(fontMarkProbe, picked.map((item) => item.index));
+    const { loaded, selectors } = await page.evaluate(fontMarkProbe, picked.map((item) => item.index));
     session = await page.context().newCDPSession(page);
     await session.send("DOM.enable");
     await session.send("CSS.enable");
@@ -955,7 +974,7 @@ export async function fontProbe(page) {
       if (!nodeId) continue;
       const { fonts } = await session.send("CSS.getPlatformFontsForNode", { nodeId });
       if (!fonts || !fonts.length) continue;
-      samples.push({ selector: item.selector, declared: item.declared, ...fontRendered(item.declared, fonts, loaded) });
+      samples.push({ selector: selectors[item.index] || "", declared: item.declared, ...fontRendered(item.declared, fonts, loaded) });
     }
     return samples;
   } catch {
