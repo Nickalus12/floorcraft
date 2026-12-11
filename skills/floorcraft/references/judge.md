@@ -15,8 +15,8 @@ The rubrics live in `catalog/rubrics.mjs`. List them with `node <skill>/scripts/
    node <skill>/scripts/judge.mjs packet --render .floorcraft/render --src src app --surface admin --out .floorcraft/judge/packet.json
    ```
 
-   The command makes no model call. `--surface` drops rubrics that do not apply to that surface and is optional.
-3. Read the packet. Each rubric has a prompt with numbered questions, source excerpts with line numbers, screenshot paths, an element map name when the render wrote one, and an answer schema. Excerpts include lines a pre-filter flagged, such as `something went wrong` strings, filtered-empty literals, subtitles that share a noun with their heading, and literal `+N%` deltas. The flags are hints for you to read. They are never findings.
+   The command makes no model call. `--surface` drops rubrics that do not apply to that surface and is optional. The packet also leaves out a rubric when the source has no trigger for it, such as a table rubric on a page with no table, and names it with the reason in `notApplicable`. `--full` prints the older packet, with every rubric on the surface and a prompt, excerpts and answer schema for each.
+3. Read the packet. The summary says how many rubrics you must answer, most impactful first. Each rubric has numbered questions, each with what counts as a no. Source lines with line numbers, screenshot names and the answer file shape are printed once at the top level. Each rubric lists `flagged` lines a pre-filter matched, such as `something went wrong` strings, filtered-empty literals, subtitles that share a noun with their heading, and literal `+N%` deltas. The flags are hints for you to read. They are never findings.
 4. Open the screenshots a rubric lists. Look at the region the rubric names. Read the excerpt, and open the full file when the excerpt cuts off the element you need.
 5. Write `.floorcraft/judge/verdicts.json`:
 
@@ -36,7 +36,7 @@ The rubrics live in `catalog/rubrics.mjs`. List them with `node <skill>/scripts/
    node <skill>/scripts/judge.mjs verify .floorcraft/judge/verdicts.json
    ```
 
-   Add `--packet .floorcraft/judge/packet.json` to also reject a pass or fail on a rubric whose packet holds no screenshot. Fix every `invalid` line and run it again. Unanswered rubrics are listed, not rejected.
+   `verify` reads `.floorcraft/judge/packet.json` when it exists, or the file named by `--packet`. It rebuilds the applicable rubrics from the source paths and surface the packet recorded, so it does not trust the packet's own list. A missing verdict for an applicable rubric is `invalid`. Answer `unsure` for a rubric you cannot judge. A rubric left out as not applicable needs no verdict. It also rejects a pass or fail on a rubric whose packet holds no screenshot. Without a packet, pass `--src <paths>` and `--surface <name>` to get the same check. With neither, unanswered rubrics are listed, not rejected. Fix every `invalid` line and run it again.
 
 ## What a verdict needs
 

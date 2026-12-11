@@ -5,11 +5,13 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { patterns } from "../catalog/entries.mjs";
-import { RELIABILITY, rubricById, rubricIds, rubrics } from "../catalog/rubrics.mjs";
-import { buildPacket, hasLocator, runCli, verifyVerdicts } from "../scripts/judge.mjs";
+import { RELIABILITY, rubricById, rubricIds, rubrics, surfacesOf } from "../catalog/rubrics.mjs";
+import { buildCompactPacket, buildPacket, emitCompact, hasLocator, runCli, selectRubrics, verifyVerdicts } from "../scripts/judge.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fx = path.join(root, "fixtures", "judge");
+const vetBefore = path.resolve(root, "..", "..", "docs", "gallery", "vet-clinic-schedule", "before.html");
+const PACKET_BUDGET = 25000;
 
 function run(argv, cwd = root) {
   const out = [];
@@ -250,4 +252,146 @@ test("a fail on the fixture file needs a fix", () => {
   const data = JSON.parse(fs.readFileSync(path.join(fx, "verdicts-good.json"), "utf8"));
   delete data.verdicts[0].fix;
   assert.ok(verifyVerdicts(data).errors.some((error) => /needs a fix/.test(error)));
+});
+
+function scratch(files) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fc-judge-app-"));
+  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, name), text);
+  return dir;
+}
+
+function unsureFor(ids) {
+  return {
+    version: 1,
+    verdicts: ids.map((ruleId) => ({
+      ruleId,
+      verdict: "unsure",
+      screenshot: null,
+      evidence: ruleId === "FC-JUDGE-02" ? "no model verdict. 0 rows visible at desktop, 0 padding values, 0 load animations" : "page.html:1 the packet cannot show this answer",
+    })),
+  };
+}
+
+test("compact packet for the vet-clinic page stays under the byte budget", () => {
+  const packet = buildCompactPacket({ src: [vetBefore], cwd: root, renderDir: path.join(fx, "nope") });
+  const bytes = Buffer.byteLength(emitCompact(packet));
+  assert.ok(bytes < PACKET_BUDGET, `${bytes} bytes`);
+  assert.doesNotThrow(() => JSON.parse(emitCompact(packet)));
+  assert.equal(Object.keys(packet.sources).length, 1);
+  assert.match(packet.summary, /^\d+ rubrics to answer/);
+  const full = Buffer.byteLength(JSON.stringify(buildPacket({ src: [vetBefore], cwd: root, renderDir: path.join(fx, "nope") }), null, 2));
+  assert.ok(full > bytes * 4);
+});
+
+test("packet cli prints the compact format and keeps --full for the old one", () => {
+  const compact = run(["packet", vetBefore]);
+  assert.equal(compact.code, 0, compact.err);
+  assert.equal(JSON.parse(compact.out).format, "compact");
+  assert.ok(Buffer.byteLength(compact.out) < PACKET_BUDGET);
+  const full = JSON.parse(run(["packet", vetBefore, "--full"]).out);
+  assert.equal(full.format, "full");
+  assert.equal(full.rubrics.length, rubrics.length);
+  assert.ok(full.rubrics[0].answerSchema);
+});
+
+test("surface selects rubrics and a left-out rubric is not required", () => {
+  const dir = scratch({ "page.html": "<h1>Site</h1><button>Go</button>" });
+  try {
+    const marketing = selectRubrics({ files: [path.join(dir, "page.html")], surface: "marketing" });
+    assert.ok(marketing.applicable.length > 0);
+    assert.ok(marketing.applicable.every((rubric) => surfacesOf(rubric).includes("marketing")));
+    assert.ok(marketing.offSurface.includes("FC-STATE-04"));
+    const packet = buildCompactPacket({ src: [dir], surface: "marketing", cwd: dir, renderDir: path.join(dir, "none") });
+    assert.equal(packet.surface, "marketing");
+    assert.ok(!packet.rubrics.some((item) => item.id === "FC-NAV-02"));
+    assert.match(packet.summary, /left out for surface/);
+    const out = path.join(dir, "packet.json");
+    assert.equal(run(["packet", dir, "--surface", "marketing", "--out", out], dir).code, 0);
+    const verdicts = path.join(dir, "verdicts.json");
+    fs.writeFileSync(verdicts, JSON.stringify(unsureFor(packet.rubrics.map((item) => item.id))));
+    const result = run(["verify", verdicts, "--packet", out], dir);
+    assert.equal(result.code, 0, result.err);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a rubric with no trigger in the source is left out and named", () => {
+  const dir = scratch({ "plain.html": "<h1>Hours</h1><p>Open daily.</p>" });
+  try {
+    const plain = selectRubrics({ files: [path.join(dir, "plain.html")] });
+    const left = new Map(plain.notApplicable.map((entry) => [entry.id, entry.reason]));
+    assert.match(left.get("FC-A11Y-10"), /no table/);
+    assert.match(left.get("FC-STATE-04"), /no form/);
+    assert.ok(left.has("FC-ICON-03"));
+    assert.ok(plain.applicable.some((rubric) => rubric.id === "FC-A11Y-03"));
+    assert.ok(plain.applicable.some((rubric) => rubric.id === "FC-JUDGE-05"));
+    const packet = buildCompactPacket({ src: [dir], cwd: dir, renderDir: path.join(dir, "none") });
+    assert.match(packet.notApplicable, /no table: [^;]*FC-A11Y-10/);
+    assert.ok(!packet.rubrics.some((item) => item.id === "FC-A11Y-10"));
+    fs.writeFileSync(path.join(dir, "form.html"), "<form><input name=a><table><tr><td>1</td></tr></table></form>");
+    const withForm = selectRubrics({ files: [path.join(dir, "plain.html"), path.join(dir, "form.html")] });
+    assert.ok(withForm.applicable.some((rubric) => rubric.id === "FC-STATE-04"));
+    assert.ok(withForm.applicable.some((rubric) => rubric.id === "FC-A11Y-10"));
+    const ordered = withForm.applicable.map((rubric) => rubric.id);
+    assert.ok(ordered.indexOf("FC-STATE-04") < ordered.indexOf("FC-COPY-04"));
+    assert.equal(ordered.at(-1), "FC-JUDGE-04");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("without source files every rubric on the surface stays in", () => {
+  const selected = selectRubrics({ files: [] });
+  assert.equal(selected.applicable.length, rubrics.length);
+  assert.deepEqual(selected.notApplicable, []);
+});
+
+test("verify rejects a verdict set that omits an applicable rubric", () => {
+  const dir = scratch({ "page.html": "<h1>Hours</h1><form><input name=a><button type=submit>Save</button></form>" });
+  try {
+    const out = path.join(dir, "packet.json");
+    assert.equal(run(["packet", dir, "--out", out], dir).code, 0);
+    const packet = JSON.parse(fs.readFileSync(out, "utf8"));
+    const ids = packet.rubrics.map((item) => item.id);
+    const verdicts = path.join(dir, "verdicts.json");
+    fs.writeFileSync(verdicts, JSON.stringify(unsureFor(ids)));
+    assert.equal(run(["verify", verdicts, "--packet", out], dir).code, 0);
+    fs.writeFileSync(verdicts, JSON.stringify(unsureFor(ids.filter((id) => id !== "FC-STATE-04"))));
+    const omitted = run(["verify", verdicts, "--packet", out], dir);
+    assert.equal(omitted.code, 1);
+    assert.match(omitted.err, /missing verdict for FC-STATE-04/);
+    packet.rubrics = packet.rubrics.filter((item) => item.id !== "FC-STATE-04");
+    fs.writeFileSync(out, JSON.stringify(packet));
+    const trimmed = run(["verify", verdicts, "--packet", out], dir);
+    assert.equal(trimmed.code, 1);
+    assert.match(trimmed.err, /missing verdict for FC-STATE-04/);
+    const bySource = run(["verify", verdicts, "--src", dir], dir);
+    assert.equal(bySource.code, 1);
+    assert.match(bySource.err, /missing verdict for FC-STATE-04/);
+    fs.mkdirSync(path.join(dir, ".floorcraft", "judge"), { recursive: true });
+    fs.copyFileSync(out, path.join(dir, ".floorcraft", "judge", "packet.json"));
+    assert.match(run(["verify", verdicts], dir).err, /missing verdict for FC-STATE-04/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a rubric left out as not applicable is not required, but may still be answered", () => {
+  const dir = scratch({ "page.html": "<h1>Hours</h1><p>Open daily.</p>" });
+  try {
+    const out = path.join(dir, "packet.json");
+    run(["packet", dir, "--out", out], dir);
+    const ids = JSON.parse(fs.readFileSync(out, "utf8")).rubrics.map((item) => item.id);
+    assert.ok(!ids.includes("FC-STATE-04"));
+    const verdicts = path.join(dir, "verdicts.json");
+    const data = unsureFor(ids);
+    fs.writeFileSync(verdicts, JSON.stringify(data));
+    assert.equal(run(["verify", verdicts, "--packet", out], dir).code, 0);
+    data.verdicts.push(unsureFor(["FC-STATE-04"]).verdicts[0]);
+    fs.writeFileSync(verdicts, JSON.stringify(data));
+    assert.equal(run(["verify", verdicts, "--packet", out], dir).code, 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -12,8 +12,8 @@ export const RELIABILITY = {
   unreliable: "Model judges score near chance against people on questions like this. Report what you counted and leave the call to the person. Never a gate.",
 };
 
-const SRC = "a file:line and the quoted element or class";
-const SHOT = "a screenshot file name and an element number #n from elements-<viewport>.json, or a CSS selector";
+export const SRC = "a file:line and the quoted element or class";
+export const SHOT = "a screenshot file name and an element number #n from elements-<viewport>.json, or a CSS selector";
 const BOTH = ["source", "screenshot"];
 const ADMIN_PRODUCT = ["admin", "product"];
 const ALL = ["admin", "product", "marketing"];
