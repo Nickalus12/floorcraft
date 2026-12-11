@@ -32,13 +32,14 @@ Set the type once it loads:
 | Property | Admin and product | Marketing |
 | --- | --- | --- |
 | Sizes | 4 to 6 sizes, each with a role | 5 to 8 sizes, each with a role |
+| Body size | 14 to 16px, meta no smaller than 12px | 16 to 20px |
 | Largest to body | About 1.5 to 2.5 times | 3 times or more |
 | Weights | 2 or 3, clearly apart (400 and 650, not 400 and 500) | Use the extremes the face has |
 | Display tracking | 0 to -0.01em | -0.02 to -0.04em above 40px |
 | Line height | Body 1.4 to 1.55, headings 1.05 to 1.25 | Same, display as low as 0.95 |
 | Measure | 45 to 80 characters for running text | Same |
 
-Also set `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, `font-variant-numeric: tabular-nums` where figures line up, and `font-optical-sizing: auto` when the face has an optical axis. Hierarchy comes from size, weight, tone and space together. Do not ask size alone to do it.
+Also set `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, `font-variant-numeric: tabular-nums` where figures line up, and `font-optical-sizing: auto` when the face has an optical axis. Hierarchy comes from size, weight, tone and space together. Do not ask size alone to do it. Reach the ratio by sizing the body up as well as the headline: a page of 12px text under one large heading still reads as small.
 
 ## 2. A color plan
 
@@ -47,7 +48,7 @@ Also set `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, `f
 | Plan | Share of the surface | Fits |
 | --- | --- | --- |
 | Restrained | Tinted neutrals, accent under 10 percent | Admin, dense product screens |
-| Committed | One color owns a region: a header band, a panel, the first screen | Product home, marketing |
+| Committed | One color owns the part of the screen that does the work: the signature, a side panel, the first screen of a marketing page | Product home, marketing |
 | Drenched | The page is the color | A marketing page with a reason for it |
 
 Then build the set:
@@ -56,9 +57,11 @@ Then build the set:
 2. A surface ladder of three steps: page, raised, sunken. They differ in lightness by a few points, not only by an outline.
 3. Ink in three strengths: text, secondary, and a quiet tone for meta. All three pass contrast on every surface they sit on.
 4. On a colored region, secondary text comes from that region's hue. Not from the page's grey.
-5. The accent keeps its job from target 1 in SKILL.md: the primary action. A second hue is allowed when it has a different job, such as a data series or a status family, and the direction names that job.
+5. The accent keeps its job from target 1 in SKILL.md: the primary action. It stays the highest-contrast control on whatever surface it sits on, a colored region included. A second hue is allowed when it has a different job, such as a data series or a status family, and the direction names that job.
 6. Work in `oklch()` where the project allows it. Drop chroma near white and near black.
 7. A dark scheme is its own ladder. Raised surfaces get lighter. Do not invert the light theme.
+8. A dark title strip across the top of a light page is a default, not a plan. Do not put one on an admin screen unless the product already has it.
+9. Derive the lightness steps from this product's setting. Do not carry one ladder from page to page and swap the hue.
 
 ## 3. Separation and depth
 
@@ -88,7 +91,10 @@ Every screen gets one thing that could only belong to this product, drawn for it
 
 How to make it:
 
-- Inline SVG or CSS, built from the product's real shapes and its sample data. Write the sample data at full fidelity and mark it as sample.
+- Inline SVG or CSS, built from the product's real shapes and its sample data. Draw it filled with that data, never empty or as a placeholder.
+- Draw the details that make it that object: the valve on the tank, the flap and paper of the envelope, the label on the spine. A generic outline reads as an icon.
+- It reads from the screenshot alone, with no caption or legend. If it needs one, redraw it. No label inside it is cut off.
+- A standard chart, card or table is not a signature, even when the data is the product's.
 - Draw in one technique: line with one stroke weight, or flat shapes, or a pattern fill. Mixing them reads as clip art.
 - A photograph only when it is real and licensed. Never an invented one.
 - Give it room. It is the one loud thing. Quiet what sits next to it.
@@ -97,7 +103,7 @@ Record it on the `Signature:` line of the direction. If you cannot name it, the 
 
 ## 5. Composition and rhythm
 
-- The first screen shows the job or the artefact. Not a header that announces a page.
+- The first screen shows the job or the artefact. Not a header that announces a page. This holds at phone width too: reorder for the phone, and give the signature a compact form if it would fall below the first screen.
 - Use the width. On a wide screen a single narrow column with empty margins on both sides needs a reason. Put the secondary content, the summary or the graphic beside the work.
 - Keep few left edges. Align blocks to a shared grid so the eye finds three or four vertical lines, not ten.
 - Vary the rhythm on a long page: a dense section, then a quiet one, then one peak. Identical sections in a row read as a template.
@@ -132,6 +138,10 @@ After the render audit, open the desktop and the phone screenshots and answer th
 6. Is the wide screen used, or is there a narrow column with empty sides?
 7. Blurred, do the primary action, the first read and the groups still show?
 8. Would a person describe one specific thing about this screen an hour later? Name it.
+9. Read the `Signature:` line, then the screenshot. Is what rendered the drawn object the line promised, filled with data, readable with no caption?
+10. What does the first phone screen show? It holds the job or the signature, not a band and a form label.
+11. How many font sizes does the report count (`distinctFontSizes`)? Past the range in the type table, merge sizes until each has a role.
+12. Is the color in the part of the screen that does the work, or in a strip across the top?
 
 Report the answers with the audit. The metrics in the render report (`largestToBodyRatio`, `graphicCount`, `borderedBoxes`, `shadowedBoxes`, `colorfulness`) are counts to read, not scores to chase.
 
