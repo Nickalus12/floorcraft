@@ -37,8 +37,7 @@ The detector on the generated page, before the restyle:
 | Finding | Where it was |
 | --- | --- |
 | `FC-STRUCT-06` | `<Sidebar variant="inset" />` plus `SidebarInset` |
-| `FC-STRUCT-02` | `SectionCards`: four equal cards |
-| `FC-STRUCT-05` | the page was that grid and a chart, and the path is a dashboard |
+| `FC-STRUCT-05` | `SectionCards`: four equal cards. The page was that grid and a chart, and the path is a dashboard |
 | `FC-COLOR-09` | `bg-gradient-to-t from-primary/5 to-card` on every card |
 | `FC-NAV-01` | every item `url: "#"` |
 | `FC-HONEST-01` | user `name: "shadcn"`, email `m@example.com` |

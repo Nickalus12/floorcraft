@@ -18,7 +18,7 @@ Decide what scrolls before you draw anything. The navigation stays put. The main
 
 One headline figure, then its comparison, then the breakdown. A reader should know whether things are fine before they ask why.
 
-Four equal metric cards are `FC-STRUCT-02`. A page that is only those cards is `FC-STRUCT-05`. Sparkline-on-every-card is decoration. Use a chart when it answers one question, and put the same values in text (`FC-DATA-01`).
+Four equal metric cards, or a page that is only those cards, are `FC-STRUCT-05`. Sparkline-on-every-card is decoration. Use a chart when it answers one question, and put the same values in text (`FC-DATA-01`).
 
 ## Tables and cards
 
@@ -98,7 +98,7 @@ A file ignore covers the whole file. A line ignore covers the next line. An unus
 
 Delete the rest of the sample:
 
-- `SectionCards`. Four equal metrics, each with a `+12.5%` badge and a `bg-gradient-to-t from-primary/5` wash. That is `FC-STRUCT-02`, `FC-STRUCT-05`, and `FC-COLOR-09`. One figure, then the table.
+- `SectionCards`. Four equal metrics, each with a `+12.5%` badge and a `bg-gradient-to-t from-primary/5` wash. That is `FC-STRUCT-05` and `FC-COLOR-09`. One figure, then the table.
 - `variant="inset"` and `SidebarInset`, unless waived.
 - Navigation `url: "#"`. That is `FC-NAV-01`. Point each item at a route.
 - The sample user `name: "shadcn"` and `m@example.com`. That is `FC-HONEST-01`. The docs sidebar example still says Acme Inc. Same rule.
@@ -143,7 +143,7 @@ If the license is unclear, stop and use the shadcn pieces above.
 These still show up after the purple gradient is gone:
 
 - Inset or floating sidebar as the unexamined default (`FC-STRUCT-06`).
-- Four section cards with a primary wash and a percent badge (`FC-STRUCT-02`, `FC-COLOR-09`).
+- Four section cards with a primary wash and a percent badge (`FC-STRUCT-05`, `FC-COLOR-09`).
 - `href="#"` or `url: "#"` (`FC-NAV-01`).
 - Scaffold identity: Acme, `name: "shadcn"`, `m@example.com` (`FC-HONEST-01`).
 - Two icon libraries on one screen.
