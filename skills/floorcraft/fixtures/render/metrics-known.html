@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known metrics</title>
+<style>
+body { margin: 0; padding: 16px; color: #1b1f24; background: #fbfcfa; font: 16px/1.4 sans-serif; }
+h1 { font-size: 48px; margin: 0 0 16px; }
+.box { width: 200px; height: 60px; margin-bottom: 8px; }
+.ruled { border: 1px solid #6b7280; }
+.faint { border: 1px solid oklch(0.5 0.1 200 / 0); }
+.raised { box-shadow: 0 2px 8px rgba(27, 31, 36, 0.2); }
+.fine { font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Metrics</h1>
+<p>Open invoices are listed by due date with the oldest first.</p>
+<p>Closed invoices move to the archive after thirty days.</p>
+<p>Disputed invoices stay open until the customer replies.</p>
+<div class="box ruled">First ruled box</div>
+<div class="box ruled">Second ruled box</div>
+<div class="box faint">Faint border box</div>
+<div class="box raised">Raised box</div>
+<svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Status mark"><circle cx="50" cy="50" r="40" fill="#2f6f4f"></circle></svg>
+<p class="fine">This footer line is the longest single run of text on the page but it is set small and carries fewer characters than the body copy overall.</p>
+</main>
+</body>
+</html>

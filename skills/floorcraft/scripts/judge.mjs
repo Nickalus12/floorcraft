@@ -2,14 +2,20 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DIALS, RELIABILITY, rubrics, rubricById, rubricIds, surfacesOf } from "../catalog/rubrics.mjs";
+import { DIALS, RELIABILITY, SHOT, SRC, rubrics, rubricById, rubricIds, surfacesOf } from "../catalog/rubrics.mjs";
 
 const CODE_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".js", ".mjs", ".cjs", ".ts"]);
 const SKIP_DIR = new Set(["node_modules", "dist", "build", ".git", "coverage", ".floorcraft", ".next", "out", ".svelte-kit", ".nuxt", ".output", ".turbo", ".vercel", "floorcraft-workspace"]);
 const VERDICTS = ["pass", "fail", "unsure"];
 const MAX_LINES_PER_FILE = 40;
 const MAX_LINES_PER_RUBRIC = 120;
+const MAX_HITS_PER_FILE = 8;
+const MAX_UNION_LINES = 110;
+const MAX_LINE_CHARS = 240;
+const WHOLE_FILE_LINES = 200;
+const WHOLE_FILE_BYTES = 8000;
 const DEFAULT_RENDER = ".floorcraft/render";
+const DEFAULT_PACKET = ".floorcraft/judge/packet.json";
 
 const STOP = new Set(["your", "this", "that", "with", "from", "the", "and", "for", "all", "list", "page"]);
 
@@ -215,7 +221,7 @@ function promptFor(rubric) {
   return lines.join("\n");
 }
 
-export function buildPacket({ renderDir, renderExplicit = false, src = [], surface = null, cwd = process.cwd() }) {
+function gather({ renderDir, renderExplicit = false, src = [], cwd = process.cwd() }) {
   const warnings = [];
   let report = null;
   const resolvedRender = renderDir ? path.resolve(cwd, renderDir) : path.resolve(cwd, DEFAULT_RENDER);
@@ -242,6 +248,77 @@ export function buildPacket({ renderDir, renderExplicit = false, src = [], surfa
   const renderFindings = (report?.targets ?? []).flatMap((target) =>
     (target.findings ?? []).map((finding) => ({ ...finding, url: target.url, viewport: target.viewport?.name, screenshot: target.screenshot })),
   );
+  return { warnings, report, resolvedRender, files, shots, renderFindings };
+}
+
+const FORM = /<form\b|<Form\b|onSubmit|type=["']submit["']|<input\b|<Input\b|<textarea\b|<Textarea\b|<select\b|<Select\b/;
+const BUTTON = /<button\b|<Button\b|role=["']button["']|type=["'](?:submit|button)["']/;
+const TABLE = /<table\b|<Table\b|<tbody\b|<th\b|<td\b|<Th\b|<Td\b|role=["'](?:grid|table)["']|DataGrid|useReactTable/;
+const HEADING = /<h[1-6]\b|<Heading\b|<PageHeader\b|role=["']heading["']/;
+const ASYNC = /onSubmit|fetch\(|await\s|\.then\(|mutate|axios|useMutation|XMLHttpRequest/;
+
+const TRIGGERS = {
+  "FC-NAV-02": [/<table\b|<Table\b|<select\b|<Select\b|role=["']tab|<Tabs?\b|filter|sort|paginat|search|\.map\(/i, "no list, table, filter, sort or tab"],
+  "FC-STATE-04": [FORM, "no form or input"],
+  "FC-STATE-05": [FORM, "no form or input"],
+  "FC-ACT-03": [new RegExp(`${FORM.source}|<dialog\\b|role=["']dialog["']|Drawer|Modal|Dialog|Sheet|contenteditable`), "no form, dialog or drawer"],
+  "FC-ACT-04": [/delet|remov|\bvoid|destruct|danger|trash|cancel|discard/i, "no delete, remove or void control"],
+  "FC-ACT-05": [/disabled/i, "no disabled control"],
+  "FC-ACT-06": [/group-hover|:hover|hover:|opacity-0|opacity:\s*0\b|visibility:\s*hidden|focus-within/, "no hover-revealed control"],
+  "FC-A11Y-07": [new RegExp(`${FORM.source}|onPaste|paste|contenteditable`), "no text field"],
+  "FC-A11Y-09": [new RegExp(`${TABLE.source}|sort`, "i"), "no table header or sort control"],
+  "FC-COLOR-10": [/dark|color-scheme|data-theme|theme-color/i, "no dark theme"],
+  "FC-COPY-07": [HEADING, "no heading"],
+  "FC-DATA-04": [/[+\-−]\s?\d+(?:\.\d+)?%|delta|trend|sparkline|kpi|stat\b|metric|[▲▼↑↓]|arrow/i, "no figure with a delta, arrow or sparkline"],
+  "FC-COPY-05": [BUTTON, "no button"],
+  "FC-A11Y-03": [HEADING, "no heading"],
+  "FC-CHROME-04": [BUTTON, "no button"],
+  "FC-ICON-03": [/icon|lucide|<svg\b|heroicons|tabler|phosphor|fontawesome|fa-|material-symbols|<i\s/i, "no icon"],
+  "FC-DATA-01": [/<canvas\b|<svg\b|chart|recharts|\bd3\b|plot|sparkline|graph/i, "no chart or graphic"],
+  "FC-STATE-01": [/<table\b|<Table\b|<ul\b|<ol\b|\.map\(|filter|search|empty|no results|<select\b/i, "no list, table, search or filter"],
+  "FC-STATE-02": [new RegExp(`${ASYNC.source}|${BUTTON.source}`), "no button or async action"],
+  "FC-TYPE-06": [new RegExp(`${TABLE.source}|tabular|\\$\\s?\\d|\\d[\\d,]*\\.\\d|\\d%|toFixed|NumberFormat|toLocale|<Stat\\b|<dl\\b`), "no column or figure of numbers"],
+  "FC-LAYOUT-01": [/text-overflow|ellipsis|truncate|line-clamp|white-space:\s*nowrap|whitespace-nowrap|overflow/, "no truncated text"],
+  "FC-STATE-03": [new RegExp(`${TABLE.source}|\\.map\\(|<ul\\b|<ol\\b|<li\\b|v-for|\\{#each|\\*ngFor`), "no table or list of records"],
+  "FC-STATE-06": [ASYNC, "no await, fetch or mutation"],
+  "FC-STATE-07": [/error|went wrong|fail|catch|alert|retry|problem/i, "no error state"],
+  "FC-A11Y-10": [TABLE, "no table"],
+  "FC-DATA-02": [new RegExp(`${TABLE.source}|<dl\\b|<dd\\b|toISOString|status|amount|\\d{4}-\\d{2}-\\d{2}T`, "i"), "no table or detail row"],
+  "FC-TYPE-07": [TABLE, "no table"],
+  "FC-CHROME-05": [/badge|status|chip|pill/i, "no status badge"],
+};
+
+const ORDER = [
+  "FC-STATE-04", "FC-STATE-05", "FC-STATE-02", "FC-STATE-03", "FC-STATE-01", "FC-STATE-06", "FC-STATE-07",
+  "FC-ACT-04", "FC-ACT-03", "FC-ACT-05", "FC-ACT-06", "FC-NAV-02",
+  "FC-A11Y-09", "FC-A11Y-10", "FC-A11Y-07", "FC-A11Y-03",
+  "FC-CHROME-04", "FC-CHROME-05", "FC-DATA-01", "FC-DATA-04", "FC-DATA-02", "FC-TYPE-06", "FC-TYPE-07", "FC-LAYOUT-01",
+  "FC-COPY-05", "FC-COPY-07", "FC-COPY-04", "FC-ICON-03", "FC-COLOR-10",
+  "FC-JUDGE-05", "FC-JUDGE-01", "FC-JUDGE-03", "FC-JUDGE-02", "FC-JUDGE-04",
+];
+
+function rank(id) {
+  const at = ORDER.indexOf(id);
+  return at < 0 ? ORDER.length : at;
+}
+
+export function selectRubrics({ files = [], surface = null } = {}) {
+  const onSurface = rubrics.filter((rubric) => !surface || surfacesOf(rubric).includes(surface));
+  const offSurface = rubrics.filter((rubric) => !onSurface.includes(rubric)).map((rubric) => rubric.id);
+  const text = files.map((file) => fs.readFileSync(file, "utf8")).join("\n");
+  const applicable = [];
+  const notApplicable = [];
+  for (const rubric of onSurface) {
+    const trigger = files.length > 0 ? TRIGGERS[rubric.id] : null;
+    if (trigger && !trigger[0].test(text)) notApplicable.push({ id: rubric.id, reason: trigger[1] });
+    else applicable.push(rubric);
+  }
+  applicable.sort((a, b) => rank(a.id) - rank(b.id));
+  return { applicable, notApplicable, offSurface };
+}
+
+export function buildPacket({ renderDir, renderExplicit = false, src = [], surface = null, cwd = process.cwd() }) {
+  const { warnings, report, resolvedRender, files, shots, renderFindings } = gather({ renderDir, renderExplicit, src, cwd });
 
   const chosen = rubrics.filter((rubric) => !surface || surfacesOf(rubric).includes(surface));
   const items = chosen.map((rubric) => {
@@ -272,8 +349,10 @@ export function buildPacket({ renderDir, renderExplicit = false, src = [], surfa
 
   return {
     version: 1,
+    format: "full",
     generatedAt: new Date().toISOString(),
     surface: surface ?? null,
+    inputs: { surface: surface ?? null, src },
     dials: DIALS,
     render: report ? { dir: resolvedRender, generatedAt: report.generatedAt, targets: report.targets.length } : null,
     renderFindings,
@@ -282,6 +361,141 @@ export function buildPacket({ renderDir, renderExplicit = false, src = [], surfa
     answerFile: { version: 1, verdicts: "array of the answerSchema objects, one per rubric" },
     rubrics: items,
   };
+}
+
+function ranges(indexes) {
+  const out = [];
+  let start = null;
+  let prev = null;
+  for (const i of indexes) {
+    if (start !== null && i === prev + 1) {
+      prev = i;
+      continue;
+    }
+    if (start !== null) out.push(start === prev ? `${start + 1}` : `${start + 1}-${prev + 1}`);
+    start = i;
+    prev = i;
+  }
+  if (start !== null) out.push(start === prev ? `${start + 1}` : `${start + 1}-${prev + 1}`);
+  return out.join(",");
+}
+
+function sourceBlock(lines, wanted) {
+  const out = [];
+  let last = -2;
+  for (const i of wanted) {
+    if (last >= 0 && i > last + 1) out.push("...");
+    const text = lines[i].length > MAX_LINE_CHARS ? `${lines[i].slice(0, MAX_LINE_CHARS)}[cut]` : lines[i];
+    out.push(`${i + 1}: ${text}`);
+    last = i;
+  }
+  return out;
+}
+
+const COMPACT_HOW = `One verdict per rubric listed, none skipped: verify rejects a file that omits a listed rubric. Atoms are numbered from 1 in order, each a question and what counts as a no. Answer each yes, no or unsure. Any no fails the rubric, any unsure makes it unsure, all yes passes it. A fail cites a CSS selector, a file:line or an element number such as #12 in evidence, carries a fix of one sentence naming the element and the change, and lists at most three instances with and N more like it in the third. A rubric marked shot needs one of the screenshots for a pass or fail; with none the verdict is unsure. Answer unsure, naming the missing input in evidence, when the packet cannot show the answer. <src> means ${SRC}; <shot> means ${SHOT}. flagged names source lines a pre-filter matched; they are hints, never findings. Open the full file when sources cut off the element you need.`;
+const COMPACT_ANSWER = { version: 1, verdicts: [{ ruleId: "FC-ID", verdict: "pass | fail | unsure", evidence: "string, at least 12 characters", fix: "fail only", atoms: [{ index: 1, answer: "yes | no | unsure", evidence: "string" }], score: "anchored rubrics only: 0, 1 or 2 (2 passes)", screenshot: "a listed file name, or null" }] };
+
+export function emitCompact(packet) {
+  const rows = Object.entries(packet).map(([key, value]) => {
+    const head = JSON.stringify(key);
+    if (key === "rubrics" || key === "renderFindings" || key === "screenshots") return `${head}: [\n${value.map((entry) => JSON.stringify(entry)).join(",\n")}\n]`;
+    if (key === "sources") return `${head}: {\n${Object.entries(value).map(([file, lines]) => `${JSON.stringify(file)}: [\n${lines.map((line) => JSON.stringify(line)).join(",\n")}\n]`).join(",\n")}\n}`;
+    return `${head}: ${JSON.stringify(value)}`;
+  });
+  return `{\n${rows.join(",\n")}\n}`;
+}
+
+function compactItem(rubric, flagged, counts) {
+  const item = { id: rubric.id, tag: rubric.reliability, title: rubric.title };
+  if (rubric.look.includes("screenshot")) item.shot = true;
+  if (rubric.gate === false || rubric.reliability === "unreliable") item.gate = false;
+  if (rubric.atoms) item.atoms = rubric.atoms.map((entry) => [entry.ask, entry.no]);
+  else {
+    item.question = rubric.question;
+    if (rubric.anchors) item.anchors = rubric.anchors.map((anchor) => `${anchor.score}: ${anchor.text}`);
+    if (rubric.countsOnly) item.rule = `Verdict is unsure. Evidence starts with no model verdict and gives these counts: ${rubric.counts.join("; ")}.`;
+    else if (rubric.rankOnly) item.rule = "Verdict is unsure. Used to rank candidates in evals only.";
+  }
+  item.evidence = rubric.evidence.split(SHOT).join("<shot>").split(SRC).join("<src>");
+  if (rubric.note) item.note = rubric.note;
+  if (flagged.length) item.flagged = flagged;
+  if (counts) item.counts = counts;
+  return item;
+}
+
+export function buildCompactPacket({ renderDir, renderExplicit = false, src = [], surface = null, cwd = process.cwd() }) {
+  const { warnings, resolvedRender, files, shots, renderFindings } = gather({ renderDir, renderExplicit, src, cwd });
+  const { applicable, notApplicable, offSurface } = selectRubrics({ files, surface });
+  const fileLines = new Map(files.map((file) => [file, fs.readFileSync(file, "utf8").split(/\r?\n/)]));
+  const rel = (file) => path.relative(cwd, file) || file;
+  const wanted = new Map(files.map((file) => [file, new Set()]));
+
+  const items = applicable.map((rubric) => {
+    const flagged = [];
+    if (rubric.look.includes("source")) {
+      for (const file of files) {
+        const lines = fileLines.get(file);
+        const hits = [...hintLines(rubric.id, lines)].sort((a, b) => a - b).slice(0, MAX_HITS_PER_FILE);
+        if (hits.length === 0) continue;
+        flagged.push(`${rel(file)}:${ranges(hits)}`);
+        for (const i of hits) for (let j = Math.max(0, i - 1); j <= Math.min(lines.length - 1, i + 1); j += 1) wanted.get(file).add(j);
+      }
+    }
+    return compactItem(rubric, flagged, rubric.countsOnly ? countsFor(files, shots, resolvedRender) : null);
+  });
+
+  const sources = {};
+  for (const file of files) {
+    const lines = fileLines.get(file);
+    const whole = lines.length <= WHOLE_FILE_LINES && fs.statSync(file).size <= WHOLE_FILE_BYTES;
+    let picked;
+    if (whole) picked = lines.map((_, i) => i);
+    else {
+      picked = [...wanted.get(file)].sort((a, b) => a - b);
+      if (picked.length === 0) picked = lines.slice(0, 20).map((_, i) => i);
+      picked = picked.slice(0, MAX_UNION_LINES);
+    }
+    sources[rel(file)] = sourceBlock(lines, picked);
+  }
+
+  const existing = shots.filter((shot) => shot.exists);
+  const tags = new Set(items.map((item) => item.tag));
+  const grouped = new Map();
+  for (const entry of notApplicable) grouped.set(entry.reason, [...(grouped.get(entry.reason) ?? []), entry.id]);
+  const notLine = [...grouped].map(([reason, ids]) => `${reason}: ${ids.join(", ")}`).join("; ");
+  const total = rubrics.length;
+  const parts = [`${items.length} rubrics to answer, most impactful first (of ${total} in the catalog`];
+  if (surface) parts[0] += `; surface ${surface}`;
+  parts[0] += ")";
+  if (notApplicable.length) parts.push(`${notApplicable.length} left out as not applicable`);
+  if (offSurface.length) parts.push(`${offSurface.length} left out for surface`);
+  if (existing.length === 0) parts.push("no screenshots, so every shot rubric is unsure");
+
+  const packet = {
+    summary: `${parts.join("; ")}.`,
+    version: 2,
+    format: "compact",
+    surface: surface ?? null,
+    inputs: { src },
+    how: COMPACT_HOW,
+    answerFile: COMPACT_ANSWER,
+    reliability: Object.fromEntries([...tags].map((tag) => [tag, RELIABILITY[tag]])),
+    rubrics: items,
+    notApplicable: notLine || null,
+    sources,
+    screenshots: existing.map((shot) => ({ file: shot.file, viewport: shot.viewport ? `${shot.viewport.name} ${shot.viewport.width}x${shot.viewport.height}` : null, elements: shot.elements })),
+    renderDir: existing.length ? resolvedRender : null,
+    renderFindings,
+    warnings,
+  };
+  if (surface) packet.dials = DIALS[surface];
+  if (!notLine) delete packet.notApplicable;
+  if (!existing.length) delete packet.screenshots;
+  if (!existing.length) delete packet.renderDir;
+  if (!renderFindings.length) delete packet.renderFindings;
+  packet.warnings = warnings.filter((warning) => !warning.startsWith("no report.json"));
+  if (!packet.warnings.length) delete packet.warnings;
+  return packet;
 }
 
 const TAGS = "a|button|div|span|table|thead|tbody|th|td|tr|input|form|svg|img|nav|main|h[1-6]|p|ul|ol|li|section|header|footer|label|select|textarea|dialog";
@@ -325,9 +539,10 @@ export function verifyVerdicts(data, options = {}) {
   const list = data?.verdicts;
   if (!Array.isArray(list)) {
     errors.push("verdicts must be an array");
-    return { errors, results, unanswered: [...known], counts: { pass: 0, fail: 0, unsure: 0 } };
+    return { errors, results, unanswered: [...known], missing: [], counts: { pass: 0, fail: 0, unsure: 0 } };
   }
-  const packetShots = new Map((options.packet?.rubrics ?? []).map((item) => [item.id, item.screenshots?.length ?? 0]));
+  const packetTotal = options.packet?.screenshots?.length ?? 0;
+  const packetShots = new Map((options.packet?.rubrics ?? []).map((item) => [item.id, item.screenshots ? item.screenshots.length : item.shot ? packetTotal : null]));
   const seen = new Set();
   list.forEach((entry, index) => {
     const at = `verdicts[${index}]`;
@@ -374,7 +589,24 @@ export function verifyVerdicts(data, options = {}) {
   const counts = { pass: 0, fail: 0, unsure: 0 };
   for (const result of results) if (result.verdict in counts) counts[result.verdict] += 1;
   const unanswered = [...known].filter((id) => !seen.has(id));
-  return { errors, results, unanswered, counts, strict: Boolean(options.strict) };
+  const missing = (options.required ?? []).filter((id) => !seen.has(id));
+  for (const id of missing) errors.push(`missing verdict for ${id}: it applies to this source and was in the packet, so answer it or mark it unsure`);
+  return { errors, results, unanswered, missing, counts, strict: Boolean(options.strict) };
+}
+
+export function requiredIds({ packet = null, src = null, surface = null, cwd = process.cwd() }) {
+  const inputs = packet?.inputs ?? null;
+  const sources = src ?? inputs?.src ?? null;
+  const onSurface = surface ?? inputs?.surface ?? packet?.surface ?? null;
+  if (!packet && !sources && !onSurface) return null;
+  const files = [];
+  for (const target of sources ?? []) walk(path.resolve(cwd, target), files);
+  const compact = packet ? packet.format === "compact" : true;
+  const derived = compact ? selectRubrics({ files, surface: onSurface }).applicable : rubrics.filter((rubric) => !onSurface || surfacesOf(rubric).includes(onSurface));
+  const ids = new Set(derived.map((rubric) => rubric.id));
+  const known = new Set(rubricIds());
+  for (const item of packet?.rubrics ?? []) if (known.has(item.id)) ids.add(item.id);
+  return [...ids];
 }
 
 function parseArgs(argv) {
@@ -399,7 +631,7 @@ function parseArgs(argv) {
   return { flags, values, positional };
 }
 
-const HELP = "judge.mjs packet [--render dir] [--src paths...] [--surface admin|product|marketing] [--out file]\njudge.mjs verify <verdicts.json> [--packet packet.json] [--strict]\njudge.mjs list";
+const HELP = "judge.mjs packet [--render dir] [--src paths...] [--surface admin|product|marketing] [--full] [--out file]\njudge.mjs verify <verdicts.json> [--packet packet.json] [--src paths...] [--surface s] [--strict]\njudge.mjs list";
 
 export function runCli(argv = process.argv.slice(2), io = { log: console.log, error: console.error, cwd: process.cwd(), exit: process.exit }) {
   const [command, ...rest] = argv;
@@ -423,19 +655,20 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     }
     let packet;
     try {
-      packet = buildPacket({ renderDir: values["--render"]?.[0], renderExplicit: Boolean(values["--render"]), src: [...(values["--src"] ?? []), ...positional], surface, cwd });
+      const build = flags.has("--full") ? buildPacket : buildCompactPacket;
+      packet = build({ renderDir: values["--render"]?.[0], renderExplicit: Boolean(values["--render"]), src: [...(values["--src"] ?? []), ...positional], surface, cwd });
     } catch (error) {
       io.error(`error ${error.message}`);
       return 1;
     }
-    const json = JSON.stringify(packet, null, 2);
+    const json = packet.format === "compact" ? emitCompact(packet) : JSON.stringify(packet, null, 2);
     const out = values["--out"]?.[0];
     if (out) {
       fs.mkdirSync(path.dirname(path.resolve(cwd, out)), { recursive: true });
       fs.writeFileSync(path.resolve(cwd, out), `${json}\n`);
       io.error(`wrote ${out}: ${packet.rubrics.length} rubric(s), ${packet.render?.targets ?? 0} screenshot(s)`);
     } else io.log(json);
-    for (const warning of packet.warnings) io.error(`warn ${warning}`);
+    for (const warning of packet.warnings ?? []) io.error(`warn ${warning}`);
     return 0;
   }
 
@@ -454,7 +687,8 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     }
     const strict = flags.has("--strict");
     let packet = null;
-    const packetFile = values["--packet"]?.[0];
+    const defaultPacket = path.resolve(cwd, DEFAULT_PACKET);
+    const packetFile = values["--packet"]?.[0] ?? (fs.existsSync(defaultPacket) ? DEFAULT_PACKET : null);
     if (packetFile) {
       try {
         packet = JSON.parse(fs.readFileSync(path.resolve(cwd, packetFile), "utf8"));
@@ -463,13 +697,21 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
         return 1;
       }
     }
-    const report = verifyVerdicts(data, { strict, packet });
+    let required = null;
+    try {
+      required = requiredIds({ packet, src: values["--src"] ?? null, surface: values["--surface"]?.[0] ?? null, cwd });
+    } catch (error) {
+      io.error(`error ${error.message}`);
+      return 1;
+    }
+    const report = verifyVerdicts(data, { strict, packet, required });
     for (const error of report.errors) io.error(`invalid ${error}`);
     for (const result of report.results) {
       const caution = result.verdict === "fail" && !result.gates ? " (never a gate; person decides)" : "";
       io.log(`${result.verdict.toUpperCase().padEnd(6)} ${result.ruleId}${caution}`);
     }
-    if (report.unanswered.length) io.log(`unanswered: ${report.unanswered.join(", ")}`);
+    if (required) io.log(`required: ${required.length} rubric(s) from the packet inputs; the rest are not applicable`);
+    else if (report.unanswered.length) io.log(`unanswered: ${report.unanswered.join(", ")}`);
     io.log(`${report.results.length} verdict(s): ${report.counts.pass} pass, ${report.counts.fail} fail, ${report.counts.unsure} unsure, ${report.errors.length} invalid.`);
     if (report.errors.length) return 1;
     if (strict && report.results.some((result) => result.verdict === "fail" && result.gates)) return 2;

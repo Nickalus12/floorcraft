@@ -40,7 +40,7 @@ The before page is a header, two bordered lists and a table. The after page puts
 | Source rules | `FC-COLOR-03` 8, `FC-RADIUS-01` 2, `FC-TYPE-03` 1, `FC-CHROME-06` 1 | none |
 | Rendered findings, three widths | 30 floor, 0 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-01` 30 | none |
-| Largest text to body text, desktop | 1.32 | 2.83 |
+| Largest text to body text, desktop | 1.33 | 2.62 |
 | Graphic elements, desktop | 0 | 0 |
 | Outlined boxes, desktop | 1 | 0 |
 | Shadowed boxes, desktop | 0 | 3 |

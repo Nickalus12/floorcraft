@@ -7,7 +7,7 @@ The screen already exists. It is an operations home with a hero, four metric car
 Detector on `src/app/home.tsx`, which is the shape of [the slop fixture](../fixtures/slop-admin.tsx):
 
 - Floor: `FC-COLOR-01`, `FC-STRUCT-01`, `FC-ICON-01`, `FC-COPY-01`, `FC-CHROME-01`, `FC-TYPE-01`, `FC-NEST-01`, and the rest of the floor ids that fixture trips.
-- Reflex: `FC-STRUCT-02`, `FC-STRUCT-05`, `FC-COLOR-05`, `FC-MOTION-04`.
+- Reflex: `FC-STRUCT-05`, `FC-COLOR-05`, `FC-MOTION-04`.
 - Judged: the four cards have no table behind them (`FC-DATA-01`). The empty state is "No results" for both a new account and a filter (`FC-STATE-01`).
 
 The concept note, said out loud before editing: this home should be the work queue, not a hero. A full replacement is a direct, not a polish. The passes below remove the tells and leave the queue the page already almost is.

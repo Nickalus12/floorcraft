@@ -12,14 +12,14 @@ You are building a screen someone uses to get work done. Floorcraft sets a floor
 
 Apply when the task creates or changes visible UI, or the user says direct, generate, critique, audit, polish, or names Floorcraft. Skip backend-only work, migrations, and copy that never renders.
 
-Project tokens, an existing component library, and `DESIGN.md` win. Never trade an accessibility, security, or product requirement for a visual rule. Record an exception in `DESIGN.md` under `## Waivers` as `- FC-ID: reason`.
+Project tokens, an existing component library, and `DESIGN.md` win. Never trade an accessibility, security, or product requirement for a visual rule. Record an exception in `DESIGN.md` under `## Waivers` as `- FC-ID: reason`. Only reflex rules can be waived.
 
 ## Direction first
 
 If `DESIGN.md` exists, read it and keep its system. Otherwise, before any UI code:
 
 1. Write the real content: labels, column names, three sample rows, the empty line, the error line. Sample rows must read as sample.
-2. Draft three directions that differ in palette family and in type. Trace each palette to something in this product's world: its material, its trade, its signage, its existing brand.
+2. Draft three directions that differ in palette family, in type, and in where the color sits: in the signature, in a region, or across the page. At least one is a light page with no colored band. Trace each palette to something in this product's world: its material, its trade, its signage, its existing brand.
 3. Pick one. Say in one line why, and what the other two would have cost.
 4. Write the block:
 
@@ -32,7 +32,7 @@ Palette: <the plan (restrained, committed or drenched), then the named colors, e
 Type: <one family, or two that are clearly different, why, and how each one loads>
 Layout: <what scrolls, the primary action, what stays quiet>
 Decision: <the one choice this product owns, and what was cut>
-Signature: <the one authored element drawn for this product, and where it sits>
+Signature: <the one authored element drawn for this product and where it sits; on an admin screen the job's figure, or none with the reason>
 Source: <existing system | 21st username/slug | shadcn fallback>
 Rejected: <the other two directions, one line each>
 ```
@@ -51,24 +51,24 @@ Starting dials when the brief does not move them. These are Floorcraft conventio
 
 Each line is the target first, then the short list of what it replaces.
 
-1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. (`FC-COLOR-01`, `05`, `06`, `07`)
+1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. A hue the brand already owns is allowed. (`FC-COLOR-01`, `05`, `06`, `07`)
 2. **Type.** One family, or two that are clearly different, chosen for this product and loaded by the page. A face you name and do not load is whatever the visitor's machine has. The model's default face only when the brand already uses it, allowlisted in `DESIGN.md`. (`FC-TYPE-03`, `05`, `FC-RENDER-11`)
-3. **Shape of an admin screen.** A shell with its own scroll, one figure with its comparison, then the table people scan and select. Not a hero, not a row of equal metric cards. (`FC-STRUCT-01`, `05`)
-4. **Headings carry the work.** A page heading says what is on screen: the scope, the filter, the count, or the record. Not the nav label again, not a greeting, not a subtitle that says the heading twice. (`FC-COPY-06`, `07`, `08`)
-5. **Honest content.** Real labels and sample data marked as sample. No invented people, companies, logos, quotes, or metrics, and no names copied from Floorcraft's examples. (`FC-HONEST-01`, `02`)
+3. **Shape of an admin screen.** A shell with its own scroll, one figure with its comparison, then the table people scan and select. Each record shows once: not the same rows in a rail, a card grid and a table. Not a hero, not a row of equal metric cards. (`FC-STRUCT-01`, `05`)
+4. **Headings carry the work.** A page heading names what is on screen in a few words: the queue, the day, the record. Counts go in the figure, the tabs or the filter, not in a sentence in the heading. Not the nav label again, not a greeting, not a status report, not a subtitle that says the heading twice. (`FC-COPY-06`, `07`, `08`)
+5. **Honest content.** Real labels and sample data marked as sample, once, in one quiet line. Not a colored badge and not in the brand name. A status word, its color and its fill say the same thing. No invented people, companies, logos, quotes, or metrics, and no names copied from Floorcraft's examples. (`FC-HONEST-01`, `02`)
 6. **Plain copy.** Name the object and the outcome. Done is past tense with a period: "Schedule published." An error says the cause and the next step. Not buzzwords, "successfully", exclamation marks, or "Learn more". (`FC-COPY-01`, `03`, `09`)
 7. **Every state.** A pending label on each async action, an empty state for a new account and a different one for a filter that matched nothing, a loading layout, and an error with a way out. (`FC-STATE-01`, `02`, `03`, `07`)
-8. **One primary.** One filled action per view. Destructive actions stay quiet until a confirm that names the record. (`FC-CHROME-04`, `FC-ACT-02`, `04`)
+8. **One primary.** One filled action per view, and it stays the strongest control on whatever surface it sits on. One visible action per row or card; the rest go in a menu or a batch bar. Destructive actions stay quiet until a confirm that names the record. (`FC-CHROME-04`, `FC-ACT-02`, `04`)
 9. **Motion is feedback.** Animate what the person changed: press, open, close, a value they edited. Nothing animates on load in an admin, figures render as values, and reduced motion is honored. (`FC-MOTION-03`, `04`, `07`)
 
 ## Then add craft
 
 Cutting the tells leaves a correct page that can still look like a wireframe. Read [references/craft.md](references/craft.md) before you build and again when you look at the first render. In short:
 
-- **A face that renders**, set on a ladder with real size contrast: about 2 times body on an admin screen, 3 times or more on a marketing page.
-- **A color plan**: neutrals tinted toward the product's hue, three surface steps, three strengths of ink.
+- **A face that renders**, set on a ladder with real size contrast: 1.5 to 2.5 times body on an admin screen, 3 times or more on a marketing page.
+- **A color plan**: neutrals tinted toward the product's hue, three surface steps, three strengths of ink. A dark strip across the top of a light page is a habit, not a plan.
 - **Separation by space and tone first.** A hairline next, a two-layer shadow only for what floats. Not the same outlined box around every group.
-- **One authored element** drawn for this product: the day as a timeline, the ticket, the label, the artefact in the first screen. It is the `Signature:` line.
+- **One authored element** drawn for this product: the day as a timeline, the ticket, the label, the artefact in the first screen. It is the `Signature:` line, and it must read without a caption.
 - **The width used** and few left edges. Not one narrow column with empty sides.
 - **Browser surfaces set**: selection, caret, `accent-color`, focus offset, `color-scheme`.
 
@@ -86,9 +86,9 @@ Commands below use `<skill>` for the folder that holds this SKILL.md, wherever t
 
 1. `node <skill>/scripts/detect.mjs <paths>` for the source.
 2. `node <skill>/scripts/render-audit.mjs <url>` for contrast, focus, overflow, target size, and what only a browser shows. See [references/rendered.md](references/rendered.md).
-3. `node <skill>/scripts/judge.mjs packet`, then write verdicts with a selector or `file:line` for each, then `node <skill>/scripts/judge.mjs verify <verdicts.json>`. See [references/judge.md](references/judge.md).
+3. `node <skill>/scripts/judge.mjs packet --out .floorcraft/judge/packet.json`, then write verdicts with a selector or `file:line` for each, then `node <skill>/scripts/judge.mjs verify <verdicts.json>`. See [references/judge.md](references/judge.md).
 
-4. The look pass in [references/craft.md](references/craft.md): open the desktop and phone screenshots and answer its eight questions. Report the answers.
+4. The look pass in [references/craft.md](references/craft.md): open the desktop and phone screenshots and answer its questions. Report the answers.
 
 Stop after two repair rounds. Fix structure before polish. If the concept is wrong, go back to direct instead of patching.
 
@@ -97,7 +97,7 @@ Stop after two repair rounds. Fix structure before polish. If the concept is wro
 Read the matching file before you run the command. Stay inside it.
 
 - [direct](references/commands/direct.md) writes the direction and stops.
-- [generate](references/commands/generate.md) builds to that direction. For an admin screen read [references/admin.md](references/admin.md) first: cards are for a few rich objects, not two hundred rows. Search 21st before inventing a shell, table, or filter bar; otherwise start from shadcn and TanStack Table.
+- [generate](references/commands/generate.md) builds to that direction. For an admin screen read [references/admin.md](references/admin.md) first: cards are for a few rich objects, not two hundred rows. Before inventing a shell, table, or filter bar, follow the source order in [references/components.md](references/components.md).
 - [critique](references/commands/critique.md) is a design review. It does not edit.
 - [audit](references/commands/audit.md) runs the detector, then the rendered and judged checks. It does not edit.
 - [polish](references/commands/polish.md) fixes in a fixed order. It does not redesign.

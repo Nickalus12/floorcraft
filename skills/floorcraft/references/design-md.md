@@ -45,7 +45,7 @@ A typography family is allowed without an Allowlist line. That is the point: a f
 | Direct step | Lands in |
 | --- | --- |
 | Surface, who, job, dials, decision, cut, rejected | Overview list |
-| 4 to 6 named colors | `colors` and the Colors section |
+| 6 to 10 named colors: three surfaces, three inks, a line, the primary and its ink, and at most one more hue with a job | `colors` and the Colors section |
 | Type choice | `typography` and the Typography section |
 | Layout sentence | Layout |
 | Radius per role | `rounded` and Shapes |
@@ -60,7 +60,7 @@ A typography family is allowed without an Allowlist line. That is the point: a f
 node <skill>/scripts/design-context.mjs check [dir]
 ```
 
-It reports the format found, token counts, allowed fonts, and waivers. It flags a palette over six named colors (aliases do not count), more than two type families, a waiver with no reason, a waiver for a floor rule, and a duplicate top-level key. Exit 0 is clean, 2 is problems, 1 is no file or bad usage.
+It reports the format found, token counts, allowed fonts, and waivers. It flags a palette over ten named colors (aliases do not count), more than two type families, a waiver with no reason, a waiver for a floor rule, and a duplicate top-level key. Exit 0 is clean, 2 is problems, 1 is no file or bad usage.
 
 It prints the command for the full spec lint and does not run it:
 

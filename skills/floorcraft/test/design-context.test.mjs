@@ -122,10 +122,10 @@ test("check passes on a legacy file and says so", () => {
   assert.match(result.out, /waivers: FC-RADIUS-01/);
 });
 
-test("check flags a palette over six and more than two families", () => {
+test("check flags a palette over ten and more than two families", () => {
   const result = run(["check", "too-many"]);
   assert.equal(result.code, 2);
-  assert.match(result.out, /palette has 7 named colors/);
+  assert.match(result.out, /palette has 11 named colors/);
   assert.match(result.out, /typography uses 3 families/);
 });
 

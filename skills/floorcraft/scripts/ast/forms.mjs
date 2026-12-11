@@ -1,3 +1,4 @@
+import { cssBlocks } from "./shared.mjs";
 import { isFiftyPercent, isPillValue, resolveValue } from "./tokens.mjs";
 
 const ROUND_OK = /avatar|monogram|initials|\bring|orb\b|halo|marker|aria-checked|\bdot\b|-dot\b|switch|toggle|spinner|loader|loading|progress|track|thumb|knob|handle|radio|checkbox|bullet|swatch|legend|carousel|pagination|swiper|slick|embla|slider|stepper|skeleton|cursor|\bfab\b|icon-?(?:btn|button|only)|round-?btn|animate-spin/i;
@@ -280,13 +281,13 @@ function dotElements(source, tokens, at, push, reduced) {
 
 function dotBlocks(source, tokens, at, push) {
   if (!/border-radius|borderRadius|animation/.test(source)) return;
-  for (const match of source.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
-    const body = match[2];
+  for (const block of cssBlocks(source, true)) {
+    const body = block.body;
     if (!/border-radius|animation/.test(body)) continue;
-    const selector = match[1].replace(/^[\s\S]*;/, "").trim();
+    const selector = block.selector.replace(/^[\s\S]*;/, "").trim();
     if (!selector || selector.startsWith("@") || /^(?::root|html)/.test(selector)) continue;
     if (DOT_EXEMPT.test(selector)) continue;
-    const bodyStart = match.index + match[1].length + 1;
+    const bodyStart = block.index + block.selector.length + 1;
     const size = equalSize(body);
     const small = size !== null && size >= 0 && size <= 12;
     let radiusAt = -1;

@@ -8,6 +8,10 @@ colors:
   e: "#555555"
   f: "#666666"
   g: "#777777"
+  h: "#888888"
+  i: "#999999"
+  j: "#AAAAAA"
+  k: "#BBBBBB"
   alias: "{colors.a}"
 typography:
   one:

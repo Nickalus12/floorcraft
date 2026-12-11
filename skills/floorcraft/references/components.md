@@ -126,7 +126,7 @@ Check before you ship any pulled code.
 
 | Part | Why |
 | --- | --- |
-| `section-cards.tsx` with its four equal metrics, percent badges and `from-primary` wash | `FC-STRUCT-02`, `FC-STRUCT-05`, `FC-COLOR-09` |
+| `section-cards.tsx` with its four equal metrics, percent badges and `from-primary` wash | `FC-STRUCT-05`, `FC-COLOR-09` |
 | `variant="inset"` and `SidebarInset` in `page.tsx` | `FC-STRUCT-06` |
 | `url: "#"` in `app-sidebar.tsx` | `FC-NAV-01` |
 | The sample user and `shadcn` identity in `nav-user.tsx` and `app-sidebar.tsx` | `FC-HONEST-01` |
