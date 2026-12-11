@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/Nickalus12/floorcraft/compare/v0.6.0...v0.7.0) (2026-12-11)
+
+
+### Features
+
+* **render:** report text that runs past its card or sits under a neighbor ([#31](https://github.com/Nickalus12/floorcraft/issues/31)) ([4498486](https://github.com/Nickalus12/floorcraft/commit/4498486b7557f333bb632f26f57048db15f477fa))
+
 ## [0.6.0](https://github.com/Nickalus12/floorcraft/compare/v0.5.2...v0.6.0) (2026-12-11)
 
 
