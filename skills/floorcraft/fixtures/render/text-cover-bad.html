@@ -9,10 +9,10 @@
 body { margin: 0; padding: 16px; color: #1b1f24; background: #ffffff; font-family: system-ui, sans-serif; }
 a { color: #1a4fd6; }
 a:focus-visible, input:focus-visible { outline: 2px solid #1a4fd6; outline-offset: 2px; }
-.grid { display: grid; grid-template-columns: 150px 150px; gap: 8px; }
+.grid { display: grid; grid-template-columns: 200px 200px; }
 .card { position: relative; padding: 10px; }
-.card.warm { background: #fde6e2; }
-.row { display: flex; justify-content: space-between; gap: 12px; width: 150px; white-space: nowrap; }
+.card.warm { padding-left: 60px; background: #fde6e2; }
+.row { display: flex; justify-content: space-between; gap: 12px; width: 230px; white-space: nowrap; }
 .warm .row { width: auto; }
 </style>
 </head>
@@ -20,7 +20,7 @@ a:focus-visible, input:focus-visible { outline: 2px solid #1a4fd6; outline-offse
 <main>
 <h1>Tanks</h1>
 <div class="grid">
-<div class="card"><div class="row"><span>Pale ale</span><span>On track</span></div></div>
+<div class="card"><div class="row"><span>Ale</span><span>On track</span></div></div>
 <div class="card warm"><div class="row"><span>Hazy</span><span>Warm</span></div></div>
 </div>
 </main>
