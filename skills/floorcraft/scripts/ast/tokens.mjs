@@ -1,3 +1,4 @@
+import { cssBlocks } from "./shared.mjs";
 const CUSTOM_DEF = /["']?(--[A-Za-z0-9_-]+)["']?\s*:\s*([^;{}]+)/g;
 const SCSS_DEF = /(?:^|[\s;{])(\$[A-Za-z0-9_-]+)\s*:\s*([^;{}]+)/g;
 const PILL_WORD = /(?:^|-)(?:full|pill|pilled|round|circle|capsule|max|infinity)$/;
@@ -73,10 +74,10 @@ export function collectEntranceClasses(source) {
   const out = new Map();
   if (!source.includes("animation")) return out;
   const bodies = keyframeBodies(source);
-  for (const match of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    const selector = match[1].replace(/^[\s\S]*;/, "").trim();
+  for (const block of cssBlocks(source)) {
+    const selector = block.selector.replace(/^[\s\S]*;/, "").trim();
     if (!selector || selector.startsWith("@") || /[:[]/.test(selector.replace(/::?(?:before|after)/g, ""))) continue;
-    for (const anim of match[2].matchAll(/(?<![\w-])animation(?:-name)?\s*:\s*([^;}\n]+)/g)) {
+    for (const anim of block.body.matchAll(/(?<![\w-])animation(?:-name)?\s*:\s*([^;}\n]+)/g)) {
       const value = anim[1];
       if (/infinite/.test(value)) continue;
       const names = [...value.replace(/var\([^)]*\)/g, "").matchAll(/(?<![\w.-])([A-Za-z_][\w-]*)(?![\w(-])/g)].map((m) => m[1]);

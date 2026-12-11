@@ -467,6 +467,26 @@ test("FC-CHROME-06 flags an edge stripe on a rounded card", () => {
   );
 });
 
+test("FC-CHROME-06 flags an inset stripe layer inside a multi-layer shadow", () => {
+  expectIds(
+    [
+      [`.tank { border-radius: 8px; }\n.tank[data-flag="temp"] { box-shadow: inset 3px 0 0 var(--temp), 0 1px 2px rgba(0, 0, 0, 0.08); }`, "a.css", true],
+      [`.card { border-radius: 8px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 4px 0 0 oklch(0.6 0.2 30); }`, "a.css", true],
+      [`.card { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.08); }`, "a.css", false],
+      [`.card { border-radius: 8px; box-shadow: inset 4px 0 6px var(--shade), 0 1px 2px rgba(0, 0, 0, 0.08); }`, "a.css", false],
+      [`.card { box-shadow: inset 4px 0 0 var(--brand), 0 1px 2px rgba(0, 0, 0, 0.08); }`, "a.css", false],
+      [`.row { border-radius: 4px; }\n.row[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--accent), 0 1px 2px rgba(0, 0, 0, 0.08); }`, "a.css", false],
+    ],
+    "FC-CHROME-06",
+  );
+  for (const engine of ENGINES) {
+    const bad = lintPaths([path.join(fixtures, "rules", "FC-CHROME-06", "bad-layered.tsx")], { root, engine }).findings.map((finding) => finding.id);
+    const good = lintPaths([path.join(fixtures, "rules", "FC-CHROME-06", "good-layered.tsx")], { root, engine }).findings.map((finding) => finding.id);
+    assert.ok(bad.includes("FC-CHROME-06"), `${engine} layered bad`);
+    assert.ok(!good.includes("FC-CHROME-06"), `${engine} layered good`);
+  }
+});
+
 test("FC-MOTION-05 flags a hover lift on something inert", () => {
   expectIds(
     [

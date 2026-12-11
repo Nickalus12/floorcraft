@@ -22,3 +22,30 @@ export function lineIndex(source) {
     return low + 1;
   };
 }
+
+const BRACE = /[{}]/g;
+
+export function* cssBlocks(source, allowEmptySelector = false) {
+  BRACE.lastIndex = 0;
+  let from = 0;
+  while (true) {
+    BRACE.lastIndex = from;
+    const open = BRACE.exec(source);
+    if (!open) return;
+    const openAt = open.index;
+    if (source[openAt] === "}") {
+      from = openAt + 1;
+      continue;
+    }
+    BRACE.lastIndex = openAt + 1;
+    const close = BRACE.exec(source);
+    if (!close) return;
+    const closeAt = close.index;
+    if (source[closeAt] === "{" || (openAt === from && !allowEmptySelector)) {
+      from = openAt + 1;
+      continue;
+    }
+    yield { index: from, selector: source.slice(from, openAt), body: source.slice(openAt + 1, closeAt) };
+    from = closeAt + 1;
+  }
+}

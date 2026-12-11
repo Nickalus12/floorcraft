@@ -1,4 +1,4 @@
-import { lineIndex } from "./shared.mjs";
+import { cssBlocks, lineIndex } from "./shared.mjs";
 
 const blank = (text) => text.replace(/[^\r\n]/g, " ");
 
@@ -152,12 +152,12 @@ export function monoFindings(source, nodes, lineOf) {
 
 export function cssRules(source, lineOf) {
   const rules = [];
-  for (const match of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    const raw = match[1];
+  for (const block of cssBlocks(source)) {
+    const raw = block.selector;
     const selector = raw.split(/[;`]/).pop().replace(/<\/?style[^>]*>/g, "").trim();
     if (!selector || /^@/.test(selector)) continue;
-    const bodyStart = match.index + raw.length + 1;
-    rules.push({ selector, body: match[2], start: match.index + raw.lastIndexOf(selector), bodyStart });
+    const bodyStart = block.index + raw.length + 1;
+    rules.push({ selector, body: block.body, start: block.index + raw.lastIndexOf(selector), bodyStart });
   }
   return rules;
 }
@@ -240,12 +240,66 @@ const STRIPE_SKIP = /selected|active|current|aria-|data-|invalid|error|warning|d
 const STRIPE_BORDER = /border-(?:left|right|inline-start|inline-end)\s*:\s*(?:[3-9](?:\.\d+)?px|0\.[2-9]\d*rem)\s+solid\s+(?!transparent)/;
 const STRIPE_SHADOW = /box-shadow\s*:[^;]*inset\s+-?[3-9](?:\.\d+)?px\s+0\s+0/;
 
+const STRIPE_SKIP_STATE = /selected|active|current|invalid|error|warning|danger|status|unread|blockquote|quote|cal|event/;
+const STRIPE_LENGTH = /^-?(?:\d+\.?\d*|\.\d+)(?:px)?$/;
+
+function splitTop(value, separator) {
+  const parts = [];
+  let depth = 0;
+  let from = 0;
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    else if (depth === 0 && (separator === "," ? ch === "," : /\s/.test(ch))) {
+      parts.push(value.slice(from, i));
+      from = i + 1;
+    }
+  }
+  parts.push(value.slice(from));
+  return parts.map((part) => part.trim()).filter(Boolean);
+}
+
+function insetStripeLayer(layer) {
+  const terms = splitTop(layer, " ");
+  if (!terms.some((term) => term.toLowerCase() === "inset")) return false;
+  const lengths = terms.filter((term) => STRIPE_LENGTH.test(term)).map((term) => parseFloat(term));
+  const color = terms.filter((term) => term.toLowerCase() !== "inset" && !STRIPE_LENGTH.test(term));
+  if (lengths.length < 2 || lengths.length > 4 || color.length !== 1) return false;
+  if (/^(?:transparent|none)$/i.test(color[0])) return false;
+  const x = Math.abs(lengths[0]);
+  return x >= 3 && x <= 6 && lengths[1] === 0 && (lengths[2] ?? 0) === 0;
+}
+
+function layeredInsetStripe(body) {
+  for (const match of body.matchAll(/(?<![\w-])box-shadow\s*:\s*([^;}]*)/g)) {
+    const layers = splitTop(match[1], ",");
+    if (layers.length > 1 && layers.some(insetStripeLayer)) return true;
+  }
+  return false;
+}
+
+function baseSelector(selector) {
+  return selector.replace(/\[[^\]]*\]|:{1,2}[\w-]+(?:\([^)]*\))?/g, "").trim();
+}
+
+function relaxedSelector(selector) {
+  return selector.replace(/\[(data-[\w-]+)([^\]]*)\]/g, (all, name, rest) => (STRIPE_SKIP_STATE.test(name.slice(5) + rest) ? all : ""));
+}
+
 export function stripeFindings(nodes, rules, lineOf) {
   const out = [];
+  const rounded = new Set();
   for (const rule of rules) {
-    if (!STRIPE_BORDER.test(rule.body) && !STRIPE_SHADOW.test(rule.body)) continue;
-    if (!/border-radius/.test(rule.body)) continue;
-    if (STRIPE_SKIP.test(rule.selector) || /(?:^|[\s,>+~])(?:blockquote|tr|td)\b/.test(rule.selector)) continue;
+    if (/border-radius/.test(rule.body)) for (const part of rule.selector.split(",")) rounded.add(baseSelector(part));
+  }
+  for (const rule of rules) {
+    const border = STRIPE_BORDER.test(rule.body);
+    const shadow = !border && (STRIPE_SHADOW.test(rule.body) || layeredInsetStripe(rule.body));
+    if (!border && !shadow) continue;
+    if (!/border-radius/.test(rule.body) && !(shadow && rule.selector.split(",").some((part) => rounded.has(baseSelector(part))))) continue;
+    const selector = shadow ? relaxedSelector(rule.selector) : rule.selector;
+    if (STRIPE_SKIP.test(selector) || /(?:^|[\s,>+~])(?:blockquote|tr|td)\b/.test(selector)) continue;
     out.push({ id: "FC-CHROME-06", line: lineOf(rule.start) });
   }
   for (const node of nodes) {
