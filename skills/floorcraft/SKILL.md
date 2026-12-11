@@ -1,7 +1,7 @@
 ---
 name: floorcraft
 description: "Use when building, restyling, reviewing, or polishing any visible UI: a dashboard, admin or settings screen, data table, app shell, form, landing page, or component, including requests that only say make it look better, clean this up, or build the page for X. Sets a short design direction before code, keeps generated screens from looking generic, and checks the result with a detector, a rendered audit, and a judged pass. Skip backend-only work, migrations, and copy that never renders."
-version: "0.5.2" # x-release-please-version
+version: "0.6.0" # x-release-please-version
 ---
 
 # Floorcraft

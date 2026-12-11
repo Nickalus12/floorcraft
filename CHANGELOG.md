@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0](https://github.com/Nickalus12/floorcraft/compare/v0.5.2...v0.6.0) (2026-12-11)
+
+
+### Features
+
+* **skill:** add a craft layer and a check for typefaces that never render ([#27](https://github.com/Nickalus12/floorcraft/issues/27)) ([ef661f0](https://github.com/Nickalus12/floorcraft/commit/ef661f0583a76cd578200bbc3268df51eeae7613))
+
+
+### Bug Fixes
+
+* tighten the typeface check, speed up the detector, slim the judge packet and revise the craft text ([#29](https://github.com/Nickalus12/floorcraft/issues/29)) ([718a061](https://github.com/Nickalus12/floorcraft/commit/718a061db0309bdf3f8902a5adc5626eea981151))
+
 ## [0.5.2](https://github.com/Nickalus12/floorcraft/compare/v0.5.1...v0.5.2) (2026-12-08)
 
 
