@@ -7,7 +7,7 @@ const TOKEN_KEYS = ["colors", "typography", "rounded", "spacing", "motion", "com
 const SPEC_KEYS = new Set(["version", "name", "description", "omitted", ...TOKEN_KEYS]);
 const TYPE_PROPS = new Set(["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "fontFeature", "fontVariation"]);
 const GENERIC_FAMILIES = new Set(["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace", "ui-rounded", "emoji", "math", "fangsong", "inherit", "initial"]);
-const MAX_COLORS = 6;
+const MAX_COLORS = 10;
 const MAX_FAMILIES = 2;
 const LINT_COMMAND = "npx @google/design.md lint";
 

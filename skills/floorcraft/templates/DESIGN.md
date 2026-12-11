@@ -83,7 +83,7 @@ The direction block. Floorcraft reads these lines as written.
 
 ## Colors
 
-Name 6 to 9 colors. Tint paper and ink toward the primary. Do not leave `#fff` or `#000` as values unless this section says why. Floorcraft's accent is the `primary` token. Components use the semantic names. Do not sprinkle a framework indigo into a component because the token was inconvenient.
+Name 6 to 10 colors: three surfaces, three inks, a line, the primary and its ink, and at most one more hue with a job. Tint paper and ink toward the primary. Do not leave `#fff` or `#000` as values unless this section says why. Floorcraft's accent is the `primary` token. Components use the semantic names. Do not sprinkle a framework indigo into a component because the token was inconvenient.
 
 | Token | Role |
 | --- | --- |
