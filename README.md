@@ -98,7 +98,7 @@ Every rule has a tier.
 | Reflex | Fails the run | `- FC-ID: reason` under `## Waivers` in the project's `DESIGN.md` | `FC-RADIUS-01` oversized radius |
 | Finish | Reported or judged, never fails | Nothing needed | `FC-TYPE-06` tabular figures on aligned numbers |
 
-The catalog has 92 rules: 50 checked in source, 29 judged from a packet of screenshots and code, and 13 checked on the rendered page. `node scripts/cli.mjs detect --list-rules` prints each one with its tier and how it is checked, and [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md) is the readable version.
+The catalog has 93 rules: 50 checked in source, 29 judged from a packet of screenshots and code, and 14 checked on the rendered page. `node scripts/cli.mjs detect --list-rules` prints each one with its tier and how it is checked, and [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md) is the readable version.
 
 The rest of the toolkit, one line each:
 

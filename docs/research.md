@@ -80,6 +80,30 @@ From one private product codebase (454 source files, its pre-cleanup history), F
 | Detector noise | 700 of 802 findings fell in test, fixture, mock and preview files; directory scans now skip test, fixture, mock and story paths and report how many they skipped |
 | Floorcraft's own examples | 33 of 72 good examples were invoicing, with one shared palette and typeface; now varied |
 
+## Craft above the floor
+
+Eight pages built with the skill at 0.5.2 passed every check and still looked plain. We counted why.
+
+| Observation | Count |
+| --- | --- |
+| The direction named a typeface that was never loaded, so the page drew a fallback | 8 of 8 pages, 0 with `@font-face` |
+| No image, SVG, gradient, background image or shadow anywhere on the page | 7 of 8 |
+| Every group in the same 1px outlined box on one flat surface | 8 of 8 |
+| A request that also forbade web fonts | 8 of 8, so the request shares the blame for the first row |
+
+Every target in the skill was something to remove. Nothing said what to add. [craft.md](../skills/floorcraft/references/craft.md) is the answer to that, and this is what it rests on.
+
+| Craft section | Basis | Kind |
+| --- | --- | --- |
+| A named face must load and be seen to render (`FC-RENDER-11`) | Our own count above. Impeccable treats a system or closest-installed face as a failed display voice and asks for self-hosting with tuned fallback metrics; Vercel's guidelines ask for preloaded, subset fonts with `font-display: swap` | Observation plus convention |
+| Size and weight contrast | Anthropic's frontend guidance asks for size jumps of 3 times or more and weights far apart; Butterick gives body 15 to 25px, line height 120 to 145 percent, 45 to 90 characters a line | Convention. No controlled study of a scale ratio was found |
+| A color plan with tinted neutrals and a surface ladder | Refactoring UI (tinted greys, 8 to 10 neutral steps), Carbon's layering model, Material's tonal elevation, Impeccable's restrained, committed and drenched plans | Convention. Sources disagree on dosage: Impeccable gives a color a whole region, taste-skill keeps the interface 90 to 95 percent neutral and takes color from photographs |
+| Space, then tone, then a hairline, then a shadow | Refactoring UI, Vercel's guidelines, Krehel's layered shadows and concentric radii | Convention |
+| One authored element | Anthropic's guidance opens with the most characteristic thing in the subject's world; Impeccable asks for authored assets instead of chrome; taste-skill leads with real photographs or the live product | Convention |
+| The look pass on a screenshot | Repair gains plateau after about two rounds (Sketch2Code); judging from code alone can pass a blank page (WebVR). The questions are counts and yes-or-no checks, not a taste score | Measured for the loop, convention for the questions |
+
+What measurement does say about looks is narrow. Appeal ratings after 50 ms match ratings after longer viewing, on pages chosen to be extreme (Lindgaard et al. 2006, abstract only). Lower visual complexity and a familiar layout rate higher (Tuch et al. 2012). Colorfulness and complexity together explain about half the variance in rated appeal (Reinecke et al. 2013), and the preferred level of each varies by audience (Reinecke and Gajos 2014), so no rule here asks for more color as such. People judge a page on four facets, one of which is craftsmanship (Moshagen and Thielsch 2010, abstract only). A good-looking interface is rated more usable, in one ATM simulation (Tractinsky et al. 2000). None of this gives a threshold, so the new render metrics stay advisory.
+
 ## What the research does not support
 
 We looked and found nothing for: specific row heights; a limit on the number of colors; a 400 ms "Doherty threshold" (not in the readable source); 44px as a requirement; cutoffs for clutter, colorfulness or white space (correlations with beauty ratings exist for websites, Miniukovich and De Angeli, CHI 2015; Reinecke et al., CHI 2013, but no thresholds, and not for tools); any per-page sameness score. Floorcraft reports such measures as advisory and never fails a page on them.
@@ -95,29 +119,41 @@ Our two research passes recorded different accuracy figures for the trained UICl
 
 ## Sources
 
+- Anthropic 2025. Improving frontend design through Skills, and the frontend-design skill. claude.com/resources/articles/improving-frontend-design-through-skills.
+- Bakaus. Impeccable. github.com/pbakaus/impeccable. Read: typeset, colorize, layout, new-work and craft-floor references.
+- Butterick. Practical Typography. practicaltypography.com.
 - Castricato et al. 2024. Suppressing Pink Elephants with Direct Principle Feedback. arXiv 2402.07896.
 - Design Creativity Bench (Rusia, Bhole, Gupta, Dey) 2026. arXiv 2610.11539. Vendor preprint.
 - DesignPref 2025. arXiv 2511.20513.
 - Duan et al. 2024. Generating Automatic Feedback on UI Mockups with LLMs. CHI 2024, arXiv 2403.13139.
 - FigmaEval 2026. arXiv 2611.32321.
 - Imteyaz et al. 2026. Design Theater. AAAI/ACM AIES 2026.
+- IBM. Carbon Design System: data table sizes and the layering model.
 - Jaroslawicz et al. 2025. How Many Instructions Can LLMs Follow at Once? (IFScale). arXiv 2507.11538.
 - Jiang et al. 2025. Artificial Hivemind. arXiv 2510.22954.
+- Krehel. make-interfaces-feel-better. github.com/jakubkrehel/make-interfaces-feel-better.
+- Leonxlnx. taste-skill. github.com/Leonxlnx/taste-skill.
 - Li, Zhang, Yang 2024. Sketch2Code. arXiv 2410.16232.
 - Li et al. 2026. SkillsBench. arXiv 2602.12670.
+- Lindgaard, Fernandes, Dudek, Brown 2006. Attention web designers: you have 50 milliseconds to make a good first impression. Behaviour and Information Technology 25(2). Abstract only.
 - Min et al. 2022. Rethinking the Role of Demonstrations. arXiv 2202.12837.
 - Miniukovich and De Angeli. Computation of Interface Aesthetics, CHI 2015; Quantification of Interface Visual Complexity, AVI 2014.
 - MLLM as a UI Judge 2025. arXiv 2510.08783.
+- Moshagen and Thielsch 2010. Facets of visual aesthetics. IJHCS 68(10). Abstract only.
 - Nielsen 1993. Response Times: The 3 Important Limits. Nielsen Norman Group. And NN/g, Executing UX Animations: Duration and Motion Characteristics.
 - Evaluating Skills, Not Just Agents (ACES) 2026. arXiv 2608.20614.
 - Olausson et al. 2024. Is Self-Repair a Silver Bullet for Code Generation? ICLR 2024, arXiv 2306.09896.
 - Reinecke et al. 2013. Predicting Users' First Impressions of Website Aesthetics. CHI 2013.
+- Reinecke and Gajos 2014. Quantifying visual preferences around the world. CHI 2014.
 - Si et al. 2025. Design2Code. arXiv 2403.03163.
+- Tractinsky, Katz, Ikar 2000. What is beautiful is usable. Interacting with Computers 13(2). Abstract only.
 - Tuch, Presslaber, Stoecklin, Opwis, Bargas-Avila 2012. The role of visual complexity and prototypicality regarding first impression of websites. IJHCS 70(11).
 - UICrit 2024. UIST 2024, arXiv 2407.08850.
 - UI-UG 2025. A Unified MLLM for UI Understanding and Generation. arXiv 2509.24361.
+- Vercel. Web Interface Guidelines. github.com/vercel-labs/web-interface-guidelines.
 - VideoVIBE 2026. arXiv 2608.09573.
 - W3C 2023. Web Content Accessibility Guidelines 2.2, and WAI-ARIA 1.2.
+- Wathan and Schoger. Refactoring UI: building your color palette. refactoringui.com.
 - WebSight 2024. arXiv 2403.09029.
 - WebUIProof 2026. arXiv 2610.02617.
 - WebVR 2026. arXiv 2603.13391.

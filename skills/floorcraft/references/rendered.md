@@ -54,7 +54,7 @@ The page runs with `prefers-reduced-motion: reduce` emulated. Viewport sizes are
 { version, generatedAt, targets: [{ url, slug, viewport, screenshot, elementsFile, elements, metrics, findings: [{ id, tier, message, selector, detail, viewports?, waived?, waiver? }], console: [{ type, text }] }] }
 ```
 
-`viewports` lists every viewport where a merged finding (FC-RENDER-05, 09, 10) appeared. It is kept once, on the first viewport that had it. `waived` and `waiver` are set when DESIGN.md waives the rule under `## Waivers` (`- FC-RENDER-05: reason`). A waived finding stays in the report and does not count toward the exit code. Floor findings cannot be waived, and `--strict` ignores waivers.
+`viewports` lists every viewport where a merged finding (FC-RENDER-05, 09, 10, 11) appeared. It is kept once, on the first viewport that had it. `waived` and `waiver` are set when DESIGN.md waives the rule under `## Waivers` (`- FC-RENDER-05: reason`). A waived finding stays in the report and does not count toward the exit code. Floor findings cannot be waived, and `--strict` ignores waivers.
 
 ### Element map
 
@@ -62,7 +62,7 @@ The page runs with `prefers-reduced-motion: reduce` emulated. Viewport sizes are
 
 ### Metrics
 
-`metrics` per target and viewport is labeled `advisory, not validated for product UI`. It is never a finding. Fields: `edgeDensity`, `colorfulness`, `distinctLeftEdges`, `distinctRadii`, `distinctFontSizes`, `distinctSpacing`, `contrastUnchecked`, and `targetExceptions` (counts of inline, user-agent and spacing passes for FC-RENDER-05). Edge density and colorfulness are computed on the first viewport screenshot scaled to at most 480px wide. `contrastUnchecked` counts axe color-contrast items it could not decide, such as text over images, gradients or blur. Look at those elements by eye.
+`metrics` per target and viewport is labeled `advisory, not validated for product UI`. It is never a finding. Fields: `edgeDensity`, `colorfulness`, `distinctLeftEdges`, `distinctRadii`, `distinctFontSizes`, `distinctSpacing`, `contrastUnchecked`, and `targetExceptions` (counts of inline, user-agent and spacing passes for FC-RENDER-05). `largestToBodyRatio` (largest visible text size divided by the size of the element with the most text, two decimals), `graphicCount` (visible img, picture, svg, canvas and video, and elements with a background image or gradient, each over 48 by 48), `borderedBoxes` (visible block containers over 120 by 40 with a visible border on all four sides) and `shadowedBoxes` (the same containers with a box-shadow). Edge density and colorfulness are computed on the first viewport screenshot scaled to at most 480px wide. `contrastUnchecked` counts axe color-contrast items it could not decide, such as text over images, gradients or blur. Look at those elements by eye.
 
 Read it in this order:
 
@@ -87,6 +87,7 @@ The selector is a short path of up to four ancestors. The detail carries the num
 | `FC-RENDER-08` | reflex | Any other axe rule tagged WCAG 2 A, 2 AA, 2.1 A, 2.1 AA, or 2.2 AA. The detail starts with the axe rule id. |
 | `FC-RENDER-09` | floor | Text or an `alt`, `title`, `aria-label` or `placeholder` that is exactly `undefined`, `null`, `NaN`, `[object Object]` or `Invalid Date`, holds `[object Object]` or `Invalid Date`, follows a currency sign or `: ` as `undefined`, `null` or `NaN`, or holds a raw `{{x}}` or `${x}` template. Code blocks and form fields are skipped. Ten per page at most. |
 | `FC-RENDER-10` | reflex | A visible control in the first screen where 3 of 5 sampled points land on another element. The detail names the covering element. Controls outside an open modal are skipped. |
+| `FC-RENDER-11` | reflex | The first family in `font-family` is a name, not a system keyword, and the browser drew the text in another face. Sampled: the element with the most text, the first h1 or largest heading, and other distinct first families, at most 6. Chromium reports the face that drew each sampled element. A family counts as rendered when a loaded `@font-face` carries its name or an installed font with that name drew the text. Arial, Helvetica, Times New Roman and Courier New also pass when their metric-compatible twins drew it. One finding per declared family. The detail reads `declared "X", rendered "Y"`. |
 | `FC-COPY-06` | reflex | Desktop only. The page h1 equals the current nav item after lowercasing and dropping digits, symbols and a trailing overview, list, page, management or all. Current means `aria-current`, a selected tab, a link to this path, or an `active`, `current` or `selected` class. A sidebar built as `aside` with three or more links counts as navigation. Skipped for a hidden h1 and for record routes. |
 | `FC-NAV-03` | reflex | Desktop only. A link in a `nav` points at this path, or is the longest path prefix of it, and has no `aria-current`. Hash-only links are ignored. |
 | `FC-MOTION-05` | reflex | Desktop only. A `:hover` rule that sets `transform`, `translate`, `scale` or a `box-shadow` matches an element with no link, button, tab or similar around it and no pointer cursor. |
@@ -97,7 +98,7 @@ The selector is a short path of up to four ancestors. The detail carries the num
 
 Contrast, focus and unbound values are floor because a person cannot work around them. The rest are reflex because a human decides whether the sideways scroll or the small target matters on that screen.
 
-Limits: axe cannot judge contrast over images or gradients and reports those as incomplete. They are counted in `metrics.contrastUnchecked`, not listed. Focus is checked on the first 10 stops only. A finding repeated at all three viewports is one defect, not three: FC-RENDER-05, 09 and 10 are merged across viewports.
+Limits: axe cannot judge contrast over images or gradients and reports those as incomplete. They are counted in `metrics.contrastUnchecked`, not listed. Focus is checked on the first 10 stops only. A finding repeated at all three viewports is one defect, not three: FC-RENDER-05, 09, 10 and 11 are merged across viewports. FC-RENDER-11 reads the platform font through a DevTools session, so it needs Chromium and stays quiet when that session fails. Its result depends on the fonts installed where the audit runs. A face that ships with one operating system, such as Segoe UI, Georgia, Trebuchet MS or Palatino, fires on a machine without it. That is what a visitor on such a machine sees, and it is not proof the face fails everywhere. When a per-platform stack is the choice, start it with `system-ui` or waive the finding. A fallback that happens to carry the declared name counts as rendered.
 
 Target size note: the 24px minimum is the WCAG 2.2 AA floor at every screen size. 44px is the optional AAA target (SC 2.5.5). A study of one-handed thumb use (Parhi 2006) put comfortable targets near 29 to 36 CSS px on one device class. That is context, not a threshold.
 
@@ -126,6 +127,9 @@ Each pair under `fixtures/render/` has one page that fires the rule and one that
 | `hover-bad.html`, `hover-good.html` | FC-MOTION-05 |
 | `figures-bad.html`, `figures-good.html` | FC-DATA-03 |
 | `covered-bad.html`, `covered-good.html` | FC-RENDER-10 |
+| `font-bad.html`, `font-good.html` | FC-RENDER-11 |
+| `font-broken-face-bad.html` | FC-RENDER-11, a `@font-face` whose file fails to load |
+| `font-loaded-good.html` | FC-RENDER-11, a face from a working `@font-face` passes |
 
 ## Fallback for hosts with a browser tool
 

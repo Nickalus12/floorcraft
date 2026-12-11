@@ -12,7 +12,13 @@ import {
   contrastRatioOf,
   coveredFindings,
   currentNavItem,
+  firstFamily,
   focusIndicatorVisible,
+  fontFindings,
+  fontRendered,
+  isGenericFamily,
+  normalizeFamily,
+  pickFontSamples,
   headingRepeatFindings,
   hoverFindings,
   mergeAcrossViewports,
@@ -252,6 +258,69 @@ test("focus indicator comparison", () => {
   assert.equal(focusIndicatorVisible({ ...rest, backgroundColor: "rgb(0, 0, 255)" }, rest), true);
 });
 
+test("font family helpers parse, normalise and classify names", () => {
+  assert.equal(firstFamily('"Bahnschrift", sans-serif'), "Bahnschrift");
+  assert.equal(firstFamily("'Avenir Next', Helvetica"), "Avenir Next");
+  assert.equal(firstFamily("Charter, serif"), "Charter");
+  assert.equal(firstFamily("  Inter  Tight , x"), "Inter  Tight");
+  assert.equal(firstFamily(""), "");
+  assert.equal(normalizeFamily('"  Avenir   NEXT "'), "avenir next");
+  for (const name of ["serif", "SANS-SERIF", "system-ui", "ui-monospace", "-apple-system", "BlinkMacSystemFont", "emoji", "math", "fangsong", '"cursive"']) {
+    assert.equal(isGenericFamily(name), true, name);
+  }
+  for (const name of ["Inter", "Bahnschrift", "Arial", "system ui"]) assert.equal(isGenericFamily(name), false, name);
+});
+
+test("fontRendered compares the declared family with what drew the text", () => {
+  const platform = (familyName, extra = {}) => ({ familyName, isCustomFont: false, glyphCount: 10, ...extra });
+  assert.deepEqual(fontRendered("Bahnschrift", [platform("Liberation Sans")]), { rendered: false, name: "Liberation Sans" });
+  assert.equal(fontRendered('"inter"', [platform("Inter")]).rendered, true);
+  assert.equal(fontRendered("Avenir  Next", [platform("avenir next")]).rendered, true);
+  assert.equal(fontRendered("Arial", [platform("Liberation Sans")]).rendered, true);
+  assert.equal(fontRendered("Noto Sans", [platform("Noto Sans Mono")]).rendered, false);
+  assert.equal(fontRendered("Inter", [platform("Inter"), platform("Noto Sans", { glyphCount: 2 })]).rendered, true);
+  assert.equal(fontRendered("Brand Sans", [platform("Brand Sans Pro File", { isCustomFont: true })], ["Brand Sans"]).rendered, true);
+  assert.equal(fontRendered("brand sans", [platform("Brand Sans Pro File", { isCustomFont: true })], ["Brand Sans"]).rendered, true);
+  assert.equal(fontRendered("Broken One", [platform("Other File", { isCustomFont: true })], ["Other"]).rendered, false);
+  assert.equal(fontRendered("Broken One", [platform("Liberation Serif", { glyphCount: 3 }), platform("Noto Sans", { glyphCount: 9 })], []).name, "Noto Sans");
+  assert.equal(fontRendered("X", [], []).name, "");
+});
+
+test("font samples cover the body, the heading and other families, capped", () => {
+  const item = (selector, fontFamily, textLength, extra = {}) => ({ index: 0, selector, fontFamily, fontSize: 16, textLength, tag: "p", heading: false, ...extra });
+  const picked = pickFontSamples([
+    item("h1", '"Futura", sans-serif', 8, { tag: "h1", heading: true, fontSize: 40 }),
+    item("p.a", '"Bahnschrift", sans-serif', 400),
+    item("p.b", '"Bahnschrift", sans-serif', 90),
+    item("small", "system-ui", 20),
+    item("code", '"Fira Code", monospace', 30),
+  ]);
+  assert.deepEqual(picked.map((sample) => [sample.selector, sample.declared]), [["p.a", "Bahnschrift"], ["h1", "Futura"], ["code", "Fira Code"]]);
+  assert.deepEqual(pickFontSamples([item("p", "system-ui, sans-serif", 100)]), []);
+  const many = Array.from({ length: 10 }, (_, n) => item(`p.n${n}`, `"Face ${n}", serif`, 10 + n));
+  assert.equal(pickFontSamples(many).length, 6);
+  assert.equal(pickFontSamples(many, 3).length, 3);
+});
+
+test("font findings name the declared and the rendered face and merge across viewports", () => {
+  const found = fontFindings([
+    { selector: "body", declared: "Bahnschrift", rendered: false, name: "Liberation Sans" },
+    { selector: "h1", declared: "Futura", rendered: false, name: "" },
+    { selector: "p", declared: "Inter", rendered: true, name: "Inter" },
+  ]);
+  assert.deepEqual(found.map((finding) => finding.detail), ['declared "Bahnschrift", rendered "Liberation Sans"', 'declared "Futura", rendered a fallback']);
+  assert.equal(found[0].id, "FC-RENDER-11");
+  assert.equal(found[0].tier, "reflex");
+  const entries = ["mobile", "desktop"].map((name, n) => ({
+    viewport: { name },
+    findings: [makeFinding("FC-RENDER-11", n ? "main > p" : "body", 'declared "Bahnschrift", rendered "Liberation Sans"')],
+  }));
+  mergeAcrossViewports(entries);
+  assert.equal(entries[0].findings.length, 1);
+  assert.deepEqual(entries[0].findings[0].viewports, ["mobile", "desktop"]);
+  assert.equal(entries[1].findings.length, 0);
+});
+
 test("axe violations map to rule ids and skip target-size", () => {
   const node = (target, message) => ({ target, any: [{ message }] });
   const found = mapAxeViolations([
@@ -318,6 +387,7 @@ test("browser audit of the fixtures", { skip, timeout: 240000 }, async () => {
       assert.equal(target.metrics.advisory, "advisory, not validated for product UI");
       assert.equal(typeof target.metrics.edgeDensity, "number");
       assert.equal(typeof target.metrics.colorfulness, "number");
+      for (const key of ["largestToBodyRatio", "graphicCount", "borderedBoxes", "shadowedBoxes"]) assert.equal(typeof target.metrics[key], "number", key);
       assert.ok(target.console.some((entry) => entry.type === "error"));
     }
     const ids = new Set(report.targets.flatMap((target) => target.findings.map((finding) => finding.id)));
@@ -351,6 +421,7 @@ const pairs = [
   ["hover", "FC-MOTION-05"],
   ["figures", "FC-DATA-03"],
   ["covered", "FC-RENDER-10"],
+  ["font", "FC-RENDER-11"],
 ];
 
 test("each rendered rule fires on its bad fixture and stays quiet on its good one", { skip, timeout: 280000 }, async () => {
@@ -373,6 +444,15 @@ test("each rendered rule fires on its bad fixture and stays quiet on its good on
       assert.ok(bad.has(id), `${family}-bad should fire ${id}`);
       assert.ok(!good.has(id), `${family}-good should not fire ${id}`);
     }
+    const loadedFont = await lookup("font-loaded-good");
+    assert.ok(!loadedFont.has("FC-RENDER-11"), "a face from a working @font-face should not fire FC-RENDER-11");
+    const brokenFace = await lookup("font-broken-face-bad");
+    assert.ok(brokenFace.has("FC-RENDER-11"), "a @font-face whose file fails to load should fire FC-RENDER-11");
+    const fontReport = JSON.parse(fs.readFileSync(path.join(out, "font-bad", "report.json"), "utf8"));
+    const fontFinding = fontReport.targets.flatMap((target) => target.findings).find((finding) => finding.id === "FC-RENDER-11");
+    assert.match(fontFinding.detail, /^declared "Fcnotinstalled Grotesk", rendered "[^"]+"$/);
+    assert.deepEqual(fontFinding.viewports, ["mobile", "tablet", "desktop"]);
+    assert.equal(fontReport.targets.flatMap((target) => target.findings).filter((finding) => finding.id === "FC-RENDER-11").length, 1);
     const waivedDir = path.join(out, "waive");
     fs.mkdirSync(waivedDir);
     fs.copyFileSync(path.join(fixtures, "target-size-bad.html"), path.join(waivedDir, "page.html"));

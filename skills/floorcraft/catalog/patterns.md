@@ -1,6 +1,6 @@
 # Floorcraft pattern catalog
 
-92 rules, 82 in `patterns.json` and 10 rendered. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
+93 rules, 82 in `patterns.json` and 11 rendered. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
 
 Static rules are enforced by `floorcraft detect`. Judge rules are read during `audit` and `critique`.
 
@@ -1816,7 +1816,7 @@ Good:
 
 ## Rendered rules
 
-These 10 rules need a browser. `scripts/render-audit.mjs` checks them. They are listed here so this file covers every rule. They are defined in `catalog/render-rules.mjs`, not in `patterns.json`.
+These 11 rules need a browser. `scripts/render-audit.mjs` checks them. They are listed here so this file covers every rule. They are defined in `catalog/render-rules.mjs`, not in `patterns.json`.
 
 ## FC-RENDER-01
 
@@ -2036,4 +2036,26 @@ Good:
 
 ```
 <header style="position:sticky;top:0;height:64px"></header><button>Save</button>
+```
+
+## FC-RENDER-11
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** The first family in font-family is a name, not a system keyword, and the browser drew the text in some other face because the font is not installed and was never loaded.
+
+**Why.** Every screenshot and every user without that font sees the fallback. The type choices in the design never reach the screen, and nothing reports it.
+
+**Fix.** Load the face with the framework's font loader, a self-hosted file under @font-face, or an imported font package. Or start the stack with a system keyword such as system-ui when the system face is the choice.
+
+Bad:
+
+```
+body { font-family: "Atkinson Hyperlegible", sans-serif; }
+```
+
+Good:
+
+```
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-display: swap; } body { font-family: "Atkinson Hyperlegible", sans-serif; }
 ```
