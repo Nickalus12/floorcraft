@@ -3,372 +3,540 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passes and prices | Sample Climbing Gym</title>
-<meta name="description" content="Sample page: day pass, ten-visit card, monthly membership and student rate for an indoor climbing gym, with gear rental prices and how cancelling works.">
+<title>Passes and memberships | Slabside Climbing</title>
 <meta name="color-scheme" content="light">
 <style>
-@font-face{font-family:"Big Shoulders Display";src:url("../fonts/big-shoulders-display/big-shoulders-display-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url("../fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-:root{
-color-scheme:light;
---paper:oklch(0.965 0.008 255);
---raised:oklch(0.985 0.005 255);
---sunken:oklch(0.925 0.012 255);
---ink:oklch(0.24 0.035 262);
---ink-2:oklch(0.4 0.03 262);
---ink-3:oklch(0.47 0.025 262);
---line:oklch(0.24 0.035 262 / 0.14);
---wall:oklch(0.29 0.055 262);
---wall-2:oklch(0.35 0.06 262);
---wall-line:oklch(0.96 0.01 262 / 0.16);
---on-wall:oklch(0.97 0.008 262);
---on-wall-2:oklch(0.84 0.03 262);
---accent:oklch(0.72 0.17 52);
---accent-hi:oklch(0.78 0.16 55);
---on-accent:oklch(0.2 0.03 262);
---t-day:oklch(0.9 0.02 262);
---t-card:oklch(0.88 0.15 98);
---t-month:oklch(0.72 0.17 52);
---t-student:oklch(0.8 0.11 205);
---ring:oklch(0.5 0.17 262);
---r-1:6px;
---r-2:10px;
---display:"Big Shoulders Display","Arial Narrow",system-ui,sans-serif;
---text:"Hanken Grotesk",system-ui,sans-serif;
---gutter:clamp(20px,4vw,56px);
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("../fonts/big-shoulders-display/big-shoulders-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;accent-color:var(--accent);caret-color:var(--accent)}
-::selection{background:var(--accent);color:var(--on-accent)}
-h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:800;line-height:0.98;letter-spacing:-0.005em}
-p{margin:0;text-wrap:pretty}
-a{color:inherit;text-underline-offset:0.2em}
-:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:3px}
-.wall :focus-visible,.foot :focus-visible{outline-color:var(--accent-hi)}
-.shell{width:min(100%,1320px);margin-inline:auto;padding-inline:var(--gutter)}
-.num{font-variant-numeric:tabular-nums lining-nums}
-.top{background:var(--wall);color:var(--on-wall)}
-.top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
-.mark{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:0.02em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark svg{width:26px;height:26px;flex:none}
-.top nav{display:flex;gap:4px;flex-wrap:wrap}
-.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:600;font-size:0.97rem;color:var(--on-wall-2);border-radius:var(--r-1)}
-.top nav a:hover{color:var(--on-wall);background:var(--wall-2)}
-.wall{background:var(--wall);color:var(--on-wall);padding-block:clamp(36px,6vw,88px) clamp(48px,7vw,96px)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.sample-tag{display:inline-block;font-weight:700;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:4px 10px;border-radius:var(--r-1);margin-bottom:22px}
-h1{font-size:clamp(3.4rem,7.6vw,6.6rem);letter-spacing:-0.02em;text-transform:uppercase;line-height:0.9}
-.lead{margin-top:26px;font-size:1.25rem;color:var(--on-wall-2);max-width:34ch}
-.lead strong{color:var(--on-wall);font-weight:700}
-.cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:var(--r-2);cursor:pointer;text-decoration:none;transition:background-color .15s,transform .1s}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--accent);color:var(--on-accent);font-size:1.05rem}
-.btn-primary:hover{background:var(--accent-hi)}
-.btn-quiet{background:var(--sunken);color:var(--ink);min-height:44px;padding:0 18px}
-.btn-quiet:hover{background:oklch(0.88 0.02 255)}
-.cta small{color:var(--on-wall-2);font-size:0.95rem}
-.board{min-width:0}
-.board h2{font-size:clamp(1.7rem,3vw,2.3rem);text-transform:uppercase;letter-spacing:0.01em}
-.board .sub{color:var(--on-wall-2);margin-top:6px;font-size:1rem}
-.control{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
-.control label{font-weight:700}
-.control output{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;min-width:2ch;text-align:right}
-input[type=range]{width:100%;height:44px;margin:0;background:transparent;accent-color:var(--accent)}
-.wallpanel{margin-top:16px;background:var(--wall-2);border-radius:var(--r-2);padding:10px 6px 4px;background-image:radial-gradient(circle at center,oklch(0.96 0.01 262 / 0.13) 1.6px,transparent 2px);background-size:26px 26px}
-.wallpanel svg{display:block;width:100%;height:auto}
-.gl{stroke:var(--wall-line);stroke-width:1}
-.tk{fill:var(--on-wall-2);font-family:var(--text);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-.axis{fill:var(--on-wall-2);font-family:var(--text);font-size:17px;font-weight:600}
-.ln{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.ln-day{stroke:var(--t-day)}.ln-card{stroke:var(--t-card)}.ln-month{stroke:var(--t-month)}.ln-student{stroke:var(--t-student)}
-.dot{stroke:var(--wall);stroke-width:3}
-.dot-day{fill:var(--t-day)}.dot-card{fill:var(--t-card)}.dot-month{fill:var(--t-month)}.dot-student{fill:var(--t-student)}
-.lb{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:0.02em;text-transform:uppercase}
-.lb-day{fill:var(--t-day)}.lb-card{fill:var(--t-card)}.lb-month{fill:var(--t-month)}.lb-student{fill:var(--t-student)}
-.mk{stroke:var(--on-wall);stroke-width:2;stroke-dasharray:5 6}
-.readout{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px;font-variant-numeric:tabular-nums}
-.readout li{display:grid;grid-template-columns:14px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 86px;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-1)}
-.readout li.head{color:var(--on-wall-2);font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding-block:2px}
-.readout li.is-low{background:var(--wall-2)}
-.readout .rv,.readout .rt{text-align:right}
-.readout .rn{font-weight:700}
-.readout .rg{font-size:0.85rem;font-weight:700;color:var(--on-wall-2);text-align:right}
-.readout li.is-low .rg{color:var(--accent-hi)}
-.sw{width:14px;height:14px;border-radius:50%;display:block}
-.sw-day{background:var(--t-day)}.sw-card{background:var(--t-card)}.sw-month{background:var(--t-month)}.sw-student{background:var(--t-student)}
-.basis{margin-top:12px;color:var(--on-wall-2);font-size:0.92rem;max-width:60ch}
-section.band{padding-block:clamp(56px,8vw,112px)}
-.band h2{font-size:clamp(2.6rem,6vw,4.6rem);text-transform:uppercase;letter-spacing:-0.01em}
-.band .intro{margin-top:14px;color:var(--ink-2);max-width:52ch;font-size:1.1rem}
-.ledger{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:10px}
-.ledger>li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2.2fr) minmax(0,5fr) minmax(0,2fr);gap:12px 32px;align-items:start;background:var(--raised);padding:28px 28px 28px 34px;border-radius:var(--r-2);position:relative;box-shadow:0 1px 2px oklch(0.24 0.035 262 / 0.07),0 10px 24px -14px oklch(0.24 0.035 262 / 0.18)}
-.ledger>li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:8px;border-radius:0 4px 4px 0;background:var(--c)}
-.ledger h3{font-size:2.1rem;text-transform:uppercase;letter-spacing:0}
-.ledger .who{color:var(--ink-2);margin-top:6px;font-size:0.98rem}
-.price{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:0.9;font-variant-numeric:tabular-nums}
-.price small{display:block;font-family:var(--text);font-weight:600;font-size:0.95rem;color:var(--ink-2);margin-top:8px;line-height:1.35}
-.ledger ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.ledger ul li{padding-left:22px;position:relative}
-.ledger ul li::before{content:"";position:absolute;left:0;top:0.62em;width:10px;height:3px;background:var(--c);border-radius:2px}
-.ledger ul li.fine{color:var(--ink-3);font-size:0.95rem}
-.ledger ul li.fine::before{background:var(--ink-3)}
-.act{justify-self:end}
-#pick{margin-top:18px;min-height:1.6em;color:var(--ink-2);font-weight:600}
-.gear{background:var(--sunken)}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.gear table{width:100%;border-collapse:collapse;background:var(--raised);border-radius:var(--r-2);overflow:hidden;font-variant-numeric:tabular-nums}
-.gear caption{text-align:left;font-weight:700;padding:0 0 12px;color:var(--ink-2)}
-.gear th,.gear td{text-align:left;padding:16px 22px;vertical-align:top}
-.gear thead th{font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);padding-block:12px;background:var(--raised);border-bottom:1px solid var(--line)}
-.gear tbody tr+tr th,.gear tbody tr+tr td{border-top:1px solid var(--line)}
-.gear tbody th{font-weight:700}
-.gear td.p{text-align:right;font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1;white-space:nowrap}
-.gear th.p{text-align:right}
-.gear td.n{color:var(--ink-2);font-size:0.97rem}
-.gear .aside{margin-top:22px;padding-left:18px;border-left:6px solid var(--t-card);color:var(--ink);max-width:48ch}
-.cancel .cols{margin-top:44px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:0.9;color:var(--accent);-webkit-text-stroke:0;font-variant-numeric:lining-nums}
-.steps b{display:block;font-size:1.12rem}
-.steps span{color:var(--ink-2)}
-.steps li::before{color:oklch(0.55 0.17 50)}
-.others{background:var(--raised);border-radius:var(--r-2);padding:26px 28px;box-shadow:0 1px 2px oklch(0.24 0.035 262 / 0.07),0 10px 24px -14px oklch(0.24 0.035 262 / 0.18)}
-.others h3{font-size:1.9rem;text-transform:uppercase}
-.others dl{margin:16px 0 0;display:grid;gap:16px}
-.others dt{font-weight:700;display:flex;align-items:center;gap:10px}
-.others dt i{width:12px;height:12px;border-radius:50%;background:var(--c);display:block;flex:none}
-.others dd{margin:4px 0 0 22px;color:var(--ink-2)}
-.foot{background:var(--wall);color:var(--on-wall-2);padding-block:40px}
-.foot .shell{display:flex;gap:16px 40px;justify-content:space-between;flex-wrap:wrap;font-size:0.95rem}
-.foot strong{color:var(--on-wall)}
-.foot p{max-width:62ch}
-@media (max-width:1040px){
-.hero,.split,.cancel .cols{grid-template-columns:minmax(0,1fr)}
-.ledger>li{grid-template-columns:minmax(0,1fr) auto;padding:24px 22px 24px 28px}
-.ledger>li .head{grid-column:1}
-.ledger>li .price{grid-column:2;grid-row:1;text-align:right}
-.ledger>li .price small{text-align:right}
-.ledger>li ul{grid-column:1 / -1}
-.ledger>li .act{grid-column:1 / -1;justify-self:stretch}
-.ledger>li .act .btn{width:100%}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
-@media (max-width:560px){
-body{font-size:1rem}
-.tk,.axis{font-size:27px}
-.lb{font-size:32px}
-.readout li{grid-template-columns:14px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 8px}
-.readout li .rg{grid-column:2 / -1;text-align:left;font-size:0.82rem;margin-top:-6px}
-.readout li .rg:empty{display:none}
-.readout li.head span:last-child{display:none}
-.control{grid-template-columns:minmax(0,1fr) auto}
-.control label{grid-column:1}
-.control output{grid-column:2;grid-row:1}
-.control input{grid-column:1 / -1}
-.gear th,.gear td{padding:14px 14px}
-.gear td.p{font-size:1.4rem}
-.price{font-size:3rem}
-.cta .btn-primary{width:100%}
-.top .shell{padding-block:8px}
+:root {
+  color-scheme: light;
+  --paper: oklch(96.5% 0.008 240);
+  --raised: oklch(99% 0.004 240);
+  --sunken: oklch(92% 0.012 240);
+  --ink: oklch(25% 0.04 258);
+  --ink-2: oklch(40% 0.035 258);
+  --ink-3: oklch(47% 0.03 258);
+  --line: oklch(25% 0.04 258 / 0.16);
+  --wall: oklch(33% 0.08 258);
+  --wall-2: oklch(42% 0.09 258);
+  --chalk: oklch(97% 0.008 240);
+  --chalk-2: oklch(86% 0.03 250);
+  --tape: oklch(70% 0.17 50);
+  --tape-hover: oklch(75% 0.17 50);
+  --t-day: oklch(52% 0.02 258);
+  --t-punch: oklch(55% 0.11 200);
+  --t-month: oklch(40% 0.14 258);
+  --t-student: oklch(57% 0.15 140);
+  --s-meta: 0.8125rem;
+  --s-small: 0.9375rem;
+  --s-body: 1.125rem;
+  --s-lead: 1.375rem;
+  --s-h2: clamp(2.25rem, 5vw, 3.5rem);
+  --s-price: clamp(3rem, 5vw, 4.25rem);
+  --s-h1: clamp(3.75rem, 10vw, 8rem);
+  --display: "Big Shoulders Display", "Arial Narrow", system-ui, sans-serif;
+  --text: "Hanken Grotesk", system-ui, sans-serif;
+  --r-1: 6px;
+  --r-2: 12px;
+  --r-3: 20px;
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--s-body)/1.5 var(--text);
+  font-optical-sizing: auto;
+  accent-color: var(--wall);
+  caret-color: var(--tape);
+}
+::selection { background: var(--tape); color: var(--ink); }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.98;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--s-h1); letter-spacing: -0.02em; line-height: 0.88; }
+h2 { font-size: var(--s-h2); }
+h3 { font-size: 2rem; line-height: 1; }
+p { margin: 0; text-wrap: pretty; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.wall :focus-visible, .plan-feature :focus-visible { outline-color: var(--chalk); }
+.wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+.tnum { font-variant-numeric: tabular-nums; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--chalk); padding: 0.75rem 1rem; z-index: 5; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+.bar nav { display: flex; gap: 0.25rem 1.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.bar nav a { font-size: var(--s-small); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+
+.hero { display: grid; gap: 1.5rem 4rem; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "title wall" "copy wall"; align-items: start; padding-block: 1.5rem 5rem; }
+.hero-title { grid-area: title; align-self: end; }
+.hero-copy { grid-area: copy; display: grid; gap: 1.75rem; justify-items: start; }
+.hero-copy .lead { font-size: var(--s-lead); line-height: 1.4; color: var(--ink-2); max-width: 34ch; }
+.wall { grid-area: wall; position: relative; background: var(--wall); border-radius: var(--r-3); padding: clamp(1.25rem, 3vw, 2.5rem); display: grid; gap: 1.25rem; color: var(--chalk); overflow: hidden; align-self: stretch; align-content: center; }
+.wall > svg.bolts { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall figure { margin: 0; position: relative; display: grid; gap: 1rem; }
+.wall svg.card { width: 100%; height: auto; display: block; filter: drop-shadow(0 1px 2px oklch(15% 0.05 258 / 0.4)) drop-shadow(0 14px 22px oklch(15% 0.05 258 / 0.35)); }
+.wall figcaption { font-size: var(--s-small); color: var(--chalk-2); }
+.sample-note { font-size: var(--s-meta); color: var(--ink-3); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.6rem 1.4rem; border-radius: var(--r-1); font: 700 var(--s-small)/1.2 var(--text); text-decoration: none; cursor: pointer; border: 2px solid var(--ink); background: transparent; color: var(--ink); transition: background-color 0.12s, color 0.12s; }
+.btn:hover { background: var(--ink); color: var(--chalk); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--tape); border-color: var(--tape); color: var(--ink); font-size: var(--s-body); padding-inline: 1.9rem; min-height: 56px; }
+.btn-primary:hover { background: var(--tape-hover); border-color: var(--tape-hover); color: var(--ink); }
+.btn-quiet { border-color: var(--line); }
+.plan-feature .btn { border-color: var(--chalk); color: var(--chalk); }
+.plan-feature .btn:hover { background: var(--chalk); color: var(--wall); }
+
+section { padding-block: 4.5rem; }
+.sec-head { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.sec-head p { color: var(--ink-2); }
+
+.plans-band { background: var(--sunken); }
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 1rem; padding: 2rem 1.75rem 1.75rem; background: var(--raised); position: relative; }
+.plan + .plan { border-left: 1px solid var(--line); }
+.plan::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--tape-c); }
+.plan-feature { background: var(--wall); color: var(--chalk); margin-block: -1.25rem; padding-block: 3.25rem 3rem; z-index: 1; border-radius: var(--r-2); border-left: 0; box-shadow: 0 1px 2px oklch(20% 0.05 258 / 0.3), 0 18px 32px -12px oklch(20% 0.05 258 / 0.45); }
+.plan-feature::before { border-radius: var(--r-2) var(--r-2) 0 0; }
+.plan-feature + .plan { border-left: 0; }
+.plan-name { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.plan-flag { font-size: var(--s-meta); font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--chalk-2); }
+.price { font-family: var(--display); font-weight: 800; font-size: var(--s-price); line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.price small { font: 500 var(--s-small)/1.2 var(--text); letter-spacing: 0; color: var(--ink-3); }
+.plan-feature .price small { color: var(--chalk-2); }
+.plan-sum { font-size: var(--s-small); color: var(--ink-2); }
+.plan-feature .plan-sum { color: var(--chalk-2); }
+.incl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; align-content: start; font-size: var(--s-small); }
+.incl li { padding-left: 1.5rem; position: relative; }
+.incl li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.75rem; height: 0.4rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-30%); }
+.plan .btn { width: 100%; }
+.buy-status { min-height: 1.5rem; font-size: var(--s-small); color: var(--ink-2); margin-top: 1.5rem; }
+
+.table-wrap { background: var(--raised); border-radius: var(--r-2); padding: 0.5rem 1.5rem 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-small); }
+caption { text-align: left; padding: 1rem 0 0.5rem; font-size: var(--s-meta); color: var(--ink-3); }
+th, td { text-align: left; padding: 0.9rem 0.75rem 0.9rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { font-family: var(--display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; line-height: 1; padding-block: 1rem 0.75rem; border-bottom: 2px solid var(--ink); }
+thead th span { display: block; width: 28px; height: 6px; background: var(--tape-c); margin-bottom: 0.5rem; }
+tbody th { font-weight: 650; width: 16%; }
+td.num { font-variant-numeric: tabular-nums; }
+
+.chart-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem 5rem; align-items: start; }
+.control { display: grid; gap: 1.25rem; }
+.control label { font-weight: 650; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.control output { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; }
+.verdict { font-size: var(--s-lead); line-height: 1.35; font-weight: 600; min-height: 4.2em; }
+.costs { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: var(--s-small); }
+.costs li { display: grid; grid-template-columns: 14px 1fr auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.costs i { width: 14px; height: 14px; background: var(--tape-c); border-radius: 50%; display: block; }
+.costs b { font-variant-numeric: tabular-nums; font-weight: 700; }
+.costs li[data-best="true"] b::after { content: " cheapest"; font-weight: 500; color: var(--ink-2); }
+.chart { margin: 0; background: var(--raised); border-radius: var(--r-2); padding: 1.25rem 1rem 0.75rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--text); font-size: 13px; fill: var(--ink-2); }
+.chart .lab { fill: var(--ink); font-weight: 650; }
+.chart figcaption { font-size: var(--s-meta); color: var(--ink-3); padding: 0.5rem 0.25rem 0.5rem; }
+
+.gear { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem 5rem; align-items: start; }
+.rack { background: var(--wall); color: var(--chalk); border-radius: var(--r-3); padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) 1.25rem; }
+.rack table { font-size: var(--s-body); }
+.rack caption { color: var(--chalk-2); padding-top: 0; }
+.rack th, .rack td { border-bottom: 1px solid oklch(97% 0.008 240 / 0.2); padding-block: 1rem; }
+.rack thead th { font-size: var(--s-small); font-family: var(--text); text-transform: none; font-weight: 600; color: var(--chalk-2); border-bottom: 1px solid oklch(97% 0.008 240 / 0.45); padding-block: 0 0.75rem; }
+.rack tbody th { width: auto; font-weight: 650; }
+.rack td { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; text-align: right; }
+.rack thead th:not(:first-child) { text-align: right; }
+.rack tr.set > * { border-bottom: 0; }
+.rack tr.set td { color: var(--chalk); }
+.rack small { display: block; font: 400 var(--s-meta)/1.3 var(--text); color: var(--chalk-2); }
+
+.cancel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem 5rem; align-items: start; }
+.steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; align-items: start; }
+.steps li::before { content: counter(step); font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 0.9; color: var(--wall); }
+.rules { margin: 0; display: grid; gap: 0; }
+.rules div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.rules div:last-child { border-bottom: 1px solid var(--line); }
+.rules dt { font-weight: 700; display: flex; gap: 0.6rem; align-items: baseline; }
+.rules dt i { width: 12px; height: 12px; border-radius: 50%; background: var(--tape-c); flex: none; transform: translateY(1px); }
+.rules dd { margin: 0; color: var(--ink-2); font-size: var(--s-small); }
+
+footer { background: var(--sunken); padding-block: 2.5rem; font-size: var(--s-small); color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+
+.d { --tape-c: var(--t-day); }
+.p { --tape-c: var(--t-punch); }
+.m { --tape-c: var(--t-month); }
+.s { --tape-c: var(--t-student); }
+.plan-feature.m { --tape-c: var(--chalk-2); }
+
+@media (max-width: 1100px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .plan + .plan { border-left: 0; }
+  .plan { border-radius: var(--r-2); }
+  .plan::before { border-radius: var(--r-2) var(--r-2) 0 0; }
+  .plan-feature { margin-block: 0; padding-block: 2rem 1.75rem; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "wall" "copy"; gap: 1.5rem; padding-bottom: 3rem; }
+  .chart-grid, .gear, .cancel { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  section { padding-block: 3rem; }
+  .rules div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  table.matrix caption { display: block; width: auto; }
+  table.matrix thead { position: absolute; left: -999px; }
+  table.matrix, table.matrix tbody, table.matrix tr, table.matrix th, table.matrix td { display: block; }
+  table.matrix tr { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  table.matrix tbody tr:last-child { border-bottom: 0; }
+  table.matrix tbody th { width: auto; border: 0; padding: 0 0 0.35rem; font-size: var(--s-body); }
+  table.matrix td { border: 0; padding: 0.2rem 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; }
+  table.matrix td::before { content: attr(data-label); font-weight: 600; color: var(--ink-3); }
+  .table-wrap { padding-inline: 1.1rem; }
+}
+@media (max-width: 600px) {
+  .wrap { width: min(100% - 2rem, 80rem); }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .bar nav { display: none; }
+  .hero { padding-top: 0.5rem; }
+  .rack table { font-size: var(--s-small); }
+}
 </style>
 </head>
 <body>
-<header class="top">
-<div class="shell">
-<a class="mark" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22 L10 8 L14 15 L17 10 L23 22 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>Sample Climbing Gym</a>
-<nav aria-label="Page sections"><a href="#passes">Passes</a><a href="#gear">Gear rental</a><a href="#cancelling">Cancelling</a></nav>
-</div>
+<a class="skip" href="#plans">Skip to plans</a>
+<header class="wrap bar">
+  <a class="brand" href="#top" aria-label="Slabside Climbing, top of page">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 26 L14 3 L26 26 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="17" r="3.2" fill="oklch(70% 0.17 50)"/></svg>
+    Slabside
+  </a>
+  <nav aria-label="Page sections">
+    <a href="#plans">Plans</a>
+    <a href="#compare">Compare</a>
+    <a href="#cost">Cost by visits</a>
+    <a href="#gear">Gear</a>
+    <a href="#cancel">Cancelling</a>
+  </nav>
 </header>
+
 <main id="top">
-<section class="wall" aria-labelledby="h-main">
-<div class="shell hero">
-<div>
-<p class="sample-tag">Sample page, sample prices</p>
-<h1 id="h-main">Four ways to climb, priced by the visit</h1>
-<p class="lead">The more you come, the less each visit costs. <strong>Monthly beats a day pass from 4 visits a month</strong>, and the student rate does it from 3.</p>
-<div class="cta">
-<a class="btn btn-primary" href="#passes">Compare what each pass includes</a>
-<small>Open daily 6 am to 11 pm. Sample hours.</small>
-</div>
-</div>
-<div class="board">
-<h2>Cost per visit by how often you come</h2>
-<p class="sub">Drag to set your visits in a month.</p>
-<div class="control">
-<label for="visits">Visits per month</label>
-<input id="visits" type="range" min="1" max="16" step="1" value="6" aria-describedby="basis">
-<output for="visits" id="vout" class="num">6</output>
-</div>
-<div class="wallpanel">
-<svg viewBox="0 0 600 460" role="img" aria-labelledby="ct" aria-describedby="cd" focusable="false">
-<title id="ct">Cost per visit against visits per month for each pass</title>
-<desc id="cd">Day pass is flat at 24 dollars a visit. Ten-visit card is flat at 19 dollars. Monthly falls from 79 dollars at one visit to about 5 dollars at 16. Student falls from 59 dollars to about 4. The table below lists the figures for the visits you choose.</desc>
-<defs><clipPath id="plot"><rect x="64" y="22" width="414" height="374"/></clipPath></defs>
-<line x1="91.1" y1="28" x2="91.1" y2="392" class="gl"/><line x1="145.2" y1="28" x2="145.2" y2="392" class="gl"/><line x1="199.3" y1="28" x2="199.3" y2="392" class="gl"/><line x1="253.5" y1="28" x2="253.5" y2="392" class="gl"/><line x1="307.6" y1="28" x2="307.6" y2="392" class="gl"/><line x1="361.7" y1="28" x2="361.7" y2="392" class="gl"/><line x1="415.9" y1="28" x2="415.9" y2="392" class="gl"/><line x1="470.0" y1="28" x2="470.0" y2="392" class="gl"/><line x1="64" y1="392.0" x2="470" y2="392.0" class="gl"/><line x1="64" y1="308.0" x2="470" y2="308.0" class="gl"/><line x1="64" y1="224.0" x2="470" y2="224.0" class="gl"/><line x1="64" y1="140.0" x2="470" y2="140.0" class="gl"/><line x1="64" y1="56.0" x2="470" y2="56.0" class="gl"/>
-<text x="91.1" y="418" text-anchor="middle" class="tk">2</text><text x="145.2" y="418" text-anchor="middle" class="tk">4</text><text x="199.3" y="418" text-anchor="middle" class="tk">6</text><text x="253.5" y="418" text-anchor="middle" class="tk">8</text><text x="307.6" y="418" text-anchor="middle" class="tk">10</text><text x="361.7" y="418" text-anchor="middle" class="tk">12</text><text x="415.9" y="418" text-anchor="middle" class="tk">14</text><text x="470.0" y="418" text-anchor="middle" class="tk">16</text><text x="54" y="398.0" text-anchor="end" class="tk">$0</text><text x="54" y="314.0" text-anchor="end" class="tk">$6</text><text x="54" y="230.0" text-anchor="end" class="tk">$12</text><text x="54" y="146.0" text-anchor="end" class="tk">$18</text><text x="54" y="62.0" text-anchor="end" class="tk">$24</text>
-<text x="267.0" y="452" text-anchor="middle" class="axis">Visits per month</text>
-<path d="M64.0 56.0L70.8 56.0L77.5 56.0L84.3 56.0L91.1 56.0L97.8 56.0L104.6 56.0L111.4 56.0L118.1 56.0L124.9 56.0L131.7 56.0L138.4 56.0L145.2 56.0L152.0 56.0L158.7 56.0L165.5 56.0L172.3 56.0L179.0 56.0L185.8 56.0L192.6 56.0L199.3 56.0L206.1 56.0L212.9 56.0L219.6 56.0L226.4 56.0L233.2 56.0L239.9 56.0L246.7 56.0L253.5 56.0L260.2 56.0L267.0 56.0L273.8 56.0L280.5 56.0L287.3 56.0L294.1 56.0L300.8 56.0L307.6 56.0L314.4 56.0L321.1 56.0L327.9 56.0L334.7 56.0L341.4 56.0L348.2 56.0L355.0 56.0L361.7 56.0L368.5 56.0L375.3 56.0L382.0 56.0L388.8 56.0L395.6 56.0L402.3 56.0L409.1 56.0L415.9 56.0L422.6 56.0L429.4 56.0L436.2 56.0L442.9 56.0L449.7 56.0L456.5 56.0L463.2 56.0L470.0 56.0" class="ln ln-day" clip-path="url(#plot)"/><path d="M64.0 126.0L70.8 126.0L77.5 126.0L84.3 126.0L91.1 126.0L97.8 126.0L104.6 126.0L111.4 126.0L118.1 126.0L124.9 126.0L131.7 126.0L138.4 126.0L145.2 126.0L152.0 126.0L158.7 126.0L165.5 126.0L172.3 126.0L179.0 126.0L185.8 126.0L192.6 126.0L199.3 126.0L206.1 126.0L212.9 126.0L219.6 126.0L226.4 126.0L233.2 126.0L239.9 126.0L246.7 126.0L253.5 126.0L260.2 126.0L267.0 126.0L273.8 126.0L280.5 126.0L287.3 126.0L294.1 126.0L300.8 126.0L307.6 126.0L314.4 126.0L321.1 126.0L327.9 126.0L334.7 126.0L341.4 126.0L348.2 126.0L355.0 126.0L361.7 126.0L368.5 126.0L375.3 126.0L382.0 126.0L388.8 126.0L395.6 126.0L402.3 126.0L409.1 126.0L415.9 126.0L422.6 126.0L429.4 126.0L436.2 126.0L442.9 126.0L449.7 126.0L456.5 126.0L463.2 126.0L470.0 126.0" class="ln ln-card" clip-path="url(#plot)"/><path d="M64.0 -714.0L70.8 -492.8L77.5 -345.3L84.3 -240.0L91.1 -161.0L97.8 -99.6L104.6 -50.4L111.4 -10.2L118.1 23.3L124.9 51.7L131.7 76.0L138.4 97.1L145.2 115.5L152.0 131.8L158.7 146.2L165.5 159.2L172.3 170.8L179.0 181.3L185.8 190.9L192.6 199.7L199.3 207.7L206.1 215.0L212.9 221.8L219.6 228.1L226.4 234.0L233.2 239.4L239.9 244.5L246.7 249.3L253.5 253.8L260.2 257.9L267.0 261.9L273.8 265.6L280.5 269.1L287.3 272.4L294.1 275.6L300.8 278.6L307.6 281.4L314.4 284.1L321.1 286.7L327.9 289.1L334.7 291.5L341.4 293.7L348.2 295.8L355.0 297.9L361.7 299.8L368.5 301.7L375.3 303.5L382.0 305.3L388.8 306.9L395.6 308.5L402.3 310.1L409.1 311.6L415.9 313.0L422.6 314.4L429.4 315.7L436.2 317.0L442.9 318.3L449.7 319.5L456.5 320.6L463.2 321.8L470.0 322.9" class="ln ln-month" clip-path="url(#plot)"/><path d="M64.0 -434.0L70.8 -268.8L77.5 -158.7L84.3 -80.0L91.1 -21.0L97.8 24.9L104.6 61.6L111.4 91.6L118.1 116.7L124.9 137.8L131.7 156.0L138.4 171.7L145.2 185.5L152.0 197.6L158.7 208.4L165.5 218.1L172.3 226.8L179.0 234.7L185.8 241.8L192.6 248.3L199.3 254.3L206.1 259.8L212.9 264.9L219.6 269.6L226.4 274.0L233.2 278.1L239.9 281.9L246.7 285.4L253.5 288.8L260.2 291.9L267.0 294.8L273.8 297.6L280.5 300.2L287.3 302.7L294.1 305.1L300.8 307.3L307.6 309.4L314.4 311.4L321.1 313.3L327.9 315.2L334.7 316.9L341.4 318.6L348.2 320.2L355.0 321.7L361.7 323.2L368.5 324.6L375.3 325.9L382.0 327.2L388.8 328.5L395.6 329.7L402.3 330.8L409.1 331.9L415.9 333.0L422.6 334.0L429.4 335.0L436.2 336.0L442.9 336.9L449.7 337.8L456.5 338.7L463.2 339.6L470.0 340.4" class="ln ln-student" clip-path="url(#plot)"/>
-<line id="mk" x1="199.3" y1="28" x2="199.3" y2="392" class="mk"/>
-<circle data-k="day" cx="199.3" cy="56.0" r="9" class="dot dot-day"/><circle data-k="card" cx="199.3" cy="126.0" r="9" class="dot dot-card"/><circle data-k="month" cx="199.3" cy="207.7" r="9" class="dot dot-month"/><circle data-k="student" cx="199.3" cy="254.3" r="9" class="dot dot-student"/>
-<text x="482" y="62.0" class="lb lb-day">Day</text><text x="482" y="132.0" class="lb lb-card">Card</text><text x="482" y="318.9" class="lb lb-month">Monthly</text><text x="482" y="360.4" class="lb lb-student">Student</text>
-</svg>
-</div>
-<ul class="readout" id="readout" aria-live="polite">
-<li class="head" aria-hidden="true"><span></span><span>Pass</span><span style="text-align:right">Per visit</span><span style="text-align:right">Month</span><span></span></li>
-<li data-k="day"><span class="sw sw-day" aria-hidden="true"></span><span class="rn">Day pass</span><span class="rv">$24</span><span class="rt">$144</span><span class="rg"></span></li><li data-k="card"><span class="sw sw-card" aria-hidden="true"></span><span class="rn">Ten-visit card</span><span class="rv">$19</span><span class="rt">$114</span><span class="rg"></span></li><li data-k="month" class="is-low"><span class="sw sw-month" aria-hidden="true"></span><span class="rn">Monthly</span><span class="rv">$13.17</span><span class="rt">$79</span><span class="rg">Lowest</span></li><li data-k="student"><span class="sw sw-student" aria-hidden="true"></span><span class="rn">Student</span><span class="rv">$9.83</span><span class="rt">$59</span><span class="rg">ID needed</span></li>
-</ul>
-<p class="basis" id="basis">Basis: sample prices. Day pass $24 a visit, ten-visit card $190, monthly $79, student $59 with a valid student ID. Monthly and student are unlimited, so their per-visit cost is the fee divided by your visits. The card is priced per visit used.</p>
-</div>
-</div>
-</section>
+  <div class="wrap hero">
+    <div class="hero-title">
+      <h1>Passes and memberships</h1>
+    </div>
+    <div class="hero-copy">
+      <p class="lead">Day pass, ten-visit punch card, monthly membership or the student rate. What each includes, what gear costs, and how to stop.</p>
+      <a class="btn btn-primary" href="#cost">Find the cheapest for you</a>
+      <p class="sample-note">Sample page: gym, prices and policies are invented for this example.</p>
+    </div>
+    <div class="wall">
+      <svg class="bolts" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="tnuts" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.4" fill="oklch(24% 0.06 258)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#tnuts)"/>
+      </svg>
+      <figure>
+        <svg class="card" viewBox="0 0 360 240" role="img" aria-labelledby="card-t card-d">
+          <title id="card-t">Ten-visit punch card</title>
+          <desc id="card-d">A ten-hole punch card for 200 dollars, which is 20 dollars a visit. Three holes are punched and seven are open.</desc>
+          <rect x="0" y="0" width="360" height="240" rx="14" fill="oklch(99% 0.004 240)"/>
+          <path d="M0 14 A14 14 0 0 1 14 0 H346 A14 14 0 0 1 360 14 V52 H0 Z" fill="oklch(70% 0.17 50)"/>
+          <text x="20" y="38" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="800" font-size="30" letter-spacing="0.5" fill="oklch(25% 0.04 258)">10 VISITS</text>
+          <text x="340" y="36" text-anchor="end" font-family="Hanken Grotesk, system-ui, sans-serif" font-weight="700" font-size="14" fill="oklch(25% 0.04 258)">12 months</text>
+          <g font-family="Hanken Grotesk, system-ui, sans-serif" font-weight="700" font-size="14" text-anchor="middle">
+            <g transform="translate(48 94)"><circle r="19" fill="oklch(33% 0.08 258)"/><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="oklch(70% 0.17 50)" stroke-width="3" stroke-linecap="round"/></g>
+            <g transform="translate(114 94)"><circle r="19" fill="oklch(33% 0.08 258)"/><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="oklch(70% 0.17 50)" stroke-width="3" stroke-linecap="round"/></g>
+            <g transform="translate(180 94)"><circle r="19" fill="oklch(33% 0.08 258)"/><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="oklch(70% 0.17 50)" stroke-width="3" stroke-linecap="round"/></g>
+            <g transform="translate(246 94)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">4</text></g>
+            <g transform="translate(312 94)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">5</text></g>
+            <g transform="translate(48 152)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">6</text></g>
+            <g transform="translate(114 152)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">7</text></g>
+            <g transform="translate(180 152)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">8</text></g>
+            <g transform="translate(246 152)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">9</text></g>
+            <g transform="translate(312 152)" fill="oklch(40% 0.035 258)"><circle r="19" fill="none" stroke="oklch(40% 0.035 258)" stroke-width="2.5" stroke-dasharray="4 4"/><text y="5">10</text></g>
+          </g>
+          <line x1="20" y1="190" x2="340" y2="190" stroke="oklch(25% 0.04 258 / 0.2)" stroke-width="1.5"/>
+          <text x="20" y="224" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="800" font-size="36" fill="oklch(25% 0.04 258)">$200</text>
+          <text x="340" y="223" text-anchor="end" font-family="Hanken Grotesk, system-ui, sans-serif" font-weight="700" font-size="16" fill="oklch(25% 0.04 258)">$20 a visit</text>
+        </svg>
+        <figcaption>A punch card with three visits used. Seven left, and no expiry for 12 months.</figcaption>
+      </figure>
+    </div>
+  </div>
 
-<section class="band" id="passes" aria-labelledby="h-passes">
-<div class="shell">
-<h2 id="h-passes">What each pass includes</h2>
-<p class="intro">Every pass covers the full wall, the bouldering cave, the training room and showers. Gear is extra, see rental prices below.</p>
-<ol class="ledger">
-<li style="--c:var(--t-day)">
-<div class="head"><h3>Day pass</h3><p class="who">One visit, no commitment</p></div>
-<p class="price"><span class="num">$24</span><small>per visit</small></p>
-<ul>
-<li>Full access for one day, in and out until close</li>
-<li>First-time climbers add a 20 minute safety check at no charge</li>
-<li class="fine">Under 16 pays $16 and climbs with an adult</li>
-</ul>
-<div class="act"><button class="btn btn-quiet" type="button" data-plan="Day pass">Buy a day pass</button></div>
-</li>
-<li style="--c:var(--t-card)">
-<div class="head"><h3>Ten-visit card</h3><p class="who">For climbing now and then</p></div>
-<p class="price"><span class="num">$190</span><small>ten visits, $19 each</small></p>
-<ul>
-<li>Ten entries, use them alone or share them with a friend</li>
-<li>Good for 12 months from the first visit</li>
-<li class="fine">One visit is punched per person per day</li>
-</ul>
-<div class="act"><button class="btn btn-quiet" type="button" data-plan="Ten-visit card">Buy a ten-visit card</button></div>
-</li>
-<li style="--c:var(--t-month)">
-<div class="head"><h3>Monthly</h3><p class="who">For climbing every week</p></div>
-<p class="price"><span class="num">$79</span><small>per month, unlimited</small></p>
-<ul>
-<li>Unlimited visits and a free guest pass each month</li>
-<li>Shoe rental at $4 instead of $6, chalk bag free</li>
-<li>Freeze it for up to 60 days a year</li>
-<li class="fine">Billed monthly. Cancelling is covered below</li>
-</ul>
-<div class="act"><button class="btn btn-quiet" type="button" data-plan="Monthly membership">Start monthly</button></div>
-</li>
-<li style="--c:var(--t-student)">
-<div class="head"><h3>Student</h3><p class="who">With a valid student ID</p></div>
-<p class="price"><span class="num">$59</span><small>per month, unlimited</small></p>
-<ul>
-<li>Everything in Monthly, for $20 less</li>
-<li>Show a current student ID at sign-up and again each semester</li>
-<li class="fine">Day pass for students is $18 with ID</li>
-</ul>
-<div class="act"><button class="btn btn-quiet" type="button" data-plan="Student membership">Start student rate</button></div>
-</li>
-</ol>
-<p id="pick" role="status"></p>
-</div>
-</section>
+  <div class="plans-band" id="plans">
+    <section class="wrap" aria-labelledby="plans-h">
+      <div class="sec-head">
+        <h2 id="plans-h">Four ways in</h2>
+        <p>Every option includes the full gym: bouldering, top rope and lead walls, the training room and chalk.</p>
+      </div>
+      <div class="plans">
+        <article class="plan d" aria-labelledby="p-day">
+          <div class="plan-name"><h3 id="p-day">Day pass</h3></div>
+          <div class="price"><span>$24</span><small>one visit</small></div>
+          <p class="plan-sum">For a first try or a visit with friends.</p>
+          <ul class="incl">
+            <li>Open to close, same day</li>
+            <li>Leave and come back that day</li>
+            <li>Waiver signed once at the desk</li>
+          </ul>
+          <button class="btn buy" type="button" data-plan="Day pass">Buy a day pass</button>
+        </article>
+        <article class="plan p" aria-labelledby="p-punch">
+          <div class="plan-name"><h3 id="p-punch">Punch card</h3></div>
+          <div class="price"><span>$200</span><small>ten visits</small></div>
+          <p class="plan-sum">$20 a visit, and you set the pace.</p>
+          <ul class="incl">
+            <li>Valid 12 months from the first punch</li>
+            <li>Share it: one punch per person a day</li>
+            <li>Refunded in 14 days if never punched</li>
+          </ul>
+          <button class="btn buy" type="button" data-plan="Punch card">Buy a punch card</button>
+        </article>
+        <article class="plan plan-feature m" aria-labelledby="p-month">
+          <div class="plan-name"><h3 id="p-month">Monthly</h3><span class="plan-flag">Unlimited</span></div>
+          <div class="price"><span>$89</span><small>a month</small></div>
+          <p class="plan-sum">Cheaper than a punch card from 5 visits a month.</p>
+          <ul class="incl">
+            <li>Unlimited visits, open to close</li>
+            <li>One guest pass a month</li>
+            <li>Member prices on rental gear</li>
+          </ul>
+          <button class="btn buy" type="button" data-plan="Monthly membership">Start monthly</button>
+        </article>
+        <article class="plan s" aria-labelledby="p-student">
+          <div class="plan-name"><h3 id="p-student">Student</h3></div>
+          <div class="price"><span>$69</span><small>a month</small></div>
+          <p class="plan-sum">Monthly access for anyone with a valid student ID.</p>
+          <ul class="incl">
+            <li>Unlimited visits, open to close</li>
+            <li>ID checked at the desk each term</li>
+            <li>No guest pass, standard gear prices</li>
+          </ul>
+          <button class="btn buy" type="button" data-plan="Student rate">Start student rate</button>
+        </article>
+      </div>
+      <p class="buy-status" id="buy-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
 
-<section class="band gear" id="gear" aria-labelledby="h-gear">
-<div class="shell split">
-<div>
-<h2 id="h-gear">Gear rental costs</h2>
-<p class="intro">No pass includes gear. Bring your own and pay nothing, or rent what you need for the day.</p>
-<p class="aside">Monthly and student members pay $4 for shoes and nothing for a chalk bag. Everyone else sees the day price.</p>
-</div>
-<table>
-<caption>Sample rental prices, per visit</caption>
-<thead><tr><th scope="col">Item</th><th scope="col">Note</th><th scope="col" class="p">Price</th></tr></thead>
-<tbody>
-<tr><th scope="row">Climbing shoes</th><td class="n">All sizes, cleaned after each use</td><td class="p">$6</td></tr>
-<tr><th scope="row">Harness</th><td class="n">Needed for the rope walls, belay device included</td><td class="p">$6</td></tr>
-<tr><th scope="row">Shoes and harness</th><td class="n">The usual first-visit set</td><td class="p">$10</td></tr>
-<tr><th scope="row">Chalk bag</th><td class="n">Chalk refills are free at the front desk</td><td class="p">$3</td></tr>
-<tr><th scope="row">Locker</th><td class="n">Day use, bring your own lock or buy one for $8</td><td class="p">$2</td></tr>
-</tbody>
-</table>
-</div>
-</section>
+  <section class="wrap" id="compare" aria-labelledby="cmp-h">
+    <div class="sec-head">
+      <h2 id="cmp-h">What each includes</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="matrix">
+        <caption>Sample prices and terms for the four options.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col" class="d"><span></span>Day pass</th>
+            <th scope="col" class="p"><span></span>Punch card</th>
+            <th scope="col" class="m"><span></span>Monthly</th>
+            <th scope="col" class="s"><span></span>Student</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td class="num" data-label="Day pass">$24</td><td class="num" data-label="Punch card">$200 for 10</td><td class="num" data-label="Monthly">$89 a month</td><td class="num" data-label="Student">$69 a month</td></tr>
+          <tr><th scope="row">Visits</th><td class="num" data-label="Day pass">1</td><td class="num" data-label="Punch card">10</td><td data-label="Monthly">Unlimited</td><td data-label="Student">Unlimited</td></tr>
+          <tr><th scope="row">Valid for</th><td data-label="Day pass">The day you buy it</td><td data-label="Punch card">12 months from first punch</td><td data-label="Monthly">Until you cancel</td><td data-label="Student">Until you cancel</td></tr>
+          <tr><th scope="row">Guests</th><td data-label="Day pass">None</td><td data-label="Punch card">Share the card</td><td data-label="Monthly">1 guest pass a month</td><td data-label="Student">None</td></tr>
+          <tr><th scope="row">Rental gear</th><td data-label="Day pass">Standard prices</td><td data-label="Punch card">Standard prices</td><td data-label="Monthly">Member prices</td><td data-label="Student">Standard prices</td></tr>
+          <tr><th scope="row">Who can buy</th><td data-label="Day pass">Anyone, 14 and up alone</td><td data-label="Punch card">Anyone, 14 and up alone</td><td data-label="Monthly">Anyone, 14 and up alone</td><td data-label="Student">Valid student ID</td></tr>
+          <tr><th scope="row">Cancelling</th><td data-label="Day pass">Nothing to cancel</td><td data-label="Punch card">Refund if never punched</td><td data-label="Monthly">Any time, no fee</td><td data-label="Student">Any time, no fee</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section class="band cancel" id="cancelling" aria-labelledby="h-cancel">
-<div class="shell">
-<h2 id="h-cancel">How cancelling works</h2>
-<p class="intro">Monthly and student memberships renew on the same date each month. You can leave at any time and keep access until the paid month ends.</p>
-<div class="cols">
-<ol class="steps">
-<li><div><b>Ask online or at the front desk</b><span>Use Account, then Membership, then Cancel. Staff can do the same with your name and photo ID.</span></div></li>
-<li><div><b>Do it 3 days before your billing date</b><span>A request made later still works, but the next month is charged and you keep that month of access.</span></div></li>
-<li><div><b>Keep climbing until the month ends</b><span>No exit fee. You get an email with the end date, and no refund is given for days left in the paid month.</span></div></li>
-<li><div><b>Need a break instead</b><span>Freeze for 7 to 60 days a year, free, from the same Membership page. Billing pauses on the day you choose.</span></div></li>
-</ol>
-<div class="others">
-<h3>The other passes</h3>
-<dl>
-<dt><i style="--c:var(--t-day)"></i>Day pass</dt>
-<dd>Nothing to cancel. Refunded in full if you ask before you check in.</dd>
-<dt><i style="--c:var(--t-card)"></i>Ten-visit card</dt>
-<dd>Nothing to cancel. Refunded within 14 days if no visit is punched. Unused visits expire after 12 months.</dd>
-<dt><i style="--c:var(--t-student)"></i>Student</dt>
-<dd>Cancels the same way as Monthly. If your ID has lapsed at the next semester check, it moves to Monthly after a 7 day notice.</dd>
-</dl>
-</div>
-</div>
-</div>
-</section>
+  <div class="plans-band">
+    <section class="wrap" id="cost" aria-labelledby="cost-h">
+      <div class="chart-grid">
+        <div class="control">
+          <h2 id="cost-h">Cost by visits</h2>
+          <p>Slide to how often you expect to climb in a month. Punch card cost is $20 for each visit used.</p>
+          <div>
+            <label for="visits">Visits a month <output id="visits-out" for="visits">6</output></label>
+            <input type="range" id="visits" min="1" max="12" step="1" value="6" aria-describedby="verdict">
+          </div>
+          <p class="verdict" id="verdict" aria-live="polite">At 6 visits a month, Monthly at $89 is the cheapest. A punch card would cost $120.</p>
+          <ul class="costs" id="costs">
+            <li class="d" data-id="day"><i></i><span>Day pass, $24 a visit</span><b>$144</b></li>
+            <li class="p" data-id="punch"><i></i><span>Punch card, $20 a visit</span><b>$120</b></li>
+            <li class="m" data-id="month" data-best="true"><i></i><span>Monthly</span><b>$89</b></li>
+            <li class="s" data-id="student"><i></i><span>Student, with ID</span><b>$69</b></li>
+          </ul>
+        </div>
+        <figure class="chart">
+          <svg viewBox="0 0 360 420" role="img" aria-labelledby="chart-t chart-d">
+            <title id="chart-t">Monthly cost by visits a month</title>
+            <desc id="chart-d">Day pass rises from 0 to 288 dollars at 12 visits. Punch card rises from 0 to 240 dollars at 12 visits. Monthly stays at 89 dollars. Student stays at 69 dollars. Monthly costs less than a day pass from 4 visits and less than a punch card from 5 visits. Student costs less than a day pass from 3 visits.</desc>
+            <g stroke="oklch(25% 0.04 258 / 0.14)" stroke-width="1">
+              <line x1="44" y1="380" x2="252" y2="380"/>
+              <line x1="44" y1="260" x2="252" y2="260"/>
+              <line x1="44" y1="140" x2="252" y2="140"/>
+              <line x1="44" y1="20" x2="252" y2="20"/>
+            </g>
+            <g text-anchor="end">
+              <text x="36" y="384">$0</text>
+              <text x="36" y="264">$100</text>
+              <text x="36" y="144">$200</text>
+              <text x="36" y="24">$300</text>
+            </g>
+            <g text-anchor="middle">
+              <text x="44" y="402">0</text>
+              <text x="96" y="402">3</text>
+              <text x="148" y="402">6</text>
+              <text x="200" y="402">9</text>
+              <text x="252" y="402">12</text>
+            </g>
+            <text x="148" y="418" text-anchor="middle">visits a month</text>
+            <g fill="none" stroke-width="3.5" stroke-linecap="round">
+              <line x1="44" y1="380" x2="252" y2="34.4" stroke="oklch(52% 0.02 258)" stroke-dasharray="1 7"/>
+              <line x1="44" y1="380" x2="252" y2="92" stroke="oklch(55% 0.11 200)"/>
+              <line x1="44" y1="273.2" x2="252" y2="273.2" stroke="oklch(40% 0.14 258)" stroke-width="5"/>
+              <line x1="44" y1="297.2" x2="252" y2="297.2" stroke="oklch(57% 0.15 140)" stroke-width="5"/>
+            </g>
+            <line id="marker" x1="148" y1="20" x2="148" y2="380" stroke="oklch(70% 0.17 50)" stroke-width="3"/>
+            <g id="dots">
+              <circle id="dot-day" cx="148" cy="172.8" r="6" fill="oklch(52% 0.02 258)" stroke="oklch(99% 0.004 240)" stroke-width="2"/>
+              <circle id="dot-punch" cx="148" cy="236" r="6" fill="oklch(55% 0.11 200)" stroke="oklch(99% 0.004 240)" stroke-width="2"/>
+              <circle id="dot-month" cx="148" cy="273.2" r="6" fill="oklch(40% 0.14 258)" stroke="oklch(99% 0.004 240)" stroke-width="2"/>
+              <circle id="dot-student" cx="148" cy="297.2" r="6" fill="oklch(57% 0.15 140)" stroke="oklch(99% 0.004 240)" stroke-width="2"/>
+            </g>
+            <g class="lab">
+              <text class="lab" x="260" y="38">Day pass</text>
+              <text class="lab" x="260" y="96">Punch card</text>
+              <text class="lab" x="260" y="268">Monthly</text>
+              <text class="lab" x="260" y="304">Student</text>
+            </g>
+          </svg>
+          <figcaption>Monthly cost for 1 to 12 visits. Monthly beats a day pass from 4 visits and a punch card from 5. Student beats a day pass from 3.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap" id="gear" aria-labelledby="gear-h">
+    <div class="gear">
+      <div class="sec-head">
+        <h2 id="gear-h">Gear rental</h2>
+        <p>Rent per visit, pay at the desk. Shoes are cleaned between renters. Members rent at the lower column; day pass, punch card and student prices are the standard column.</p>
+      </div>
+      <div class="rack">
+        <table>
+          <caption>Sample rental prices per visit.</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Standard</th><th scope="col">Monthly member</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Climbing shoes</th><td class="tnum">$6</td><td class="tnum">$0</td></tr>
+            <tr><th scope="row">Harness</th><td class="tnum">$5</td><td class="tnum">$2.50</td></tr>
+            <tr><th scope="row">Belay device</th><td class="tnum">$3</td><td class="tnum">$1.50</td></tr>
+            <tr><th scope="row">Chalk bag</th><td class="tnum">$3</td><td class="tnum">$1.50</td></tr>
+            <tr class="set"><th scope="row">Full set<small>Shoes, harness and belay device</small></th><td class="tnum">$12</td><td class="tnum">$4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="plans-band">
+    <section class="wrap" id="cancel" aria-labelledby="cancel-h">
+      <div class="cancel">
+        <div>
+          <h2 id="cancel-h">How cancelling works</h2>
+          <ol class="steps">
+            <li><p>Open your account on the website, or ask at the front desk.</p></li>
+            <li><p>Choose Cancel membership and confirm. The confirmation names the date your access ends.</p></li>
+            <li><p>You keep access to the end of the month you already paid for. No fee and no phone call.</p></li>
+          </ol>
+        </div>
+        <dl class="rules">
+          <div class="m"><dt><i></i>Monthly</dt><dd>Cancel before the 1st and you are not charged again. A month already charged is not refunded, except within 48 hours of the first charge. You can pause for up to 2 months a year at no cost.</dd></div>
+          <div class="s"><dt><i></i>Student</dt><dd>Cancels the same way. If your ID is not verified at the start of a term, the rate moves to the monthly price on the 1st, and we email you 14 days before.</dd></div>
+          <div class="p"><dt><i></i>Punch card</dt><dd>A card that was never punched is refunded within 14 days. A started card is not refunded, and its remaining visits stay valid for 12 months.</dd></div>
+          <div class="d"><dt><i></i>Day pass</dt><dd>Nothing to cancel. A day pass cannot be refunded once you have entered.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
 </main>
-<footer class="foot">
-<div class="shell">
-<p><strong>Sample Climbing Gym.</strong> This is a sample page. The gym, its prices, hours and policies are invented for demonstration, and checkout is not connected.</p>
-<p>Prices in US dollars.</p>
-</div>
+
+<footer>
+  <div class="wrap">
+    <span>Slabside Climbing is a sample gym. All names, prices and policies on this page are invented.</span>
+    <a href="#top">Back to top</a>
+  </div>
 </footer>
+
 <script>
-(function(){
-var X0=64,X1=470,Y0=392,Y1=28,MAXC=26,N0=1,N1=16;
-var P=[
-{k:"day",n:"Day pass",per:function(){return 24},tot:function(n){return 24*n}},
-{k:"card",n:"Ten-visit card",per:function(){return 19},tot:function(n){return 19*n}},
-{k:"month",n:"Monthly",per:function(n){return 79/n},tot:function(){return 79}},
-{k:"student",n:"Student",per:function(n){return 59/n},tot:function(){return 59}}
-];
-function xs(n){return X0+(n-N0)/(N1-N0)*(X1-X0)}
-function ys(c){return Y0-c/MAXC*(Y0-Y1)}
-function money(v){return"$"+(Math.abs(v-Math.round(v))<0.005?String(Math.round(v)):v.toFixed(2))}
-var range=document.getElementById("visits"),out=document.getElementById("vout"),list=document.getElementById("readout"),mk=document.getElementById("mk");
-function update(){
-var n=+range.value;
-out.textContent=n;
-mk.setAttribute("x1",xs(n).toFixed(1));mk.setAttribute("x2",xs(n).toFixed(1));
-var low=null;
-P.forEach(function(p){if(p.k!=="student"&&(low===null||p.per(n)<low.per(n)))low=p});
-P.forEach(function(p){
-var c=document.querySelector('.dot[data-k="'+p.k+'"]');
-var v=p.per(n);
-c.setAttribute("cx",xs(n).toFixed(1));
-c.setAttribute("cy",ys(Math.min(v,MAXC)).toFixed(1));
-c.setAttribute("r",v>MAXC?0:9);
-var li=list.querySelector('li[data-k="'+p.k+'"]');
-li.querySelector(".rv").textContent=money(v);
-li.querySelector(".rt").textContent=money(p.tot(n));
-li.querySelector(".rg").textContent=p.k==="student"?"ID needed":(p===low?"Lowest":"");
-li.classList.toggle("is-low",p===low);
-});
-}
-range.addEventListener("input",update);
-var pick=document.getElementById("pick");
-Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"),function(b){
-b.addEventListener("click",function(){pick.textContent=b.textContent+": sample only. Checkout is not connected on this page."});
-});
-update();
+(function () {
+  var range = document.getElementById("visits");
+  var out = document.getElementById("visits-out");
+  var verdict = document.getElementById("verdict");
+  var list = document.getElementById("costs");
+  var marker = document.getElementById("marker");
+  var X0 = 44, PX = 208 / 12, Y0 = 380, PY = 1.2;
+  var names = { day: "Day pass", punch: "Punch card", month: "Monthly", student: "Student" };
+  function money(n) { return "$" + n; }
+  function update() {
+    var n = parseInt(range.value, 10);
+    var cost = { day: 24 * n, punch: 20 * n, month: 89, student: 69 };
+    var open = ["day", "punch", "month"];
+    var best = open[0];
+    open.forEach(function (k) { if (cost[k] < cost[best]) best = k; });
+    var x = X0 + n * PX;
+    out.textContent = n;
+    marker.setAttribute("x1", x);
+    marker.setAttribute("x2", x);
+    Object.keys(cost).forEach(function (k) {
+      var dot = document.getElementById("dot-" + k);
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", Y0 - cost[k] * PY);
+      var li = list.querySelector('[data-id="' + k + '"]');
+      li.querySelector("b").textContent = money(cost[k]);
+      if (k === best) li.setAttribute("data-best", "true"); else li.removeAttribute("data-best");
+    });
+    var word = n === 1 ? "1 visit a month" : n + " visits a month";
+    var second = best === "month" ? "A punch card would cost " + money(cost.punch) + "." : "Monthly would cost " + money(cost.month) + ".";
+    verdict.textContent = "At " + word + ", " + names[best] + " at " + money(cost[best]) + " is the cheapest. " + second + (cost.student < cost[best] ? " With a student ID, " + money(cost.student) + "." : "");
+  }
+  range.addEventListener("input", update);
+  update();
+  var status = document.getElementById("buy-status");
+  Array.prototype.forEach.call(document.querySelectorAll(".buy"), function (b) {
+    b.addEventListener("click", function () {
+      status.textContent = "Sample page: you cannot " + b.textContent.toLowerCase() + " here, so nothing changed.";
+    });
+  });
 })();
 </script>
 </body>

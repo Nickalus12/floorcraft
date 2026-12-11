@@ -4,891 +4,522 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#1a0d0c">
-<title>Observing log, Wednesday night 9 Dec</title>
+<title>Tonight’s session - Observing log</title>
 <style>
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("../fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+:root{
+color-scheme:dark;
+--paper:oklch(0.15 0.022 25);
+--raised:oklch(0.2 0.03 25);
+--raised-2:oklch(0.27 0.055 26);
+--sunken:oklch(0.115 0.018 25);
+--twilight:oklch(0.19 0.04 25);
+--ink:oklch(0.89 0.07 45);
+--ink-2:oklch(0.78 0.085 38);
+--quiet:oklch(0.7 0.085 32);
+--line:oklch(0.36 0.065 27);
+--line-soft:oklch(0.26 0.045 26);
+--primary:oklch(0.72 0.18 30);
+--primary-ink:oklch(0.14 0.03 25);
+--arc:oklch(0.86 0.1 50);
+--arc-fill:oklch(0.3 0.07 27);
+--r-1:6px;
+--r-2:10px;
+--sans:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,monospace;
+--s-meta:13px;
+--s-sub:15px;
+--s-body:17px;
+--s-title:24px;
+--s-figure:40px;
 }
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 800;
-  font-style: normal;
-  font-display: swap;
+*{box-sizing:border-box}
+html{background:var(--paper);accent-color:var(--primary);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--s-body)/1.5 var(--sans);caret-color:var(--primary);scrollbar-color:var(--line) var(--paper);min-height:100vh}
+::selection{background:var(--primary);color:var(--primary-ink)}
+h1,h2,p,ol,ul,fieldset,figure{margin:0;padding:0}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+ol,ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--r-1)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:0}
+.meta{font-size:var(--s-meta);color:var(--quiet);line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:1480px;margin:0 auto;padding:16px 16px 64px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 24px;padding:0 0 12px}
+.mark{font-weight:700;font-size:var(--s-sub);color:var(--ink-2)}
+.layout{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1080px){
+.page{padding:20px 40px 80px}
+.layout{grid-template-columns:minmax(0,1fr) 390px;gap:48px;align-items:start}
 }
-:root {
-  color-scheme: dark;
-  --page: oklch(0.16 0.02 25);
-  --sunken: oklch(0.13 0.018 25);
-  --raised: oklch(0.205 0.03 25);
-  --raised-2: oklch(0.255 0.04 25);
-  --line: oklch(0.72 0.1 25 / 0.2);
-  --line-strong: oklch(0.72 0.1 25 / 0.42);
-  --ink: oklch(0.84 0.09 28);
-  --ink-2: oklch(0.74 0.09 27);
-  --ink-3: oklch(0.66 0.08 26);
-  --accent: oklch(0.72 0.17 35);
-  --accent-ink: oklch(0.15 0.02 25);
-  --amber: oklch(0.8 0.12 75);
-  --danger: oklch(0.76 0.15 22);
-  --sans: "Instrument Sans", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --r1: 6px;
-  --r2: 12px;
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
-  --s7: 48px;
+.lead{display:grid;gap:12px;padding-bottom:20px}
+@media (min-width:760px){
+.lead{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:40px;align-items:end}
 }
-* { box-sizing: border-box; }
-html { background: var(--page); accent-color: var(--accent); }
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.5;
-  font-optical-sizing: auto;
-  caret-color: var(--accent);
-  -webkit-text-size-adjust: 100%;
+h1{font-size:var(--s-title);line-height:1.15;font-weight:700;letter-spacing:-0.005em}
+.lead .meta{margin-top:8px;max-width:48ch}
+.facts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;font-size:var(--s-sub);color:var(--ink-2)}
+.facts b{font-weight:500;color:var(--ink)}
+.figure{display:grid;gap:4px}
+.figure .big{font-size:var(--s-figure);line-height:1.05;font-weight:600;color:var(--ink)}
+.figure .big small{font-size:var(--s-body);font-weight:400;color:var(--ink-2);margin-left:8px;font-family:var(--sans)}
+.figure .cmp{font-size:var(--s-sub);color:var(--ink-2)}
+.scrub{display:grid;gap:0;margin-top:4px}
+.scrub label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:var(--s-sub);color:var(--ink-2)}
+.scrub output{font-size:var(--s-body);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--primary);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--primary)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--primary);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--primary)}
+.queue-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-bottom:12px}
+h2{font-size:var(--s-body);font-weight:700;line-height:1.3}
+.filters{display:flex;gap:4px;max-width:100%;padding:4px;background:var(--sunken);border-radius:var(--r-2)}
+.filters button{min-height:44px;padding:0 10px;flex:1;white-space:nowrap;border:0;border-radius:var(--r-1);background:transparent;color:var(--ink-2);cursor:pointer;font-size:var(--s-sub);transition:background-color 120ms,color 120ms}
+.filters button[aria-pressed=true]{background:var(--raised-2);color:var(--ink);font-weight:700}
+.filters button:hover{color:var(--ink)}
+.filters .num{font-size:var(--s-meta);margin-left:6px;color:var(--quiet)}
+.axis,.row{display:grid;grid-template-columns:minmax(0,1fr);column-gap:20px}
+.axis{display:none}
+.axis-scale{position:relative;height:24px;font-size:var(--s-meta);color:var(--quiet)}
+.axis-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.axis-scale .a0{transform:none}
+.axis-scale .a4{transform:translateX(-100%)}
+.rows{border-top:1px solid var(--line-soft)}
+.row{grid-template-areas:"name actions" "strip strip" "status status";grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.tg{grid-area:name;display:flex;gap:12px;align-items:baseline;min-width:0}
+.ord{font-size:var(--s-meta);color:var(--quiet);width:1.25rem;flex:none}
+.nm{display:block;font-weight:700;font-size:var(--s-body)}
+.kind{display:block;font-size:var(--s-sub);color:var(--ink-2)}
+.acts{grid-area:actions;display:flex;gap:4px;align-items:center}
+.strip{grid-area:strip;display:block;width:100%;height:60px;background:var(--sunken);border-radius:var(--r-1)}
+.strip .tw{fill:var(--twilight)}
+.strip .gl{stroke:var(--line-soft);stroke-width:1;vector-effect:non-scaling-stroke}
+.strip .hz{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.strip .fill{fill:var(--arc-fill)}
+.strip .arc{fill:none;stroke:var(--arc);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.strip .nowl{stroke:var(--primary);stroke-width:2;vector-effect:non-scaling-stroke}
+.row.is-set .strip .arc{stroke:var(--quiet)}
+.row.is-set .strip .fill{fill:var(--line-soft)}
+.st{grid-area:status;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:var(--s-sub)}
+.stl{display:flex;align-items:baseline;gap:12px}
+.st b{font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;align-self:center}
+.st-up b{color:var(--ink)}
+.st-up .dot{background:var(--ink)}
+.st-low b{color:var(--ink-2)}
+.st-low .dot{background:var(--paper);border:4px solid var(--ink-2)}
+.st-rising b{color:var(--ink-2)}
+.st-rising .dot{border:2px solid var(--ink-2)}
+.st-set b{color:var(--quiet)}
+.st-set .dot{width:12px;height:4px;border-radius:2px;background:var(--quiet)}
+.st .alt{color:var(--ink)}
+.st .sub{color:var(--ink-2);font-size:var(--s-sub);display:flex;gap:0 12px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 20px;border-radius:var(--r-1);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:var(--s-body);font-weight:500;transition:background-color 120ms,border-color 120ms}
+.btn:hover{background:var(--raised-2);border-color:var(--quiet)}
+.btn:active{background:var(--raised)}
+.btn[disabled]{color:var(--quiet);cursor:progress}
+.btn-primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:700;min-height:56px;padding:0 28px;width:100%}
+.btn-primary:hover{background:oklch(0.78 0.17 32);border-color:oklch(0.78 0.17 32)}
+.btn-primary:active{background:oklch(0.66 0.18 30)}
+.btn-primary[disabled]{background:var(--raised-2);border-color:var(--raised-2);color:var(--ink-2)}
+.btn-quiet{border-color:transparent;color:var(--ink-2)}
+.btn-danger{border-color:var(--primary);color:var(--ink)}
+.menu{position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-1);cursor:pointer;color:var(--ink-2)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:hover,.menu[open] summary{background:var(--raised-2);color:var(--ink)}
+.menu:not([open]) .menu-list{display:none}
+.menu-list{position:absolute;right:0;top:52px;z-index:5;min-width:220px;padding:6px;background:var(--raised-2);border-radius:var(--r-2);box-shadow:0 1px 2px oklch(0.05 0.02 25/0.6),0 6px 14px -6px oklch(0.05 0.02 25/0.7);display:grid}
+.menu-list button{min-height:48px;padding:0 14px;text-align:left;border:0;border-radius:var(--r-1);background:transparent;cursor:pointer;font-size:var(--s-body)}
+.menu-list button:hover{background:var(--raised)}
+.empty{padding:32px 0;display:grid;gap:12px;justify-items:start;border-bottom:1px solid var(--line-soft)}
+.empty p{max-width:52ch;color:var(--ink-2)}
+.empty strong{display:block;font-size:var(--s-body);color:var(--ink);margin-bottom:4px}
+.sk{height:60px;background:var(--raised);border-radius:var(--r-1);margin:20px 0}
+.add{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-top:24px}
+.field{display:grid;gap:6px}
+.field>label,.field>legend{font-size:var(--s-sub);color:var(--ink-2)}
+.add .field{flex:1 1 16rem}
+select,input[type=time],input[type=number],textarea{width:100%;min-height:48px;padding:0 12px;border-radius:var(--r-1);border:1px solid var(--line);background:var(--sunken);color:var(--ink)}
+textarea{padding:10px 12px;min-height:96px;resize:vertical;line-height:1.45}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px}
+.msg{font-size:var(--s-sub);color:var(--ink-2);min-height:1.4em}
+.panel{background:var(--raised);border-radius:var(--r-2);padding:24px 20px;display:grid;gap:20px}
+.panel h2{font-size:var(--s-body)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:grid;place-items:center;min-height:52px;border-radius:var(--r-1);background:var(--sunken);border:1px solid var(--line);cursor:pointer;font-family:var(--mono);font-weight:500;font-size:var(--s-body);color:var(--ink-2);transition:background-color 120ms,border-color 120ms}
+.seg label:hover{border-color:var(--quiet)}
+.seg input:checked+label{background:var(--raised-2);border:2px solid var(--primary);color:var(--ink);font-weight:700}
+.seg input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.seg-hint{display:flex;justify-content:space-between;font-size:var(--s-meta);color:var(--quiet);margin-top:6px}
+.err{font-size:var(--s-sub);color:var(--ink);display:none;align-items:center;gap:8px}
+.err::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary);flex:none}
+.field.bad .err{display:flex}
+.field.bad select,.field.bad input[type=number]{border:2px solid var(--primary)}
+.log{margin-top:40px;display:grid;gap:4px}
+.log-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px}
+.entry{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.entry .top-line{display:flex;gap:12px;align-items:baseline}
+.entry .t{font-size:var(--s-sub);color:var(--ink-2)}
+.entry .who{font-weight:700}
+.entry .conds{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--s-sub);color:var(--ink-2)}
+.entry .conds b{font-weight:500;color:var(--ink)}
+.entry .note{font-size:var(--s-sub);color:var(--ink);max-width:56ch}
+dialog{background:var(--raised-2);color:var(--ink);border:0;border-radius:var(--r-2);padding:24px;max-width:min(420px,calc(100vw - 32px));box-shadow:0 1px 2px oklch(0.05 0.02 25/0.6),0 10px 20px -8px oklch(0.05 0.02 25/0.8)}
+dialog::backdrop{background:oklch(0.08 0.02 25/0.8)}
+dialog h2{margin-bottom:8px}
+dialog p{color:var(--ink-2);margin-bottom:20px}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.live{position:fixed;left:16px;right:16px;bottom:16px;z-index:10;pointer-events:none;display:flex;justify-content:center}
+.live p{background:var(--raised-2);border:1px solid var(--primary);padding:12px 16px;border-radius:var(--r-1);box-shadow:0 1px 2px oklch(0.05 0.02 25/0.6),0 6px 14px -6px oklch(0.05 0.02 25/0.7);display:none;max-width:44ch}
+.live p.on{display:block}
+@media (min-width:760px){
+.axis,.row{grid-template-columns:11rem minmax(0,1fr) 10.5rem 8rem}
+.axis{display:grid;padding-bottom:4px}
+.axis-scale{grid-column:2}
+.row{grid-template-areas:"name strip status actions";align-items:center;padding:14px 0;row-gap:0}
+.st{display:grid;gap:2px}
+.st .sub{font-size:var(--s-meta)}
+.strip{height:64px}
 }
-::selection { background: var(--accent); color: var(--accent-ink); }
-a { text-underline-offset: 3px; }
-h1, h2, h3, p { margin: 0; }
-h1 { font-size: 2.35rem; line-height: 1.08; font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; }
-h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 650; text-wrap: balance; }
-p { text-wrap: pretty; }
-button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.shell {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: var(--s5) clamp(16px, 3vw, 40px) var(--s7);
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-areas:
-    "top top"
-    "head head"
-    "strip strip"
-    "queue side";
-  column-gap: var(--s6);
-  row-gap: var(--s5);
+@media (min-width:760px) and (max-width:1079px){
+.axis,.row{grid-template-columns:9.5rem minmax(0,1fr) 10rem 8rem}
 }
-.top { grid-area: top; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); color: var(--ink-2); font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 650; }
-.sample {
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  padding: var(--s1) var(--s3);
-  border-radius: var(--r1);
-  background: var(--raised);
-  color: var(--ink-2);
-  text-transform: uppercase;
-  font-weight: 650;
-}
-.head { grid-area: head; display: grid; gap: var(--s2); }
-.head p { color: var(--ink-2); max-width: 70ch; }
-.panel { background: var(--raised); border-radius: var(--r2); padding: var(--s5); }
-.strip { grid-area: strip; background: var(--sunken); border-radius: var(--r2); padding: var(--s5); display: grid; gap: var(--s4); }
-.strip-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s4); flex-wrap: wrap; }
-.strip-head p { color: var(--ink-3); font-size: 0.875rem; max-width: 62ch; margin-top: var(--s1); }
-.readout { display: flex; align-items: baseline; gap: var(--s3); }
-.readout output { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 2.35rem; font-weight: 600; line-height: 1; color: var(--accent); }
-.plot { width: 100%; min-width: 0; }
-.plot svg { display: block; width: 100%; height: auto; overflow: visible; }
-.plot text { paint-order: stroke; stroke: var(--sunken); stroke-width: 3px; stroke-linejoin: round; font-family: var(--mono); font-size: 12px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
-.plot .dark-band { fill: var(--page); }
-.plot .twilight { fill: var(--raised); }
-.plot .grid { stroke: var(--line); stroke-width: 1; }
-.plot .limit { stroke: var(--amber); stroke-width: 1; stroke-dasharray: 5 5; opacity: 0.8; }
-.plot .limit-text { fill: var(--amber); }
-.plot .horizon { stroke: var(--line-strong); stroke-width: 1.5; }
-.plot .moon { stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
-.plot .arc { fill: none; stroke: var(--ink-3); stroke-width: 1.75; stroke-linejoin: round; opacity: 0.75; }
-.plot .arc.sel { stroke: var(--accent); stroke-width: 3.5; opacity: 1; }
-.plot .tag { fill: var(--ink-2); font-weight: 600; }
-.plot .tag.sel { fill: var(--accent); }
-.plot .nowline { stroke: var(--accent); stroke-width: 2; }
-.plot .nowdot { fill: var(--accent); stroke: var(--sunken); stroke-width: 2; }
-.plot .nowchip { fill: var(--accent); }
-.plot .nowtext { fill: var(--accent-ink); font-weight: 700; stroke: none; }
-.scrub { display: grid; grid-template-columns: 1fr auto; gap: var(--s4); align-items: center; }
-.scrub label { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.875rem; }
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 48px;
-  background: transparent;
-  margin: 0;
-}
-input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--raised-2); }
-input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--raised-2); }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border-radius: 50%; background: var(--accent); border: 4px solid var(--sunken); }
-input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 4px solid var(--sunken); }
-.btn {
-  min-height: 48px;
-  padding: 0 var(--s5);
-  border-radius: var(--r1);
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink);
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color 120ms, border-color 120ms;
-}
-.btn:hover { background: var(--raised-2); }
-.btn:active { background: var(--raised-2); border-color: var(--ink-2); }
-.btn[disabled] { color: var(--ink-3); border-color: var(--line); cursor: not-allowed; background: transparent; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-size: 1.0625rem; }
-.btn.primary:hover { background: oklch(0.77 0.16 35); }
-.btn.primary:active { background: oklch(0.68 0.17 35); }
-.btn.primary[disabled] { background: var(--raised-2); border-color: var(--raised-2); color: var(--ink-3); }
-.btn.quiet { border-color: transparent; color: var(--ink-2); padding: 0 var(--s3); }
-.btn.quiet:hover { color: var(--ink); }
-.queue { grid-area: queue; display: grid; gap: var(--s4); align-content: start; }
-.queue-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; }
-.seg { display: inline-flex; background: var(--sunken); border-radius: var(--r1); padding: 3px; gap: 3px; }
-.seg button { min-height: 42px; padding: 0 var(--s4); border: 0; border-radius: 4px; background: transparent; color: var(--ink-2); font-weight: 650; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--raised-2); color: var(--ink); }
-.seg .n { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-3); margin-left: var(--s1); font-weight: 400; }
-.rows { list-style: none; margin: 0; padding: 0; }
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.5rem 9.5rem auto;
-  grid-template-areas: "who alt state acts";
-  align-items: center;
-  column-gap: var(--s4);
-  padding: var(--s3) var(--s3);
-  margin: 0 calc(var(--s3) * -1);
-  border-radius: var(--r1);
-  border-top: 1px solid var(--line);
-}
-.rows .row:first-child { border-top-color: transparent; }
-.row.sel { background: var(--raised); border-top-color: transparent; }
-.row.sel + .row { border-top-color: transparent; }
-.who { grid-area: who; min-width: 0; text-align: left; background: none; border: 0; padding: var(--s2) 0; cursor: pointer; display: grid; gap: 2px; border-radius: var(--r1); }
-.who .nm { font-weight: 650; font-size: 1.1875rem; display: flex; gap: var(--s3); align-items: baseline; min-width: 0; }
-.who .nm .id { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.who .nm .long { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: var(--ink-2); font-weight: 400; }
-.who .meta { color: var(--ink-3); font-size: 0.875rem; }
-.row.sel .who .nm .id { color: var(--accent); }
-.altc { grid-area: alt; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 1.375rem; font-weight: 600; }
-.altc small { display: none; font-family: var(--sans); font-size: 0.8125rem; font-weight: 400; color: var(--ink-3); margin-right: var(--s1); }
-.stc { grid-area: state; display: grid; gap: 1px; }
-.st { font-weight: 650; }
-.when { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.875rem; color: var(--ink-2); }
-.st-up .st { color: var(--ink); }
-.st-low .st, .st-low .altc { color: var(--amber); }
-.st-rising .st { color: var(--ink-2); }
-.st-set .st, .st-never .st, .st-set .altc, .st-never .altc { color: var(--ink-3); }
-.acts { grid-area: acts; display: flex; gap: var(--s1); align-items: center; }
-.confirm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; padding-top: var(--s3); }
-.confirm p { font-weight: 650; }
-.confirm .acts { gap: var(--s2); }
-.btn.danger { border-color: var(--danger); color: var(--danger); }
-.add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: end; padding-top: var(--s4); border-top: 1px solid var(--line); }
-.status { min-height: 1.5rem; font-size: 0.9375rem; color: var(--ink-2); display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
-.status.err { color: var(--danger); }
-.empty { padding: var(--s6) var(--s4); text-align: center; background: var(--sunken); border-radius: var(--r2); display: grid; gap: var(--s3); justify-items: center; }
-.empty p { max-width: 44ch; color: var(--ink-2); }
-.empty strong { color: var(--ink); font-weight: 650; display: block; }
-.side { grid-area: side; display: grid; gap: var(--s5); align-content: start; }
-.form { display: grid; gap: var(--s4); }
-.field { display: grid; gap: var(--s2); min-width: 0; }
-.field > label, legend { font-size: 0.9375rem; color: var(--ink-2); font-weight: 650; padding: 0; }
-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s2); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
-input[type="time"], input[type="number"], select, textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: var(--s2) var(--s3);
-  background: var(--sunken);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r1);
-  color: var(--ink);
-}
-input[type="time"], input[type="number"] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-textarea { resize: vertical; min-height: 84px; line-height: 1.45; }
-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
-select[disabled] { color: var(--ink-3); }
-.hint { color: var(--ink-3); font-size: 0.875rem; }
-.err-text { color: var(--danger); font-size: 0.9375rem; font-weight: 650; }
-[aria-invalid="true"] { border-color: var(--danger) !important; }
-.choices { display: grid; gap: var(--s2); }
-.choices.five { grid-template-columns: repeat(5, 1fr); }
-.choices.three { grid-template-columns: repeat(3, 1fr); }
-.choice { position: relative; }
-.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.choice span { display: grid; place-items: center; min-height: 52px; border-radius: var(--r1); background: var(--sunken); border: 1px solid var(--line-strong); font-weight: 650; }
-.choice .num { font-family: var(--mono); font-size: 1.25rem; }
-.choice input:checked + span { background: var(--raised-2); border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
-.log-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.log-list li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); column-gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--log-line, var(--line)); }
-.log-list li:first-child { border-top: 0; }
-.log-list .tm { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); padding-top: 2px; }
-.log-list .tg { font-weight: 650; }
-.log-list .cond { display: flex; flex-wrap: wrap; column-gap: var(--s4); color: var(--ink-2); font-size: 0.9375rem; font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.log-list .note { color: var(--ink-2); font-size: 0.9375rem; margin-top: var(--s1); overflow-wrap: anywhere; }
-.logbox { display: grid; gap: var(--s3); }
-.logbox-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
-.logbox-head .n { color: var(--ink-3); font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 880px) {
-  body { font-size: 17px; }
-  h1 { font-size: 1.95rem; }
-  .shell {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "top" "head" "strip" "queue" "side";
-    padding-top: var(--s4);
-  }
-  .strip, .panel { padding: var(--s4); }
-  .readout output { font-size: 2rem; }
-  .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "who who" "state alt" "acts acts";
-    row-gap: var(--s1);
-  }
-  .altc { text-align: right; }
-  .altc small { display: inline; }
-  .stc { grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: baseline; }
-  .acts { justify-content: flex-start; }
-  .add { grid-template-columns: 1fr; }
-  .two { grid-template-columns: 1fr; }
-  .add .btn { width: 100%; }
-  .scrub { grid-template-columns: 1fr; }
-  .scrub .btn { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
-}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="shell">
-  <div class="top">
-    <span>Observing log</span>
-    <span class="sample">Sample data</span>
-  </div>
-
-  <header class="head">
-    <h1 id="title">Wednesday night, 9 Dec</h1>
-    <p id="lede"></p>
-  </header>
-
-  <section class="strip" aria-labelledby="strip-h">
-    <div class="strip-head">
-      <div>
-        <h2 id="strip-h">Altitude, 18:00 to 07:00</h2>
-        <p>Sample site at 33.0° N, sample date 9 Dec. Each arc is computed from the target's catalog coordinates. Usable means above 10°, the dashed line.</p>
-      </div>
-      <div class="readout" aria-live="off">
-        <span class="hint">Showing</span>
-        <output id="clock" for="t" class="mono">23:10</output>
-      </div>
-    </div>
-    <div class="plot" id="plot"></div>
-    <div class="scrub">
-      <label for="t">Time tonight</label>
-      <input id="t" type="range" min="1080" max="1860" step="5" value="1390">
-      <button class="btn" id="now" type="button">Use clock time</button>
-    </div>
-  </section>
-
-  <section class="queue" aria-labelledby="q-h">
-    <div class="queue-head">
-      <h2 id="q-h">Queue for tonight</h2>
-      <div class="seg" role="group" aria-label="Filter queue">
-        <button type="button" data-view="all" aria-pressed="true">All<span class="n" id="n-all">0</span></button>
-        <button type="button" data-view="up" aria-pressed="false">Up now<span class="n" id="n-up">0</span></button>
-      </div>
-    </div>
-    <div id="qlist"></div>
-    <div class="status" id="qstatus" role="status"></div>
-    <form class="add" id="add" novalidate>
-      <div class="field">
-        <label for="addsel">Add a club target</label>
-        <select id="addsel" aria-describedby="adderr"></select>
-        <span class="err-text" id="adderr" hidden></span>
-      </div>
-      <button class="btn" type="submit" id="addbtn">Add to queue</button>
-    </form>
-  </section>
-
-  <div class="side">
-    <section class="panel" aria-labelledby="f-h">
-      <form class="form" id="logform" novalidate>
-        <h2 id="f-h">Log an observation</h2>
-        <div class="two">
-          <div class="field">
-            <label for="ftarget">Target</label>
-            <select id="ftarget" aria-describedby="e-target" required></select>
-            <span class="err-text" id="e-target" hidden></span>
-          </div>
-          <div class="field">
-            <label for="ftime">Time</label>
-            <input id="ftime" type="time" value="23:10" aria-describedby="e-time" required>
-            <span class="err-text" id="e-time" hidden></span>
-          </div>
-        </div>
-        <fieldset aria-describedby="e-seeing" id="seeing-set">
-          <legend>Seeing, Antoniadi scale</legend>
-          <div class="choices five">
-            <label class="choice"><input type="radio" name="seeing" value="I"><span class="num">I</span></label>
-            <label class="choice"><input type="radio" name="seeing" value="II"><span class="num">II</span></label>
-            <label class="choice"><input type="radio" name="seeing" value="III"><span class="num">III</span></label>
-            <label class="choice"><input type="radio" name="seeing" value="IV"><span class="num">IV</span></label>
-            <label class="choice"><input type="radio" name="seeing" value="V"><span class="num">V</span></label>
-          </div>
-          <span class="hint">I is perfectly steady, V is boiling.</span>
-          <span class="err-text" id="e-seeing" hidden></span>
-        </fieldset>
-        <fieldset>
-          <legend>Transparency</legend>
-          <div class="choices three">
-            <label class="choice"><input type="radio" name="transp" value="Poor"><span>Poor</span></label>
-            <label class="choice"><input type="radio" name="transp" value="Fair" checked><span>Fair</span></label>
-            <label class="choice"><input type="radio" name="transp" value="Good"><span>Good</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="flm">Limiting magnitude, naked eye</label>
-          <input id="flm" type="number" inputmode="decimal" step="0.1" placeholder="5.8" aria-describedby="e-lm">
-          <span class="hint" id="h-lm">Between 3.0 and 7.5. Leave blank if not measured.</span>
-          <span class="err-text" id="e-lm" hidden></span>
-        </div>
-        <div class="field">
-          <label for="fnote">Notes</label>
-          <textarea id="fnote" rows="3" placeholder="Eyepiece, filter, what you saw"></textarea>
-        </div>
-        <button class="btn primary" type="submit" id="fsubmit">Log observation</button>
-        <div class="status" id="fstatus" role="status"></div>
-      </form>
-    </section>
-
-    <section class="logbox" aria-labelledby="l-h">
-      <div class="logbox-head">
-        <h2 id="l-h">Logged tonight</h2>
-        <span class="n" id="lcount"></span>
-      </div>
-      <div id="loglist"></div>
-    </section>
-  </div>
+<div class="page">
+<header class="top">
+<span class="mark">Observing log</span>
+<p class="meta">Sample data. Targets, times and altitudes are illustrative, not computed for a real site.</p>
+</header>
+<div class="layout">
+<main>
+<section class="lead" aria-labelledby="h-session">
+<div>
+<h1 id="h-session">Tonight’s session</h1>
+<div class="facts">
+<span>Dark <b class="num">19:05</b> to <b class="num">05:20</b></span>
+<span>Moon down from <b class="num">22:04</b></span>
+</div>
+</div>
+<div>
+<div class="figure" aria-live="polite">
+<div class="big num" id="fig-up">5 of 6<small>above the horizon</small></div>
+<p class="cmp" id="fig-cmp">3 of 6 are still up at dawn, 05:20.</p>
+</div>
+<div class="scrub">
+<label for="clock"><span>Check the sky at</span><output id="clock-out" class="num" for="clock">23:45</output></label>
+<input id="clock" type="range" min="0" max="720" step="5" value="345">
+</div>
+</div>
+</section>
+<section aria-labelledby="h-queue">
+<div class="queue-head">
+<h2 id="h-queue">Queue</h2>
+<div class="filters" role="group" aria-label="Show targets">
+<button type="button" data-filter="all" aria-pressed="true">All<span class="num" id="n-all">6</span></button>
+<button type="button" data-filter="up" aria-pressed="false">Up now<span class="num" id="n-up">5</span></button>
+<button type="button" data-filter="dawn" aria-pressed="false">Up at dawn<span class="num" id="n-dawn">3</span></button>
+</div>
+</div>
+<div class="axis" aria-hidden="true">
+<div class="axis-scale" id="axis"></div>
+</div>
+<div id="queue-body" aria-busy="true">
+<div class="sk"></div><div class="sk"></div><div class="sk"></div>
+</div>
+<form class="add" id="add-form" novalidate>
+<div class="field">
+<label for="add-pick">Add a target</label>
+<select id="add-pick"></select>
+</div>
+<button class="btn" type="submit" id="add-btn" aria-describedby="add-msg">Add to queue</button>
+<p class="msg" id="add-msg" style="flex-basis:100%"></p>
+</form>
+</section>
 </main>
-
+<aside aria-label="Logging">
+<form class="panel" id="log-form" novalidate>
+<h2>Log an observation</h2>
+<div class="field" id="f-target">
+<label for="log-target">Target</label>
+<select id="log-target" aria-describedby="e-target"></select>
+<p class="err" id="e-target">Choose a target. The queue has none to log.</p>
+</div>
+<div class="field">
+<label for="log-time">Time</label>
+<input id="log-time" type="time" value="23:45">
+</div>
+<fieldset class="field">
+<legend>Seeing</legend>
+<div class="seg" id="seg-seeing"></div>
+<div class="seg-hint"><span>1 boiling</span><span>5 steady</span></div>
+</fieldset>
+<fieldset class="field">
+<legend>Transparency</legend>
+<div class="seg" id="seg-trans"></div>
+<div class="seg-hint"><span>1 hazy</span><span>5 crisp</span></div>
+</fieldset>
+<div class="field" id="f-lm">
+<label for="log-lm">Limiting magnitude</label>
+<input id="log-lm" type="number" inputmode="decimal" step="0.1" value="5.8" class="num" aria-describedby="e-lm">
+<p class="err" id="e-lm">Limiting magnitude runs from 2.0 to 7.5. Re-read it at the zenith.</p>
+</div>
+<div class="field">
+<label for="log-note">Notes</label>
+<textarea id="log-note" placeholder="Eyepiece, filter, what you saw"></textarea>
+</div>
+<button class="btn btn-primary" type="submit" id="log-btn">Log observation</button>
+</form>
+<section class="log" aria-labelledby="h-log">
+<div class="log-head">
+<h2 id="h-log">Logged tonight</h2>
+<span class="meta num" id="log-count">2</span>
+</div>
+<div id="log-body"></div>
+</section>
+</aside>
+</div>
+</div>
+<dialog id="confirm" aria-labelledby="c-title">
+<h2 id="c-title">Remove from the queue?</h2>
+<p id="c-text"></p>
+<div class="dlg-actions">
+<button class="btn btn-quiet" type="button" id="c-keep" autofocus>Keep it</button>
+<button class="btn btn-danger" type="button" id="c-go">Remove</button>
+</div>
+</dialog>
+<div class="live" aria-live="polite"><p id="toast"></p></div>
 <script>
-(function () {
-  var SITE = { lat: 33.0 };
-  var MIN_ALT = 10;
-  var LOW_ALT = 25;
-  var T0 = 18;
-  var T1 = 31;
-  var DARK_START = 19;
-  var DARK_END = 29.333;
-  var MOON_RISE = 27.667;
-  var STORE = "observing-log-sample-v1";
-
-  var CATALOG = [
-    { id: "M31", name: "Andromeda Galaxy", kind: "galaxy", con: "And", mag: 3.4, ra: 0.712, dec: 41.27 },
-    { id: "M33", name: "Triangulum Galaxy", kind: "galaxy", con: "Tri", mag: 5.7, ra: 1.564, dec: 30.66 },
-    { id: "NGC 869", name: "Double Cluster, h Persei", kind: "open cluster", con: "Per", mag: 3.7, ra: 2.32, dec: 57.13 },
-    { id: "M45", name: "Pleiades", kind: "open cluster", con: "Tau", mag: 1.6, ra: 3.79, dec: 24.12 },
-    { id: "M1", name: "Crab Nebula", kind: "supernova remnant", con: "Tau", mag: 8.4, ra: 5.575, dec: 22.01 },
-    { id: "M42", name: "Orion Nebula", kind: "emission nebula", con: "Ori", mag: 4.0, ra: 5.588, dec: -5.39 },
-    { id: "M35", name: "Open cluster in Gemini", kind: "open cluster", con: "Gem", mag: 5.3, ra: 6.148, dec: 24.33 },
-    { id: "M37", name: "Open cluster in Auriga", kind: "open cluster", con: "Aur", mag: 6.2, ra: 5.87, dec: 32.55 },
-    { id: "M36", name: "Open cluster in Auriga", kind: "open cluster", con: "Aur", mag: 6.3, ra: 5.602, dec: 34.14 },
-    { id: "M44", name: "Beehive Cluster", kind: "open cluster", con: "Cnc", mag: 3.7, ra: 8.667, dec: 19.67 },
-    { id: "M81", name: "Bode\u2019s Galaxy", kind: "galaxy", con: "UMa", mag: 6.9, ra: 9.926, dec: 69.07 },
-    { id: "M13", name: "Hercules Globular Cluster", kind: "globular cluster", con: "Her", mag: 5.8, ra: 16.695, dec: 36.46 },
-    { id: "M15", name: "Pegasus Globular Cluster", kind: "globular cluster", con: "Peg", mag: 6.2, ra: 21.5, dec: 12.17 },
-    { id: "M2", name: "Aquarius Globular Cluster", kind: "globular cluster", con: "Aqr", mag: 6.5, ra: 21.558, dec: -0.82 },
-    { id: "NGC 253", name: "Sculptor Galaxy", kind: "galaxy", con: "Scl", mag: 7.1, ra: 0.792, dec: -25.29 }
-  ];
-
-  var state = {
-    queue: ["M31", "M33", "NGC 869", "M45", "M1", "M42"],
-    log: [
-      { id: "M31", time: "19:45", seeing: "III", transp: "Good", lm: 5.8, note: "Dust lane visible at 25 mm. M32 and M110 both seen." },
-      { id: "M33", time: "20:30", seeing: "III", transp: "Fair", lm: 5.6, note: "Averted vision only. Spiral arm hint at the northern edge." }
-    ],
-    t: 23 + 10 / 60,
-    view: "all",
-    sel: "M31",
-    confirm: null,
-    undo: null
-  };
-
-  try {
-    var saved = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (saved && Array.isArray(saved.queue) && Array.isArray(saved.log)) {
-      state.queue = saved.queue.filter(function (id) { return find(id); });
-      state.log = saved.log;
-    }
-  } catch (e) {}
-
-  var h = location.hash.replace(/^#/, "");
-  if (h) {
-    var hp = new URLSearchParams(h);
-    if (hp.get("view") === "up") state.view = "up";
-    if (hp.get("sel") && find(hp.get("sel"))) state.sel = hp.get("sel");
-    if (hp.get("t") && !isNaN(+hp.get("t"))) {
-      var tv = +hp.get("t");
-      if (tv >= T0 * 60 && tv <= T1 * 60) state.t = tv / 60;
-    }
-  }
-
-  function $(id) { return document.getElementById(id); }
-  function find(id) {
-    for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i];
-    return null;
-  }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function hhmm(t) {
-    var m = Math.round(t * 60);
-    var hh = Math.floor(m / 60) % 24;
-    return pad(hh) + ":" + pad(m % 60);
-  }
-  function toT(str) {
-    var p = str.split(":");
-    var v = +p[0] + +p[1] / 60;
-    return v < T0 - 6 ? v + 24 : v;
-  }
-  function altAt(o, t) {
-    var lst = 5.2 + (t - 24) * 1.0027;
-    var hr = (lst - o.ra) * 15 * Math.PI / 180;
-    var la = SITE.lat * Math.PI / 180;
-    var d = o.dec * Math.PI / 180;
-    return Math.asin(Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(hr)) * 180 / Math.PI;
-  }
-  function status(o, t) {
-    var a = altAt(o, t);
-    var step = 1 / 12;
-    var x;
-    if (a >= MIN_ALT) {
-      for (x = t; x <= T1; x += step) if (altAt(o, x) < MIN_ALT) return { alt: a, state: a < LOW_ALT ? "low" : "up", label: a < LOW_ALT ? "Low" : "Up", when: "sets " + hhmm(x) };
-      return { alt: a, state: a < LOW_ALT ? "low" : "up", label: a < LOW_ALT ? "Low" : "Up", when: "up to dawn" };
-    }
-    for (x = t; x <= T1; x += step) if (altAt(o, x) >= MIN_ALT) return { alt: a, state: "rising", label: "Rising", when: "up " + hhmm(x) };
-    var last = null;
-    for (x = T0; x < t; x += step) if (altAt(o, x) >= MIN_ALT) last = x;
-    if (last !== null) return { alt: a, state: "set", label: "Set", when: "set " + hhmm(last) };
-    return { alt: a, state: "never", label: "Not up", when: "below 10° tonight" };
-  }
-  function fmtAlt(a) { return (a < 0 ? "−" : "") + Math.abs(Math.round(a)) + "°"; }
-
-  function persist() {
-    try {
-      localStorage.setItem(STORE, JSON.stringify({ queue: state.queue, log: state.log }));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-  function syncHash() {
-    var p = new URLSearchParams();
-    if (state.view === "up") p.set("view", "up");
-    if (state.sel) p.set("sel", state.sel);
-    p.set("t", String(Math.round(state.t * 60)));
-    try { history.replaceState(null, "", "#" + p.toString()); } catch (e) {}
-  }
-
-  function renderHead() {
-    $("title").textContent = "Wednesday night, 9 Dec: " + state.queue.length + " queued, " + state.log.length + " logged";
-    $("lede").textContent = "Dark from 19:00 to 05:20. Moon rises at 03:40, 22% lit. Sunrise 06:53. All site, sky and club figures on this page are sample data.";
-  }
-
-  function renderPlot() {
-    var box = $("plot");
-    var W = Math.max(280, Math.floor(box.clientWidth));
-    var narrow = W < 560;
-    var H = narrow ? 260 : 280;
-    var ml = 34, mr = 10, mt = 26, mb = 28;
-    var pw = W - ml - mr, ph = H - mt - mb;
-    function X(t) { return ml + (t - T0) / (T1 - T0) * pw; }
-    function Y(a) { return mt + (1 - a / 90) * ph; }
-    var s = [];
-    s.push('<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(plotLabel()) + '">');
-    s.push('<defs><clipPath id="clip"><rect x="' + ml + '" y="' + (mt - 6) + '" width="' + pw + '" height="' + (ph + 6) + '"/></clipPath></defs>');
-    s.push('<rect class="twilight" x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '"/>');
-    s.push('<rect class="dark-band" x="' + X(DARK_START) + '" y="' + mt + '" width="' + (X(DARK_END) - X(DARK_START)) + '" height="' + ph + '"/>');
-    var step = narrow ? 3 : 1;
-    for (var hr = T0; hr <= T1; hr++) {
-      var x = X(hr);
-      s.push('<line class="grid" x1="' + x + '" x2="' + x + '" y1="' + mt + '" y2="' + (mt + ph) + '"/>');
-      if ((hr - T0) % (narrow ? 3 : 2) === 0) s.push('<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + pad(hr % 24) + ":00</text>");
-    }
-    [0, 30, 60, 90].forEach(function (a) {
-      if (a === 0 || a === 90) return;
-      s.push('<line class="grid" x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + Y(a) + '" y2="' + Y(a) + '"/>');
-      s.push('<text x="' + (ml - 6) + '" y="' + (Y(a) + 4) + '" text-anchor="end">' + a + "°</text>");
-    });
-    s.push('<line class="horizon" x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>');
-    s.push('<text x="' + (ml - 6) + '" y="' + (Y(0) + 4) + '" text-anchor="end">0°</text>');
-    s.push('<line class="limit" x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + Y(MIN_ALT) + '" y2="' + Y(MIN_ALT) + '"/>');
-    s.push('<text class="limit-text" x="' + (ml - 6) + '" y="' + (Y(MIN_ALT) + 4) + '" text-anchor="end">10°</text>');
-    s.push('<line class="moon" x1="' + X(MOON_RISE) + '" x2="' + (ml + pw - 2) + '" y1="' + (Y(0) - 7) + '" y2="' + (Y(0) - 7) + '"/>');
-    s.push('<text x="' + (X(MOON_RISE) - 6) + '" y="' + (Y(0) - 3) + '" text-anchor="end">Moon up</text>');
-    var tags = [];
-    var items = state.queue.map(find).filter(Boolean);
-    items.sort(function (a, b) { return (a.id === state.sel) - (b.id === state.sel); });
-    items.forEach(function (o) {
-      var d = "", pen = false, best = -99, bt = T0;
-      for (var t = T0; t <= T1 + 0.001; t += 1 / 12) {
-        var a = altAt(o, t);
-        if (a > best) { best = a; bt = t; }
-        d += (pen ? "L" : "M") + X(t).toFixed(1) + " " + Y(a).toFixed(1);
-        pen = true;
-      }
-      var sel = o.id === state.sel;
-      s.push('<path class="arc' + (sel ? " sel" : "") + '" d="' + d + '" clip-path="url(#clip)"/>');
-      if (best > 3) tags.push({ id: o.id, x: X(bt), y: Y(best) - 7, sel: sel });
-    });
-    tags.sort(function (a, b) { return a.x - b.x; });
-    var placed = [];
-    tags.forEach(function (g) {
-      var w = g.id.length * 7.4 + 4;
-      var y = g.y, tries = 0;
-      var clash = true;
-      while (clash && tries < 8) {
-        clash = false;
-        for (var i = 0; i < placed.length; i++) {
-          var p = placed[i];
-          if (Math.abs(p.x - g.x) < (p.w + w) / 2 + 2 && Math.abs(p.y - y) < 14) { clash = true; y += 14; break; }
-        }
-        tries++;
-      }
-      y = Math.max(mt + 10, Math.min(y, Y(0) - 18));
-      placed.push({ x: g.x, y: y, w: w });
-      s.push('<text class="tag' + (g.sel ? " sel" : "") + '" x="' + g.x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle">' + esc(g.id) + "</text>");
-    });
-    var nx = X(state.t);
-    s.push('<line class="nowline" x1="' + nx + '" x2="' + nx + '" y1="' + (mt - 4) + '" y2="' + (mt + ph) + '"/>');
-    state.queue.map(find).forEach(function (o) {
-      var a = altAt(o, state.t);
-      if (a >= 0) s.push('<circle class="nowdot" cx="' + nx + '" cy="' + Y(a) + '" r="5"/>');
-    });
-    var cw = 46;
-    var cx = Math.max(ml, Math.min(nx - cw / 2, ml + pw - cw));
-    s.push('<rect class="nowchip" x="' + cx + '" y="0" width="' + cw + '" height="20" rx="4"/>');
-    s.push('<text class="nowtext" x="' + (cx + cw / 2) + '" y="14" text-anchor="middle">' + hhmm(state.t) + "</text>");
-    s.push("</svg>");
-    box.innerHTML = s.join("");
-  }
-  function plotLabel() {
-    var up = state.queue.map(find).filter(function (o) { return o && status(o, state.t).alt >= MIN_ALT; }).length;
-    return "Altitude of queued targets from 18:00 to 07:00. At " + hhmm(state.t) + ", " + up + " of " + state.queue.length + " are above 10 degrees. The queue list gives each target's altitude and set time.";
-  }
-
-  function renderQueue() {
-    var items = state.queue.map(find).filter(Boolean);
-    var rows = items.map(function (o) { return { o: o, s: status(o, state.t) }; });
-    var upCount = rows.filter(function (r) { return r.s.alt >= MIN_ALT; }).length;
-    $("n-all").textContent = rows.length;
-    $("n-up").textContent = upCount;
-    document.querySelectorAll(".seg button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
-    });
-    var shown = state.view === "up" ? rows.filter(function (r) { return r.s.alt >= MIN_ALT; }) : rows;
-    var box = $("qlist");
-    if (!rows.length) {
-      box.innerHTML = '<div class="empty"><p><strong>Nothing queued for tonight.</strong>Pick a club target below to start the night’s list.</p></div>';
-      return;
-    }
-    if (!shown.length) {
-      box.innerHTML = '<div class="empty"><p><strong>Nothing in the queue is above 10° at ' + hhmm(state.t) + '.</strong>Drag the time slider to a later hour, or show the whole queue.</p><button class="btn" type="button" data-view="all" id="showall">Show all ' + rows.length + "</button></div>";
-      return;
-    }
-    var html = ['<ul class="rows">'];
-    shown.forEach(function (r) {
-      var o = r.o, st = r.s;
-      var asking = state.confirm === o.id;
-      html.push('<li class="row st-' + st.state + (o.id === state.sel ? " sel" : "") + '" data-id="' + esc(o.id) + '">');
-      html.push('<button type="button" class="who" data-act="select" aria-pressed="' + (o.id === state.sel) + '"><span class="nm"><span class="id">' + esc(o.id) + '</span><span class="long">' + esc(o.name) + '</span></span><span class="meta">' + esc(o.kind) + " in " + esc(o.con) + ", mag " + o.mag.toFixed(1) + "</span></button>");
-      html.push('<div class="altc"><small>Altitude</small>' + fmtAlt(st.alt) + "</div>");
-      html.push('<div class="stc"><span class="st">' + st.label + '</span><span class="when">' + st.when + "</span></div>");
-      html.push('<div class="acts"><button type="button" class="btn quiet" data-act="log" aria-label="Log observation of ' + esc(o.id) + '">Log</button><button type="button" class="btn quiet" data-act="ask" aria-label="Remove ' + esc(o.id) + ' from queue">Remove</button></div>');
-      if (asking) {
-        html.push('<div class="confirm"><p>Remove ' + esc(o.id) + ' from tonight’s queue?</p><div class="acts"><button type="button" class="btn" data-act="keep">Keep ' + esc(o.id) + '</button><button type="button" class="btn danger" data-act="remove">Remove ' + esc(o.id) + "</button></div></div>");
-      }
-      html.push("</li>");
-    });
-    html.push("</ul>");
-    box.innerHTML = html.join("");
-  }
-
-  function renderAdd() {
-    var sel = $("addsel");
-    var avail = CATALOG.filter(function (o) { return state.queue.indexOf(o.id) < 0; });
-    if (!avail.length) {
-      sel.innerHTML = '<option value="">Every club target is queued</option>';
-      sel.disabled = true;
-      $("addbtn").disabled = true;
-      return;
-    }
-    sel.disabled = false;
-    $("addbtn").disabled = false;
-    sel.innerHTML = '<option value="">Choose a target</option>' + avail.map(function (o) {
-      return '<option value="' + esc(o.id) + '">' + esc(o.id) + ", " + esc(o.name) + "</option>";
-    }).join("");
-  }
-
-  function renderForm() {
-    var sel = $("ftarget");
-    var keep = sel.value;
-    var inq = state.queue.map(find).filter(Boolean);
-    var rest = CATALOG.filter(function (o) { return state.queue.indexOf(o.id) < 0; });
-    function opt(o) { return '<option value="' + esc(o.id) + '">' + esc(o.id) + ", " + esc(o.name) + "</option>"; }
-    sel.innerHTML = '<option value="">Choose a target</option>' +
-      (inq.length ? '<optgroup label="In tonight’s queue">' + inq.map(opt).join("") + "</optgroup>" : "") +
-      '<optgroup label="Other club targets">' + rest.map(opt).join("") + "</optgroup>";
-    if (keep) sel.value = keep;
-  }
-
-  function renderLog() {
-    var list = state.log.slice().sort(function (a, b) { return toT(a.time) - toT(b.time); });
-    $("lcount").textContent = list.length + (list.length === 1 ? " entry" : " entries");
-    var box = $("loglist");
-    if (!list.length) {
-      box.innerHTML = '<div class="empty"><p><strong>No observations logged tonight.</strong>Your first entry will show here with its seeing and transparency.</p></div>';
-      return;
-    }
-    box.innerHTML = '<ul class="log-list">' + list.map(function (e) {
-      var o = find(e.id);
-      return '<li><span class="tm">' + esc(e.time) + '</span><div><div class="tg">' + esc(e.id) + (o ? ", " + esc(o.name) : "") + '</div><div class="cond"><span>Seeing ' + esc(e.seeing) + "</span><span>" + esc(e.transp) + "</span>" + (e.lm ? "<span>Limit mag " + Number(e.lm).toFixed(1) + "</span>" : "") + "</div>" + (e.note ? '<div class="note">' + esc(e.note) + "</div>" : "") + "</div></li>";
-    }).join("") + "</ul>";
-  }
-
-  function renderAll() {
-    renderHead();
-    renderPlot();
-    renderQueue();
-    renderAdd();
-    renderForm();
-    renderLog();
-    syncHash();
-  }
-
-  function setTime(t) {
-    state.t = t;
-    $("t").value = Math.round(t * 60);
-    $("clock").textContent = hhmm(t);
-    if (!formTouched) $("ftime").value = hhmm(t);
-    renderPlot();
-    renderQueue();
-    syncHash();
-  }
-  var formTouched = false;
-  $("ftime").addEventListener("input", function () { formTouched = true; });
-
-  $("t").addEventListener("input", function () { setTime(+this.value / 60); });
-  $("now").addEventListener("click", function () {
-    var d = new Date();
-    var hr = d.getHours() + d.getMinutes() / 60;
-    var t;
-    if (hr >= T0) t = hr;
-    else if (hr < 7) t = hr + 24;
-    else t = 23 + 10 / 60;
-    setTime(Math.round(t * 12) / 12);
-  });
-
-  document.querySelector(".seg").addEventListener("click", function (e) {
-    var b = e.target.closest("button");
-    if (!b) return;
-    state.view = b.dataset.view;
-    renderQueue();
-    syncHash();
-  });
-
-  $("qlist").addEventListener("click", function (e) {
-    var b = e.target.closest("button");
-    if (!b) return;
-    if (b.id === "showall") {
-      state.view = "all";
-      renderQueue();
-      syncHash();
-      return;
-    }
-    var li = b.closest("li");
-    if (!li) return;
-    var id = li.dataset.id;
-    var act = b.dataset.act;
-    if (act === "select") {
-      state.sel = id;
-      renderPlot();
-      renderQueue();
-      syncHash();
-      var again = $("qlist").querySelector('li[data-id="' + id + '"] .who');
-      if (again) again.focus();
-    } else if (act === "log") {
-      $("ftarget").value = id;
-      $("ftime").value = hhmm(state.t);
-      formTouched = false;
-      $("fstatus").textContent = "";
-      $("logform").scrollIntoView({ block: "start" });
-      document.querySelector('input[name="seeing"]').focus({ preventScroll: true });
-    } else if (act === "ask") {
-      state.confirm = id;
-      renderQueue();
-      var k = $("qlist").querySelector('li[data-id="' + id + '"] [data-act="keep"]');
-      if (k) k.focus();
-    } else if (act === "keep") {
-      state.confirm = null;
-      renderQueue();
-      var q = $("qlist").querySelector('li[data-id="' + id + '"] [data-act="ask"]');
-      if (q) q.focus();
-    } else if (act === "remove") {
-      var idx = state.queue.indexOf(id);
-      state.queue.splice(idx, 1);
-      state.undo = { id: id, idx: idx };
-      state.confirm = null;
-      if (state.sel === id) state.sel = state.queue[0] || null;
-      var okSave = persist();
-      renderAll();
-      var st = $("qstatus");
-      st.className = "status" + (okSave ? "" : " err");
-      st.innerHTML = esc(id) + " removed from tonight’s queue. " + '<button type="button" class="btn quiet" id="undo">Undo</button>';
-    }
-  });
-
-  $("qstatus").addEventListener("click", function (e) {
-    if (e.target.id !== "undo" || !state.undo) return;
-    state.queue.splice(state.undo.idx, 0, state.undo.id);
-    var id = state.undo.id;
-    state.undo = null;
-    persist();
-    renderAll();
-    $("qstatus").className = "status";
-    $("qstatus").textContent = id + " is back in the queue.";
-  });
-
-  $("add").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var v = $("addsel").value;
-    var err = $("adderr");
-    if (!v) {
-      err.textContent = "Choose a target to add, or leave the queue as it is.";
-      err.hidden = false;
-      $("addsel").setAttribute("aria-invalid", "true");
-      return;
-    }
-    err.hidden = true;
-    $("addsel").removeAttribute("aria-invalid");
-    state.queue.push(v);
-    state.sel = v;
-    state.undo = null;
-    var ok = persist();
-    renderAll();
-    var st = $("qstatus");
-    st.className = "status" + (ok ? "" : " err");
-    st.textContent = ok ? v + " added to the queue." : v + " added, but this device would not save it. It stays until you close the page.";
-  });
-  $("addsel").addEventListener("change", function () {
-    $("adderr").hidden = true;
-    this.removeAttribute("aria-invalid");
-  });
-
-  function fieldError(id, input, msg) {
-    var el = $(id);
-    if (msg) {
-      el.textContent = msg;
-      el.hidden = false;
-      if (input) input.setAttribute("aria-invalid", "true");
-    } else {
-      el.hidden = true;
-      if (input) input.removeAttribute("aria-invalid");
-    }
-  }
-
-  $("logform").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var target = $("ftarget"), time = $("ftime"), lm = $("flm");
-    var seeing = document.querySelector('input[name="seeing"]:checked');
-    var transp = document.querySelector('input[name="transp"]:checked');
-    var first = null;
-    var bad = false;
-    function flag(el, id, msg, input) {
-      fieldError(id, input, msg);
-      if (msg) { bad = true; if (!first) first = el; }
-    }
-    flag(target, "e-target", target.value ? "" : "Choose the target you observed.", target);
-    flag(time, "e-time", time.value ? "" : "Enter the time of the observation, for example 23:10.", time);
-    flag(document.querySelector('input[name="seeing"]'), "e-seeing", seeing ? "" : "Pick a seeing value from I to V.", null);
-    var lmv = lm.value.trim();
-    var lmBad = lmv !== "" && (isNaN(+lmv) || +lmv < 3 || +lmv > 7.5);
-    flag(lm, "e-lm", lmBad ? "Limiting magnitude must be between 3.0 and 7.5." : "", lm);
-    var st = $("fstatus");
-    if (bad) {
-      st.className = "status err";
-      st.textContent = "Fix the marked fields and log again.";
-      first.focus();
-      return;
-    }
-    var btn = $("fsubmit");
-    btn.disabled = true;
-    btn.textContent = "Logging…";
-    st.className = "status";
-    st.textContent = "";
-    var entry = {
-      id: target.value,
-      time: time.value,
-      seeing: seeing.value,
-      transp: transp ? transp.value : "Fair",
-      lm: lmv === "" ? null : +lmv,
-      note: $("fnote").value.trim()
-    };
-    window.setTimeout(function () {
-      state.log.push(entry);
-      var ok = persist();
-      btn.disabled = false;
-      btn.textContent = "Log observation";
-      $("fnote").value = "";
-      lm.value = "";
-      document.querySelectorAll('input[name="seeing"]').forEach(function (r) { r.checked = false; });
-      target.value = "";
-      formTouched = false;
-      renderAll();
-      st.className = "status" + (ok ? "" : " err");
-      st.textContent = ok
-        ? entry.id + " logged at " + entry.time + "."
-        : entry.id + " logged, but this device would not save it. Storage is blocked or full. The entry stays until you close the page.";
-    }, 350);
-  });
-  $("ftarget").addEventListener("change", function () { fieldError("e-target", this, ""); });
-  $("ftime").addEventListener("change", function () { fieldError("e-time", this, ""); });
-  document.querySelectorAll('input[name="seeing"]').forEach(function (r) {
-    r.addEventListener("change", function () { fieldError("e-seeing", null, ""); });
-  });
-  $("flm").addEventListener("input", function () { fieldError("e-lm", this, ""); });
-
-  $("t").value = Math.round(state.t * 60);
-  $("clock").textContent = hhmm(state.t);
-  $("ftime").value = hhmm(state.t);
-  renderAll();
-  if (window.ResizeObserver) {
-    var lastW = 0;
-    new ResizeObserver(function () {
-      var w = $("plot").clientWidth;
-      if (w !== lastW) { lastW = w; renderPlot(); }
-    }).observe($("plot"));
-  } else {
-    window.addEventListener("resize", renderPlot);
-  }
+(function(){
+var DUSK=65,DAWN=680,SPAN=720,LOW=20;
+var CATALOG=[
+{id:"sat",name:"Saturn",kind:"Planet",r:-240,s:360,a:55},
+{id:"m31",name:"M31",kind:"Andromeda Galaxy",r:-180,s:420,a:78},
+{id:"m33",name:"M33",kind:"Triangulum Galaxy",r:-150,s:480,a:78},
+{id:"m45",name:"M45",kind:"Pleiades",r:-60,s:780,a:84},
+{id:"m42",name:"M42",kind:"Orion Nebula",r:150,s:840,a:60},
+{id:"m35",name:"M35",kind:"Open cluster in Gemini",r:400,s:1000,a:70},
+{id:"m44",name:"M44",kind:"Beehive Cluster",r:300,s:960,a:74},
+{id:"n869",name:"NGC 869",kind:"Double Cluster",r:-200,s:560,a:80},
+{id:"m37",name:"M37",kind:"Open cluster in Auriga",r:60,s:700,a:76}
+];
+var queue=["sat","m31","m33","m45","m42","m35"];
+var entries=[
+{time:"22:30",id:"m31",seeing:3,trans:4,lm:"6.1",note:"Dust lane visible with averted vision."},
+{time:"21:15",id:"sat",seeing:4,trans:4,lm:"5.9",note:"Cassini division sharp at 150x."}
+];
+var t=345;
+var filter="all";
+var pendingRemove=null;
+var logTarget=null;
+var dirty=false;
+function $(id){return document.getElementById(id)}
+function byId(id){for(var i=0;i<CATALOG.length;i++){if(CATALOG[i].id===id)return CATALOG[i]}return null}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function clock(m){var x=(18*60+Math.round(m))%1440;if(x<0)x+=1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+function alt(g,m){if(m<g.r||m>g.s)return -1;return g.a*Math.sin(Math.PI*(m-g.r)/(g.s-g.r))}
+function state(g,m){if(m<g.r)return "rising";if(m>g.s)return "set";return alt(g,m)<LOW?"low":"up"}
+function word(k){return {up:"Up",low:"Low",rising:"Rising",set:"Set"}[k]}
+function above(g,m){return alt(g,m)>0}
+function arcSvg(g){
+var x0=Math.max(g.r,0),x1=Math.min(g.s,SPAN),pts=[],i,x,y,d="";
+for(x=x0;x<=x1;x+=10){pts.push([x,56-alt(g,x)/90*50])}
+if(pts.length===0||pts[pts.length-1][0]<x1){pts.push([x1,56-Math.max(alt(g,x1),0)/90*50])}
+for(i=0;i<pts.length;i++){d+=(i?"L":"M")+pts[i][0].toFixed(1)+" "+pts[i][1].toFixed(1)}
+var area=pts.length?d+"L"+x1+" 56L"+x0+" 56Z":"";
+var label=g.name+" "+g.kind+": above the horizon "+clock(g.r)+" to "+clock(g.s)+", peak "+g.a+" degrees at "+clock((g.r+g.s)/2)+". Checked time marked.";
+return '<svg class="strip" viewBox="0 0 720 64" preserveAspectRatio="none" role="img" aria-label="'+esc(label)+'">'+
+'<rect class="tw" x="0" y="0" width="'+DUSK+'" height="64"/><rect class="tw" x="'+DAWN+'" y="0" width="'+(SPAN-DAWN)+'" height="64"/>'+
+'<line class="gl" x1="180" x2="180" y1="0" y2="64"/><line class="gl" x1="360" x2="360" y1="0" y2="64"/><line class="gl" x1="540" x2="540" y1="0" y2="64"/>'+
+'<line class="hz" x1="0" x2="720" y1="56" y2="56"/>'+
+(area?'<path class="fill" d="'+area+'"/><path class="arc" d="'+d+'"/>':"")+
+'<line class="nowl" x1="'+t+'" x2="'+t+'" y1="0" y2="64"/></svg>';
+}
+function subText(g,k){
+var peak="<span>Peak "+g.a+"°</span>";
+if(k==="rising")return "<span>Rises "+clock(g.r)+"</span>"+peak;
+if(k==="set")return "<span>Set at "+clock(g.s)+"</span>";
+return "<span>Sets "+clock(g.s)+"</span>"+peak;
+}
+function visible(){
+var out=[],i,g;
+for(i=0;i<queue.length;i++){
+g=byId(queue[i]);
+if(filter==="up"&&!above(g,t))continue;
+if(filter==="dawn"&&!above(g,DAWN))continue;
+out.push({g:g,n:i+1});
+}
+return out;
+}
+function renderAxis(){
+var h='<span class="a0" style="left:0">18:00</span><span style="left:25%">21:00</span><span style="left:50%">00:00</span><span style="left:75%">03:00</span><span class="a4" style="left:100%">06:00</span>';
+$("axis").innerHTML=h;
+}
+function renderQueue(){
+var body=$("queue-body"),list=visible(),html="",i,g,k,a;
+body.removeAttribute("aria-busy");
+if(queue.length===0){
+body.innerHTML='<div class="empty"><div><strong>The queue is empty.</strong><p>Pick a target below and add it to plan the night. Nothing has been queued yet.</p></div><button class="btn" type="button" data-pick>Choose a target</button></div>';
+}else if(list.length===0){
+body.innerHTML='<div class="empty"><div><strong>Nothing matches at '+clock(t)+'.</strong><p>'+(filter==="up"?"No queued target is above the horizon at this time. Move the time or show every target.":"No queued target is still up at dawn, "+clock(DAWN)+". Show every target to see when each one sets.")+'</p></div><button class="btn" type="button" data-show-all>Show all targets</button></div>';
+}else{
+for(i=0;i<list.length;i++){
+g=list[i].g;k=state(g,t);a=alt(g,t);
+html+='<li class="row is-'+k+'" data-id="'+g.id+'">'+
+'<div class="tg"><span class="ord num">'+list[i].n+'</span><div><span class="nm">'+esc(g.name)+'</span><span class="kind">'+esc(g.kind)+'</span></div></div>'+
+arcSvg(g)+
+'<div class="st st-'+k+'"><div class="stl"><b><span class="dot"></span>'+word(k)+'</b>'+(a>0?'<span class="alt num">'+Math.round(a)+'°</span>':"")+'</div><span class="sub">'+subText(g,k)+'</span></div>'+
+'<div class="acts"><button class="btn" type="button" data-log="'+g.id+'" aria-label="Log '+esc(g.name)+'">Log</button>'+
+'<details class="menu"><summary aria-label="More for '+esc(g.name)+'"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></svg></summary>'+
+'<div class="menu-list"><button type="button" data-top="'+g.id+'">Move to top</button><button type="button" data-remove="'+g.id+'">Remove from queue</button></div></details></div></li>';
+}
+body.innerHTML='<ol class="rows">'+html+'</ol>';
+}
+}
+function renderFigure(){
+var up=0,dawn=0,i,g;
+for(i=0;i<queue.length;i++){g=byId(queue[i]);if(above(g,t))up++;if(above(g,DAWN))dawn++}
+$("fig-up").innerHTML=up+" of "+queue.length+"<small>above the horizon</small>";
+$("fig-cmp").textContent=queue.length?dawn+" of "+queue.length+(dawn===1?" is":" are")+" still up at dawn, "+clock(DAWN)+".":"Add a target to see what is up before dawn.";
+$("clock-out").textContent=clock(t);
+$("n-all").textContent=queue.length;
+$("n-up").textContent=up;
+$("n-dawn").textContent=dawn;
+var btns=document.querySelectorAll("[data-filter]");
+for(i=0;i<btns.length;i++){btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-filter")===filter?"true":"false")}
+}
+function renderPickers(){
+var add=$("add-pick"),log=$("log-target"),i,g,h="",prev=log.value,left=0;
+for(i=0;i<CATALOG.length;i++){g=CATALOG[i];if(queue.indexOf(g.id)<0){h+='<option value="'+g.id+'">'+esc(g.name)+", "+esc(g.kind)+"</option>";left++}}
+if(!left)h='<option value="">Every sample target is queued</option>';
+add.innerHTML=h;
+$("add-btn").disabled=!left;
+$("add-msg").textContent=left?"":"Every sample target is queued. Remove one to add another.";
+h="";
+for(i=0;i<queue.length;i++){g=byId(queue[i]);h+='<option value="'+g.id+'">'+esc(g.name)+", "+esc(g.kind)+"</option>"}
+if(!queue.length)h='<option value="">No targets queued</option>';
+log.innerHTML=h;
+var want=logTarget||prev;
+if(want&&queue.indexOf(want)>=0)log.value=want;
+logTarget=null;
+}
+function renderLog(){
+var body=$("log-body"),h="",i,e,g;
+$("log-count").textContent=entries.length;
+if(!entries.length){
+body.innerHTML='<div class="empty" style="border-bottom:0;padding-top:12px"><div><strong>Nothing logged yet.</strong><p>Choose a target in the queue and log your first view with the seeing.</p></div><button class="btn" type="button" data-fill>Go to the form</button></div>';
+return;
+}
+for(i=0;i<entries.length;i++){
+e=entries[i];g=byId(e.id);
+h+='<article class="entry"><div class="top-line"><span class="t num">'+e.time+'</span><span class="who">'+esc(g.name)+'</span><span class="t">'+esc(g.kind)+'</span></div>'+
+'<p class="conds"><span>Seeing <b class="num">'+e.seeing+'</b></span><span>Transparency <b class="num">'+e.trans+'</b></span><span>Limiting mag <b class="num">'+esc(e.lm)+'</b></span></p>'+
+(e.note?'<p class="note">'+esc(e.note)+'</p>':"")+'</article>';
+}
+body.innerHTML=h;
+}
+function buildSeg(host,name,val){
+var h="",i;
+for(i=1;i<=5;i++){h+='<input type="radio" name="'+name+'" id="'+name+i+'" value="'+i+'"'+(i===val?" checked":"")+'><label for="'+name+i+'">'+i+'</label>'}
+host.innerHTML=h;
+}
+function toast(msg){
+var p=$("toast");
+p.textContent=msg;p.className="on";
+clearTimeout(toast.h);
+toast.h=setTimeout(function(){p.className=""},3200);
+}
+function renderAll(){renderFigure();renderQueue();renderPickers()}
+function closeMenus(except){
+var m=document.querySelectorAll("details.menu[open]"),i;
+for(i=0;i<m.length;i++){if(m[i]!==except)m[i].removeAttribute("open")}
+}
+function saveHash(){
+try{history.replaceState(null,"","#filter="+filter+"&at="+t)}catch(e){}
+}
+function readHash(){
+var parts=location.hash.slice(1).split("&"),i,kv,at;
+for(i=0;i<parts.length;i++){
+kv=parts[i].split("=");
+if(kv[0]==="filter"&&(kv[1]==="all"||kv[1]==="up"||kv[1]==="dawn"))filter=kv[1];
+if(kv[0]==="at"){at=parseInt(kv[1],10);if(at>=0&&at<=SPAN)t=at}
+}
+$("clock").value=t;
+}
+$("clock").addEventListener("input",function(){t=Number(this.value);saveHash();renderFigure();renderQueue()});
+$("log-note").addEventListener("input",function(){dirty=this.value.trim().length>0});
+window.addEventListener("beforeunload",function(ev){if(dirty){ev.preventDefault();ev.returnValue=""}});
+document.addEventListener("click",function(ev){
+var el=ev.target.closest?ev.target.closest("button,summary"):null;
+closeMenus(el&&el.tagName==="SUMMARY"?el.parentNode:null);
+if(!el)return;
+var f=el.getAttribute("data-filter");
+if(f){filter=f;saveHash();renderFigure();renderQueue();return}
+if(el.hasAttribute("data-pick")){$("add-pick").focus();return}
+if(el.hasAttribute("data-fill")){$("log-form").scrollIntoView({behavior:"auto",block:"start"});$("log-target").focus();return}
+if(el.hasAttribute("data-show-all")){filter="all";saveHash();renderFigure();renderQueue();return}
+var l=el.getAttribute("data-log");
+if(l){logTarget=l;renderPickers();$("log-time").value=clock(t);$("f-target").classList.remove("bad");$("log-target").focus();$("log-form").scrollIntoView({behavior:"auto",block:"start"});return}
+var top=el.getAttribute("data-top");
+if(top){queue.splice(queue.indexOf(top),1);queue.unshift(top);renderAll();toast(byId(top).name+" moved to the top of the queue.");return}
+var rm=el.getAttribute("data-remove");
+if(rm){pendingRemove=rm;var g=byId(rm);$("c-title").textContent="Remove "+g.name+"?";$("c-text").textContent=g.name+" ("+g.kind+") leaves tonight’s queue. You can add it back from the list below the queue.";$("c-go").textContent="Remove "+g.name;$("confirm").showModal()}
+});
+$("c-keep").addEventListener("click",function(){pendingRemove=null;$("confirm").close()});
+$("c-go").addEventListener("click",function(){
+if(pendingRemove){var g=byId(pendingRemove);queue.splice(queue.indexOf(pendingRemove),1);renderAll();toast(g.name+" removed from the queue.")}
+pendingRemove=null;$("confirm").close();
+});
+$("add-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var v=$("add-pick").value,btn=$("add-btn"),msg=$("add-msg");
+if(!v){msg.textContent="Every sample target is already queued. Remove one to make room.";return}
+btn.disabled=true;btn.textContent="Adding…";msg.textContent="";
+setTimeout(function(){
+queue.push(v);btn.textContent="Add to queue";renderAll();
+toast(byId(v).name+" added to the queue.");
+},350);
+});
+$("log-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var tg=$("log-target").value,lm=parseFloat($("log-lm").value),bad=false,btn=$("log-btn");
+$("f-target").classList.toggle("bad",!tg);
+$("f-lm").classList.toggle("bad",!(lm>=2&&lm<=7.5));
+$("log-target").setAttribute("aria-invalid",tg?"false":"true");
+$("log-lm").setAttribute("aria-invalid",lm>=2&&lm<=7.5?"false":"true");
+if(!tg){bad=true;$("log-target").focus()}
+if(!(lm>=2&&lm<=7.5)){if(!bad)$("log-lm").focus();bad=true}
+if(bad)return;
+var seeing=Number(document.querySelector("input[name=seeing]:checked").value);
+var trans=Number(document.querySelector("input[name=trans]:checked").value);
+var time=$("log-time").value||clock(t),note=$("log-note").value.trim();
+btn.disabled=true;btn.textContent="Logging…";btn.setAttribute("aria-busy","true");
+setTimeout(function(){
+entries.unshift({time:time,id:tg,seeing:seeing,trans:trans,lm:lm.toFixed(1),note:note});
+btn.disabled=false;btn.textContent="Log observation";btn.removeAttribute("aria-busy");
+$("log-note").value="";
+dirty=false;
+renderLog();
+toast(byId(tg).name+" logged at "+time+".");
+},450);
+});
+buildSeg($("seg-seeing"),"seeing",3);
+buildSeg($("seg-trans"),"trans",3);
+readHash();
+renderAxis();
+renderAll();
+renderLog();
 })();
 </script>
 </body>

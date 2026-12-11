@@ -14,7 +14,7 @@
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
   <tr>
     <td width="50%"><img src="before-desktop.webp" width="100%" alt="A dark board of twelve identical outlined cards, one per tank, each with a few lines of text."></td>
-    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A steel blue header that says five of twelve tanks need attention today, a short do-first list, and twelve tanks drawn with their fill level and beer color."></td>
+    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A count of tanks that need attention with the reasons listed on the left, and twelve fermenters drawn as tanks, each filled to its volume in the color of its beer."></td>
   </tr>
 </table>
 
@@ -30,45 +30,45 @@
 
 ## What changed
 
-The before page is twelve identical bordered cards on a dark background. The after page leads with the answer, 5 of 12 tanks need attention today, then a do-first list, then the twelve tanks drawn as tanks, filled to their level in the color of the beer with a temperature strip beside each. Archivo loads and renders. Graphic elements went from 0 to 12.
+The before page is twelve identical bordered cards on a dark background. The after page leads with the answer, 6 of 12 tanks need attention, lists them by reason, then draws the twelve tanks as fermenters: liquid height is the volume, liquid color is the beer style and a sight tube fills with attenuation. A tinted cell says why a tank needs attention. Bricolage Grotesque and Spline Sans Mono both load. Graphic elements went from 0 to 12 and outlined boxes from 12 to 0.
 
 ## Measured
 
 | | Before | After |
 | --- | --- | --- |
-| Source findings | 1 floor, 3 reflex | 0 floor, 3 reflex |
-| Source rules | `FC-TYPE-01` 2, `FC-COLOR-03` 1, `FC-TYPE-02` 1 | `FC-CHROME-06` 3 |
-| Rendered findings, three widths | 18 floor, 1 reflex, 4 finish | 0 floor, 0 reflex, 1 finish |
-| Rendered rules | `FC-RENDER-01` 18, `FC-DATA-03` 4, `FC-RENDER-11` 1 | `FC-DATA-03` 1 |
-| Largest text to body text, desktop | 2.01 | 2.62 |
+| Source findings | 1 floor, 3 reflex | 0 floor, 0 reflex |
+| Source rules | `FC-TYPE-01` 2, `FC-COLOR-03` 1, `FC-TYPE-02` 1 | none |
+| Rendered findings, three widths | 18 floor, 1 reflex, 4 finish | 0 floor, 0 reflex, 0 finish |
+| Rendered rules | `FC-RENDER-01` 18, `FC-DATA-03` 4, `FC-RENDER-11` 1 | none |
+| Largest text to body text, desktop | 2.01 | 2.67 |
 | Graphic elements, desktop | 0 | 12 |
 | Outlined boxes, desktop | 12 | 0 |
-| Shadowed boxes, desktop | 6 | 15 |
+| Shadowed boxes, desktop | 6 | 0 |
 
 The last four rows are advisory counts from the rendered audit. They are not scores.
 
 ## The direction the agent wrote first
 
 ```
-Surface: product
-Who: the head brewer walking into a small craft brewery's cellar at the start of the day, with a phone in hand at the tanks and a desktop in the office (proposal, the brief names no one)
-Job: see which of the twelve fermentation tanks need attention today (gravity reading due, temperature out of range, batch ready to package) and log a reading
-Dials: variance 5 / motion 2 / density 7. Density moves up from the product default because twelve tanks must fit one screen; motion stays at feedback only.
-Palette: committed. A header band owns the top of the page in cold-room steel (oklch 0.27 0.05 240, from tank stainless in shade); page paper is steel-tinted grey (oklch 0.955 0.01 225) with raised (0.985) and sunken (0.92) steps; ink is deep blue-grey (oklch 0.22 0.03 235) in three strengths; the one accent is cold-liquor blue (oklch 0.42 0.09 235), from the glycol that runs the jackets, and its only job is the primary action. Three status families with their own job, each always paired with a word and a shape: amber for a reading due, red for temperature out of range, green for ready to package. Liquid colors in the tank drawings come from the beers themselves (pale gold to near black).
-Type: one family, Archivo, a variable woff2 with width and weight axes (latin), self-hosted beside the page with its OFL license and loaded by @font-face with font-display swap. The width axis gives a condensed, stenciled weight for tank numbers and headings, like the paint on a tank skirt, against a normal-width 400 body. Fallback system-ui.
-Layout: the document scrolls under a steel band that holds the headline count and the one primary action, Log a reading. Below, a left column "Do first" lists each tank needing attention with its reason, ordered temperature, ready, reading due; the wide column is the cellar, twelve tanks in a grid, with a filter for all, needs attention, ready, empty. On a phone the list comes first and the tanks stack as rows. Quiet: filters, meta lines, the sample note.
-Decision: the tank is drawn, not tabulated. Each tank shows its beer's color in the vessel, a krausen cap when fermentation is active, and a thermometer strip with the allowed band, so out of range is seen before it is read. Cut: a metrics row of totals, a glycol chiller panel, a calendar, charts on every card.
-Signature: the cylindroconical tank drawing with its band thermometer, repeated twelve times as inline SVG, one per tank card, plus a gravity trend with the target line in the tank detail; all carry a text equivalent beside them.
-Source: existing system none; hand-built semantic HTML and CSS with a native dialog, no component library.
-Rejected: (1) Hop-green and kraft paper with a slab serif, rejected as the default craft beer label and it would make the page a menu, not a work screen. (2) Dark control-room theme with amber readouts, rejected because it is the generic dashboard look and reads poorly in a bright cellar on a phone.
+Surface: admin
+Who: The head brewer, standing in the cellar or at a phone between tanks, at the start of the shift.
+Job: See all twelve fermentation tanks, how far along each batch is, and which tanks need action today (gravity reading due, temperature out of range, ready to package).
+Dials: variance 4 / motion 2 / density 7. Density sits one under the admin default because the page has to be read at arm's length on a phone; motion stays at 2, press and dialog feedback only.
+Palette: Restrained, with the color inside the signature. Barley paper (page, oklch 0.968 0.009 95, from malted grain), raised and sunken steps either side of it. Ink in warm brown-black (0.24), secondary (0.42) and quiet (0.50) for meta. Brewhouse copper (oklch 0.50 0.13 50, from the kettle) is the accent and does only one job, the Log reading action. A status family with its own job: steel blue for a gravity reading due, brick red for temperature out of range, hop green for ready to package. Each tank's liquid takes its own beer color from its style, pale gold to near black, as data.
+Type: Two faces, clearly different. Bricolage Grotesque (variable, self-hosted woff2, optical size axis) for headings and labels because its slightly bent grotesque letters look like painted tank labels. Spline Sans Mono (variable, self-hosted woff2) for every reading, because gravity and temperature figures must line up in columns. Both load through @font-face with font-display swap from ../fonts/.
+Layout: A left column holds the day's figure (6 of 12 tanks need attention) and the three reasons with the tank numbers as links; the right region scrolls and holds the tank floor, twelve tanks in numbered order standing on a shared floor line, four across on a wide screen and two across on a phone. The primary action is Log reading in the header. Everything else, including the filters and the per-tank action, stays quiet.
+Decision: The tank is the unit and it is drawn, not listed: no table, no row of metric cards. Cut: a sidebar of navigation links, a chart of fermentation curves, cards with borders around every tank.
+Signature: Twelve conical fermenters drawn in inline SVG on the cellar floor. Liquid height is the volume in a 20 barrel vessel, the liquid color is the beer style, and a sight-tube gauge on the right fills with how much of the gravity drop is done (100 percent is the target final gravity).
+Source: existing system (none in the repo), hand-built, no component library.
+Rejected: (1) Dark control-room page with phosphor green and amber on near black, rejected as the near-black plus acid green tell, and unreadable in a bright cellar. (2) Stainless steel blue-grey page with a colored header band and a table of tanks, rejected because the band is a habit and a table hides the physical cellar.
 ```
 
 ## Left open
 
-- Three source findings, all `FC-CHROME-06`: the tank cards carry a colored stripe down one side. The detector did not catch this form when the page was built. It does now, and the page is left as built.
-- One rendered finding remains, `FC-DATA-03` at the finish tier.
-- The judge marked `FC-NAV-02` and `FC-STATE-06` as not met.
-- The tank detail dialog was not opened by the audit.
+- At phone width the two-column tank grid is wider than its column and the right edge of the text is cut off. Neither check reports it.
+- The judge marked `FC-CHROME-05` as not met: status wording appears in the day column and again in each tank cell. It left `FC-STATE-01`, `FC-JUDGE-02` and `FC-JUDGE-04` unsure.
+- Largest text to body text is 2.67, above the range the skill gives for an admin screen.
+- The log dialog and the empty and error states were not rendered.
 
 ## Files
 
