@@ -57,7 +57,7 @@ Then build the set:
 2. A surface ladder of three steps: page, raised, sunken. They differ in lightness by a few points, not only by an outline.
 3. Ink in three strengths: text, secondary, and a quiet tone for meta. All three pass contrast on every surface they sit on.
 4. On a colored region, secondary text comes from that region's hue. Not from the page's grey.
-5. The accent keeps its job from target 1 in SKILL.md: the primary action. It stays the highest-contrast control on whatever surface it sits on, a colored region included. A second hue is allowed when it has a different job, such as a data series or a status family, and the direction names that job.
+5. The accent keeps its job from target 1 in SKILL.md: the primary action. It takes its hue from the plan and stays the highest-contrast control on whatever surface it sits on, a colored region included. A default blue button on a green page is a second palette. A second hue is allowed when it has a different job, such as a data series or a status family, and the direction names that job.
 6. Work in `oklch()` where the project allows it. Drop chroma near white and near black.
 7. A dark scheme is its own ladder. Raised surfaces get lighter. Do not invert the light theme.
 8. A dark title strip across the top of a light page is a default, not a plan. Do not put one on an admin screen unless the product already has it.
@@ -76,6 +76,7 @@ Rules of thumb:
 
 - Count the outlined boxes. If nearly every container has a full border and none has tone or shadow, remove borders until the grouping still reads.
 - A shadow is two layers: a tight one for the edge and a soft one for the lift, both tinted from the ink, both low alpha. `0 1px 2px` plus `0 8px 24px -8px` is a starting point. No glow and no zero-offset halo (`FC-COLOR-04`).
+- A shadow is for the one layer that floats. When more than two groups share the same radius, padding and shadow, drop the shadow and separate them with space or a tone step. A grid of matched shadowed cards is the outlined box again.
 - Nested corners are concentric. Inner radius is the outer radius minus the padding between them.
 - Keep one radius family with a role for each step.
 
@@ -93,7 +94,7 @@ How to make it:
 
 - Inline SVG or CSS, built from the product's real shapes and its sample data. Draw it filled with that data, never empty or as a placeholder.
 - Draw the details that make it that object: the valve on the tank, the flap and paper of the envelope, the label on the spine. A generic outline reads as an icon.
-- It reads from the screenshot alone, with no caption or legend. If it needs one, redraw it. No label inside it is cut off.
+- It reads from the screenshot alone, with no caption or legend. If it needs one, redraw it. Every height, fill and length in it encodes the data. Text inside it is no smaller than the meta size, with no ellipsis and no label on top of another.
 - A standard chart, card or table is not a signature, even when the data is the product's.
 - Draw in one technique: line with one stroke weight, or flat shapes, or a pattern fill. Mixing them reads as clip art.
 - A photograph only when it is real and licensed. Never an invented one.
@@ -139,7 +140,7 @@ After the render audit, open the desktop and the phone screenshots and answer th
 7. Blurred, do the primary action, the first read and the groups still show?
 8. Would a person describe one specific thing about this screen an hour later? Name it.
 9. Read the `Signature:` line, then the screenshot. Is what rendered the drawn object the line promised, filled with data, readable with no caption?
-10. What does the first phone screen show? It holds the job or the signature, not a band and a form label.
+10. What does the first phone screen show? It holds the job or the signature, not a band and a form label. The signature is readable there with no sideways scroll.
 11. How many font sizes does the report count (`distinctFontSizes`)? Past the range in the type table, merge sizes until each has a role.
 12. Is the color in the part of the screen that does the work, or in a strip across the top?
 
