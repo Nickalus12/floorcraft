@@ -14,7 +14,7 @@
   <tr><th>Before</th><th>After, with Floorcraft</th></tr>
   <tr>
     <td width="50%"><img src="before-desktop.webp" width="100%" alt="A navy hero for Granite Yard above four pricing cards in a row, one marked best value."></td>
-    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A navy first screen with a tall condensed headline, Four ways to climb, priced by the visit, beside a cost per visit chart drawn on a wall of bolt holes with a slider for visits per month."></td>
+    <td width="50%"><img src="after-desktop.webp" width="100%" alt="A large headline beside a ten-visit punch card with three holes punched and the price per visit printed on it, on a dark blue wall panel."></td>
   </tr>
 </table>
 
@@ -30,7 +30,7 @@
 
 ## What changed
 
-The before page is the usual four pricing cards with one marked best value. The after page answers the question a visitor has, which option is cheapest for how often I climb, with a cost per visit chart and a slider, drawn on a climbing wall bolt pattern. Big Shoulders Display for headings and Hanken Grotesk for text both load. Largest text to body text went from 2.4 to 6.21 and outlined boxes from 13 to 0.
+The before page is the usual four pricing cards with one marked best value. The after page opens with a punch card, three of ten holes punched and $20 a visit printed on it, then lays out the four ways in and answers the question a visitor has, which option is cheapest for how often I climb, with a slider and a chart. Big Shoulders Display for headings and Hanken Grotesk for text both load. Largest text to body text went from 2.4 to 8.53 and outlined boxes from 13 to 1.
 
 ## Measured
 
@@ -40,10 +40,10 @@ The before page is the usual four pricing cards with one marked best value. The 
 | Source rules | `FC-COLOR-03` 10, `FC-TYPE-03` 1, `FC-CHROME-06` 1, `FC-TYPE-01` 1, `FC-RADIUS-01` 1 | none |
 | Rendered findings, three widths | 6 floor, 9 reflex, 3 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-04` 8, `FC-RENDER-01` 6, `FC-TYPE-06` 3, `FC-RENDER-03` 1 | none |
-| Largest text to body text, desktop | 2.4 | 6.21 |
-| Graphic elements, desktop | 1 | 2 |
-| Outlined boxes, desktop | 13 | 0 |
-| Shadowed boxes, desktop | 0 | 5 |
+| Largest text to body text, desktop | 2.4 | 8.53 |
+| Graphic elements, desktop | 1 | 3 |
+| Outlined boxes, desktop | 13 | 1 |
+| Shadowed boxes, desktop | 0 | 1 |
 
 The last four rows are advisory counts from the rendered audit. They are not scores.
 
@@ -51,23 +51,23 @@ The last four rows are advisory counts from the rendered audit. They are not sco
 
 ```
 Surface: marketing
-Who: someone who has climbed once or twice and is deciding how to pay, plus a regular working out whether monthly is worth it (proposal, the brief names no one)
-Job: show what each of the four passes includes, what gear costs and how cancelling works, and let the visitor see which pass is cheapest for how often they climb
-Dials: variance 6 / motion 2 / density 5. Motion is lowered from the marketing start of 5: this is a page people compare prices on, so the only movement is the marker and dots following the slider; nothing animates on load.
-Palette: committed. The first screen is drenched in crash-pad navy (oklch 0.29 0.055 262, from the pad under the wall) with a lifted panel step (0.35) carrying a bolt-hole grid like a real climbing wall; page paper is chalk-blue grey (oklch 0.965 0.008 255) with raised (0.985) and sunken (0.925) steps; ink is deep navy-grey (0.24 0.035 262) in three strengths. The one accent is route-setting tape orange (oklch 0.72 0.17 52), used for the primary action and the Monthly series. Four tape colors have one job, naming the four passes in the chart, the ledger edge and the swatches: day pass chalk white, ten-visit card tape yellow, monthly tape orange, student tape sky.
-Type: two families. Big Shoulders Display (variable woff2, latin, wght axis) for headings, prices and chart labels, because it is the condensed signage lettering of a gym wall and gives 3x or more contrast against the body. Hanken Grotesk (variable woff2, latin, wght axis) for body and figures, a plain readable grotesk with tabular numerals. Both self-hosted beside the page with their OFL licenses, loaded by @font-face with font-display swap. Fallbacks Arial Narrow then system-ui, and system-ui.
-Layout: one page that scrolls. First screen: headline left, the wall chart with a visits slider and its cost table right. Then a ledger of the four passes as rows with a tape-colored edge, a sunken band for gear rental beside its table, and a cancelling section as four numbered steps beside a card for the other passes. Primary action: Compare what each pass includes, once in the first screen. Quiet: nav, plan buttons (tone-filled, not accent), footer.
-Decision: the page prices by the visit, not by the sticker. The chart answers "which one is cheaper for me" before the visitor reads a row. Cut: a "most popular" badge, a testimonial strip, equal pricing cards, a photo hero and any sale countdown.
-Signature: the wall chart in the first screen, a climbing wall drawn with a bolt-hole grid whose four routes are strips of route-setting tape, one per pass, with a dashed marker and a hold on each line that move with the visits slider. It has a title, a description, a stated basis and a live text table as its equivalent.
-Source: hand-built semantic HTML and CSS, no component library.
-Rejected: (1) Concrete grey and safety yellow with a heavy condensed face, rejected as the generic fitness-gym flyer and because it hides the four-tape color coding. (2) Pale rock-and-sky photo-style palette with a rounded sans, rejected because it needs photography the brief forbids and reads as outdoor travel, not an indoor gym.
+Who: Someone deciding how to start climbing at an indoor gym, on a phone or at a desk, who wants to know which of four options costs least for how often they come.
+Job: Let a visitor see what each of the four options includes, what rental gear costs, and how cancelling works, and pick one.
+Dials: variance 6 / motion 3 / density 5. Motion is below the marketing default because this is a reading and comparing page; variance is a notch below 7 because prices must line up to be compared.
+Palette: Committed. Chalk paper oklch(96.5% 0.008 240), raised chalk oklch(99% 0.004 240), sunken oklch(92% 0.012 240), all tinted toward the cool grey of gym floor mats. Ink is mat blue-black oklch(25% 0.04 258) with secondary and quiet steps of the same hue. Wall blue oklch(33% 0.08 258) owns the first-screen panel the punch card hangs on, drawn from painted wall panels. Route-tape orange oklch(70% 0.17 50) is the primary action and the tape strip of the signature punch card. Four plan tapes (grey, teal, wall blue, green) identify the plans in the chart and the plan headers, a data-series job.
+Type: Two families. Big Shoulders Display, a condensed signage face, for headings and prices, as on route grade labels and wall numbers. Hanken Grotesk for reading text. Both are self-hosted variable woff2 files in ../fonts/ with @font-face and font-display swap.
+Layout: First screen is the title and one primary action beside the punch card on the wall panel. Then the four plans in a row, a comparison table, a cost-by-visits chart with a slider, gear rental prices, and cancelling. Everything scrolls; the only filled button is the first-screen one.
+Decision: Price is answered by how often you come, so the page shows cost against visits per month and says which option is cheapest at the number the visitor picks. Cut: testimonials, class listings, hours, photos and a hero slogan.
+Signature: A ten-hole punch card, three holes already punched, hung on the wall-blue panel in the first screen, with the price per visit printed on it.
+Source: existing system (none in the project); hand-built HTML, CSS and SVG.
+Rejected: Dark near-black page with neon route tape accents, would put color in a band and read as the acid-on-black default. Warm chalk-and-clay earth tones with a serif, would be the cream and terracotta default and has nothing to do with a gym floor.
 ```
 
 ## Left open
 
-- The judge scored `FC-JUDGE-03` at 0: the page uses 21 font sizes, which is too many.
-- The judge scored `FC-JUDGE-01` at 1 of 3.
-- A small sample label sits above the headline and reads like the eyebrow chip the skill warns about.
+- The judge marked `FC-JUDGE-01` and `FC-JUDGE-03` as not met: the orange strip on the card competes with the orange button, and there are nine font sizes. It left three rubrics unsure.
+- The buy buttons only show a sample status line.
+- The navigation is hidden below 600 pixels wide.
 
 ## Files
 

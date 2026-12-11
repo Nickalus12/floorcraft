@@ -3,722 +3,530 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Holds desk: 55 of 60 holds left to pull</title>
+<title>Holds to pull</title>
 <style>
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url("../fonts/spline-sans-mono/spline-sans-mono-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+:root{
+color-scheme:light;
+--paper:oklch(.965 .008 165);
+--raised:oklch(.992 .004 165);
+--sunken:oklch(.93 .014 165);
+--pick:oklch(.94 .035 160);
+--ink:oklch(.25 .03 175);
+--ink-2:oklch(.4 .03 175);
+--ink-3:oklch(.47 .028 175);
+--line:oklch(.25 .03 175 / .13);
+--spruce:oklch(.42 .085 168);
+--spruce-hi:oklch(.35 .085 168);
+--on-spruce:oklch(.98 .01 165);
+--rust:oklch(.5 .15 40);
+--ochre:oklch(.46 .11 80);
+--shelf:oklch(.28 .05 168);
+--shelf-ink:oklch(.96 .02 160);
+--shelf-2:oklch(.85 .035 160);
+--spine-wait:oklch(.4 .05 168);
+--spine-edge:oklch(.72 .05 165);
+--spine-ready:oklch(.94 .035 140);
+--amber:oklch(.82 .15 75);
+--sans:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+--mono:"Spline Sans Mono",ui-monospace,monospace;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+accent-color:var(--spruce);
+caret-color:var(--spruce);
+scrollbar-color:oklch(.6 .03 170) transparent;
 }
-:root {
-  color-scheme: light;
-  --paper: oklch(0.965 0.008 255);
-  --raised: oklch(0.995 0.003 255);
-  --sunken: oklch(0.935 0.013 255);
-  --ink: oklch(0.24 0.035 255);
-  --ink-2: oklch(0.4 0.035 255);
-  --ink-3: oklch(0.48 0.03 255);
-  --line: oklch(0.24 0.035 255 / 0.13);
-  --line-strong: oklch(0.24 0.035 255 / 0.32);
-  --on-cloth: oklch(0.99 0.006 257);
-  --cloth: oklch(0.28 0.06 257);
-  --cloth-2: oklch(0.86 0.03 257);
-  --cloth-3: oklch(0.78 0.04 257);
-  --stamp: oklch(0.45 0.13 258);
-  --stamp-dark: oklch(0.38 0.12 258);
-  --stamp-tint: oklch(0.93 0.04 258);
-  --slip: oklch(0.45 0.1 60);
-  --slip-bg: oklch(0.96 0.05 82);
-  --slip-mark: oklch(0.8 0.15 75);
-  --missing: oklch(0.46 0.16 25);
-  --missing-bg: oklch(0.96 0.025 25);
-  --ready: oklch(0.42 0.1 155);
-  --shadow-edge: 0 1px 2px oklch(0.24 0.035 255 / 0.08);
-  --shadow-lift: 0 10px 28px -10px oklch(0.24 0.035 255 / 0.28);
-  --r-1: 6px;
-  --r-2: 10px;
-  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;font-optical-sizing:auto;font-variant-numeric:tabular-nums}
+::selection{background:var(--spruce);color:var(--on-spruce)}
+h1,h2,p{margin:0}
+h1{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--spruce);outline-offset:2px}
+.shelf :focus-visible{outline-color:var(--shelf-ink)}
+.sr{position:absolute;left:-10000px;top:auto;white-space:nowrap}
+.skip{position:absolute;left:var(--s4);top:-60px;background:var(--spruce);color:var(--on-spruce);padding:var(--s2) var(--s4);border-radius:6px;z-index:30}
+.skip:focus{top:var(--s2)}
+.page{max-width:1360px;margin:0 auto;padding:var(--s5) var(--s5) 120px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4)}
+.kicker{font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.head-r{display:flex;align-items:center;gap:var(--s4);color:var(--ink-2)}
+.sample{font-size:12px;color:var(--ink-3);margin-top:var(--s2)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:36px;padding:0 var(--s3);border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--ink);font-weight:600;cursor:pointer;transition:background-color 120ms,border-color 120ms}
+.btn:hover{background:var(--sunken)}
+.btn:active{background:oklch(.89 .02 165)}
+.btn[disabled],.btn[aria-disabled="true"]{cursor:default;opacity:.7}
+.btn-primary{background:var(--spruce);border-color:var(--spruce);color:var(--on-spruce);min-height:40px;padding:0 var(--s4);font-weight:700}
+.btn-primary:hover{background:var(--spruce-hi)}
+.btn-primary:active{background:oklch(.3 .08 168)}
+.btn-primary[aria-disabled="true"],.btn-primary[disabled]{background:oklch(.86 .02 165);border-color:oklch(.86 .02 165);color:var(--ink-2);opacity:1}
+.btn-primary[aria-disabled="true"]:hover{background:oklch(.86 .02 165)}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--ink-2);font-weight:600}
+.btn-quiet:hover{background:var(--sunken)}
+.btn-row{min-height:36px;padding:0 var(--s3)}
+.icon{display:inline-grid;place-items:center;width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);cursor:pointer}
+.icon:hover{background:oklch(.89 .02 165)}
+.icon svg{width:18px;height:18px}
+.shelf{display:grid;grid-template-columns:260px 1fr;gap:var(--s6);margin-top:var(--s4);padding:var(--s5);background:var(--shelf);color:var(--shelf-ink);border-radius:10px}
+.big{font-size:32px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.big .of{display:block;margin-top:var(--s2);font-size:14px;line-height:1.4;font-weight:400;color:var(--shelf-2);letter-spacing:0}
+.cmp{margin-top:var(--s4);color:var(--shelf-ink)}
+.cmp strong{color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums}
+.zones{display:grid;grid-template-columns:18fr 18fr 16fr 8fr;gap:var(--s5);align-self:end}
+.zone-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-bottom:var(--s2);font-size:12px;color:var(--shelf-2);white-space:nowrap}
+.zone-h b{min-width:0;font-size:14px;font-weight:650;color:var(--shelf-ink);overflow:hidden;text-overflow:ellipsis}
+.zone-h span{font-variant-numeric:tabular-nums}
+.zone svg{display:block;width:100%;height:128px}
+.spine-wait{fill:var(--spine-wait);stroke:var(--spine-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+.spine-ready{fill:var(--spine-ready)}
+.spine-miss{fill:none;stroke:var(--shelf-2);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.spine-cap{fill:var(--amber)}
+.spine-base{fill:var(--shelf-2);opacity:.5}
+.basis{grid-column:1 / -1;font-size:12px;color:var(--shelf-2);max-width:80ch}
+.work{margin-top:var(--s5)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{display:inline-flex;align-items:center;gap:var(--s2);min-height:36px;padding:0 var(--s3);border:0;border-radius:6px;background:transparent;color:var(--ink-2);font-weight:600;cursor:pointer}
+.chip:hover{background:var(--sunken)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip .n{font-variant-numeric:tabular-nums;font-weight:400;opacity:.85}
+.chip.today .n{color:var(--rust);font-weight:700;opacity:1}
+.chip.today[aria-pressed="true"] .n{color:oklch(.85 .12 55)}
+.find{display:flex;align-items:center;gap:var(--s3)}
+.field{display:flex;align-items:center;gap:var(--s2);font-size:12px;color:var(--ink-3)}
+.field input,.field select{min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--raised);padding:0 var(--s3);font-size:14px;color:var(--ink)}
+.field input{width:220px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s4);border-radius:8px;background:var(--sunken)}
+.pick p{color:var(--ink-2)}
+.pick p b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pick-r{display:flex;align-items:center;gap:var(--s2)}
+.tbl-wrap{margin-top:var(--s3);background:var(--raised);border-radius:10px;padding:var(--s2) var(--s3) var(--s3)}
+table{width:100%;border-collapse:collapse}
+th{padding:var(--s2) var(--s3);text-align:left;font-size:12px;font-weight:650;color:var(--ink-3);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);vertical-align:middle}
+tr.row:hover td{background:oklch(.975 .008 165)}
+tr.row.is-sel td{background:var(--pick)}
+tr.row.is-ready .t{color:var(--ink-2)}
+.c-chk{width:44px;padding:0}
+.chk{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;cursor:pointer}
+.c-call{width:132px}
+.mono{font-family:var(--mono);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t{font-weight:650;text-wrap:balance}
+.c-sec{width:170px;color:var(--ink-2)}
+.c-card{width:96px;color:var(--ink-2)}
+.c-exp{width:120px;white-space:nowrap}
+.c-status{width:130px;white-space:nowrap}
+.c-act{width:150px;text-align:right;white-space:nowrap}
+.act{display:inline-flex;align-items:center;gap:var(--s1)}
+.due{display:inline-flex;align-items:center;gap:6px;color:var(--rust);font-weight:700}
+.due svg{width:14px;height:14px;fill:currentColor}
+.later{color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:var(--s2);font-weight:600}
+.st i{display:inline-block;width:10px;height:10px;box-sizing:border-box}
+.st-wait{color:var(--ink-2)}
+.st-wait i{border:2px solid var(--ink-2);border-radius:50%}
+.st-ready{color:var(--spruce)}
+.st-ready i{background:var(--spruce);border-radius:50%}
+.st-miss{color:var(--ochre)}
+.st-miss i{border:2px dashed var(--ochre);border-radius:2px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) var(--s3) 0;color:var(--ink-3);font-size:12px}
+.lead{padding:var(--s6) var(--s4);max-width:60ch}
+.lead h2{font-size:16px;line-height:1.3;font-weight:700}
+.lead p{margin-top:var(--s2);color:var(--ink-2)}
+.lead .btn{margin-top:var(--s4)}
+.skel td{height:52px}
+.skel span{display:block;height:12px;border-radius:4px;background:var(--sunken)}
+.menu{position:fixed;z-index:20;min-width:200px;padding:var(--s1);background:var(--raised);border-radius:8px;box-shadow:0 1px 2px oklch(.25 .03 175 / .18),0 12px 28px -8px oklch(.25 .03 175 / .3)}
+.menu[hidden]{display:none}
+.menu button{display:block;width:100%;min-height:40px;padding:0 var(--s3);border:0;border-radius:6px;background:transparent;text-align:left;cursor:pointer}
+.menu button:hover{background:var(--sunken)}
+.menu .danger{color:var(--rust)}
+.toast{position:fixed;left:var(--s5);bottom:var(--s5);z-index:25;display:flex;align-items:center;gap:var(--s4);max-width:calc(100vw - 48px);padding:var(--s2) var(--s2) var(--s2) var(--s4);border-radius:8px;background:var(--ink);color:var(--paper);box-shadow:0 1px 2px oklch(.25 .03 175 / .2),0 12px 28px -8px oklch(.25 .03 175 / .4)}
+.toast[hidden]{display:none}
+.toast button{min-height:36px;padding:0 var(--s3);border:0;border-radius:6px;background:transparent;color:oklch(.88 .08 160);font-weight:700;cursor:pointer}
+.toast button:hover{background:oklch(1 0 0 / .12)}
+dialog{width:min(440px,calc(100vw - 32px));padding:var(--s5);border:0;border-radius:10px;background:var(--raised);color:var(--ink);box-shadow:0 1px 2px oklch(.25 .03 175 / .2),0 12px 28px -8px oklch(.25 .03 175 / .4)}
+dialog::backdrop{background:oklch(.25 .03 175 / .45)}
+dialog h2{font-size:16px;line-height:1.3;font-weight:700}
+dialog p{margin-top:var(--s2);color:var(--ink-2)}
+.dlg-act{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s5)}
+.btn-danger{border-color:var(--rust);color:var(--rust);background:transparent}
+.btn-danger:hover{background:oklch(.95 .03 40)}
+a{text-underline-offset:3px}
+@media (max-width:1100px){
+.shelf{grid-template-columns:1fr;gap:var(--s4)}
+.zones{align-self:auto}
+.zone svg{height:96px}
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 14px/1.5 var(--font);
-  font-optical-sizing: auto;
-  accent-color: var(--stamp);
-  caret-color: var(--stamp);
+@media (max-width:900px){
+.page{padding:var(--s4) var(--s3) 140px}
+.head{align-items:flex-start}
+.head-r{flex-direction:column;align-items:flex-end;gap:var(--s2)}
+.shelf{padding:var(--s4);gap:var(--s3);margin-top:var(--s3)}
+.big{display:flex;align-items:baseline;gap:var(--s2)}
+.big .of{display:inline;margin:0}
+.cmp{margin-top:var(--s2)}
+.zones{grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4)}
+.zone svg{height:72px}
+.pick p{font-size:12px;line-height:1.35}
+.zone-h b{font-size:12px}
+.field input{width:100%}
+.find{width:100%;flex-wrap:wrap}
+.find .field{flex:1 1 140px}
+.find .field input,.find .field select{width:100%}
+.chips{overflow-x:auto;max-width:100%;flex-wrap:nowrap;padding-bottom:2px}
+.chip{flex:none;min-height:44px}
+.pick{position:sticky;bottom:var(--s2);z-index:15;margin:var(--s3) 0 0;padding:var(--s2) var(--s2) var(--s2) var(--s4);background:var(--raised);box-shadow:0 1px 2px oklch(.25 .03 175 / .2),0 12px 28px -8px oklch(.25 .03 175 / .35)}
+.btn-primary{min-height:44px}
+.tbl-wrap{padding:0;background:transparent}
+thead{display:none}
+table,tbody{display:block}
+tr.row{display:grid;grid-template-columns:44px 1fr 1fr;grid-template-areas:"chk title title" "chk call exp" "chk sec card" "chk status act";column-gap:var(--s2);row-gap:2px;margin-bottom:var(--s2);padding:var(--s2) var(--s3) var(--s2) 0;background:var(--raised);border-radius:10px}
+tr.row td{display:block;padding:0;border:0;width:auto;background:transparent!important}
+tr.row.is-sel{background:var(--pick)}
+.c-chk{grid-area:chk}
+.chk{height:44px}
+.c-title{grid-area:title;padding-top:var(--s2)!important}
+.c-call{grid-area:call}
+.c-exp{grid-area:exp;text-align:right}
+.c-sec{grid-area:sec}
+.c-card{grid-area:card;text-align:right}
+.c-status{grid-area:status;align-self:center}
+.c-act{grid-area:act}
+.act{width:100%;justify-content:flex-end}
+.btn-row{min-height:44px}
+.icon{width:44px;height:44px}
+.skel{display:none}
+.toast{left:var(--s2);bottom:76px}
+.foot{padding:var(--s2) 0 0}
+.lead{padding:var(--s5) var(--s2)}
 }
-::selection { background: var(--stamp); color: var(--on-cloth); }
-a { color: var(--stamp); text-underline-offset: 3px; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
-.band :focus-visible { outline-color: var(--on-cloth); }
-.num { font-variant-numeric: tabular-nums; }
-
-.band { background: var(--cloth); color: var(--on-cloth); }
-.band-in {
-  max-width: 1380px; margin: 0 auto; padding: 22px 24px 24px;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end;
-}
-.band-kicker { color: var(--cloth-2); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
-.band h1 {
-  font-size: 30px; line-height: 1.12; font-weight: 750; letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
-.band-cmp { color: var(--cloth-2); margin-top: 6px; }
-.band-side { text-align: right; color: var(--cloth-2); font-size: 13px; display: grid; gap: 4px; justify-items: end; }
-.tag-sample {
-  display: inline-block; padding: 2px 8px; border-radius: var(--r-1); font-weight: 700; font-size: 12px;
-  background: var(--slip-mark); color: oklch(0.25 0.05 60);
-}
-
-.page {
-  max-width: 1380px; margin: 0 auto; padding: 20px 24px 64px;
-  display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start;
-}
-.main { min-width: 0; display: grid; gap: 16px; }
-.rail { position: sticky; top: 16px; display: grid; gap: 16px; }
-
-.walk { background: var(--raised); border-radius: var(--r-2); padding: 16px 16px 12px; box-shadow: var(--shadow-edge); }
-.walk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
-.walk h2 { font-size: 16px; font-weight: 700; }
-.walk-note { color: var(--ink-3); font-size: 13px; }
-.walk-line { display: block; width: 100%; height: 14px; margin-bottom: 8px; color: var(--ink-3); }
-.walk-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
-.walk-list li { display: flex; min-width: 0; }
-.sec {
-  flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; text-align: left;
-  width: 100%; min-height: 148px; padding: 10px; border: 0; border-radius: var(--r-1);
-  background: var(--sunken);
-}
-.sec:hover { background: oklch(0.915 0.02 255); }
-.sec[aria-pressed="true"] { background: var(--stamp-tint); box-shadow: inset 0 0 0 2px var(--stamp); }
-.sec-name { font-size: 13px; font-weight: 650; line-height: 1.2; color: var(--ink); }
-.sec-name b { display: inline-block; min-width: 1.3em; color: var(--stamp); }
-.sec-name span { white-space: nowrap; }
-.sec-count { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.spines { display: block; max-width: 100%; height: 60px; }
-.spines .shelf { fill: var(--ink-3); }
-.spine-todo { fill: var(--cloth); }
-.spine-ready { fill: none; stroke: var(--ink-3); stroke-width: 1; }
-.spine-missing { fill: var(--missing); }
-
-.exp-jump {
-  display: none; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: var(--r-1);
-  background: var(--slip-bg); color: var(--slip); font-weight: 650; text-decoration: none;
-}
-.exp-jump span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  min-height: 34px; padding: 4px 12px; border-radius: var(--r-1); border: 1px solid var(--line-strong);
-  background: var(--raised); font-weight: 600; display: inline-flex; gap: 6px; align-items: center;
-}
-.chip .n { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
-.chip:hover { background: var(--sunken); }
-.chip[aria-pressed="true"] { background: var(--stamp-tint); border-color: var(--stamp); box-shadow: inset 0 0 0 1px var(--stamp); color: var(--stamp-dark); }
-.chip[aria-pressed="true"] .n { color: var(--stamp-dark); }
-.search { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-.search input {
-  width: 220px; min-height: 36px; padding: 4px 10px; border-radius: var(--r-1);
-  border: 1px solid var(--line-strong); background: var(--raised);
-}
-.search label { font-weight: 600; font-size: 13px; }
-.sortsel { display: none; }
-
-.table-wrap { background: var(--raised); border-radius: var(--r-2); box-shadow: var(--shadow-edge); }
-.selbar {
-  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding: 10px 14px; background: var(--sunken); border-radius: var(--r-2) var(--r-2) 0 0;
-  border-bottom: 1px solid var(--line);
-}
-.selbar.has-sel { background: var(--stamp-tint); }
-.sel-count { font-weight: 650; font-variant-numeric: tabular-nums; }
-.sel-hint { color: var(--ink-2); }
-.selbar .spacer { margin-left: auto; }
-.btn {
-  min-height: 36px; padding: 6px 14px; border-radius: var(--r-1); border: 1px solid var(--line-strong);
-  background: var(--raised); font-weight: 600; transition: background-color 120ms, border-color 120ms;
-}
-.btn:hover { background: var(--sunken); }
-.btn:active { background: oklch(0.9 0.02 255); }
-.btn-primary { background: var(--stamp); border-color: var(--stamp); color: var(--on-cloth); font-weight: 700; padding-inline: 18px; }
-.btn-primary:hover { background: var(--stamp-dark); }
-.btn-primary:active { background: oklch(0.32 0.11 258); }
-.btn:disabled { cursor: not-allowed; }
-.btn-primary:disabled { background: oklch(0.88 0.015 255); border-color: oklch(0.88 0.015 255); color: var(--ink-2); }
-.btn-danger { background: var(--missing); border-color: var(--missing); color: var(--on-cloth); font-weight: 700; }
-.btn-danger:hover { background: oklch(0.4 0.15 25); }
-.btn-sm { min-height: 32px; padding: 3px 10px; font-size: 13px; }
-.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); }
-.btn-quiet:hover { background: var(--sunken); color: var(--ink); }
-
-.alert {
-  display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--missing-bg);
-  border-bottom: 1px solid var(--line); color: var(--ink);
-}
-.alert-body { flex: 1; min-width: 0; }
-.alert strong { color: var(--missing); }
-
-table { width: 100%; border-collapse: collapse; }
-thead th {
-  text-align: left; font-size: 13px; font-weight: 650; color: var(--ink-2); padding: 8px 10px;
-  background: var(--sunken); border-bottom: 1px solid var(--line); white-space: nowrap;
-}
-thead th.chk, tbody td.chk { width: 44px; padding-left: 14px; padding-right: 0; }
-.th-btn { border: 0; background: none; padding: 4px 6px; margin: -4px -6px; font-weight: 650; color: inherit; border-radius: var(--r-1); }
-.th-btn:hover { color: var(--ink); background: oklch(0.9 0.02 255); }
-.th-btn[data-on="true"] { color: var(--stamp); }
-tbody td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; height: 48px; }
-tbody tr:last-child td { border-bottom: 0; }
-tbody tr[data-sel="true"] td { background: var(--stamp-tint); }
-tbody tr.is-ready td.title, tbody tr.is-ready td.call { color: var(--ink-3); }
-.chk input { width: 18px; height: 18px; margin: 0; vertical-align: middle; }
-.chk label { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; }
-.call { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0.01em; }
-.title { min-width: 0; }
-.title b { font-weight: 650; display: block; }
-.meta { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 0 12px; }
-.pat, .placed { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.status { white-space: nowrap; font-weight: 650; display: inline-flex; align-items: center; gap: 7px; }
-.status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.st-topull { color: var(--ink-2); }
-.st-topull::before { box-shadow: inset 0 0 0 2px var(--ink-3); }
-.st-ready { color: var(--ready); }
-.st-ready::before { background: var(--ready); }
-.st-missing { color: var(--missing); }
-.st-missing::before { background: var(--missing); border-radius: 2px; transform: rotate(45deg) scale(0.85); }
-.st-pending { color: var(--stamp); }
-.st-pending::before { box-shadow: inset 0 0 0 2px var(--stamp); border-style: dashed; }
-.acts { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
-.th-act { text-align: right; }
-
-.empty { padding: 40px 24px 44px; display: grid; gap: 8px; justify-items: start; max-width: 520px; }
-.empty h3 { font-size: 18px; font-weight: 700; }
-.empty p { color: var(--ink-2); }
-.empty .btn { margin-top: 8px; }
-
-.panel { background: var(--raised); border-radius: var(--r-2); box-shadow: var(--shadow-edge); overflow: hidden; }
-.panel-head { padding: 14px 16px 12px; background: var(--slip-bg); border-bottom: 1px solid var(--line); }
-.panel-head h2 { font-size: 16px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
-.panel-head h2::before { content: ""; width: 12px; height: 18px; background: var(--slip-mark); flex: none; }
-.panel-head p { color: var(--slip); margin-top: 2px; font-size: 13px; }
-.exp-list { list-style: none; margin: 0; padding: 0; }
-.exp-list li { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
-.exp-list li:last-child { border-bottom: 0; }
-.exp-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.exp-top b { font-weight: 650; }
-.exp-bin { font-weight: 700; color: var(--slip); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.exp-next { color: var(--ink-2); font-size: 13px; }
-.exp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
-.panel-empty { padding: 20px 16px 22px; display: grid; gap: 4px; }
-.panel-empty h3 { font-size: 16px; font-weight: 700; }
-.panel-empty p { color: var(--ink-2); }
-.note { padding: 12px 16px; color: var(--ink-2); font-size: 13px; background: var(--sunken); border-radius: var(--r-2); }
-
-.toasts { position: fixed; left: 24px; bottom: 24px; z-index: 20; display: grid; gap: 8px; max-width: calc(100vw - 48px); }
-.toast {
-  display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; border-radius: var(--r-2);
-  background: var(--cloth); color: var(--on-cloth); box-shadow: var(--shadow-edge), var(--shadow-lift);
-}
-.toast .btn { background: transparent; border-color: var(--cloth-3); color: var(--on-cloth); min-height: 32px; padding-block: 3px; }
-.toast .btn:hover { background: oklch(0.36 0.06 257); }
-
-dialog {
-  border: 0; padding: 0; border-radius: var(--r-2); max-width: min(440px, calc(100vw - 32px)); width: 100%;
-  background: var(--raised); color: var(--ink); box-shadow: var(--shadow-edge), 0 16px 32px -12px oklch(0.2 0.05 257 / 0.4);
-}
-dialog::backdrop { background: oklch(0.2 0.05 257 / 0.5); }
-.dlg { padding: 20px 20px 16px; display: grid; gap: 10px; }
-.dlg h2 { font-size: 18px; font-weight: 700; }
-.dlg p { color: var(--ink-2); }
-.dlg p b { color: var(--ink); font-weight: 650; }
-.dlg-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-
-@media (max-width: 1100px) {
-  .page { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: static; }
-  .exp-jump { display: flex; }
-}
-@media (max-width: 760px) {
-  .band-in { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 18px; }
-  .band h1 { font-size: 26px; }
-  .band-side { text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; justify-items: start; }
-  .page { padding: 12px 12px 96px; gap: 16px; }
-  .walk { padding: 12px; }
-  .walk-note { display: none; }
-  .walk-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-  .sec { min-height: 104px; padding: 8px 6px; gap: 4px; }
-  .spines { height: 36px; width: auto; }
-  .sec-name, .sec-count { font-size: 12px; }
-  .walk-line { margin-bottom: 6px; }
-  .search { margin-left: 0; width: 100%; }
-  .search input { flex: 1; width: auto; min-width: 0; }
-  .sortsel { display: flex; gap: 8px; align-items: center; width: 100%; }
-  .sortsel select { flex: 1; min-height: 36px; border-radius: var(--r-1); border: 1px solid var(--line-strong); background: var(--raised); padding: 4px 8px; }
-  .sortsel label { font-weight: 600; font-size: 13px; }
-  thead { display: none; }
-  table, tbody { display: block; }
-  tbody tr {
-    display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 12px;
-    border-bottom: 1px solid var(--line); align-items: center;
-  }
-  tbody tr:last-child { border-bottom: 0; }
-  tbody td { display: block; padding: 0; border: 0; height: auto; background: none !important; }
-  tbody tr[data-sel="true"] { background: var(--stamp-tint); }
-  td.chk { grid-row: 1 / span 3; grid-column: 1; width: auto; padding: 0 !important; }
-  td.call { grid-column: 2; grid-row: 1; }
-  td.status-cell { grid-column: 3; grid-row: 1; justify-self: end; }
-  td.title { grid-column: 2 / span 2; grid-row: 2; }
-  td.pat { grid-column: 2; grid-row: 3; }
-  td.placed { grid-column: 3; grid-row: 3; justify-self: end; }
-  td.act-cell { grid-column: 2 / span 2; grid-row: 4; margin-top: 6px; }
-  td.act-cell .acts { justify-content: flex-start; }
-  .btn-danger { background: var(--missing); border-color: var(--missing); color: var(--on-cloth); font-weight: 700; }
-.btn-danger:hover { background: oklch(0.4 0.15 25); }
-.btn-sm { min-height: 40px; padding-inline: 14px; }
-  .toasts { left: 12px; right: 12px; bottom: 12px; max-width: none; }
-  .selbar { top: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
+@media (prefers-reduced-motion:reduce){
+*{transition:none!important}
 }
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="band-in">
-    <div>
-      <p class="band-kicker">Holds desk, Tuesday 9 December</p>
-      <h1 id="h1">55 of 60 holds left to pull</h1>
-      <p class="band-cmp" id="cmp">Yesterday the pull finished at 11:40 with 54 holds (sample).</p>
-    </div>
-    <div class="band-side">
-      <span class="tag-sample">Sample data</span>
-      <span>Hold shelf clears at 6:00 pm</span>
-    </div>
-  </div>
-</header>
-
+<a class="skip" href="#list">Skip to the list</a>
 <div class="page">
-  <main class="main" id="main">
-    <a class="exp-jump" href="#exp" id="jump"></a>
-    <section class="walk" aria-labelledby="walk-h">
-      <div class="walk-head">
-        <h2 id="walk-h">Shelf walk</h2>
-        <span class="walk-note">From the entrance, in this order. Pick a section to show only its holds.</span>
-      </div>
-      <svg class="walk-line" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <circle cx="6" cy="7" r="5" fill="currentColor"></circle>
-        <line x1="12" y1="7" x2="588" y2="7" stroke="currentColor" stroke-width="1.5"></line>
-        <path d="M584 2 L594 7 L584 12" fill="none" stroke="currentColor" stroke-width="1.5"></path>
-      </svg>
-      <ol class="walk-list" id="walk"></ol>
-    </section>
+<header class="head">
+<div>
+<h1>Holds to pull</h1>
+</div>
+<div class="head-r">
+<time id="today"></time>
+<button class="btn" id="refresh" type="button">Refresh</button>
+</div>
+</header>
+<p class="sample">Holds desk, sample data. Titles, call numbers and card numbers are made up.</p>
 
-    <div class="filters" role="group" aria-label="Filter holds">
-      <div class="chips" id="chips"></div>
-      <div class="search">
-        <label for="q">Search</label>
-        <input id="q" type="search" placeholder="Title, call number, patron" autocomplete="off">
-      </div>
-      <div class="sortsel">
-        <label for="sortsel">Sort by</label>
-        <select id="sortsel">
-          <option value="shelf">Shelf order</option>
-          <option value="placed">Placed, oldest first</option>
-          <option value="title">Title</option>
-        </select>
-      </div>
-    </div>
+<main>
+<section class="shelf" aria-labelledby="shelf-h">
+<h2 class="sr" id="shelf-h">Hold shelf progress</h2>
+<div>
+<p class="big"><span id="nReady">0</span><span class="of" id="ofTotal">of 0 ready</span></p>
+<p class="cmp" id="cmp"></p>
+</div>
+<div class="zones" id="zones"></div>
+<p class="basis">One spine per hold, in shelf order. Pale is ready, outlined is still to pull, a lifted spine with an amber cap expires today, a dashed gap is not on the shelf.</p>
+</section>
 
-    <section class="table-wrap" aria-label="Holds">
-            <div class="selbar" id="selbar">
-        <span class="sel-count" id="selcount" aria-live="polite">0 selected</span>
-        <button class="btn btn-sm btn-quiet" type="button" id="clearsel" hidden>Clear selection</button>
-        <span class="sel-hint spacer" id="selhint">Tick holds to mark them ready.</span>
-        <button class="btn btn-primary" type="button" id="markbtn" aria-describedby="selhint" disabled>Mark ready</button>
-      </div>
-      <div id="alertbox"></div>
-      <table>
-        <thead>
-          <tr>
-            <th class="chk"><input id="all" type="checkbox" aria-label="Select all holds in view"></th>
-            <th aria-sort="ascending" id="th-shelf"><button class="th-btn" type="button" data-sort="shelf" data-on="true">Shelf</button></th>
-            <th id="th-title"><button class="th-btn" type="button" data-sort="title">Title</button></th>
-            <th>Patron</th>
-            <th id="th-placed"><button class="th-btn" type="button" data-sort="placed">Placed</button></th>
-            <th>Status</th>
-            <th class="th-act">Action</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div id="empty"></div>
-    </section>
-  </main>
-
-  <aside class="rail" aria-label="Holds that expire today">
-    <section class="panel" id="exp"></section>
-    <p class="note">Sample data. Titles, patron numbers and counts are invented for this page and nothing is saved when you close it.</p>
-  </aside>
+<section class="work" aria-labelledby="list-h">
+<h2 class="sr" id="list-h">Hold list</h2>
+<div class="bar">
+<div class="chips" role="group" aria-label="Show holds" id="chips"></div>
+<div class="find">
+<label class="field">Search<input id="q" type="search" placeholder="Title, call number, card" autocomplete="off"></label>
+<label class="field">Sort<select id="sort"><option value="shelf">Shelf order</option><option value="exp">Expires first</option></select></label>
+</div>
+</div>
+<div class="pick">
+<p id="pickMsg" aria-live="polite"></p>
+<div class="pick-r">
+<button class="btn btn-quiet" id="clear" type="button" hidden>Clear</button>
+<button class="btn btn-primary" id="markSel" type="button" aria-disabled="true" aria-describedby="pickMsg">Mark ready</button>
+</div>
+</div>
+<div class="tbl-wrap" id="list" tabindex="-1">
+<div id="body"></div>
+</div>
+</section>
+</main>
 </div>
 
-<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-
-<dialog id="dlg" aria-labelledby="dlg-h">
-  <form method="dialog" class="dlg" id="dlgform">
-    <h2 id="dlg-h"></h2>
-    <p id="dlg-body"></p>
-    <div class="dlg-acts">
-      <button class="btn" type="submit" value="keep" id="dlg-keep">Keep hold</button>
-      <button class="btn btn-danger" type="submit" value="release" id="dlg-ok">Release hold</button>
-    </div>
-  </form>
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastUndo">Undo</button></div>
+<dialog id="release" aria-labelledby="relH">
+<form method="dialog">
+<h2 id="relH"></h2>
+<p id="relP"></p>
+<div class="dlg-act">
+<button class="btn" value="keep" id="relKeep">Keep hold</button>
+<button class="btn btn-danger" value="release" id="relGo">Release hold</button>
+</div>
+</form>
 </dialog>
 
 <script>
-const SECTIONS=[{"id": 1, "name": "Fiction A-K"}, {"id": 2, "name": "Fiction L-Z"}, {"id": 3, "name": "Nonfiction 000-399"}, {"id": 4, "name": "Nonfiction 400-699"}, {"id": 5, "name": "Nonfiction 700-999"}, {"id": 6, "name": "Children’s"}];
-const HOLDS=[{"id": "H-2031", "t": "The Salt Road Almanac", "c": "FIC ABE", "s": 1, "p": "P-8585", "d": 6, "f": "", "st": "topull"}, {"id": "H-2033", "t": "Nine Lanterns for Marrow Street", "c": "FIC ADL", "s": 1, "p": "P-5376", "d": 3, "f": "", "st": "topull"}, {"id": "H-2034", "t": "A Winter at Fennick Hall", "c": "FIC BRA", "s": 1, "p": "P-1105", "d": 4, "f": "", "st": "topull"}, {"id": "H-2037", "t": "Copper in the Tidewater", "c": "FIC CAR", "s": 1, "p": "P-8597", "d": 6, "f": "", "st": "ready"}, {"id": "H-2038", "t": "The Quiet Cartographer", "c": "FIC DOV", "s": 1, "p": "P-6472", "d": 6, "f": "", "st": "topull"}, {"id": "H-2041", "t": "Brindle and the Night Ferry", "c": "FIC ELM", "s": 1, "p": "P-1670", "d": 7, "f": "Large print", "st": "topull"}, {"id": "H-2043", "t": "Orchard of Small Mercies", "c": "FIC FAR", "s": 1, "p": "P-3775", "d": 7, "f": "", "st": "topull"}, {"id": "H-2045", "t": "The Lamplighter’s Ledger", "c": "FIC GRE", "s": 1, "p": "P-7923", "d": 3, "f": "", "st": "topull"}, {"id": "H-2046", "t": "Glasshouse Summer", "c": "FIC HAL", "s": 1, "p": "P-4899", "d": 2, "f": "", "st": "topull"}, {"id": "H-2047", "t": "What the Ferryman Kept", "c": "FIC IRV", "s": 1, "p": "P-3169", "d": 6, "f": "", "st": "topull"}, {"id": "H-2050", "t": "The Hollow Calendar", "c": "FIC JEN", "s": 1, "p": "P-2037", "d": 8, "f": "", "st": "topull"}, {"id": "H-2053", "t": "Kestrel Weather", "c": "FIC KOV", "s": 1, "p": "P-7285", "d": 8, "f": "", "st": "topull"}, {"id": "H-2056", "t": "Low Tide at Larkmoor", "c": "FIC LAN", "s": 2, "p": "P-2665", "d": 4, "f": "", "st": "topull"}, {"id": "H-2057", "t": "The Mapmaker’s Third Daughter", "c": "FIC MOR", "s": 2, "p": "P-4674", "d": 7, "f": "", "st": "topull"}, {"id": "H-2059", "t": "Night Shift on the Linden Line", "c": "FIC NAS", "s": 2, "p": "P-2437", "d": 8, "f": "", "st": "ready"}, {"id": "H-2061", "t": "Plainsong for Strangers", "c": "FIC OAK", "s": 2, "p": "P-4438", "d": 5, "f": "", "st": "topull"}, {"id": "H-2063", "t": "The Quarry Bell", "c": "FIC PEL", "s": 2, "p": "P-6597", "d": 8, "f": "", "st": "topull"}, {"id": "H-2064", "t": "Rooftop Bees", "c": "FIC QUI", "s": 2, "p": "P-4268", "d": 7, "f": "Audio CD", "st": "topull"}, {"id": "H-2065", "t": "A Short History of Rain Gauges", "c": "FIC RAM", "s": 2, "p": "P-7736", "d": 2, "f": "", "st": "topull"}, {"id": "H-2067", "t": "The Tavern at Verge Hill", "c": "FIC SOL", "s": 2, "p": "P-9056", "d": 3, "f": "", "st": "topull"}, {"id": "H-2068", "t": "Weather for Wintering", "c": "FIC TAV", "s": 2, "p": "P-4878", "d": 5, "f": "", "st": "topull"}, {"id": "H-2071", "t": "The Clerk of Lower Gate", "c": "FIC WEX", "s": 2, "p": "P-2835", "d": 6, "f": "", "st": "topull"}, {"id": "H-2072", "t": "Reading the Room: Small Spaces", "c": "025.5 REA", "s": 3, "p": "P-2986", "d": 8, "f": "", "st": "missing"}, {"id": "H-2075", "t": "Sleeping Better in Seven Rules", "c": "155.9 SLE", "s": 3, "p": "P-4238", "d": 8, "f": "", "st": "topull"}, {"id": "H-2076", "t": "Mending the Local Economy", "c": "306.4 LOC", "s": 3, "p": "P-6410", "d": 2, "f": "", "st": "topull"}, {"id": "H-2077", "t": "Backyard Rain Barrels", "c": "333.9 BAR", "s": 3, "p": "P-3182", "d": 6, "f": "", "st": "topull"}, {"id": "H-2078", "t": "A Guide to Neighborhood Co-ops", "c": "338.7 COO", "s": 3, "p": "P-9205", "d": 2, "f": "", "st": "topull"}, {"id": "H-2081", "t": "The Slow Commute", "c": "363.7 COM", "s": 3, "p": "P-9138", "d": 6, "f": "", "st": "topull"}, {"id": "H-2082", "t": "Teaching Without Screens", "c": "371.3 TEA", "s": 3, "p": "P-7883", "d": 2, "f": "", "st": "topull"}, {"id": "H-2084", "t": "Folktales of the River Towns", "c": "398.2 RIV", "s": 3, "p": "P-4148", "d": 7, "f": "Large print", "st": "topull"}, {"id": "H-2085", "t": "Sentence Diagrams for Grown-Ups", "c": "428 SEN", "s": 4, "p": "P-3381", "d": 3, "f": "", "st": "topull"}, {"id": "H-2088", "t": "Fractions in the Kitchen", "c": "513.2 FRA", "s": 4, "p": "P-1675", "d": 2, "f": "", "st": "topull"}, {"id": "H-2090", "t": "Pond Life Field Notes", "c": "577.6 POU", "s": 4, "p": "P-3446", "d": 7, "f": "", "st": "topull"}, {"id": "H-2092", "t": "Ferns of the Wet Woods", "c": "587.3 FER", "s": 4, "p": "P-1560", "d": 2, "f": "", "st": "ready"}, {"id": "H-2095", "t": "Birds That Stay for Winter", "c": "598.1 BIR", "s": 4, "p": "P-7592", "d": 3, "f": "", "st": "topull"}, {"id": "H-2096", "t": "Your Heart, Plainly Explained", "c": "612.1 HEA", "s": 4, "p": "P-9272", "d": 2, "f": "", "st": "topull"}, {"id": "H-2099", "t": "One-Pot Weeknights", "c": "641.5 ONE", "s": 4, "p": "P-6995", "d": 8, "f": "", "st": "topull"}, {"id": "H-2102", "t": "Sourdough Without Fuss", "c": "641.8 SOU", "s": 4, "p": "P-9553", "d": 6, "f": "", "st": "topull"}, {"id": "H-2105", "t": "Running a Small Shop", "c": "658.1 SHO", "s": 4, "p": "P-2421", "d": 8, "f": "", "st": "topull"}, {"id": "H-2107", "t": "Paper Craft for Rainy Days", "c": "745.5 PAP", "s": 5, "p": "P-2801", "d": 8, "f": "", "st": "topull"}, {"id": "H-2110", "t": "Quilting from Scraps", "c": "746.4 QUI", "s": 5, "p": "P-6989", "d": 5, "f": "", "st": "topull"}, {"id": "H-2111", "t": "Small Rooms, Big Light", "c": "747 SMA", "s": 5, "p": "P-7589", "d": 3, "f": "DVD", "st": "topull"}, {"id": "H-2114", "t": "Darkroom Basics", "c": "770 DAR", "s": 5, "p": "P-1300", "d": 5, "f": "", "st": "topull"}, {"id": "H-2117", "t": "Songs for Singing Together", "c": "782.4 SON", "s": 5, "p": "P-6385", "d": 2, "f": "", "st": "topull"}, {"id": "H-2119", "t": "Day Hikes Near the City", "c": "796.5 DAY", "s": 5, "p": "P-2830", "d": 3, "f": "", "st": "topull"}, {"id": "H-2120", "t": "Poems for a Short Walk", "c": "811 POE", "s": 5, "p": "P-8274", "d": 4, "f": "", "st": "topull"}, {"id": "H-2122", "t": "Tracing Your Family Tree", "c": "929.1 TRA", "s": 5, "p": "P-2455", "d": 4, "f": "", "st": "topull"}, {"id": "H-2125", "t": "The Canal Years", "c": "973.8 CAN", "s": 5, "p": "P-5667", "d": 2, "f": "", "st": "ready"}, {"id": "H-2128", "t": "Pip and the Paper Boat", "c": "E PIP", "s": 6, "p": "P-1903", "d": 2, "f": "", "st": "topull"}, {"id": "H-2130", "t": "The Very Quiet Owl", "c": "E OWL", "s": 6, "p": "P-8022", "d": 5, "f": "", "st": "topull"}, {"id": "H-2132", "t": "Marlowe Counts Clouds", "c": "E MAR", "s": 6, "p": "P-5067", "d": 6, "f": "", "st": "topull"}, {"id": "H-2135", "t": "Where the Bus Goes at Night", "c": "E BUS", "s": 6, "p": "P-2085", "d": 5, "f": "", "st": "topull"}, {"id": "H-2138", "t": "Little Fox Learns to Whistle", "c": "E FOX", "s": 6, "p": "P-4783", "d": 2, "f": "Large print", "st": "topull"}, {"id": "H-2140", "t": "The Button Jar", "c": "E BUT", "s": 6, "p": "P-9353", "d": 4, "f": "", "st": "topull"}, {"id": "H-2143", "t": "Ten Muddy Boots", "c": "E BOO", "s": 6, "p": "P-7051", "d": 3, "f": "", "st": "topull"}, {"id": "H-2146", "t": "Grandpa’s Garden Hat", "c": "E HAT", "s": 6, "p": "P-5756", "d": 3, "f": "", "st": "topull"}, {"id": "H-2149", "t": "Starfish Tuesday", "c": "E STA", "s": 6, "p": "P-5242", "d": 2, "f": "", "st": "topull"}, {"id": "H-2150", "t": "The Dragon Who Hated Soup", "c": "E DRA", "s": 6, "p": "P-3830", "d": 4, "f": "", "st": "topull"}, {"id": "H-2151", "t": "How to Hug a Hedgehog Politely", "c": "E HED", "s": 6, "p": "P-2970", "d": 6, "f": "", "st": "topull"}, {"id": "H-2152", "t": "Moon in the Mailbox", "c": "E MOO", "s": 6, "p": "P-1194", "d": 2, "f": "", "st": "topull"}];
-const EXPIRING=[{"id": "H-2102", "t": "The Cedar Hour", "c": "FIC BRA", "bin": "C-12", "p": "P-3317", "next": "P-1190"}, {"id": "H-2104", "t": "Weekend Bread, Slowly", "c": "641.8 WEE", "bin": "A-03", "p": "P-5206", "next": null}, {"id": "H-2107", "t": "Stars Over the Reservoir", "c": "FIC STA", "bin": "C-14", "p": "P-2842", "next": "P-6075"}, {"id": "H-2109", "t": "Learning Welsh in Ninety Days", "c": "491.6 LEA", "bin": "B-08", "p": "P-7114", "next": null}, {"id": "H-2113", "t": "Cold Case at Pennywhistle Lane", "c": "FIC MIL", "bin": "C-15", "p": "P-4560", "next": "P-2231"}, {"id": "H-2116", "t": "Keeping Bees on a Balcony", "c": "638.1 KEE", "bin": "B-02", "p": "P-8023", "next": null}, {"id": "H-2118", "t": "Calm Dogs, Calm Homes", "c": "636.7 CAL", "bin": "A-11", "p": "P-1948", "next": "P-3390"}];
-
-const state = {
-  view: "topull", sec: 0, q: "", sort: "shelf",
-  sel: new Set(), pending: new Set(), released: new Set(), alert: null, lastClicked: null
-};
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const byId = new Map(HOLDS.map((h) => [h.id, h]));
-const secName = new Map(SECTIONS.map((s) => [s.id, s.name]));
-const shelfOrder = HOLDS.map((h) => h.id);
-const rank = new Map(shelfOrder.map((id, i) => [id, i]));
-const STATUS_LABEL = { topull: "To pull", ready: "Ready", missing: "Not on shelf" };
-
-function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  const v = p.get("view");
-  if (["topull", "ready", "missing", "all"].includes(v)) state.view = v;
-  const s = Number(p.get("sec"));
-  if (s >= 1 && s <= SECTIONS.length) state.sec = s;
-  state.q = p.get("q") || "";
-  const o = p.get("sort");
-  if (["shelf", "placed", "title"].includes(o)) state.sort = o;
+const ZONES=["Adult fiction","Adult non-fiction","Children's","Large print and media"];
+const RAW=[
+[0,"FIC ABE","The Salt Orchard"],[0,"FIC BAR","Nine Lamps on Harrow Lane"],[0,"FIC CAL","A Quiet Season for Bees"],[0,"FIC DAV","The Cartographer's Fog"],[0,"FIC EMM","Winter at the Ferry Landing"],[0,"FIC FAR","Tidewater"],[0,"FIC GAR","What the River Kept"],[0,"FIC HAL","The Lantern Year"],[0,"FIC IVE","Small Hours"],[0,"FIC JOR","Under the Orchard Wall"],[0,"FIC KEL","The Long Way Round to Marrow"],[0,"FIC LAN","Paper Moons"],[0,"FIC MOR","The Clockmaker's Daughters"],[0,"FIC NAS","Blue Hour in the Archive"],[0,"FIC OWE","A House Called Patience"],[0,"FIC PRI","Salt and Ash"],[0,"FIC QUI","The Last Tram Home"],[0,"FIC RAY","Gull Season"],
+[1,"070.5 HOW","How Printing Came to the Valley"],[1,"155.2 SLE","A Practical Guide to Sleeping Better"],[1,"333.7 RAI","Rain Gardens for Small Yards"],[1,"394.1 BRE","The Bread Calendar"],[1,"398.2 TAL","Tales Told at the Hearth"],[1,"510 COU","Counting Without Fingers"],[1,"551.5 CLO","Reading the Clouds"],[1,"574.5 POND","Pond Life in Four Seasons"],[1,"598.2 OWL","Field Guide to Backyard Owls"],[1,"612.8 MEM","How Memory Settles"],[1,"621.3 SOL","Fixing Things With a Soldering Iron"],[1,"641.5 POT","One Pot, Six Dinners"],[1,"641.8 PIE","Pies Without Fear"],[1,"745.5 MEN","Mending Visibly"],[1,"796.4 RUN","Running Slowly"],[1,"910.4 RAI","Three Weeks on the Slow Train"],[1,"929.1 PAR","Tracing a Family Through Parish Books"],[1,"974.2 CAN","A Short History of the Canal Towns"],
+[2,"E BEA","The Moon Wants a Bath"],[2,"E COR","Pip and the Enormous Puddle"],[2,"E DUN","Seven Socks"],[2,"E FOX","Night Bus to Grandma's"],[2,"E GRA","Bear Learns to Whistle"],[2,"E HOL","The Very Slow Parade"],[2,"E KIN","Where Do Rainclouds Sleep?"],[2,"E LEE","Otto's Odd Umbrella"],[2,"J 523.4 PLA","Planets in Your Pocket"],[2,"J 595.7 BEE","Beetles Up Close"],[2,"J 629.2 WHE","How Wheels Work"],[2,"J 791 SHA","Make a Shadow Play"],[2,"J 811 PUD","Poems for Puddle Days"],[2,"J FIC MAR","The Treehouse Post Office"],[2,"J FIC NEL","Ferris and the Missing Lighthouse"],[2,"J FIC PAR","The Case of the Vanishing Pencils"],
+[3,"LP FIC TAY","The Harbor Light Keeper"],[3,"LP FIC WES","Seven Roads to Aldermere"],[3,"DVD 551","Weather: The Moving Sky"],[3,"DVD 598","Birds of the Marsh"],[3,"CD 780","Songs for a Long Drive"],[3,"AUD FIC BRO","The Orchard Letters (audiobook)"],[3,"AUD FIC HUN","A Season in the Foothills (audiobook)"],[3,"DVD FIC","The Lamplighter's Return"]
+];
+const PAGE=30;
+const FILTERS=[["pull","To pull"],["today","Expires today"],["ready","Ready"],["miss","Not on shelf"],["all","All"]];
+const DAY=86400000;
+const today=new Date();
+today.setHours(0,0,0,0);
+const params=new URLSearchParams(location.search);
+const mode=params.get("state")||"ok";
+let items=mode==="empty"?[]:RAW.map((r,i)=>({id:i,z:r[0],call:r[1],title:r[2],tail:String(1000+(i*7919)%9000),off:(i*7+2)%9,st:i===11||i===37?"miss":(i%5===2?"ready":"wait")}));
+const S={view:params.get("view")||"pull",q:params.get("q")||"",sort:params.get("sort")||"shelf",limit:PAGE,sel:new Set(),phase:mode==="error"?"error":"ok",busy:false};
+const $=id=>document.getElementById(id);
+const fmtDay=n=>{const d=new Date(today.getTime()+n*DAY);return d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"})};
+const flag='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h1.5v12H3zM5 2h7l-2 3 2 3H5z"/></svg>';
+const dots='<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="3.5" r="1.6" fill="currentColor"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><circle cx="9" cy="14.5" r="1.6" fill="currentColor"/></svg>';
+const live=()=>items.filter(x=>x.st!=="gone");
+const isToday=x=>x.st==="wait"&&x.off===0;
+const inView=x=>S.view==="all"||(S.view==="pull"&&x.st==="wait")||(S.view==="today"&&isToday(x))||(S.view==="ready"&&x.st==="ready")||(S.view==="miss"&&x.st==="miss");
+const matches=x=>{const q=S.q.trim().toLowerCase();return !q||x.title.toLowerCase().includes(q)||x.call.toLowerCase().includes(q)||x.tail.includes(q)};
+function visible(){
+const v=live().filter(x=>inView(x)&&matches(x));
+if(S.sort==="exp")v.sort((a,b)=>a.off-b.off||a.id-b.id);
+return v;
 }
-function writeHash() {
-  const p = new URLSearchParams();
-  if (state.view !== "topull") p.set("view", state.view);
-  if (state.sec) p.set("sec", state.sec);
-  if (state.q) p.set("q", state.q);
-  if (state.sort !== "shelf") p.set("sort", state.sort);
-  const h = p.toString();
-  history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
+function counts(){
+const l=live();
+return{pull:l.filter(x=>x.st==="wait").length,today:l.filter(isToday).length,ready:l.filter(x=>x.st==="ready").length,miss:l.filter(x=>x.st==="miss").length,all:l.length};
 }
-
-function counts() {
-  const c = { topull: 0, ready: 0, missing: 0, all: HOLDS.length };
-  HOLDS.forEach((h) => { c[h.st]++; });
-  return c;
+function syncUrl(){
+try{
+const p=new URLSearchParams();
+if(S.view!=="pull")p.set("view",S.view);
+if(S.q)p.set("q",S.q);
+if(S.sort!=="shelf")p.set("sort",S.sort);
+if(mode!=="ok")p.set("state",mode);
+const s=p.toString();
+history.replaceState(null,"",location.pathname+(s?"?"+s:""));
+}catch(e){}
 }
-function visibleHolds() {
-  const q = state.q.trim().toLowerCase();
-  let list = HOLDS.filter((h) => {
-    if (state.view !== "all" && h.st !== state.view) return false;
-    if (state.sec && h.s !== state.sec) return false;
-    if (q && !(h.t + " " + h.c + " " + h.p + " " + h.id).toLowerCase().includes(q)) return false;
-    return true;
-  });
-  if (state.sort === "placed") list = list.slice().sort((a, b) => a.d - b.d || rank.get(a.id) - rank.get(b.id));
-  else if (state.sort === "title") list = list.slice().sort((a, b) => a.t.localeCompare(b.t));
-  else list = list.slice().sort((a, b) => rank.get(a.id) - rank.get(b.id));
-  return list;
-}
-
-function renderBand() {
-  const c = counts();
-  const done = HOLDS.length - c.topull;
-  $("h1").textContent = c.topull === 0 ? "All " + HOLDS.length + " holds are pulled" : c.topull + " of " + HOLDS.length + " holds left to pull";
-  $("cmp").textContent = "Yesterday the pull finished at 11:40 with 54 holds (sample). " + done + " done so far today.";
-  document.title = "Holds desk: " + $("h1").textContent;
-}
-
-function spines(sid) {
-  const list = HOLDS.filter((h) => h.s === sid);
-  const w = list.length * 11;
-  const bars = list.map((h, i) => {
-    const ht = 34 + ((i * 7 + sid * 3) % 5) * 5;
-    const y = 56 - ht;
-    const cls = h.st === "ready" ? "spine-ready" : h.st === "missing" ? "spine-missing" : "spine-todo";
-    const off = h.st === "ready" ? 0.5 : 0;
-    return '<rect class="' + cls + '" x="' + (i * 11 + off) + '" y="' + (y + off) + '" width="' + (h.st === "ready" ? 7 : 8) + '" height="' + (ht - (h.st === "ready" ? 1 : 0)) + '" rx="1"></rect>';
-  }).join("");
-  return '<svg class="spines" width="' + w + '" height="60" viewBox="0 0 ' + w + ' 60" aria-hidden="true" focusable="false">' + bars + '<rect class="shelf" x="0" y="57" width="' + w + '" height="3" rx="1"></rect></svg>';
-}
-function nameParts(n) {
-  const i = n.lastIndexOf(" ");
-  if (i < 0) return "<span>" + esc(n) + "</span>";
-  return "<span>" + esc(n.slice(0, i)) + "</span> <span>" + esc(n.slice(i + 1)) + "</span>";
-}
-function renderWalk() {
-  $("walk").innerHTML = SECTIONS.map((s) => {
-    const list = HOLDS.filter((h) => h.s === s.id);
-    const left = list.filter((h) => h.st !== "ready").length;
-    const label = left === 0 ? "All ready" : left + " to pull of " + list.length;
-    return '<li style="flex:' + list.length + ' 1 0"><button class="sec" type="button" data-sec="' + s.id + '" aria-pressed="' + (state.sec === s.id) + '">' +
-      spines(s.id) +
-      '<span class="sec-name"><b>' + s.id + '</b>' + nameParts(s.name) + '</span>' +
-      '<span class="sec-count">' + label + '</span></button></li>';
-  }).join("");
-}
-function renderChips() {
-  const c = counts();
-  const defs = [["topull", "To pull"], ["ready", "Ready"], ["missing", "Not on shelf"], ["all", "All holds"]];
-  $("chips").innerHTML = defs.map(([k, label]) =>
-    '<button class="chip" type="button" data-view="' + k + '" aria-pressed="' + (state.view === k) + '">' + label + ' <span class="n">' + c[k] + '</span></button>').join("");
-  $("q").value = state.q;
-  $("sortsel").value = state.sort;
-}
-const dayFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
-function fmtDay(d) { return dayFmt.format(new Date(2026, 11, d)); }
-function statusCell(h) {
-  if (state.pending.has(h.id)) return '<span class="status st-pending">Marking…</span>';
-  return '<span class="status st-' + h.st + '">' + STATUS_LABEL[h.st] + '</span>';
-}
-function actionCell(h) {
-  const t = esc(h.t);
-  const busy = "";
-  if (h.st === "topull") {
-    return '<button class="btn btn-sm" type="button" data-act="ready" data-id="' + h.id + '" aria-label="Mark ready: ' + t + '"' + busy + '>Ready</button>' +
-      '<button class="btn btn-sm btn-quiet" type="button" data-act="missing" data-id="' + h.id + '" aria-label="Can’t find: ' + t + '"' + busy + '>Can’t find</button>';
-  }
-  if (h.st === "ready") {
-    return '<button class="btn btn-sm btn-quiet" type="button" data-act="unready" data-id="' + h.id + '" aria-label="Undo ready: ' + t + '"' + busy + '>Undo ready</button>';
-  }
-  return '<button class="btn btn-sm" type="button" data-act="found" data-id="' + h.id + '" aria-label="Found it: ' + t + '"' + busy + '>Found it</button>';
-}
-function renderTable() {
-  const list = visibleHolds();
-  $("rows").innerHTML = list.map((h) => {
-    const sel = state.sel.has(h.id);
-    return '<tr data-id="' + h.id + '" data-sel="' + sel + '" class="is-' + h.st + '">' +
-      '<td class="chk"><label><input type="checkbox" data-pick="' + h.id + '" aria-label="Select ' + esc(h.t) + '"' + (sel ? " checked" : "") + '></label></td>' +
-      '<td class="call">' + esc(h.c) + '</td>' +
-      '<td class="title"><b>' + esc(h.t) + '</b><span class="meta"><span>' + h.id + '</span>' + (h.f ? '<span>' + esc(h.f) + '</span>' : "") + '</span></td>' +
-      '<td class="pat">' + h.p + '</td>' +
-      '<td class="placed">' + fmtDay(h.d) + '</td>' +
-      '<td class="status-cell">' + statusCell(h) + '</td>' +
-      '<td class="act-cell"><div class="acts">' + actionCell(h) + '</div></td></tr>';
-  }).join("");
-  document.querySelector("table").hidden = list.length === 0;
-  const all = $("all");
-  const nSel = list.filter((h) => state.sel.has(h.id)).length;
-  all.checked = list.length > 0 && nSel === list.length;
-  all.indeterminate = nSel > 0 && nSel < list.length;
-  ["shelf", "title", "placed"].forEach((k) => {
-    const th = $("th-" + k);
-    const on = state.sort === k;
-    if (on) th.setAttribute("aria-sort", "ascending"); else th.removeAttribute("aria-sort");
-    th.querySelector("button").dataset.on = on;
-  });
-  renderEmpty(list.length);
-}
-function renderEmpty(n) {
-  const box = $("empty");
-  if (n > 0) { box.innerHTML = ""; return; }
-  const c = counts();
-  const filtered = state.q || state.sec || (state.view !== "topull" && state.view !== "all");
-  if (state.view === "topull" && !state.q && !state.sec && c.topull === 0) {
-    box.innerHTML = '<div class="empty"><h3>Every hold is pulled.</h3><p>' + c.ready + ' are ready for pickup and ' + c.missing + ' are marked not on shelf. Print the pickup slips for the ready ones, then check the hold shelf on the right.</p><button class="btn" type="button" data-go="ready">Show ready holds</button></div>';
-    return;
-  }
-  if (state.view === "missing" && !state.q && !state.sec) {
-    box.innerHTML = '<div class="empty"><h3>Nothing is marked not on shelf.</h3><p>When a copy is not where the catalog says, use Can’t find on its row and it will wait here for a second look.</p></div>';
-    return;
-  }
-  const bits = [];
-  if (state.view !== "all") bits.push(STATUS_LABEL[state.view].toLowerCase());
-  if (state.sec) bits.push(secName.get(state.sec));
-  if (state.q) bits.push("“" + state.q + "”");
-  box.innerHTML = '<div class="empty"><h3>No holds match ' + esc(bits.join(", ")) + '.</h3><p>' + (filtered ? "Clear the filters to see all " + HOLDS.length + " holds." : "Nothing to show.") + '</p><button class="btn" type="button" data-go="clear">Clear filters</button></div>';
-}
-function renderSelbar() {
-  const n = state.sel.size;
-  const busy = state.pending.size > 0;
-  $("selbar").classList.toggle("has-sel", n > 0);
-  $("selcount").textContent = n + " selected";
-  $("clearsel").hidden = n === 0;
-  const btn = $("markbtn");
-  btn.disabled = n === 0 || busy;
-  btn.textContent = busy ? "Marking " + state.pending.size + "…" : n > 0 ? "Mark " + n + " ready" : "Mark ready";
-  $("selhint").textContent = busy ? "Saving to the holds system." : n === 0 ? "Tick holds to mark them ready." : "Marks the ticked holds ready and prints nothing yet.";
-}
-function renderAlert() {
-  const a = state.alert;
-  $("alertbox").innerHTML = a ? '<div class="alert" role="alert"><div class="alert-body"><strong>' + esc(a.head) + '</strong> ' + esc(a.body) + '</div><button class="btn btn-sm btn-quiet" type="button" data-go="dismiss">Dismiss</button></div>' : "";
-}
-function renderRail() {
-  const left = EXPIRING.filter((e) => !state.released.has(e.id));
-  $("jump").innerHTML = "<span>" + left.length + (left.length === 1 ? " hold expires today" : " holds expire today") + "</span><span>Go to the list</span>";
-  const head = '<div class="panel-head"><h2>' + left.length + ' ' + (left.length === 1 ? "hold expires" : "holds expire") + ' today</h2><p>Pickup window ends 6:00 pm. Take them off the hold shelf.</p></div>';
-  if (left.length === 0) {
-    $("exp").innerHTML = head + '<div class="panel-empty"><h3>The hold shelf is clear.</h3><p>Every expiring hold has been released. Tomorrow’s list appears after the 6:00 pm sweep.</p></div>';
-    return;
-  }
-  $("exp").innerHTML = head + '<ul class="exp-list">' + left.map((e) => {
-    const nx = e.next ? "Next in queue: " + e.next + ". It goes to them." : "No one is waiting. It returns to the shelf.";
-    return '<li><div class="exp-top"><b>' + esc(e.t) + '</b><span class="exp-bin">Bin ' + e.bin + '</span></div>' +
-      '<span class="meta"><span>' + e.id + '</span><span>' + esc(e.c) + '</span><span>Patron ' + e.p + '</span></span>' +
-      '<span class="exp-next">' + nx + '</span>' +
-      '<div class="exp-foot"><span></span><button class="btn btn-sm" type="button" data-rel="' + e.id + '" aria-label="Release hold ' + e.id + ': ' + esc(e.t) + '">Release</button></div></li>';
-  }).join("") + '</ul>';
-}
-function renderAll() {
-  renderBand(); renderWalk(); renderChips(); renderTable(); renderSelbar(); renderAlert(); renderRail(); writeHash();
-}
-
-function toast(msg, undo) {
-  const el = document.createElement("div");
-  el.className = "toast";
-  el.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button class="btn" type="button">Undo</button>' : "");
-  const box = $("toasts");
-  box.replaceChildren(el);
-  let timer = setTimeout(() => el.remove(), 9000);
-  if (undo) el.querySelector("button").addEventListener("click", () => { clearTimeout(timer); el.remove(); undo(); });
-}
-
-function markReady(ids) {
-  if (state.pending.size) return;
-  const targets = ids.map((id) => byId.get(id)).filter((h) => h.st !== "ready");
-  if (targets.length === 0) { state.sel.clear(); renderAll(); return; }
-  targets.forEach((h) => state.pending.add(h.id));
-  state.alert = null;
-  renderAll();
-  setTimeout(() => {
-    const done = [];
-    const blocked = [];
-    targets.forEach((h) => {
-      state.pending.delete(h.id);
-      if (h.st === "missing") blocked.push(h); else { h.st = "ready"; done.push(h.id); }
-      state.sel.delete(h.id);
-    });
-    if (blocked.length) {
-      blocked.forEach((h) => state.sel.add(h.id));
-      state.alert = {
-        head: blocked.length + (blocked.length === 1 ? " hold was" : " holds were") + " not marked ready.",
-        body: "The copy is marked not on shelf (" + blocked.map((h) => h.id).join(", ") + "). Search the returns cart, then use Found it on its row, or leave it for the desk lead."
-      };
-    }
-    renderAll();
-    if (done.length) {
-      toast(done.length + (done.length === 1 ? " hold marked ready." : " holds marked ready."), () => {
-        done.forEach((id) => { byId.get(id).st = "topull"; });
-        renderAll();
-      });
-    }
-  }, 600);
-}
-function setStatus(id, st, msg) {
-  const h = byId.get(id);
-  const was = h.st;
-  h.st = st;
-  state.sel.delete(id);
-  renderAll();
-  if (msg) toast(msg, () => { h.st = was; renderAll(); });
-}
-
-let relId = null;
-function askRelease(id) {
-  const e = EXPIRING.find((x) => x.id === id);
-  relId = id;
-  $("dlg-h").textContent = "Release hold " + e.id + "?";
-  $("dlg-body").innerHTML = "<b>" + esc(e.t) + "</b> is on bin " + e.bin + " for patron " + e.p + ". " +
-    (e.next ? "Patron " + e.next + " is next in the queue and will be notified." : "No one is waiting, so the copy goes back to the shelf at " + esc(e.c) + ".") +
-    " Patron " + e.p + " can no longer pick it up.";
-  $("dlg-ok").textContent = "Release " + e.id;
-  $("dlg").showModal();
-  $("dlg-keep").focus();
-}
-$("dlgform").addEventListener("submit", (ev) => {
-  const v = ev.submitter ? ev.submitter.value : "keep";
-  const id = relId;
-  relId = null;
-  if (v !== "release" || !id) return;
-  const e = EXPIRING.find((x) => x.id === id);
-  state.released.add(id);
-  renderRail();
-  toast("Hold " + e.id + " released. " + (e.next ? "Patron " + e.next + " was notified." : "The copy is going back to the shelf."), () => {
-    state.released.delete(id);
-    renderRail();
-  });
+function drawShelf(){
+const c=counts();
+const loading=S.phase==="loading"||S.phase==="error";
+$("nReady").textContent=loading?"-":c.ready;
+$("ofTotal").textContent=loading?"holds loading":"of "+c.all+" ready";
+$("cmp").innerHTML=loading?"":(c.today?"<strong>"+c.today+"</strong> still on the shelves and expire today. "+(c.pull-c.today)+" more to pull after that.":(c.pull?c.pull+" to pull. None expire today.":"Every hold is pulled."));
+const zs=ZONES.map((name,zi)=>{
+const zl=live().filter(x=>x.z===zi);
+const zr=zl.filter(x=>x.st==="ready").length;
+const zt=zl.filter(isToday).length;
+const zm=zl.filter(x=>x.st==="miss").length;
+const n=Math.max(zl.length,1);
+let g='<rect class="spine-base" x="0" y="66" width="'+(n*12)+'" height="2"/>';
+zl.forEach((x,i)=>{
+const px=i*12+1.5;
+if(x.st==="ready")g+='<rect class="spine-ready" x="'+px+'" y="24" width="9" height="42" rx="1.2"/>';
+else if(x.st==="miss")g+='<rect class="spine-miss" x="'+px+'" y="24" width="9" height="42" rx="1.2"/>';
+else if(x.off===0)g+='<rect class="spine-wait" x="'+px+'" y="8" width="9" height="58" rx="1.2"/><rect class="spine-cap" x="'+px+'" y="8" width="9" height="6" rx="1.2"/>';
+else g+='<rect class="spine-wait" x="'+px+'" y="24" width="9" height="42" rx="1.2"/>';
 });
-
-document.addEventListener("click", (ev) => {
-  const t = ev.target.closest("button");
-  if (!t) return;
-  if (t.dataset.sec) { const s = Number(t.dataset.sec); state.sec = state.sec === s ? 0 : s; renderAll(); return; }
-  if (t.dataset.view) { state.view = t.dataset.view; renderAll(); return; }
-  if (t.dataset.sort) { state.sort = t.dataset.sort; renderAll(); return; }
-  if (t.dataset.rel) { askRelease(t.dataset.rel); return; }
-  if (t.dataset.go === "clear") { state.view = "all"; state.sec = 0; state.q = ""; renderAll(); return; }
-  if (t.dataset.go === "ready") { state.view = "ready"; renderAll(); return; }
-  if (t.dataset.go === "dismiss") { state.alert = null; renderAlert(); return; }
-  if (t.dataset.act) {
-    const id = t.dataset.id;
-    const h = byId.get(id);
-    if (t.dataset.act === "ready") markReady([id]);
-    if (t.dataset.act === "missing") setStatus(id, "missing", "Marked " + h.id + " not on shelf.");
-    if (t.dataset.act === "unready") setStatus(id, "topull", h.id + " moved back to the pull list.");
-    if (t.dataset.act === "found") setStatus(id, "topull", h.id + " is back on the pull list.");
-    return;
-  }
-  if (t.id === "markbtn") markReady([...state.sel]);
-  if (t.id === "clearsel") { state.sel.clear(); renderAll(); }
+const label=name+": "+zr+" of "+zl.length+" ready"+(zt?", "+zt+" expire today":"")+(zm?", "+zm+" not on shelf":"");
+return '<div class="zone"><div class="zone-h"><b>'+name+'</b><span>'+zr+" of "+zl.length+'</span></div><svg viewBox="0 0 '+(n*12)+' 70" preserveAspectRatio="none" role="img" aria-label="'+label+'">'+g+'</svg></div>';
 });
-document.addEventListener("change", (ev) => {
-  const t = ev.target;
-  if (t.id === "all") {
-    const list = visibleHolds();
-    list.forEach((h) => { if (t.checked) state.sel.add(h.id); else state.sel.delete(h.id); });
-    renderAll();
-    return;
-  }
-  if (t.id === "sortsel") { state.sort = t.value; renderAll(); return; }
-  if (t.dataset && t.dataset.pick) {
-    const id = t.dataset.pick;
-    if (t.checked) state.sel.add(id); else state.sel.delete(id);
-    state.lastClicked = id;
-    renderAll();
-  }
+$("zones").innerHTML=zs.join("");
+}
+function drawChips(){
+const c=counts();
+$("chips").innerHTML=FILTERS.map(f=>'<button type="button" class="chip'+(f[0]==="today"?" today":"")+'" data-view="'+f[0]+'" aria-pressed="'+(S.view===f[0])+'">'+f[1]+' <span class="n">'+c[f[0]]+'</span></button>').join("");
+}
+function rowHtml(x){
+const sel=S.sel.has(x.id);
+const exp=isToday(x)||(x.off===0&&x.st!=="ready")?'<span class="due">'+flag+'Today</span>':'<span class="later">'+(x.off===1?"Tomorrow":fmtDay(x.off))+'</span>';
+const st=x.st==="ready"?'<span class="st st-ready"><i></i>Ready</span>':(x.st==="miss"?'<span class="st st-miss"><i></i>Not on shelf</span>':'<span class="st st-wait"><i></i>To pull</span>');
+const act=x.st==="ready"?'<button type="button" class="btn btn-quiet btn-row" data-act="unready" data-id="'+x.id+'" aria-label="Unmark '+x.title+'">Unmark</button>':'<button type="button" class="btn btn-row" data-act="ready" data-id="'+x.id+'" aria-label="Mark ready: '+x.title+'">Mark ready</button>';
+return '<tr class="row'+(sel?" is-sel":"")+(x.st==="ready"?" is-ready":"")+'" data-id="'+x.id+'"><td class="c-chk"><label class="chk"><input type="checkbox" data-pick="'+x.id+'"'+(sel?" checked":"")+' aria-label="Select '+x.title+'"></label></td><td class="c-call"><span class="mono">'+x.call+'</span></td><td class="c-title"><span class="t">'+x.title+'</span></td><td class="c-sec">'+ZONES[x.z]+'</td><td class="c-card"><span class="mono">…'+x.tail+'</span></td><td class="c-exp">'+exp+'</td><td class="c-status">'+st+'</td><td class="c-act"><span class="act">'+act+'<button type="button" class="icon" data-act="menu" data-id="'+x.id+'" aria-haspopup="menu" aria-label="More actions for '+x.title+'">'+dots+'</button></span></td></tr>';
+}
+function drawBody(){
+const el=$("body");
+el.removeAttribute("aria-busy");
+if(S.phase==="error"){
+el.innerHTML='<div class="lead" role="alert"><h2>Today\'s holds did not load</h2><p>The holds server did not answer. Check the branch connection, then try again.</p><button type="button" class="btn btn-primary" data-act="retry">Try again</button></div>';
+return;
+}
+if(S.phase==="loading"){
+el.setAttribute("aria-busy","true");
+let r="";
+for(let i=0;i<8;i++)r+='<tr class="skel"><td class="c-chk"></td><td class="c-call"><span style="width:70px"></span></td><td><span style="width:'+(180+(i*37)%120)+'px"></span></td><td><span style="width:100px"></span></td><td><span style="width:50px"></span></td><td><span style="width:70px"></span></td><td><span style="width:80px"></span></td><td></td></tr>';
+el.innerHTML='<table><caption class="sr">Loading holds</caption><tbody>'+r+'</tbody></table>';
+return;
+}
+const all=live();
+if(!all.length){
+el.innerHTML='<div class="lead"><h2>No holds are waiting today</h2><p>New requests from patrons appear here as they come in. Check again after the next catalogue update.</p><button type="button" class="btn" data-act="refresh">Refresh</button></div>';
+return;
+}
+const v=visible();
+if(!v.length){
+const f=FILTERS.find(x=>x[0]===S.view)[1];
+const why=S.q.trim()?'Nothing in “'+f+'” matches “'+S.q.trim().replace(/</g,"&lt;")+'”.':'Nothing is in “'+f+'” right now.';
+el.innerHTML='<div class="lead"><h2>No holds match</h2><p>'+why+' Widen the view to see the other '+all.length+' holds.</p><button type="button" class="btn" data-act="widen">Show all holds</button></div>';
+return;
+}
+const shown=v.slice(0,S.limit);
+const allSel=shown.length&&shown.every(x=>S.sel.has(x.id));
+const some=shown.some(x=>S.sel.has(x.id));
+let h='<table><caption class="sr">Holds in '+(S.sort==="exp"?"expiry":"shelf")+' order</caption><thead><tr><th class="c-chk"><label class="chk"><input type="checkbox" id="selAll" aria-label="Select all shown holds"'+(allSel?" checked":"")+'></label></th><th class="c-call">Call number</th><th>Title</th><th class="c-sec">Section</th><th class="c-card">Card</th><th class="c-exp">Expires</th><th class="c-status">Status</th><th class="c-act"><span class="sr">Actions</span></th></tr></thead><tbody>';
+h+=shown.map(rowHtml).join("");
+h+='</tbody></table><div class="foot"><span>Showing '+shown.length+' of '+v.length+'</span>'+(v.length>shown.length?'<button type="button" class="btn btn-quiet" data-act="more">Show '+Math.min(PAGE,v.length-shown.length)+' more</button>':"")+'</div>';
+el.innerHTML=h;
+const sa=$("selAll");
+if(sa)sa.indeterminate=!allSel&&some;
+}
+function drawPick(){
+const n=S.sel.size;
+const b=$("markSel");
+const loading=S.phase!=="ok";
+$("clear").hidden=!n;
+if(S.busy){b.setAttribute("aria-disabled","true");return}
+if(n&&!loading){b.removeAttribute("aria-disabled");b.textContent="Mark "+n+" ready"}
+else{b.setAttribute("aria-disabled","true");b.textContent="Mark ready"}
+$("pickMsg").innerHTML=n?"<b>"+n+"</b> selected":"Tick each hold as you pull it.";
+}
+function draw(){
+drawShelf();
+drawChips();
+drawBody();
+drawPick();
+$("q").value=S.q;
+$("sort").value=S.sort;
+syncUrl();
+}
+function toast(msg,undo){
+const t=$("toast");
+$("toastMsg").textContent=msg;
+$("toastUndo").hidden=!undo;
+t.hidden=false;
+toast.undo=undo;
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>{t.hidden=true},9000);
+}
+function commit(ids,st,done,btn){
+if(S.busy)return;
+S.busy=true;
+const prev=ids.map(id=>[id,items[id].st]);
+const old=btn?btn.textContent:"";
+if(btn){btn.textContent=btn.id==="markSel"?"Marking "+ids.length+" ready…":(st==="wait"?"Moving back…":"Marking ready…");btn.setAttribute("aria-disabled","true")}
+setTimeout(()=>{
+ids.forEach(id=>{items[id].st=st;S.sel.delete(id)});
+S.busy=false;
+draw();
+toast(done,()=>{prev.forEach(p=>{items[p[0]].st=p[1]});draw();$("toast").hidden=true});
+},350);
+}
+function load(){
+S.phase="loading";
+S.sel.clear();
+$("refresh").textContent="Refreshing…";
+$("refresh").setAttribute("aria-disabled","true");
+draw();
+setTimeout(()=>{
+S.phase="ok";
+if(!items.length&&mode==="empty"){}
+$("refresh").textContent="Refresh";
+$("refresh").removeAttribute("aria-disabled");
+draw();
+},700);
+}
+function openMenu(id,anchor){
+const x=items[id];
+const m=$("menu");
+let h="";
+if(x.st==="wait")h+='<button type="button" role="menuitem" data-m="miss" data-id="'+id+'">Not on shelf</button>';
+if(x.st==="miss")h+='<button type="button" role="menuitem" data-m="back" data-id="'+id+'">Back to to pull</button>';
+h+='<button type="button" role="menuitem" class="danger" data-m="release" data-id="'+id+'">Release hold</button>';
+m.innerHTML=h;
+m.hidden=false;
+const r=anchor.getBoundingClientRect();
+const w=m.offsetWidth;
+m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px";
+const hh=m.offsetHeight;
+m.style.top=(r.bottom+hh+8>innerHeight?r.top-hh-4:r.bottom+4)+"px";
+m.dataset.anchor=anchor.getAttribute("data-id");
+m.querySelector("button").focus();
+}
+function closeMenu(){
+const m=$("menu");
+if(m.hidden)return;
+m.hidden=true;
+const a=document.querySelector('[data-act="menu"][data-id="'+m.dataset.anchor+'"]');
+if(a)a.focus();
+}
+document.addEventListener("click",e=>{
+const m=$("menu");
+if(!m.hidden&&!m.contains(e.target)&&!e.target.closest('[data-act="menu"]'))m.hidden=true;
+const t=e.target.closest("button");
+if(!t)return;
+if(t.dataset.view){S.view=t.dataset.view;S.limit=PAGE;draw();return}
+const a=t.dataset.act;
+if(a==="ready")commit([+t.dataset.id],"ready","Marked ready: "+items[+t.dataset.id].title+".",t);
+if(a==="unready")commit([+t.dataset.id],"wait","Moved back to to pull: "+items[+t.dataset.id].title+".",t);
+if(a==="menu"){if(!m.hidden&&m.dataset.anchor===t.dataset.id){closeMenu()}else openMenu(+t.dataset.id,t)}
+if(a==="more"){S.limit+=PAGE;draw()}
+if(a==="widen"){S.view="all";S.q="";draw()}
+if(a==="retry"||a==="refresh"){load()}
+if(t.dataset.m){
+const id=+t.dataset.id;
+m.hidden=true;
+if(t.dataset.m==="miss")commit([id],"miss","Marked not on shelf: "+items[id].title+".",null);
+if(t.dataset.m==="back")commit([id],"wait","Moved back to to pull: "+items[id].title+".",null);
+if(t.dataset.m==="release"){
+const x=items[id];
+$("relH").textContent="Release the hold on "+x.title+"?";
+$("relP").textContent="The request for card …"+x.tail+" is removed and the next patron in the queue moves up. You can undo this right after.";
+$("release").dataset.id=id;
+$("release").showModal();
+}
+}
 });
-document.addEventListener("click", (ev) => {
-  const t = ev.target;
-  if (!(t instanceof HTMLInputElement) || !t.dataset.pick || !ev.shiftKey || !state.lastClicked) return;
-  const ids = visibleHolds().map((h) => h.id);
-  const a = ids.indexOf(state.lastClicked);
-  const b = ids.indexOf(t.dataset.pick);
-  if (a < 0 || b < 0) return;
-  const [lo, hi] = a < b ? [a, b] : [b, a];
-  ids.slice(lo, hi + 1).forEach((id) => state.sel.add(id));
-  state.lastClicked = t.dataset.pick;
-  setTimeout(renderAll, 0);
+$("release").addEventListener("close",()=>{
+const d=$("release");
+if(d.returnValue!=="release")return;
+const id=+d.dataset.id;
+const prev=items[id].st;
+items[id].st="gone";
+S.sel.delete(id);
+draw();
+toast("Hold released: "+items[id].title+".",()=>{items[id].st=prev;draw();$("toast").hidden=true});
+d.returnValue="";
 });
-$("q").addEventListener("input", (ev) => { state.q = ev.target.value; renderTable(); renderChips0(); writeHash(); });
-function renderChips0() { $("sortsel").value = state.sort; }
-document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && !$("dlg").open && state.sel.size) { state.sel.clear(); renderAll(); }
+$("toastUndo").addEventListener("click",()=>{if(toast.undo)toast.undo()});
+$("refresh").addEventListener("click",()=>{if(S.phase!=="loading")load()});
+$("markSel").addEventListener("click",e=>{
+if(e.currentTarget.getAttribute("aria-disabled")==="true")return;
+const ids=[...S.sel];
+commit(ids,"ready",ids.length+(ids.length===1?" hold":" holds")+" marked ready.",e.currentTarget);
 });
-window.addEventListener("hashchange", () => { readHash(); renderAll(); });
-
-readHash();
-renderAll();
+$("clear").addEventListener("click",()=>{S.sel.clear();draw()});
+document.addEventListener("change",e=>{
+const t=e.target;
+if(t.dataset&&t.dataset.pick!==undefined){const id=+t.dataset.pick;if(t.checked)S.sel.add(id);else S.sel.delete(id);t.closest("tr").classList.toggle("is-sel",t.checked);drawPick();const sa=$("selAll");if(sa){const sh=visible().slice(0,S.limit);const all=sh.every(x=>S.sel.has(x.id));sa.checked=all;sa.indeterminate=!all&&sh.some(x=>S.sel.has(x.id))}}
+if(t.id==="selAll"){visible().slice(0,S.limit).forEach(x=>{if(t.checked)S.sel.add(x.id);else S.sel.delete(x.id)});draw()}
+if(t.id==="sort"){S.sort=t.value;draw()}
+});
+$("q").addEventListener("input",e=>{S.q=e.target.value;S.limit=PAGE;drawBody();drawPick();syncUrl()});
+document.addEventListener("keydown",e=>{
+if(e.key!=="Escape")return;
+if(!$("menu").hidden){closeMenu();return}
+if(S.sel.size&&!$("release").open){S.sel.clear();draw()}
+});
+$("today").textContent=today.toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long"});
+$("today").setAttribute("datetime",today.toISOString().slice(0,10));
+draw();
 </script>
 </body>
 </html>

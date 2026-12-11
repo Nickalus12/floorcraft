@@ -3,1375 +3,610 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Register for the Ridgeline Hollow Trail Race, 5 km or 10 km</title>
-<meta name="description" content="Registration form for a community trail race: runner details, distance, shirt size, emergency contact, signed waiver and payment summary. Sample page with made-up data.">
+<title>Trail race registration</title>
 <style>
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url("../fonts/archivo/archivo-latin-wdth-normal.woff2") format("woff2");
-}
-
-:root {
-  color-scheme: light;
-  --paper: oklch(0.96 0.014 118);
-  --raised: oklch(0.985 0.009 118);
-  --sunken: oklch(0.925 0.022 125);
-  --ink: oklch(0.25 0.03 135);
-  --ink-2: oklch(0.4 0.03 135);
-  --ink-3: oklch(0.47 0.03 135);
-  --line: oklch(0.25 0.03 135 / 0.18);
-  --line-strong: oklch(0.25 0.03 135 / 0.42);
-  --moss: oklch(0.31 0.05 140);
-  --moss-deep: oklch(0.25 0.045 140);
-  --moss-ink: oklch(0.97 0.015 120);
-  --moss-2: oklch(0.85 0.035 130);
-  --moss-line: oklch(0.97 0.015 120 / 0.2);
-  --blaze: oklch(0.5 0.14 245);
-  --blaze-hover: oklch(0.44 0.14 245);
-  --blaze-ink: oklch(0.99 0.005 245);
-  --err: oklch(0.5 0.18 27);
-  --err-bg: oklch(0.955 0.03 27);
-  --ok: oklch(0.45 0.11 150);
-  --ok-bg: oklch(0.95 0.035 150);
-  --r-1: 6px;
-  --r-2: 10px;
-  --r-3: 16px;
-  --shadow-lift: 0 1px 2px oklch(0.2 0.04 140 / 0.18), 0 14px 32px -12px oklch(0.2 0.04 140 / 0.45);
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-* { box-sizing: border-box; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--line-strong) transparent;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Archivo", system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  font-optical-sizing: auto;
-  accent-color: var(--blaze);
-  caret-color: var(--blaze);
-}
-
-::selection { background: oklch(0.5 0.14 245 / 0.22); color: var(--ink); }
-
-a { color: var(--blaze); text-underline-offset: 0.2em; }
-
-:focus-visible {
-  outline: 3px solid var(--blaze);
-  outline-offset: 2px;
-}
-
-.band :focus-visible, .panel :focus-visible {
-  outline-color: var(--moss-ink);
-}
-
-h1, h2, h3 {
-  font-stretch: 72%;
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: 0;
-  text-wrap: balance;
-  margin: 0;
-}
-
-p { margin: 0; text-wrap: pretty; }
-
-.band {
-  background: var(--moss);
-  color: var(--moss-ink);
-}
-
-.band-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 28px 24px 36px;
-  display: grid;
-  gap: 18px;
-}
-
-.brandline {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-stretch: 78%;
-  font-weight: 700;
-  font-size: 0.9375rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--moss-2);
-}
-
-.blaze {
-  display: inline-block;
-  width: 10px;
-  height: 22px;
-  border-radius: 2px;
-  background: var(--blaze);
-  box-shadow: 0 0 0 2px var(--moss-ink);
-  flex: none;
-}
-
-.band h1 {
-  font-size: clamp(2.5rem, 6.4vw, 3.5rem);
-  max-width: 18ch;
-}
-
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--moss-2);
-  font-size: 0.9375rem;
-}
-
-.facts strong { color: var(--moss-ink); font-weight: 650; }
-
-.sample-note {
-  font-size: 0.8125rem;
-  color: var(--moss-2);
-  border-top: 1px solid var(--moss-line);
-  padding-top: 12px;
-  max-width: 62ch;
-}
-
-.layout {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 24px 72px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 56px;
-  align-items: start;
-}
-
-.formcol { min-width: 0; max-width: 680px; }
-
-.errsum {
-  background: var(--err-bg);
-  border: 1px solid var(--err);
-  border-radius: var(--r-1);
-  padding: 16px 20px;
-  margin-bottom: 32px;
-  color: var(--ink);
-}
-
-.errsum[hidden] { display: none; }
-
-.errsum h2 {
-  font-stretch: 100%;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  color: var(--err);
-  margin-bottom: 8px;
-}
-
-.errsum ul { margin: 0; padding-left: 20px; }
-.errsum li + li { margin-top: 4px; }
-.linkbtn {
-  font: inherit;
-  font-weight: 650;
-  color: var(--ink);
-  background: none;
-  border: 0;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-  text-align: left;
-}
-
-.sect {
-  border: 0;
-  margin: 0;
-  padding: 36px 0 8px;
-  min-width: 0;
-  border-top: 1px solid var(--line);
-}
-
-.sect:first-of-type { border-top: 0; padding-top: 0; }
-
-.sect > legend, .sect-head {
-  padding: 0;
-  float: left;
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 6px;
-}
-
-.sect > legend + *, .sect-head + * { clear: both; }
-
-.num {
-  font-stretch: 70%;
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--moss);
-  background: var(--sunken);
-  border-radius: 8px;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 8px;
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  font-variant-numeric: tabular-nums;
-  transform: translateY(-3px);
-}
-
-.sect h2 { font-size: 1.75rem; }
-
-.hint {
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  margin: 0 0 20px 44px;
-  max-width: 58ch;
-}
-
-.sect-body { margin-left: 44px; display: grid; gap: 20px; }
-
-.row2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
-
-.field > label, .gl {
-  font-weight: 650;
-  font-size: 0.9375rem;
-  color: var(--ink);
-}
-
-.opt { font-weight: 400; color: var(--ink-3); }
-
-.help { font-size: 0.875rem; color: var(--ink-2); }
-
-input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
-  font: inherit;
-  font-size: 1rem;
-  color: var(--ink);
-  background: var(--raised);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-1);
-  min-height: 46px;
-  padding: 10px 12px;
-  width: 100%;
-  min-width: 0;
-  transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
-}
-
-input:hover, select:hover { border-color: var(--ink-2); }
-
-input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--blaze);
-  outline-offset: 1px;
-  border-color: var(--blaze);
-}
-
-[aria-invalid="true"] {
-  border-color: var(--err);
-  background: var(--err-bg);
-  border-width: 2px;
-  padding: 9px 11px;
-}
-
-.err {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  color: var(--err);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.err[hidden] { display: none; }
-.err svg { flex: none; margin-top: 1px; }
-
-.choices {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.choice { position: relative; display: block; }
-
-.choice input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-  z-index: 1;
-}
-
-.choice .face {
-  display: grid;
-  gap: 2px;
-  background: var(--raised);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-2);
-  padding: 16px 16px 14px;
-  min-height: 112px;
-  align-content: start;
-  transition: border-color 120ms var(--ease), background-color 120ms var(--ease), box-shadow 120ms var(--ease);
-}
-
-.choice:hover .face { border-color: var(--ink-2); }
-
-.choice input:checked + .face {
-  border-color: var(--blaze);
-  background: oklch(0.96 0.025 245);
-  box-shadow: inset 0 0 0 1px var(--blaze);
-}
-
-.choice input:focus-visible + .face {
-  outline: 3px solid var(--blaze);
-  outline-offset: 2px;
-}
-
-.choices[aria-invalid="true"], .sizes[aria-invalid="true"] { border: 0; background: none; padding: 0; }
-.choices[aria-invalid="true"] .face { border-color: var(--err); }
-
-.dist {
-  font-stretch: 70%;
-  font-weight: 800;
-  font-size: 2.25rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.dist small {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-left: 4px;
-  letter-spacing: 0.04em;
-}
-
-.face .meta { font-size: 0.875rem; color: var(--ink-2); }
-.face .price { font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 6px; }
-
-.sizes {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.sizes .face {
-  min-height: 48px;
-  padding: 10px 4px;
-  place-items: center;
-  font-weight: 650;
-  text-align: center;
-  border-radius: var(--r-1);
-}
-
-.sizes .choice input:checked + .face { font-weight: 800; }
-
-.waiver {
-  background: var(--sunken);
-  border-radius: var(--r-2);
-  padding: 16px 18px;
-  height: 188px;
-  overflow: auto;
-  font-size: 0.9375rem;
-  color: var(--ink);
-  scrollbar-color: var(--ink-3) var(--sunken);
-}
-
-.waiver:focus-visible { outline-offset: 2px; }
-.waiver h3 { font-stretch: 100%; font-weight: 700; font-size: 0.9375rem; margin-bottom: 8px; }
-.waiver p + p { margin-top: 10px; }
-
-.check {
-  display: grid;
-  grid-template-columns: 26px 1fr;
-  gap: 12px;
-  align-items: start;
-  cursor: pointer;
-  padding: 4px 0;
-}
-
-.field > label.check { font-weight: 400; }
-
-.check input {
-  width: 24px;
-  height: 24px;
-  margin: 1px 0 0;
-  cursor: pointer;
-}
-
-.check span { font-size: 1rem; }
-.check .help { display: block; margin-top: 2px; }
-
-.sigline { display: grid; gap: 6px; }
-
-.sigline input {
-  font-family: "Archivo", system-ui, sans-serif;
-  font-stretch: 100%;
-  font-style: italic;
-  font-size: 1.25rem;
-  font-weight: 500;
-  min-height: 54px;
-}
-
-.sigdate { font-size: 0.875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-
-.panel {
-  position: sticky;
-  top: 20px;
-  background: var(--moss);
-  color: var(--moss-ink);
-  border-radius: var(--r-3);
-  padding: 20px;
-  display: grid;
-  gap: 20px;
-  box-shadow: var(--shadow-lift);
-}
-
-.bib {
-  --notch: 22px;
-  background: var(--raised);
-  color: var(--ink);
-  border-radius: var(--r-2);
-  position: relative;
-  padding: 18px 20px 0;
-  display: grid;
-  gap: 10px;
-  overflow: hidden;
-}
-
-.bib::before, .bib::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--moss);
-  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.5);
-}
-
-.bib::before { left: 12px; }
-.bib::after { right: 12px; }
-
-.bib-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 14px;
-  font-stretch: 78%;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-.bib-top .blaze { height: 16px; width: 8px; box-shadow: none; }
-
-.bib-no {
-  font-stretch: 62%;
-  font-weight: 900;
-  font-size: clamp(6rem, 24vw, 8.5rem);
-  line-height: 0.82;
-  letter-spacing: 0.005em;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  color: var(--ink);
-  margin-top: 6px;
-  transition: color 160ms var(--ease);
-}
-
-.bib-no.ghost { color: oklch(0.6 0.03 135); }
-
-.bib-dist {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  border-top: 3px solid var(--ink);
-  padding-top: 8px;
-}
-
-.bib-dist b {
-  font-stretch: 70%;
-  font-weight: 800;
-  font-size: 2.25rem;
-  line-height: 1;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.bib-dist b.none { color: var(--ink-3); font-weight: 650; font-size: 1.25rem; font-stretch: 85%; }
-
-.bib-size {
-  font-stretch: 78%;
-  font-weight: 700;
-  font-size: 0.9375rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-.bib-name {
-  font-stretch: 75%;
-  font-weight: 800;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-  min-height: 1.65rem;
-}
-
-.bib-name.none { color: var(--ink-3); font-weight: 650; }
-
-.profile { display: grid; gap: 4px; }
-
-.profile svg { display: block; width: 100%; height: auto; }
-
-.profile-cap {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.8125rem;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.tear {
-  margin: 4px -20px 0;
-  border-top: 2px dashed var(--line-strong);
-  padding: 12px 20px 14px;
-  background: var(--sunken);
-  display: grid;
-  gap: 2px;
-  font-size: 0.8125rem;
-  color: var(--ink-2);
-}
-
-.tear b {
-  font-weight: 700;
-  font-stretch: 85%;
-  font-size: 0.9375rem;
-  color: var(--ink);
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
-}
-
-.sum h2 {
-  font-stretch: 100%;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--moss-2);
-  margin-bottom: 10px;
-}
-
-.sum dl { margin: 0; display: grid; gap: 8px; }
-
-.sum .li[hidden] { display: none; }
-
-.sum .li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.sum dt { color: var(--moss-2); min-width: 0; }
-.sum dd { margin: 0; text-align: right; white-space: nowrap; }
-
-.sum .total {
-  border-top: 1px solid var(--moss-line);
-  padding-top: 12px;
-  margin-top: 4px;
-  align-items: baseline;
-}
-
-.sum .total dt { color: var(--moss-ink); font-weight: 650; }
-.sum .total dd {
-  font-stretch: 75%;
-  font-weight: 800;
-  font-size: 2.25rem;
-  line-height: 1;
-}
-
-.sum .due { font-size: 0.8125rem; color: var(--moss-2); margin-top: 10px; }
-
-.btn {
-  font: inherit;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  min-height: 52px;
-  padding: 12px 22px;
-  border-radius: var(--r-2);
-  border: 1px solid transparent;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: background-color 120ms var(--ease), transform 120ms var(--ease), border-color 120ms var(--ease);
-}
-
-.btn:active { transform: scale(0.97); }
-
-.btn-primary {
-  background: var(--blaze);
-  color: var(--blaze-ink);
-  width: 100%;
-  border-color: oklch(0.99 0.005 245 / 0.4);
-}
-
-.btn-primary:hover { background: var(--blaze-hover); }
-
-.btn-primary[aria-disabled="true"] { cursor: progress; background: var(--blaze-hover); }
-
-.btn-quiet {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-
-.btn-quiet:hover { border-color: var(--ink); }
-
-.spin {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 3px solid oklch(0.99 0.005 245 / 0.35);
-  border-top-color: var(--blaze-ink);
-  animation: turn 800ms linear infinite;
-}
-
-@keyframes turn { to { transform: rotate(360deg); } }
-
-.fineprint { font-size: 0.8125rem; color: var(--moss-2); text-align: center; }
-
-.neterr {
-  background: var(--err-bg);
-  color: var(--ink);
-  border-radius: var(--r-1);
-  padding: 12px 14px;
-  font-size: 0.9375rem;
-  border: 1px solid var(--err);
-}
-
-.neterr[hidden] { display: none; }
-.neterr b { color: var(--err); }
-
-.done {
-  display: grid;
-  gap: 28px;
-}
-
-.done[hidden], form[hidden] { display: none; }
-
-.done-head {
-  display: grid;
-  gap: 12px;
-  background: var(--ok-bg);
-  border-radius: var(--r-2);
-  padding: 24px;
-}
-
-.done-head .tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ok);
-  font-weight: 700;
-  font-size: 0.9375rem;
-}
-
-.done-head h2 { font-size: clamp(2rem, 5vw, 2.75rem); }
-
-.code {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  background: var(--sunken);
-  border-radius: var(--r-1);
-  padding: 2px 8px;
-}
-
-.next {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-  counter-reset: s;
-}
-
-.next li {
-  counter-increment: s;
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 4px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-
-.next li::before {
-  content: counter(s);
-  font-stretch: 70%;
-  font-weight: 800;
-  font-size: 1.5rem;
-  color: var(--moss);
-  grid-row: span 2;
-  line-height: 1.1;
-}
-
-.next b { font-weight: 650; }
-.next b i { font-style: normal; }
-.next li > span { color: var(--ink-2); font-size: 0.9375rem; }
-
-.done-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.done-actions .btn { width: auto; }
-
-.swap { transition: opacity 160ms var(--ease); }
-
-@media (min-width: 961px) {
-  .panel { margin-top: -232px; background: var(--moss-deep); }
-  .band-inner { padding-bottom: 28px; }
-}
-
-@media (max-width: 960px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding: 32px 20px 56px;
-  }
-  .panel { position: static; }
-  .band-inner { padding: 22px 20px 28px; }
-}
-
-@media (max-width: 560px) {
-  .row2 { grid-template-columns: minmax(0, 1fr); }
-  .sect-body, .hint { margin-left: 0; }
-  .sect > legend, .sect-head { margin-bottom: 6px; }
-  .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .choices { gap: 10px; }
-  .choice .face { padding: 14px 12px 12px; }
-  .dist { font-size: 2rem; }
-  .sect h2 { font-size: 1.5rem; }
-  .next li { grid-template-columns: 36px 1fr; }
-  .done-actions .btn { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .spin { animation-duration: 2.4s; }
-  .btn:active { transform: none; }
+@font-face{font-family:"Big Shoulders Display";src:url("../fonts/big-shoulders-display/big-shoulders-display-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --paper:oklch(95.5% .014 140);
+  --raised:oklch(98.6% .007 140);
+  --sunken:oklch(91.5% .02 140);
+  --ink:oklch(24% .035 160);
+  --muted:oklch(40% .03 160);
+  --quiet:oklch(45% .03 160);
+  --line:oklch(24% .035 160 / .16);
+  --edge:oklch(24% .035 160 / .56);
+  --spruce:oklch(34% .07 165);
+  --spruce-tint:oklch(90% .04 160);
+  --on-spruce:oklch(96% .02 150);
+  --on-spruce-quiet:oklch(84% .04 155);
+  --blaze:oklch(72% .17 52);
+  --blaze-press:oklch(66% .17 52);
+  --err:oklch(46% .18 27);
+  --err-tint:oklch(94.5% .035 27);
+  --display:"Big Shoulders Display","Arial Narrow",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-1:6px;
+  --r-2:10px;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--edge) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;font-optical-sizing:auto;accent-color:var(--spruce);caret-color:var(--spruce)}
+::selection{background:var(--spruce);color:var(--on-spruce)}
+h1,h2,h3,legend{font-family:var(--display);font-weight:760;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:0}
+p{margin:0;text-wrap:pretty}
+a{color:var(--spruce);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--spruce);outline-offset:3px}
+.skip{position:absolute;left:var(--s-4);top:-80px;background:var(--ink);color:var(--paper);padding:var(--s-3) var(--s-4);border-radius:var(--r-1);z-index:5}
+.skip:focus{top:var(--s-3)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.page{max-width:1240px;margin:0 auto;padding:var(--s-6) var(--s-5) var(--s-8);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,408px);grid-template-areas:"head head" "form side";column-gap:var(--s-8);row-gap:var(--s-6);align-items:start}
+.head{grid-area:head;display:grid;gap:var(--s-2);padding-bottom:var(--s-5);border-bottom:1px solid var(--line)}
+.head .meta{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-5)}
+.head .meta span:first-child{font-weight:700;color:var(--ink)}
+h1{font-size:44px;color:var(--spruce)}
+.head .event{font-size:16px;font-weight:600}
+.head .quiet{font-size:14px;color:var(--quiet)}
+
+.main{grid-area:form;min-width:0}
+.side{grid-area:side;position:sticky;top:var(--s-5);display:grid;gap:var(--s-6);min-width:0}
+
+.errsum{display:none;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5);background:var(--err-tint);border:2px solid var(--err);border-radius:var(--r-1);color:var(--ink)}
+.errsum.on{display:block}
+.errsum h2{font-size:20px;color:var(--err);margin-bottom:var(--s-2)}
+.errsum ul{margin:0;padding:0 0 0 var(--s-5);display:grid;gap:var(--s-1)}
+.errsum .jump{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:24px}
+
+.sec{border:0;margin:0;padding:var(--s-6) 0 var(--s-7);min-width:0;border-top:1px solid var(--line);display:grid;gap:var(--s-5)}
+.sec:first-of-type{border-top:0;padding-top:0}
+.sec legend{float:left;width:100%;padding:0;font-size:28px;display:flex;align-items:baseline;gap:var(--s-3)}
+.sec legend+*{clear:both}
+.sec legend .n{font-size:20px;color:var(--quiet);font-variant-numeric:tabular-nums;min-width:1.4em}
+.sec .note{font-size:14px;color:var(--muted);margin-top:calc(var(--s-3) * -1)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--s-5)}
+.field{display:grid;gap:var(--s-2);align-content:start;min-width:0}
+.field label,.label{font-size:14px;font-weight:650;color:var(--ink)}
+.field .hint{font-size:14px;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date]{font:inherit;color:var(--ink);background:var(--raised);border:1px solid var(--edge);border-radius:var(--r-1);padding:0 var(--s-3);min-height:48px;width:100%;min-width:0;transition:border-color .12s,box-shadow .12s}
+input::placeholder{color:var(--quiet);opacity:1}
+input:hover:not(:focus){border-color:var(--ink)}
+input:focus{outline:3px solid var(--spruce);outline-offset:1px;border-color:var(--spruce)}
+input[aria-invalid=true]{border-color:var(--err);border-width:2px;padding:0 calc(var(--s-3) - 1px);background:var(--err-tint)}
+input[aria-invalid=true]:focus{outline-color:var(--err)}
+.err{display:none;color:var(--err);font-size:14px;font-weight:600;line-height:1.35}
+.err.on{display:block}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4);border:0;padding:0;margin:0;min-width:0}
+.tile{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"dot name" "dot facts" "dot price";column-gap:var(--s-4);row-gap:var(--s-1);padding:var(--s-5);background:var(--sunken);border-radius:var(--r-2);cursor:pointer;min-height:48px;transition:background-color .12s,box-shadow .12s}
+.tile input,.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tile .dot{grid-area:dot;width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:var(--raised);margin-top:6px;display:grid;place-items:center}
+.tile .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--on-spruce);transform:scale(0);transition:transform .12s}
+.tile .name{grid-area:name;font-family:var(--display);font-weight:760;font-size:28px;line-height:1.1}
+.tile .facts{grid-area:facts;display:grid;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .price{grid-area:price;font-weight:700;font-variant-numeric:tabular-nums;margin-top:var(--s-2)}
+.tile:hover{background:var(--spruce-tint)}
+.tile:has(:checked){background:var(--raised);box-shadow:0 0 0 2px var(--spruce),0 8px 20px -10px oklch(24% .035 160 / .35)}
+.tile:has(:checked) .dot{background:var(--spruce);border-color:var(--spruce)}
+.tile:has(:checked) .dot::after{transform:scale(1)}
+.tile:has(:focus-visible),.chip:has(:focus-visible){outline:3px solid var(--spruce);outline-offset:3px}
+
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-3);border:0;padding:0;margin:0;min-width:0}
+.chip{position:relative;display:grid;place-items:center;min-width:56px;min-height:48px;padding:0 var(--s-4);background:var(--sunken);border-radius:var(--r-1);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .12s,color .12s}
+.chip:hover{background:var(--spruce-tint)}
+.chip:has(:checked){background:var(--spruce);color:var(--on-spruce)}
+.chips[data-bad=true] .chip{box-shadow:inset 0 0 0 2px var(--err)}
+.tiles[data-bad=true] .tile{box-shadow:inset 0 0 0 2px var(--err)}
+
+.waiver{max-height:176px;overflow:auto;padding:var(--s-4) var(--s-5);background:var(--sunken);border-radius:var(--r-2);font-size:14px;color:var(--ink);display:grid;gap:var(--s-3);scrollbar-color:var(--edge) var(--sunken)}
+.waiver h3{font-size:20px}
+.check{display:grid;grid-template-columns:24px 1fr;gap:var(--s-3);align-items:start;cursor:pointer;min-height:48px}
+.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--spruce)}
+.check input[aria-invalid=true]{outline:2px solid var(--err);outline-offset:2px}
+.check span{font-size:16px;font-weight:400}
+
+.sign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-5);align-items:end}
+.signed{font-size:14px;color:var(--muted);padding-bottom:var(--s-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.bib{--len:6;container-type:inline-size;position:relative;display:grid;grid-template-rows:auto 1fr auto;background:var(--raised);border-radius:var(--r-2);box-shadow:0 1px 2px oklch(24% .035 160 / .25),0 14px 28px -12px oklch(24% .035 160 / .38);overflow:hidden;min-height:268px}
+.bib-top{display:flex;justify-content:space-between;gap:var(--s-3);align-items:center;background:var(--spruce);color:var(--on-spruce);padding:var(--s-3) var(--s-5);font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.bib-top span+span{color:var(--on-spruce-quiet);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bib-main{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:end;gap:var(--s-1) var(--s-4);padding:var(--s-5) var(--s-6) var(--s-4)}
+.bib-name{grid-column:1 / -1;font-family:var(--display);font-weight:860;font-size:clamp(40px,calc(150cqw / var(--len)),22cqw);line-height:.95;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);overflow-wrap:anywhere}
+.bib-name.blank{color:var(--quiet)}
+.bib-num{font-family:var(--display);font-weight:760;font-size:calc(14cqw);line-height:1;color:var(--spruce);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bib-km{justify-self:end;text-align:right;font-family:var(--display);font-weight:760;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.2;padding-bottom:var(--s-1)}
+.bib-km b{display:block;font-size:calc(14cqw);color:var(--ink);letter-spacing:.02em;line-height:1}
+.bib-tear{display:flex;justify-content:space-between;gap:var(--s-3);align-items:center;margin:0 var(--s-3);padding:var(--s-3) var(--s-3) var(--s-4);border-top:2px dashed var(--edge);font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bib-tear b{color:var(--ink);font-weight:800}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px oklch(24% .035 160 / .5)}
+.pin.a{left:12px;top:58px}.pin.b{right:12px;top:58px}.pin.c{left:12px;bottom:56px}.pin.d{right:12px;bottom:56px}
+
+.sum{display:grid;gap:var(--s-4)}
+.sum h2{font-size:28px;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3)}
+.status{font-family:var(--body);font-size:14px;font-weight:700;padding:2px var(--s-3);border-radius:var(--r-1);background:var(--sunken);color:var(--ink)}
+.status.wait{background:var(--spruce);color:var(--on-spruce)}
+.sum dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:var(--s-2) 0;font-variant-numeric:tabular-nums}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;text-align:right;font-weight:600}
+.sum .total{border-top:1px solid var(--line);padding-top:var(--s-3);margin-top:var(--s-1);color:var(--ink);font-weight:760}
+.sum dd.total{font-family:var(--display);font-size:28px;line-height:1.1}
+.sum .fine{font-size:14px;color:var(--muted)}
+
+.btn{font:inherit;font-weight:760;min-height:52px;border-radius:var(--r-1);border:2px solid transparent;padding:0 var(--s-5);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);transition:background-color .12s,transform .08s}
+.btn.primary{background:var(--blaze);color:var(--ink);font-size:16px;width:100%}
+.btn.primary:hover{background:var(--blaze-press)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.primary[disabled]{cursor:progress;background:var(--blaze-press)}
+.btn.quiet{background:transparent;color:var(--spruce);border-color:var(--spruce)}
+.btn.quiet:hover{background:var(--spruce-tint)}
+.btn.link{background:none;border:0;min-height:44px;color:var(--spruce);text-decoration:underline;text-underline-offset:.2em;padding:0 var(--s-2);font-weight:650}
+.spin{display:none;width:18px;height:18px;border-radius:50%;border:3px solid oklch(24% .035 160 / .3);border-top-color:var(--ink);animation:spin .8s linear infinite}
+[aria-busy=true] .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.done{display:none;gap:var(--s-6)}
+.errsum:focus:not(:focus-visible){outline:0}
+.done>div:first-child{display:grid;gap:var(--s-3)}
+.done.on{display:grid}
+.done h2{font-size:44px;color:var(--spruce)}
+.done .lead{font-size:20px;max-width:46ch}
+.done ol{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:s;max-width:62ch}
+.done li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:var(--s-4);padding:var(--s-4) 0;border-top:1px solid var(--line)}
+.done li::before{content:counter(s);font-family:var(--display);font-weight:760;font-size:28px;line-height:1;color:var(--spruce);font-variant-numeric:tabular-nums}
+.done li b{display:block}
+.done li div>span{color:var(--muted);font-size:14px}
+.done dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:var(--s-2) var(--s-5);font-size:14px;font-variant-numeric:tabular-nums}
+.done dt{color:var(--muted)}
+.done dd{margin:0;font-weight:600}
+.done .row{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap}
+.done .btn{width:auto}
+
+@media (max-width:960px){
+  .page{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "bib" "form" "sum";padding:var(--s-4) var(--s-4) var(--s-7);row-gap:var(--s-5)}
+  .side{display:contents;position:static}
+  .bib{grid-area:bib}
+  .sum{grid-area:sum;padding-top:var(--s-5);border-top:1px solid var(--line)}
+  .head{padding-bottom:var(--s-4);gap:var(--s-1)}
+  h1{font-size:36px}
+  .bib{min-height:0}
+}
+@media (max-width:640px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .sign{grid-template-columns:minmax(0,1fr)}
+  .signed{padding-bottom:0}
+  .sec legend{font-size:28px}
+  .done h2{font-size:36px}
+  .bib-main{padding:var(--s-4) var(--s-5) var(--s-3)}
+  .bib-top{padding:var(--s-2) var(--s-4)}
+  .pin.a,.pin.b{top:50px}
+  .pin.c,.pin.d{bottom:52px}
+  .head .event{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .spin{border-top-color:var(--ink);border-color:var(--ink)}
 }
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="band-inner">
-    <div class="brandline"><span class="blaze" aria-hidden="true"></span>Ridgeline Hollow Trail Race</div>
-    <h1>Register for the 5 km or 10 km trail race</h1>
-    <ul class="facts">
-      <li><strong>Sat 18 Oct 2026</strong>, 8:00 start</li>
-      <li>Hollow Creek Park, east lot</li>
-      <li><strong>38 of 150</strong> spots left</li>
-    </ul>
-    <p class="sample-note">Sample page. The race, park, people, dates and prices are made up, and nothing you type here is sent anywhere.</p>
-  </div>
-</header>
+<a class="skip" href="#reg">Skip to the form</a>
+<div class="page">
+  <header class="head">
+    <p class="meta"><span>Fernline Ridge Trail Race</span><span>Saturday 17 April 2027</span><span>Entries close 3 April</span></p>
+    <h1>Trail race registration</h1>
+    <p class="quiet">Sample event with sample data. Nothing you type here is saved or sent.</p>
+  </header>
 
-<div class="layout">
-  <div class="formcol" id="formcol">
-    <div class="done" id="done" hidden aria-live="polite">
-      <div class="done-head">
-        <span class="tag"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/><path d="M5.5 10.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Registration saved</span>
-        <h2 id="done-title">Registered for the 10 km, bib 214.</h2>
-        <p id="done-line">Confirmation <span class="code" id="done-code">RH-4F7K2</span> was sent to <b id="done-email">email</b>.</p>
+  <aside class="side" aria-label="Your bib and payment summary">
+    <div class="bib" id="bib" role="img" aria-label="Bib preview">
+      <span class="pin a"></span><span class="pin b"></span><span class="pin c"></span><span class="pin d"></span>
+      <div class="bib-top"><span>Fernline Ridge Trail Race</span><span>17 Apr 2027</span></div>
+      <div class="bib-main">
+        <div class="bib-name blank" id="bibName">Your name</div>
+        <div class="bib-num" id="bibNum">1047</div>
+        <div class="bib-km"><b id="bibKm">10</b>km</div>
       </div>
-      <ol class="next">
-        <li><b>Pay <i id="done-total" >$0.00</i> by 10 Oct.</b><span>The payment link is in the confirmation email. Your spot is held until then, and released after that.</span></li>
-        <li><b>Pick up your bib and shirt on Fri 17 Oct, 4 to 7 pm.</b><span>Hollow Creek Park, east lot. Bring photo ID. Someone else can collect it if you send their name by 15 Oct.</span></li>
-        <li><b>Arrive by 7:30 on Saturday.</b><span>The 10 km starts at 8:00 and the 5 km at 8:15. A copy of your signed waiver is attached to the confirmation email.</span></li>
-      </ol>
-      <div class="done-actions">
-        <button type="button" class="btn btn-quiet" id="again">Register another runner</button>
-      </div>
+      <div class="bib-tear"><span id="bibLast">Surname</span><span>Shirt <b id="bibShirt">not set</b></span></div>
+    </div>
+
+    <section class="sum" aria-labelledby="sumh">
+      <h2 id="sumh"><span>Payment summary</span><span class="status" id="status">Not submitted</span></h2>
+      <dl>
+        <dt id="sumDist">10 km entry</dt><dd id="sumEntry">$55.00</dd>
+        <dt>Race shirt</dt><dd id="sumShirt">Included</dd>
+        <dt>Processing fee</dt><dd>$2.50</dd>
+        <dt class="total">Total</dt><dd class="total" id="sumTotal">$57.50</dd>
+      </dl>
+      <button class="btn primary" type="submit" form="reg" id="submit"><span class="spin" aria-hidden="true"></span><span id="submitLabel">Submit registration</span></button>
+      <p class="fine" id="payNote">You pay by emailed link within 14 days of submitting. No card details are asked for on this page.</p>
+    </section>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="errsum" id="errsum" tabindex="-1" role="alert">
+      <h2 id="errsumh">Fix 3 fields to submit</h2>
+      <ul id="errlist"></ul>
     </div>
 
     <form id="reg" novalidate>
-      <div class="errsum" id="errsum" hidden tabindex="-1" role="alert">
-        <h2 id="errsum-title"></h2>
-        <ul id="errsum-list"></ul>
-      </div>
-
-      <fieldset class="sect" id="s-runner">
-        <legend><span class="num" aria-hidden="true">1</span><h2>Runner</h2></legend>
-        <p class="hint">As it should print on your bib and in the results.</p>
-        <div class="sect-body">
-          <div class="row2">
-            <div class="field">
-              <label for="first">First name</label>
-              <input type="text" id="first" name="first" autocomplete="given-name" aria-describedby="first-err">
-              <p class="err" id="first-err" hidden></p>
-            </div>
-            <div class="field">
-              <label for="last">Last name</label>
-              <input type="text" id="last" name="last" autocomplete="family-name" aria-describedby="last-err">
-              <p class="err" id="last-err" hidden></p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="email-help email-err">
-            <p class="help" id="email-help">Your confirmation and payment link go here.</p>
-            <p class="err" id="email-err" hidden></p>
-          </div>
-          <div class="row2">
-            <div class="field">
-              <label for="phone">Mobile <span class="opt">(optional)</span></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-err">
-              <p class="err" id="phone-err" hidden></p>
-            </div>
-            <div class="field">
-              <label for="dob">Date of birth</label>
-              <input type="date" id="dob" name="dob" autocomplete="bday" min="1920-01-01" max="2026-10-18" aria-describedby="dob-help dob-err">
-              <p class="help" id="dob-help">Runners must be 14 or older on race day.</p>
-              <p class="err" id="dob-err" hidden></p>
-            </div>
-          </div>
+      <fieldset class="sec">
+        <legend><span class="n">1</span>Runner</legend>
+        <div class="grid2">
+          <div class="field"><label for="first">First name</label><input type="text" id="first" name="first" autocomplete="given-name" maxlength="24" data-label="First name"><p class="err" id="first-e"></p></div>
+          <div class="field"><label for="last">Last name</label><input type="text" id="last" name="last" autocomplete="family-name" maxlength="28" data-label="Last name"><p class="err" id="last-e"></p></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" data-label="Email" aria-describedby="email-h email-e"><p class="hint" id="email-h">The payment link and race-day notes go here.</p><p class="err" id="email-e"></p></div>
+          <div class="field"><label for="phone">Mobile phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" data-label="Mobile phone" aria-describedby="phone-h phone-e"><p class="hint" id="phone-h">For weather and course changes by text.</p><p class="err" id="phone-e"></p></div>
+          <div class="field"><label for="dob">Date of birth</label><input type="date" id="dob" name="dob" autocomplete="bday" data-label="Date of birth" aria-describedby="dob-h dob-e"><p class="hint" id="dob-h">Runners must be 16 or older on race day.</p><p class="err" id="dob-e"></p></div>
         </div>
       </fieldset>
 
-      <fieldset class="sect" id="s-dist">
-        <legend><span class="num" aria-hidden="true">2</span><h2>Distance</h2></legend>
-        <p class="hint">Both courses are on the same loop trail. The 10 km runs it twice with the ridge climb added.</p>
-        <div class="sect-body">
-          <div class="field">
-            <div class="choices" id="dist-group" role="radiogroup" aria-label="Distance" aria-describedby="dist-err">
-              <label class="choice">
-                <input type="radio" name="dist" value="5">
-                <span class="face"><span class="dist">5<small>KM</small></span><span class="meta">Rolling loop, 8:15 start. Walkers welcome.</span><span class="price">$28</span></span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="dist" value="10">
-                <span class="face"><span class="dist">10<small>KM</small></span><span class="meta">Adds the ridge climb, 8:00 start. 6 spots left.</span><span class="price">$38</span></span>
-              </label>
-            </div>
-            <p class="err" id="dist-err" hidden></p>
-          </div>
+      <fieldset class="sec">
+        <legend><span class="n">2</span>Distance</legend>
+        <div class="tiles" id="distTiles" role="radiogroup" aria-label="Distance" aria-describedby="dist-e">
+          <label class="tile"><input type="radio" name="dist" value="10" checked><span class="dot"></span><span class="name">10 km</span><span class="facts"><span>Ridge loop, 640 m climb</span><span>Starts 8:00</span></span><span class="price">$55.00</span></label>
+          <label class="tile"><input type="radio" name="dist" value="5"><span class="dot"></span><span class="name">5 km</span><span class="facts"><span>Creek loop, 180 m climb</span><span>Starts 8:30</span></span><span class="price">$35.00</span></label>
+        </div>
+        <p class="err" id="dist-e"></p>
+      </fieldset>
+
+      <fieldset class="sec">
+        <legend><span class="n">3</span>Shirt size</legend>
+        <p class="note">Unisex technical tee, included in the entry fee. Sizes cannot change after 3 April.</p>
+        <div class="chips" id="shirtChips" role="radiogroup" aria-label="Shirt size" aria-describedby="shirt-e">
+          <label class="chip"><input type="radio" name="shirt" value="XS"><span>XS</span></label>
+          <label class="chip"><input type="radio" name="shirt" value="S"><span>S</span></label>
+          <label class="chip"><input type="radio" name="shirt" value="M"><span>M</span></label>
+          <label class="chip"><input type="radio" name="shirt" value="L"><span>L</span></label>
+          <label class="chip"><input type="radio" name="shirt" value="XL"><span>XL</span></label>
+          <label class="chip"><input type="radio" name="shirt" value="2XL"><span>2XL</span></label>
+        </div>
+        <p class="err" id="shirt-e"></p>
+      </fieldset>
+
+      <fieldset class="sec">
+        <legend><span class="n">4</span>Emergency contact</legend>
+        <p class="note">Someone who is not running and will pick up on race morning.</p>
+        <div class="grid2">
+          <div class="field"><label for="ecname">Contact name</label><input type="text" id="ecname" name="ecname" autocomplete="off" maxlength="40" data-label="Contact name"><p class="err" id="ecname-e"></p></div>
+          <div class="field"><label for="ecrel">Relationship</label><input type="text" id="ecrel" name="ecrel" autocomplete="off" maxlength="24" data-label="Relationship" placeholder="Partner, parent, friend"><p class="err" id="ecrel-e"></p></div>
+          <div class="field"><label for="ecphone">Contact phone</label><input type="tel" id="ecphone" name="ecphone" autocomplete="off" inputmode="tel" data-label="Contact phone" aria-describedby="ecphone-e"><p class="err" id="ecphone-e"></p></div>
         </div>
       </fieldset>
 
-      <fieldset class="sect" id="s-shirt">
-        <legend><span class="num" aria-hidden="true">3</span><h2>Shirt size</h2></legend>
-        <p class="hint">Unisex cut, included in the fee. Your size is held until 10 Oct.</p>
-        <div class="sect-body">
-          <div class="field">
-            <div class="sizes" id="size-group" role="radiogroup" aria-label="Shirt size" aria-describedby="size-err">
-              <label class="choice"><input type="radio" name="size" value="XS"><span class="face">XS</span></label>
-              <label class="choice"><input type="radio" name="size" value="S"><span class="face">S</span></label>
-              <label class="choice"><input type="radio" name="size" value="M"><span class="face">M</span></label>
-              <label class="choice"><input type="radio" name="size" value="L"><span class="face">L</span></label>
-              <label class="choice"><input type="radio" name="size" value="XL"><span class="face">XL</span></label>
-              <label class="choice"><input type="radio" name="size" value="2XL"><span class="face">2XL</span></label>
-            </div>
-            <p class="err" id="size-err" hidden></p>
-          </div>
+      <fieldset class="sec">
+        <legend><span class="n">5</span>Waiver</legend>
+        <div class="waiver" tabindex="0" role="region" aria-label="Waiver text, scrolls">
+          <h3>Assumption of risk and release</h3>
+          <p>Trail running crosses rock, roots, creek crossings and open ridge, and weather can change fast. I understand the risks of the event, including falls, injury, exposure and, rarely, serious harm.</p>
+          <p>I confirm I am fit to run the distance I picked, that I will follow marshals and course markings, and that I will carry water and any medicine I need.</p>
+          <p>I release the organizers, volunteers and landowners from claims arising from my taking part, except where the law does not allow it. I agree that my emergency contact may be called if I need help.</p>
+          <p>I allow event photos in which I appear to be used to promote the race.</p>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="agree" name="agree" data-label="Waiver" aria-describedby="agree-e"><span>I have read the waiver and I accept it.</span></label>
+          <p class="err" id="agree-e"></p>
+        </div>
+        <div class="sign">
+          <div class="field"><label for="sig">Type your full name to sign</label><input type="text" id="sig" name="sig" autocomplete="off" maxlength="52" data-label="Signature" aria-describedby="sig-e"><p class="err" id="sig-e"></p></div>
+          <p class="signed" id="signed">Signed <span id="signedDate"></span></p>
         </div>
       </fieldset>
-
-      <fieldset class="sect" id="s-emerg">
-        <legend><span class="num" aria-hidden="true">4</span><h2>Emergency contact</h2></legend>
-        <p class="hint">Someone who is not running and will pick up on race day. It prints on the tear-off strip of your bib.</p>
-        <div class="sect-body">
-          <div class="row2">
-            <div class="field">
-              <label for="ename">Contact name</label>
-              <input type="text" id="ename" name="ename" autocomplete="off" aria-describedby="ename-err">
-              <p class="err" id="ename-err" hidden></p>
-            </div>
-            <div class="field">
-              <label for="ephone">Contact mobile</label>
-              <input type="tel" id="ephone" name="ephone" autocomplete="off" inputmode="tel" aria-describedby="ephone-help ephone-err">
-              <p class="help" id="ephone-help">Include the area code.</p>
-              <p class="err" id="ephone-err" hidden></p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="erel">Relationship <span class="opt">(optional)</span></label>
-            <select id="erel" name="erel">
-              <option value="">Choose one</option>
-              <option>Partner or spouse</option>
-              <option>Parent</option>
-              <option>Sibling</option>
-              <option>Friend</option>
-              <option>Other</option>
-            </select>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="sect" id="s-waiver">
-        <legend><span class="num" aria-hidden="true">5</span><h2>Waiver</h2></legend>
-        <p class="hint">Read the whole text, then sign by typing your full name.</p>
-        <div class="sect-body">
-          <div class="waiver" tabindex="0" role="region" aria-label="Release of liability, scrollable">
-            <h3>Release of liability and assumption of risk (sample text)</h3>
-            <p>I know that trail running and walking on uneven ground, roots, stream crossings and steep sections carries risk of injury, including serious injury, and I choose to take part.</p>
-            <p>I am fit to run the distance I chose. I will stop and ask for help if I am hurt or unwell, and I will follow the course marking and the instructions of volunteers.</p>
-            <p>I release the race organizers, volunteers and the park from claims arising from my taking part, except where the law does not allow it.</p>
-            <p>I allow race staff to give first aid and to call emergency services for me, and to use the emergency contact I gave on this form.</p>
-            <p>I will not run with headphones in both ears, and I will carry any medication I need.</p>
-            <p>This is made-up sample wording for this example page and is not a legal document.</p>
-          </div>
-          <div class="field">
-            <label class="check" for="agree">
-              <input type="checkbox" id="agree" name="agree" aria-describedby="agree-err">
-              <span>I have read the waiver and I accept it.</span>
-            </label>
-            <p class="err" id="agree-err" hidden></p>
-          </div>
-          <div class="field sigline">
-            <label for="sig">Signature, type your full name</label>
-            <input type="text" id="sig" name="sig" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="sig-help sig-err">
-            <p class="help sigdate" id="sig-help">Signed on <span id="signdate">9 Oct 2026</span>. Must match the name in section 1.</p>
-            <p class="err" id="sig-err" hidden></p>
-          </div>
-          <div class="field">
-            <label class="check" for="round">
-              <input type="checkbox" id="round" name="round">
-              <span>Add $2 to the trail fund<span class="help">Pays for tread repair on the loop. Optional.</span></span>
-            </label>
-          </div>
-        </div>
-      </fieldset>
-
-      <div class="neterr" id="neterr" hidden role="alert"><b>Registration was not sent.</b> This device looks offline. Check the connection and press Register again. Nothing you typed has been lost.</div>
     </form>
-  </div>
 
-  <aside class="panel" aria-label="Your bib and payment summary">
-    <div class="bib" id="bib">
-      <div class="bib-top"><span>Ridgeline Hollow</span><span class="blaze" aria-hidden="true"></span><span>Sample bib</span></div>
-      <div class="bib-no ghost" id="bib-no" aria-label="Bib number, assigned when you register">000</div>
-      <div class="bib-dist">
-        <b class="none" id="bib-dist">Pick a distance</b>
-        <span class="bib-size" id="bib-size">Shirt --</span>
+    <section class="done" id="done" role="status" aria-labelledby="doneh">
+      <div>
+        <h2 id="doneh">Registration received.</h2>
+        <p class="lead" id="doneLead"></p>
       </div>
-      <div class="bib-name none" id="bib-name">Your name</div>
-      <div class="profile">
-        <svg id="prof" viewBox="0 0 320 84" role="img" aria-labelledby="prof-t prof-d" preserveAspectRatio="none">
-          <title id="prof-t">Course elevation profile</title>
-          <desc id="prof-d">Sample elevation data.</desc>
-          <g id="prof-grid" stroke="oklch(0.25 0.03 135 / 0.14)" stroke-width="1">
-            <line x1="0" y1="21" x2="320" y2="21"/>
-            <line x1="0" y1="42" x2="320" y2="42"/>
-            <line x1="0" y1="63" x2="320" y2="63"/>
-          </g>
-          <path id="prof-fill" fill="oklch(0.5 0.14 245 / 0.16)" d=""/>
-          <path id="prof-line" fill="none" stroke="oklch(0.5 0.14 245)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d=""/>
-        </svg>
-        <div class="profile-cap"><span id="prof-a">Sample course, 10 km</span><span id="prof-b">Climb 0 m</span></div>
-      </div>
-      <div class="tear">
-        <span>If found hurt, call</span>
-        <b id="tear-who">Emergency contact not added</b>
-      </div>
-    </div>
-
-    <div class="sum">
-      <h2>Payment summary</h2>
+      <ol>
+        <li><div><b>Pay <span id="doneTotal">$57.50</span> by 3 April</b><span>The payment link is in an email to <span id="doneEmail"></span>. Your bib is held until then.</span></div></li>
+        <li><div><b>Collect your bib and shirt</b><span>Friday 16 April, 4 to 7 pm, at the start field. Shirt size <span id="doneShirt"></span>.</span></div></li>
+        <li><div><b>Run on Saturday</b><span id="doneStart"></span></div></li>
+      </ol>
       <dl>
-        <div class="li"><dt id="l-fee">Entry fee</dt><dd id="v-fee">$0.00</dd></div>
-        <div class="li"><dt>Shirt</dt><dd>Included</dd></div>
-        <div class="li" id="row-round" hidden><dt>Trail fund</dt><dd>$2.00</dd></div>
-        <div class="li"><dt>Online handling</dt><dd id="v-proc">$0.00</dd></div>
-        <div class="li total"><dt>Total due</dt><dd id="v-total">$0.00</dd></div>
+        <dt>Confirmation</dt><dd id="doneRef"></dd>
+        <dt>Waiver signed by</dt><dd id="doneSig"></dd>
+        <dt>Emergency contact</dt><dd id="doneEc"></dd>
       </dl>
-      <p class="due">Nothing is charged here. A payment link comes by email, due 10 Oct.</p>
-    </div>
-
-    <button type="submit" form="reg" class="btn btn-primary" id="submit"><span id="submit-label">Register</span></button>
-    <p class="fineprint" id="fine">Check the form once more. You can still change it before you press Register.</p>
-  </aside>
+      <div class="row"><button class="btn quiet" type="button" id="edit">Change my details</button></div>
+    </section>
+  </main>
 </div>
 
 <script>
-(function () {
-  var RACE = new Date(2026, 9, 18);
-  var TODAY = new Date(2026, 9, 9);
-  var FEES = { 5: 28, 10: 38 };
-  var HANDLING = 1.5;
-  var ROUND = 2;
-  var PROFILES = {
-    5: [310, 318, 336, 360, 388, 412, 396, 368, 342, 322, 312],
-    10: [310, 316, 330, 348, 371, 396, 418, 402, 379, 355, 338, 352, 376, 399, 381, 350, 328, 315, 309, 306, 308]
-  };
-  var LO = 296, HI = 430;
+(function(){
+  var RACE_DAY=new Date(2027,3,17);
+  var PRICE={"10":55,"5":35};
+  var FEE=2.5;
+  var START={"10":"The 10 km starts at 8:00. Pin the bib to the front of your shirt.","5":"The 5 km starts at 8:30. Pin the bib to the front of your shirt."};
+  var form=document.getElementById("reg");
+  var $=function(id){return document.getElementById(id)};
+  var touched={};
+  var pending=false;
+  var order=["first","last","email","phone","dob","dist","shirt","ecname","ecrel","ecphone","agree","sig"];
 
-  var $ = function (id) { return document.getElementById(id); };
-  var form = $("reg");
-  var registered = false;
-  var submitting = false;
-  var touched = {};
+  function val(id){var el=$(id);return el?el.value.trim():""}
+  function radio(name){var el=form.querySelector('input[name="'+name+'"]:checked');return el?el.value:""}
+  function money(n){return "$"+n.toFixed(2)}
+  function fullName(){return (val("first")+" "+val("last")).trim()}
+  function digits(s){return s.replace(/\D/g,"")}
 
-  var money = function (n) {
-    return "$" + n.toFixed(2);
-  };
-
-  var val = function (id) { return $(id).value.trim(); };
-  var radio = function (name) {
-    var r = form.querySelector('input[name="' + name + '"]:checked');
-    return r ? r.value : "";
-  };
-
-  var ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.2v4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1" fill="currentColor"/></svg>';
-
-  var fmtDate = function (d) {
-    return d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
-  };
-  $("signdate").textContent = fmtDate(TODAY);
-
-  var rules = {
-    first: function () { return val("first") ? "" : "Enter your first name."; },
-    last: function () { return val("last") ? "" : "Enter your last name."; },
-    email: function () {
-      var v = val("email");
-      if (!v) return "Enter an email address. Your confirmation goes there.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "That email is missing something. It should look like name@example.com.";
+  var rules={
+    first:function(){return val("first")?"":"Enter your first name."},
+    last:function(){return val("last")?"":"Enter your last name."},
+    email:function(){
+      var v=val("email");
+      if(!v)return "Enter your email so we can send the payment link.";
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return "That email is missing a part. Use the form name@example.com.";
       return "";
     },
-    phone: function () {
-      var v = val("phone");
-      if (!v) return "";
-      return v.replace(/\D/g, "").length >= 10 ? "" : "Enter all 10 digits, or leave this blank.";
-    },
-    dob: function () {
-      var v = $("dob").value;
-      if (!v) return "Enter your date of birth.";
-      var p = v.split("-");
-      var d = new Date(+p[0], +p[1] - 1, +p[2]);
-      if (isNaN(d.getTime()) || p[0].length !== 4) return "That date is not valid. Use the date picker or type day, month, year.";
-      if (d > RACE) return "That date is after race day. Check the year.";
-      var age = RACE.getFullYear() - d.getFullYear();
-      if (RACE < new Date(RACE.getFullYear(), d.getMonth(), d.getDate())) age -= 1;
-      if (age < 14) return "Runners must be 14 or older on 18 Oct. For a younger runner, email the race director.";
-      if (age > 100) return "Check the year. That makes the runner over 100.";
+    phone:function(){
+      var v=val("phone");
+      if(!v)return "Enter a mobile number for race-day texts.";
+      if(digits(v).length<10)return "Enter all 10 digits, for example 555 0142 with the area code.";
       return "";
     },
-    dist: function () { return radio("dist") ? "" : "Choose the 5 km or the 10 km."; },
-    size: function () { return radio("size") ? "" : "Choose a shirt size."; },
-    ename: function () { return val("ename") ? "" : "Enter the name of your emergency contact."; },
-    ephone: function () {
-      var v = val("ephone");
-      if (!v) return "Enter a mobile number for your emergency contact.";
-      if (v.replace(/\D/g, "").length < 10) return "Enter all 10 digits, including the area code.";
-      if (val("phone") && v.replace(/\D/g, "") === val("phone").replace(/\D/g, "")) return "This is your own number. Give a number for someone who is not running.";
+    dob:function(){
+      var v=val("dob");
+      if(!v)return "Enter your date of birth.";
+      var d=new Date(v+"T00:00:00");
+      if(isNaN(d.getTime())||d>new Date())return "Enter a date of birth in the past.";
+      var age=RACE_DAY.getFullYear()-d.getFullYear();
+      var m=RACE_DAY.getMonth()-d.getMonth();
+      if(m<0||(m===0&&RACE_DAY.getDate()<d.getDate()))age--;
+      if(age<16)return "Runners must be 16 or older on race day, 17 April 2027.";
       return "";
     },
-    agree: function () { return $("agree").checked ? "" : "Tick the box to accept the waiver."; },
-    sig: function () {
-      var v = val("sig").replace(/\s+/g, " ");
-      if (!v) return "Type your full name to sign.";
-      var full = (val("first") + " " + val("last")).replace(/\s+/g, " ").trim();
-      if (full && v.toLowerCase() !== full.toLowerCase()) return "Your signature must match the name in section 1: " + full + ".";
+    dist:function(){return radio("dist")?"":"Pick the 5 km or the 10 km."},
+    shirt:function(){return radio("shirt")?"":"Pick a shirt size. It is included in your entry."},
+    ecname:function(){return val("ecname")?"":"Enter your emergency contact’s name."},
+    ecrel:function(){return val("ecrel")?"":"Say how they know you, for example partner or parent."},
+    ecphone:function(){
+      var v=val("ecphone");
+      if(!v)return "Enter a phone number we can call on race morning.";
+      if(digits(v).length<10)return "Enter all 10 digits, with the area code.";
+      if(digits(v)===digits(val("phone")))return "Use a number that is not your own phone.";
+      return "";
+    },
+    agree:function(){return $("agree").checked?"":"Tick the box to accept the waiver."},
+    sig:function(){
+      var v=val("sig").toLowerCase().replace(/\s+/g," ");
+      if(!v)return "Type your full name to sign the waiver.";
+      var n=fullName().toLowerCase().replace(/\s+/g," ");
+      if(n&&v!==n)return "Type your name as it appears above: "+fullName()+".";
       return "";
     }
   };
 
-  var order = ["first", "last", "email", "phone", "dob", "dist", "size", "ename", "ephone", "agree", "sig"];
-  var targets = {
-    first: "first", last: "last", email: "email", phone: "phone", dob: "dob",
-    dist: "dist-group", size: "size-group", ename: "ename", ephone: "ephone", agree: "agree", sig: "sig"
-  };
-  var summaryLabel = {
-    first: "First name", last: "Last name", email: "Email", phone: "Mobile", dob: "Date of birth",
-    dist: "Distance", size: "Shirt size", ename: "Emergency contact name", ephone: "Emergency contact mobile",
-    agree: "Waiver", sig: "Signature"
-  };
-
-  var setError = function (key, msg) {
-    var el = $(targets[key]);
-    var box = $(key + "-err");
-    if (msg) {
-      box.innerHTML = ICON + "<span></span>";
-      box.lastChild.textContent = msg;
-      box.hidden = false;
-      el.setAttribute("aria-invalid", "true");
-    } else {
-      box.hidden = true;
-      box.textContent = "";
-      el.removeAttribute("aria-invalid");
+  function show(id,msg){
+    var e=$(id+"-e");
+    var el=$(id);
+    if(e){
+      e.className="err"+(msg?" on":"");
+      e.textContent=msg||"";
     }
-  };
+    if(el)el.setAttribute("aria-invalid",msg?"true":"false");
+    if(id==="dist")$("distTiles").setAttribute("data-bad",msg?"true":"false");
+    if(id==="shirt")$("shirtChips").setAttribute("data-bad",msg?"true":"false");
+  }
 
-  var check = function (key) {
-    var msg = rules[key]();
-    setError(key, msg);
+  function check(id){
+    var msg=rules[id]();
+    show(id,msg);
     return msg;
-  };
+  }
 
-  var refreshSummaryList = function () {
-    var list = $("errsum-list");
-    if ($("errsum").hidden) return;
-    var items = [];
-    order.forEach(function (k) {
-      var m = rules[k]();
-      if (m) items.push([k, m]);
+  function checkAll(){
+    var bad=[];
+    order.forEach(function(id){
+      var msg=check(id);
+      if(msg)bad.push({id:id,msg:msg});
     });
-    if (!items.length) {
-      $("errsum").hidden = true;
-      return;
-    }
-    renderSummary(items);
-  };
+    return bad;
+  }
 
-  var renderSummary = function (items) {
-    var list = $("errsum-list");
-    list.innerHTML = "";
-    items.forEach(function (it) {
-      var li = document.createElement("li");
-      var a = document.createElement("button");
-      a.type = "button";
-      a.className = "linkbtn";
-      a.textContent = summaryLabel[it[0]];
-      a.setAttribute("data-key", it[0]);
+  function labelFor(id){
+    if(id==="dist")return "Distance";
+    if(id==="shirt")return "Shirt size";
+    var el=$(id);
+    return el&&el.getAttribute("data-label")||id;
+  }
+
+  function focusTarget(id){
+    if(id==="dist")return form.querySelector('input[name="dist"]');
+    if(id==="shirt")return form.querySelector('input[name="shirt"]');
+    return $(id);
+  }
+
+  function renderErrors(bad){
+    var box=$("errsum");
+    if(!bad.length){box.className="errsum";$("errlist").innerHTML="";return}
+    $("errsumh").textContent="Fix "+bad.length+(bad.length===1?" field":" fields")+" to submit";
+    $("errlist").innerHTML="";
+    bad.forEach(function(b){
+      var li=document.createElement("li");
+      var a=document.createElement("button");
+      a.type="button";
+      a.className="jump";
+      a.textContent=labelFor(b.id);
+      a.addEventListener("click",function(ev){ev.preventDefault();var t=focusTarget(b.id);if(t){t.scrollIntoView({block:"center"});t.focus()}});
       li.appendChild(a);
-      li.appendChild(document.createTextNode(": " + it[1]));
-      list.appendChild(li);
+      
+      $("errlist").appendChild(li);
     });
-    $("errsum-title").textContent = items.length === 1 ? "Fix 1 thing before you register" : "Fix " + items.length + " things before you register";
-  };
+    box.className="errsum on";
+  }
 
-  var focusTarget = function (key) {
-    var el = $(targets[key]);
-    if (key === "dist" || key === "size") {
-      var first = el.querySelector("input");
-      first.focus();
-    } else {
-      el.focus();
+  function totals(){
+    var d=radio("dist")||"10";
+    var entry=PRICE[d];
+    return {d:d,entry:entry,total:entry+FEE};
+  }
+
+  function bibNumber(){
+    var d=radio("dist")||"10";
+    var n=fullName();
+    var s=0;
+    for(var i=0;i<n.length;i++)s+=n.charCodeAt(i)*(i+3);
+    var base=d==="10"?1000:500;
+    var num=base+(n?s%400:47);
+    return String(num).padStart(4,"0");
+  }
+
+  function paint(){
+    var t=totals();
+    var first=val("first");
+    var last=val("last");
+    var nm=$("bibName");
+    nm.textContent=first||"Your name";
+    nm.className="bib-name"+(first?"":" blank");
+    $("bib").style.setProperty("--len",String(Math.max(6,(first||"Your name").length)));
+    $("bibNum").textContent=bibNumber();
+    $("bibKm").textContent=t.d;
+    $("bibLast").textContent=last||"Surname";
+    var sh=radio("shirt");
+    $("bibShirt").textContent=sh||"not set";
+    $("sumDist").textContent=t.d+" km entry";
+    $("sumEntry").textContent=money(t.entry);
+    $("sumShirt").textContent=sh?"Included, size "+sh:"Included";
+    $("sumTotal").textContent=money(t.total);
+    $("doneTotal").textContent=money(t.total);
+    $("bib").setAttribute("aria-label","Bib preview. Number "+bibNumber()+", "+(first||"name not entered")+", "+t.d+" kilometres, shirt "+(sh||"not chosen")+".");
+  }
+
+  function setSigned(){
+    var d=new Date();
+    $("signedDate").textContent=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  }
+
+  function fillSample(opts){
+    var v={first:"Sam",last:"Example",email:"sam.example@example.com",phone:"555-0142",dob:"1991-06-14",ecname:"Pat Example",ecrel:"Sibling",ecphone:"555-0163",sig:"Sam Example"};
+    Object.keys(v).forEach(function(k){$(k).value=v[k]});
+    var m=form.querySelector('input[name="shirt"][value="M"]');
+    m.checked=true;
+    $("agree").checked=true;
+    if(opts&&opts.broken){
+      $("email").value="sam.example@";
+      $("dob").value="2013-02-02";
+      $("ecphone").value="555-0142";
+      $("agree").checked=false;
+      form.querySelector('input[name="shirt"]:checked').checked=false;
     }
-    if (el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "auto" });
-  };
+  }
 
-  var profilePath = function (arr) {
-    var n = arr.length - 1;
-    var pts = arr.map(function (e, i) {
-      var x = (i / n) * 320;
-      var y = 78 - ((e - LO) / (HI - LO)) * 70;
-      return [x, y];
-    });
-    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
-    return { line: line, fill: line + " L320 84 L0 84 Z" };
-  };
+  function submitDone(){
+    var t=totals();
+    var n=fullName();
+    $("doneLead").textContent="Your bib is held for "+n+" in the "+t.d+" km. Pay by 3 April to keep it.";
+    $("doneEmail").textContent=val("email");
+    $("doneShirt").textContent=radio("shirt");
+    $("doneStart").textContent=START[t.d];
+    $("doneRef").textContent="FR-0417-"+bibNumber();
+    $("doneSig").textContent=val("sig")+", "+$("signedDate").textContent;
+    $("doneEc").textContent=val("ecname")+" ("+val("ecrel").toLowerCase()+"), "+val("ecphone");
+    form.hidden=true;
+    $("errsum").className="errsum";
+    $("done").className="done on";
+    $("status").textContent="Awaiting payment";
+    $("status").className="status wait";
+    $("submit").hidden=true;
+    $("payNote").textContent="Total due by 3 April 2027. The payment link was sent to "+val("email")+".";
+    $("done").scrollIntoView({block:"start"});
+  }
 
-  var climb = function (arr) {
-    var g = 0;
-    for (var i = 1; i < arr.length; i++) if (arr[i] > arr[i - 1]) g += arr[i] - arr[i - 1];
-    return g;
-  };
+  function pendingThenDone(instant){
+    var btn=$("submit");
+    if(instant){submitDone();return}
+    pending=true;
+    btn.setAttribute("aria-busy","true");
+    btn.disabled=true;
+    $("submitLabel").textContent="Submitting registration";
+    setTimeout(function(){
+      pending=false;
+      btn.removeAttribute("aria-busy");
+      btn.disabled=false;
+      $("submitLabel").textContent="Submit registration";
+      submitDone();
+    },1100);
+  }
 
-  var drawProfile = function (d) {
-    var k = d || "10";
-    var arr = PROFILES[k];
-    var p = profilePath(arr);
-    $("prof-line").setAttribute("d", p.line);
-    $("prof-fill").setAttribute("d", p.fill);
-    $("prof-a").textContent = "Sample course, " + k + " km";
-    $("prof-b").textContent = d ? "Climb " + climb(arr) + " m, high " + Math.max.apply(null, arr) + " m" : "Pick a distance";
-    $("prof-d").textContent = "Sample elevation data for the " + k + " km course. Climb " + climb(arr) + " metres, high point " + Math.max.apply(null, arr) + " metres.";
-  };
-
-  var update = function () {
-    var d = radio("dist");
-    var sz = radio("size");
-    var name = (val("first") + " " + val("last")).trim();
-    var bd = $("bib-dist");
-    if (d) {
-      bd.textContent = d + " km";
-      bd.className = "";
-    } else {
-      bd.textContent = "Pick a distance";
-      bd.className = "none";
-    }
-    $("bib-size").textContent = "Shirt " + (sz || "--");
-    var bn = $("bib-name");
-    if (name) { bn.textContent = name; bn.className = "bib-name"; }
-    else { bn.textContent = "Your name"; bn.className = "bib-name none"; }
-    var en = val("ename"), ep = val("ephone");
-    $("tear-who").textContent = en || ep ? (en + (en && ep ? ", " : "") + ep) : "Emergency contact not added";
-    drawProfile(d);
-
-    var fee = d ? FEES[d] : 0;
-    var round = $("round").checked ? ROUND : 0;
-    var proc = d ? HANDLING : 0;
-    $("l-fee").textContent = d ? "Entry fee, " + d + " km" : "Entry fee";
-    $("v-fee").textContent = money(fee);
-    $("row-round").hidden = !round;
-    $("v-proc").textContent = money(proc);
-    $("v-total").textContent = money(fee + round + proc);
-  };
-
-  form.addEventListener("input", function (e) {
-    update();
-    var id = e.target.id;
-    if (e.target.name === "dist") id = "dist";
-    if (e.target.name === "size") id = "size";
-    if (id === "first" || id === "last") { if (touched.sig) check("sig"); }
-    if (touched[id] && rules[id]) check(id);
-    refreshSummaryList();
-  });
-
-  form.addEventListener("change", function (e) {
-    var id = e.target.id;
-    if (e.target.name === "dist") id = "dist";
-    if (e.target.name === "size") id = "size";
-    if (id === "agree" || id === "dist" || id === "size") {
-      touched[id] = true;
-      if (rules[id]) check(id);
-      refreshSummaryList();
-    }
-  });
-
-  form.addEventListener("focusout", function (e) {
-    var id = e.target.id;
-    if (!rules[id] || id === "agree") return;
-    if (!e.target.value && !touched[id]) { return; }
-    touched[id] = true;
-    check(id);
-    refreshSummaryList();
-  });
-
-  $("errsum").addEventListener("click", function (e) {
-    var a = e.target.closest("button");
-    if (!a) return;
-    e.preventDefault();
-    focusTarget(a.getAttribute("data-key"));
-  });
-
-  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-
-  var setBusy = function (on) {
-    submitting = on;
-    var b = $("submit");
-    if (on) {
-      b.setAttribute("aria-disabled", "true");
-      $("submit-label").textContent = "Registering";
-      b.insertAdjacentHTML("afterbegin", '<span class="spin" aria-hidden="true"></span>');
-      $("fine").textContent = "Saving your registration. Stay on this page.";
-    } else {
-      b.removeAttribute("aria-disabled");
-      var s = b.querySelector(".spin");
-      if (s) s.remove();
-      $("submit-label").textContent = "Register";
-      $("fine").textContent = "Check the form once more. You can still change it before you press Register.";
-    }
-  };
-
-  var send = function () {
-    return sleep(900).then(function () {
-      if (navigator.onLine === false) throw new Error("offline");
-    });
-  };
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (submitting) return;
-    $("neterr").hidden = true;
-    var items = [];
-    order.forEach(function (k) {
-      touched[k] = true;
-      var m = check(k);
-      if (m) items.push([k, m]);
-    });
-    if (items.length) {
-      renderSummary(items);
-      $("errsum").hidden = false;
-      var t = $(targets[items[0][0]]);
-      (t.querySelector("input") || t).focus({ preventScroll: true });
-      $("errsum").scrollIntoView({ block: "start", behavior: "auto" });
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var bad=checkAll();
+    order.forEach(function(id){touched[id]=true});
+    renderErrors(bad);
+    if(bad.length){
+      $("errsum").scrollIntoView({block:"start"});
+      var f=focusTarget(bad[0].id);
+      if(f)f.focus({preventScroll:true});
       return;
     }
-    $("errsum").hidden = true;
-    setBusy(true);
-    send().then(function () {
-      finish();
-    }, function () {
-      setBusy(false);
-      $("neterr").hidden = false;
-      $("neterr").scrollIntoView({ block: "center", behavior: "auto" });
-    });
+    if(pending)return;
+    pendingThenDone(false);
   });
 
-  var finish = function () {
-    var d = radio("dist");
-    var bibNo = d === "10" ? "214" : "087";
-    var total = FEES[d] + HANDLING + ($("round").checked ? ROUND : 0);
-    registered = true;
-    setBusy(false);
-    form.hidden = true;
-    var done = $("done");
-    done.hidden = false;
-    $("done-title").textContent = "Registered for the " + d + " km, bib " + bibNo + ".";
-    $("done-email").textContent = val("email");
-    $("done-total").textContent = money(total);
-    var bn = $("bib-no");
-    bn.textContent = bibNo;
-    bn.className = "bib-no";
-    bn.setAttribute("aria-label", "Bib number " + bibNo);
-    var btn = $("submit");
-    btn.hidden = true;
-    $("fine").textContent = "Registered. Bring photo ID to packet pickup.";
-    done.querySelector("h2").setAttribute("tabindex", "-1");
-    done.querySelector("h2").focus();
-    window.scrollTo(0, 0);
-  };
+  function onChange(ev){
+    var t=ev.target;
+    var id=t.name==="dist"?"dist":t.name==="shirt"?"shirt":t.id;
+    paint();
+    if(touched[id]||ev.type==="change"&&(id==="dist"||id==="shirt"||id==="agree")){
+      if(touched[id]||$(id+"-e")&&$(id+"-e").className.indexOf("on")>-1){
+        check(id);
+      }
+    }
+    if(id==="first"||id==="last"){if(touched.sig)check("sig")}
+    if(id==="phone"){if(touched.ecphone)check("ecphone")}
+    if($("errsum").className.indexOf("on")>-1){
+      var bad=[];
+      order.forEach(function(k){var e=$(k+"-e");if(e&&e.className.indexOf("on")>-1)bad.push({id:k,msg:rules[k]()||""})});
+      bad=bad.filter(function(b){return b.msg});
+      renderErrors(bad);
+    }
+  }
+  form.addEventListener("input",onChange);
+  form.addEventListener("change",onChange);
+  form.addEventListener("focusout",function(ev){
+    var t=ev.target;
+    if(!t.id||!rules[t.id])return;
+    if(!t.value&&t.type!=="checkbox"&&!touched[t.id])return;
+    touched[t.id]=true;
+    check(t.id);
+  });
 
-  $("again").addEventListener("click", function () {
-    form.reset();
-    touched = {};
-    registered = false;
-    order.forEach(function (k) { setError(k, ""); });
-    $("errsum").hidden = true;
-    $("neterr").hidden = true;
-    $("done").hidden = true;
-    form.hidden = false;
-    $("submit").hidden = false;
-    $("fine").textContent = "Check the form once more. You can still change it before you press Register.";
-    var bn = $("bib-no");
-    bn.textContent = "000";
-    bn.className = "bib-no ghost";
-    bn.setAttribute("aria-label", "Bib number, assigned when you register");
-    update();
+  $("edit").addEventListener("click",function(){
+    $("done").className="done";
+    form.hidden=false;
+    $("submit").hidden=false;
+    $("status").textContent="Not submitted";
+    $("status").className="status";
+    $("payNote").textContent="You pay by emailed link within 14 days of submitting. No card details are asked for on this page.";
     $("first").focus();
-    window.scrollTo(0, 0);
   });
 
-  update();
+  setSigned();
+  paint();
+
+  var h=location.hash.replace("#","");
+  if(h==="error"){
+    fillSample({broken:true});
+    paint();
+    renderErrors(checkAll());
+    order.forEach(function(id){touched[id]=true});
+  }else if(h==="done"){
+    fillSample();
+    paint();
+    pendingThenDone(true);
+  }else if(h==="sample"){
+    fillSample();
+    paint();
+  }
 })();
 </script>
 </body>
