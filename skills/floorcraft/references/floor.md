@@ -112,7 +112,7 @@ Check says who finds it. Static is the detector. Judge is a reader of the screen
 | [FC-RENDER-01](rendered.md) | floor | render | no | Computed text color against the painted background is under 4.5:1, or 3:1 for large text. |
 | [FC-RENDER-02](rendered.md) | floor | render | no | Tabbing to a control changes no outline, shadow, border, background, or text decoration. |
 | [FC-RENDER-03](rendered.md) | reflex | render | no | The document is wider than the viewport, so a horizontal scrollbar appears. |
-| [FC-RENDER-04](rendered.md) | reflex | render | no | Text is cut off by overflow: hidden with no ellipsis, spills past its box, or draws over other text. |
+| [FC-RENDER-04](rendered.md) | reflex | render | no | Text is cut off by overflow: hidden with no ellipsis, spills past its box or the card that holds it, sits under a neighboring element, or draws over other text. |
 | [FC-RENDER-05](rendered.md) | reflex | render | no | A button, link, or control renders smaller than 24px in a direction, and a 24px circle centered on it overlaps another target. |
 | [FC-RENDER-06](rendered.md) | reflex | render | no | With reduced motion emulated, a CSS or script animation is still playing after the page settles. |
 | [FC-RENDER-07](rendered.md) | reflex | render | no | console.error output or a page error during load. |

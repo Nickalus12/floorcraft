@@ -1888,11 +1888,11 @@ Good:
 
 **Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
 
-**Tell.** Text is cut off by overflow: hidden with no ellipsis, spills past its box, or draws over other text.
+**Tell.** Text is cut off by overflow: hidden with no ellipsis, spills past its box or the card that holds it, sits under a neighboring element, or draws over other text.
 
-**Why.** Clipped values read as different values. Overlapping labels are unreadable.
+**Why.** Clipped values read as different values. Overlapping labels are unreadable. A row wider than its card loses its last characters under the next card at phone width.
 
-**Fix.** Let the box grow, wrap the text, or truncate with an ellipsis and expose the full value in a title or tooltip.
+**Fix.** Let the box grow, wrap the text, or truncate with an ellipsis and expose the full value in a title or tooltip. In a grid, size tracks with minmax(0, 1fr) and let rows wrap.
 
 Bad:
 

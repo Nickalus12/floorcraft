@@ -209,3 +209,158 @@ export function focusSnapshot(previousOnly) {
   result.active = { selector: selectorOf(active), snap: snap(active) };
   return result;
 }
+
+export function textCoverProbe(known) {
+  const LIMIT = 10;
+  const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "TEXTAREA"]);
+  const root = document.documentElement;
+  const already = new Set(known || []);
+  const selectorOf = (el) => {
+    const parts = [];
+    let node = el;
+    while (node && node.nodeType === 1 && node !== root && parts.length < 4) {
+      let part = node.tagName.toLowerCase();
+      if (node.id) {
+        parts.unshift(part + "#" + CSS.escape(node.id));
+        break;
+      }
+      const first = node.classList[0];
+      if (first) part += "." + CSS.escape(first);
+      const same = node.parentElement ? [...node.parentElement.children].filter((child) => child.tagName === node.tagName) : [];
+      if (same.length > 1) part += ":nth-of-type(" + (same.indexOf(node) + 1) + ")";
+      parts.unshift(part);
+      node = node.parentElement;
+    }
+    return parts.join(" > ");
+  };
+  const alphaOf = (value) => {
+    if (!value || value === "transparent") return 0;
+    const slash = /\/\s*([\d.]+)(%?)\s*\)/.exec(value);
+    if (slash) return slash[2] ? Number(slash[1]) / 100 : Number(slash[1]);
+    const legacy = /^rgba\(([^)]+)\)$/.exec(value);
+    if (legacy) return Number(legacy[1].split(",")[3]);
+    return 1;
+  };
+  const fills = (style) => alphaOf(style.backgroundColor) > 0.1 || style.backgroundImage !== "none";
+  const paintsBox = (style) => {
+    if (fills(style) || style.boxShadow !== "none") return true;
+    return ["Left", "Right"].some((side) => parseFloat(style["border" + side + "Width"]) > 0 && style["border" + side + "Style"] !== "none" && alphaOf(style["border" + side + "Color"]) > 0.1);
+  };
+  const moved = (style) => {
+    if (style.position === "absolute" || style.position === "fixed" || style.position === "sticky") return true;
+    if (style.transform !== "none" || style.translate !== "none") return true;
+    if (parseFloat(style.marginLeft) < 0 || parseFloat(style.marginRight) < 0) return true;
+    if (style.position === "relative" && [style.left, style.right].some((value) => value !== "auto" && parseFloat(value) !== 0)) return true;
+    return false;
+  };
+
+  const pieces = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node && pieces.length < 3000; node = walker.nextNode()) {
+    const text = node.textContent.trim();
+    const el = node.parentElement;
+    if (!text || !el || SKIP.has(el.tagName) || el instanceof SVGElement) continue;
+    if (el.closest('[aria-hidden="true"],[inert]')) continue;
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const raw of range.getClientRects()) {
+      let left = raw.left;
+      let right = raw.right;
+      let top = raw.top;
+      let bottom = raw.bottom;
+      for (let box = el; box && box !== root; box = box.parentElement) {
+        const style = getComputedStyle(box);
+        if (style.overflowX === "visible" && style.overflowY === "visible") continue;
+        const bounds = box.getBoundingClientRect();
+        if (style.overflowX !== "visible") {
+          left = Math.max(left, bounds.left);
+          right = Math.min(right, bounds.right);
+        }
+        if (style.overflowY !== "visible") {
+          top = Math.max(top, bounds.top);
+          bottom = Math.min(bottom, bounds.bottom);
+        }
+      }
+      if (right - left < 6 || bottom - top < 6) continue;
+      pieces.push({ el, text, left, right, top: top + window.scrollY, bottom: bottom + window.scrollY });
+    }
+  }
+
+  const flagged = new Set();
+  const fresh = (el) => !flagged.has(el) && !already.has(selectorOf(el));
+  const runs = (count) => count + (count === 1 ? " text run" : " text runs");
+
+  const spills = new Map();
+  for (const piece of pieces) {
+    if (flagged.has(piece.el)) continue;
+    for (let box = piece.el; box && box !== document.body && box !== root; box = box.parentElement) {
+      const style = getComputedStyle(box);
+      if (moved(style) || style.overflowX !== "visible") break;
+      if (style.display === "inline" || style.display === "contents" || !paintsBox(style)) continue;
+      const bounds = box.getBoundingClientRect();
+      if (bounds.width < 1) continue;
+      const over = Math.max(piece.right - bounds.right, bounds.left - piece.left);
+      if (over <= 2) continue;
+      if (!fresh(piece.el)) break;
+      flagged.add(piece.el);
+      const group = spills.get(box) || { count: 0, over: 0, text: piece.text };
+      group.count += 1;
+      group.over = Math.max(group.over, over);
+      spills.set(box, group);
+      break;
+    }
+  }
+
+  const coverOf = (el, top) => {
+    if (!top || top === el || el.contains(top) || top.contains(el)) return null;
+    if (el.labels && [...el.labels].includes(top)) return null;
+    let painted = top instanceof SVGElement || ["IMG", "VIDEO", "CANVAS", "IFRAME"].includes(top.tagName);
+    let outer = top;
+    for (let node = top; node && !node.contains(el); node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.position === "fixed" || style.position === "sticky") return null;
+      if (fills(style)) painted = true;
+      outer = node;
+    }
+    return painted ? outer : null;
+  };
+  const view = window.innerHeight;
+  const last = Math.max(0, root.scrollHeight - view);
+  const stops = [];
+  for (let y = 0; y < last && stops.length < 14; y += view) stops.push(y);
+  stops.push(last);
+  const covers = new Map();
+  for (const stop of stops) {
+    window.scrollTo({ top: stop, left: 0, behavior: "instant" });
+    const offset = window.scrollY;
+    for (const piece of pieces) {
+      if (piece.done || flagged.has(piece.el)) continue;
+      const y = (piece.top + piece.bottom) / 2 - offset;
+      if (y < 0 || y >= view) continue;
+      piece.done = true;
+      if (getComputedStyle(piece.el).pointerEvents === "none") continue;
+      const width = piece.right - piece.left;
+      const xs = [piece.left + 2, piece.left + width * 0.25, piece.left + width * 0.5, piece.left + width * 0.75, piece.right - 2].filter((x) => x >= 0 && x < window.innerWidth);
+      let by = null;
+      for (const x of xs) {
+        by = coverOf(piece.el, document.elementFromPoint(x, y));
+        if (by) break;
+      }
+      if (!by || !fresh(piece.el)) continue;
+      flagged.add(piece.el);
+      const group = covers.get(by) || { count: 0, el: piece.el, text: piece.text };
+      group.count += 1;
+      covers.set(by, group);
+    }
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  const found = [];
+  for (const [box, group] of [...spills].slice(0, LIMIT)) {
+    found.push({ selector: selectorOf(box), kind: "spill", detail: runs(group.count) + " inside extend up to " + Math.round(group.over) + 'px past its edge, first "' + group.text.slice(0, 40) + '"' });
+  }
+  for (const [by, group] of [...covers].slice(0, LIMIT)) {
+    found.push({ selector: selectorOf(group.el), kind: "covered", detail: runs(group.count) + " covered by " + selectorOf(by) + ', first "' + group.text.slice(0, 40) + '"' });
+  }
+  return found;
+}
