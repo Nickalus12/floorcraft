@@ -13,6 +13,8 @@ Floorcraft is an Agent Skill and a static detector that keep the tells of machin
 
 The same twelve work orders, both pages invented for the demo. The detector reports 18 floor and 27 reflex findings on the left and none on the right, and the rendered audit passes the right-hand page at phone, tablet and desktop widths. Both pages are in [docs/demo](docs/demo).
 
+Eight more pairs are in the [example gallery](docs/gallery/README.md). Each one is the same short request built by the same model twice, once from the request alone and once with the skill, with the findings counted on both.
+
 ## Install
 
 Claude Code, as a plugin. This also turns on the per-edit hook.

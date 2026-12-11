@@ -1,0 +1,11 @@
+Surface: marketing
+Who: a neighbor who needs a drill once a year and is deciding whether to join a volunteer-run lending library
+Job: explain borrowing, cost and hours in one read, and get them to sign up (proposal, the brief names no one)
+Dials: variance 7 / motion 4 / density 4. Motion is one staged swing of the two "on loan" tags in the first screen, off under reduced motion; nothing else animates on load.
+Palette: committed. The first screen and the sign-up band are drenched in workshop enamel teal (oklch 0.36 0.06 195, from painted pegboard); page paper is mint-tinted grey (oklch 0.965 0.012 175) with raised (0.985) and sunken (0.925) steps; ink is deep teal-grey (oklch 0.24 0.03 200) in three strengths; the one accent is hang-tag yellow (oklch 0.86 0.17 92) used only for the primary action and the "on loan" tags, from the paper tags on borrowed tools.
+Type: one family, Bricolage Grotesque, variable woff2 (latin, opsz axis) self-hosted beside the page with its OFL license and loaded by @font-face with font-display swap. Chosen for its ink-trap, signwriter feel at weight 800 against a calm 400 body. Fallback system-ui.
+Layout: single page scrolls; first screen is headline left and the shadow board right; then four loan steps as a numbered strip, a pricing ledger beside its copy, a week of opening hours drawn as bars, and the sign-up band. Primary action: Join the library, in the hero and in the form. Quiet: nav, footer, sample notes.
+Decision: the shadow board is the explanation. An empty painted outline means a tool is out, which is the whole loan system in one picture. Cut: stock photos, testimonial carousel, feature icon grid, three equal pricing cards.
+Signature: the pegboard shadow board in the first screen, flat painted tool silhouettes in four present and two empty outlines with yellow "on loan" tags, drawn as inline SVG with a text equivalent.
+Source: shadcn fallback not used; hand-built semantic HTML and CSS, no component library.
+Rejected: (1) Hi-vis orange and charcoal with a condensed grotesk, rejected as the generic hardware-store flyer. (2) Library-card paper, ink blue and a book serif, rejected because it makes the tools look like books and hides the shop-floor feel.

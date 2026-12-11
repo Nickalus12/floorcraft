@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Trail Race Registration</title>
+<style>
+:root {
+  --bg: #eef2ea;
+  --card: #ffffff;
+  --ink: #1f2a1f;
+  --muted: #5c6a5c;
+  --green: #2d5a3d;
+  --green-dark: #1f4029;
+  --line: #cdd6c8;
+  --err: #b3261e;
+  --errbg: #fdecea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+.banner { background: var(--green); color: #fff; padding: 28px 20px; text-align: center; }
+.banner h1 { margin: 0 0 4px; font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.banner p { margin: 0; opacity: 0.9; }
+.layout { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+form, .summary, .thanks { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+fieldset { border: none; padding: 0; margin: 0 0 24px; }
+legend { font-size: 1.1rem; font-weight: 700; padding: 0; margin-bottom: 10px; color: var(--green-dark); }
+.field { margin-bottom: 14px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
+.hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+input[type=text], input[type=email], input[type=tel], input[type=date], select {
+  width: 100%;
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid #9aa89a;
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus, select:focus, button:focus-visible { outline: 3px solid #a8d3b5; border-color: var(--green); }
+.invalid input, .invalid select { border-color: var(--err); background: var(--errbg); }
+.msg { color: var(--err); font-size: 0.85rem; margin-top: 4px; display: none; }
+.invalid .msg { display: block; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; }
+.choice span {
+  display: block;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  background: #fff;
+}
+.choice span b { display: block; font-size: 1.3rem; }
+.choice span small { color: var(--muted); }
+.choice input:checked + span { border-color: var(--green); background: #e7f2ea; }
+.choice input:focus-visible + span { outline: 3px solid #a8d3b5; }
+.shirts { display: flex; flex-wrap: wrap; gap: 8px; }
+.shirts .choice span { padding: 10px 16px; font-weight: 600; text-align: center; }
+.waiver { border: 1px solid var(--line); border-radius: 8px; padding: 12px; height: 120px; overflow-y: auto; background: #fafbf9; font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.check input { margin-top: 5px; width: 18px; height: 18px; }
+button.submit {
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+}
+button.submit:hover { background: var(--green-dark); }
+.summary { position: sticky; top: 16px; }
+.summary h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.line.total { border-bottom: none; font-weight: 700; font-size: 1.2rem; padding-top: 14px; }
+.small { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+.errbox { background: var(--errbg); border: 1px solid var(--err); color: var(--err); padding: 12px 14px; border-radius: 8px; margin-bottom: 18px; display: none; }
+.errbox.show { display: block; }
+.thanks { display: none; max-width: 640px; margin: 24px auto; text-align: center; }
+.thanks.show { display: block; }
+.thanks h2 { color: var(--green-dark); margin-top: 0; }
+.thanks dl { text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; background: #f3f7f1; padding: 16px; border-radius: 8px; }
+.thanks dt { color: var(--muted); }
+.thanks dd { margin: 0; font-weight: 600; }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary { position: static; order: -1; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+<div class="banner">
+  <h1>Ridgeline Trail Race</h1>
+  <p>Saturday 18 April 2027 &middot; Start at Millbrook Park trailhead</p>
+</div>
+
+<div class="layout" id="layout">
+  <form id="form" novalidate>
+    <div class="errbox" id="errbox" role="alert">Please fix the highlighted fields below.</div>
+
+    <fieldset>
+      <legend>Runner</legend>
+      <div class="row">
+        <div class="field" data-f="first"><label for="first">First name</label><input type="text" id="first" autocomplete="given-name"><div class="msg">Enter your first name.</div></div>
+        <div class="field" data-f="last"><label for="last">Last name</label><input type="text" id="last" autocomplete="family-name"><div class="msg">Enter your last name.</div></div>
+      </div>
+      <div class="row">
+        <div class="field" data-f="email"><label for="email">Email</label><input type="email" id="email" autocomplete="email"><div class="msg">Enter a valid email like name@example.com.</div></div>
+        <div class="field" data-f="phone"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel"><div class="msg">Enter a 10 digit phone number.</div></div>
+      </div>
+      <div class="field" data-f="dob"><label for="dob">Date of birth</label><input type="date" id="dob"><div class="msg">Enter your date of birth. Runners must be 14 or older on race day.</div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Distance</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="dist" value="5" checked><span><b>5 km</b><small>$30, rolling singletrack</small></span></label>
+        <label class="choice"><input type="radio" name="dist" value="10"><span><b>10 km</b><small>$45, adds the ridge loop</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Shirt size</legend>
+      <div class="shirts" id="shirts">
+        <label class="choice"><input type="radio" name="shirt" value="XS"><span>XS</span></label>
+        <label class="choice"><input type="radio" name="shirt" value="S"><span>S</span></label>
+        <label class="choice"><input type="radio" name="shirt" value="M"><span>M</span></label>
+        <label class="choice"><input type="radio" name="shirt" value="L"><span>L</span></label>
+        <label class="choice"><input type="radio" name="shirt" value="XL"><span>XL</span></label>
+        <label class="choice"><input type="radio" name="shirt" value="2XL"><span>2XL</span></label>
+      </div>
+      <div class="field" data-f="shirt" style="margin-top:6px"><div class="msg">Choose a shirt size.</div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Emergency contact</legend>
+      <div class="row">
+        <div class="field" data-f="ecname"><label for="ecname">Name</label><input type="text" id="ecname"><div class="msg">Enter a contact name.</div></div>
+        <div class="field" data-f="ecphone"><label for="ecphone">Phone</label><input type="tel" id="ecphone"><div class="msg">Enter a 10 digit phone number.</div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Waiver</legend>
+      <div class="waiver" tabindex="0">I understand that trail running involves risks including uneven ground, weather, wildlife and physical exertion. I confirm I am fit to take part and I release the organizers and volunteers from claims arising from my participation, except where caused by their negligence. I agree to follow course marshals' instructions and to carry the required water.</div>
+      <div class="field" data-f="agree"><label class="check"><input type="checkbox" id="agree"> <span>I have read and agree to the waiver.</span></label><div class="msg">You must accept the waiver to run.</div></div>
+      <div class="field" data-f="sign"><label for="sign">Type your full name as your signature</label><input type="text" id="sign"><div class="msg">Type your full name to sign.</div></div>
+    </fieldset>
+
+    <button class="submit" type="submit">Register and pay</button>
+  </form>
+
+  <aside class="summary" aria-label="Payment summary">
+    <h2>Payment summary</h2>
+    <div class="line"><span id="sDist">5 km entry</span><span id="sPrice">$30.00</span></div>
+    <div class="line"><span>Shirt</span><span>Included</span></div>
+    <div class="line"><span>Processing fee</span><span id="sFee">$1.20</span></div>
+    <div class="line total"><span>Total</span><span id="sTotal">$31.20</span></div>
+    <p class="small">Refunds are available until 4 April. After that you can transfer your bib to a friend.</p>
+  </aside>
+</div>
+
+<div class="thanks" id="thanks" role="status">
+  <h2>You are registered</h2>
+  <p>A confirmation has been sent to <strong id="tEmail"></strong>. Bring photo ID to packet pickup on Friday evening.</p>
+  <dl>
+    <dt>Runner</dt><dd id="tName"></dd>
+    <dt>Distance</dt><dd id="tDist"></dd>
+    <dt>Shirt</dt><dd id="tShirt"></dd>
+    <dt>Bib number</dt><dd id="tBib"></dd>
+    <dt>Total paid</dt><dd id="tTotal"></dd>
+  </dl>
+</div>
+
+<script>
+function g(id) { return document.getElementById(id); }
+function val(id) { return g(id).value.trim(); }
+function price() {
+  var d = document.querySelector('input[name=dist]:checked').value;
+  var p = d === '10' ? 45 : 30;
+  var fee = Math.round(p * 0.029 * 100 + 30) / 100;
+  return { d: d, p: p, fee: fee, total: p + fee };
+}
+function money(n) { return '$' + n.toFixed(2); }
+function updateSummary() {
+  var x = price();
+  g('sDist').textContent = x.d + ' km entry';
+  g('sPrice').textContent = money(x.p);
+  g('sFee').textContent = money(x.fee);
+  g('sTotal').textContent = money(x.total);
+}
+document.querySelectorAll('input[name=dist]').forEach(function (r) { r.addEventListener('change', updateSummary); });
+function setErr(name, bad) {
+  var el = document.querySelector('[data-f=' + name + ']');
+  if (bad) el.classList.add('invalid'); else el.classList.remove('invalid');
+  return bad;
+}
+function digits(s) { return s.replace(/\D/g, '').length === 10; }
+function validate() {
+  var bad = 0;
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'));
+  var dob = g('dob').value;
+  var dobBad = true;
+  if (dob) {
+    var race = new Date('2027-04-18');
+    var b = new Date(dob);
+    var age = race.getFullYear() - b.getFullYear();
+    if (race < new Date(race.getFullYear(), b.getMonth(), b.getDate())) age--;
+    dobBad = age < 14 || age > 100;
+  }
+  var checks = {
+    first: !val('first'),
+    last: !val('last'),
+    email: !emailOk,
+    phone: !digits(val('phone')),
+    dob: dobBad,
+    shirt: !document.querySelector('input[name=shirt]:checked'),
+    ecname: !val('ecname'),
+    ecphone: !digits(val('ecphone')),
+    agree: !g('agree').checked,
+    sign: val('sign').length < 3
+  };
+  Object.keys(checks).forEach(function (k) { if (setErr(k, checks[k])) bad++; });
+  return bad;
+}
+g('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var bad = validate();
+  var box = g('errbox');
+  if (bad) {
+    box.textContent = bad === 1 ? 'One field needs attention.' : bad + ' fields need attention.';
+    box.classList.add('show');
+    var first = document.querySelector('.invalid');
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  box.classList.remove('show');
+  var x = price();
+  g('tEmail').textContent = val('email');
+  g('tName').textContent = val('first') + ' ' + val('last');
+  g('tDist').textContent = x.d + ' km';
+  g('tShirt').textContent = document.querySelector('input[name=shirt]:checked').value;
+  g('tBib').textContent = '#' + (200 + Math.floor(Math.random() * 600));
+  g('tTotal').textContent = money(x.total);
+  g('layout').style.display = 'none';
+  g('thanks').classList.add('show');
+  window.scrollTo(0, 0);
+});
+['first', 'last', 'email', 'phone', 'dob', 'ecname', 'ecphone', 'sign'].forEach(function (id) {
+  g(id).addEventListener('input', function () {
+    var f = document.querySelector('[data-f=' + id + ']');
+    if (f.classList.contains('invalid')) f.classList.remove('invalid');
+  });
+});
+updateSummary();
+</script>
+</body>
+</html>

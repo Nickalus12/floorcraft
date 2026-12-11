@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellar Board</title>
+<style>
+:root{--bg:#1c1a17;--panel:#2a2723;--panel2:#34302b;--ink:#f2ead9;--muted:#a89f8c;--amber:#e0a030;--red:#e5534b;--green:#6fbf73;--blue:#6aa8d8;--line:#443f37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.4}
+h1,h2,h3,.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px;border-bottom:2px solid var(--amber);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}
+header p{margin:2px 0 0;color:var(--muted)}
+.summary{display:flex;gap:18px;font-family:system-ui,sans-serif}
+.summary div{text-align:center}
+.summary b{display:block;font-size:1.6rem;color:var(--amber)}
+.summary span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bar{padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.bar button{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:.9rem}
+.bar button[aria-pressed=true]{background:var(--amber);color:#1c1a17;border-color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:6px 24px 30px}
+.tank{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tank.attn{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tank.empty{opacity:.65}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-family:system-ui,sans-serif}
+.top h2{margin:0;font-size:1.1rem}
+.vol{color:var(--muted);font-size:.8rem}
+.beer{font-size:1.15rem;font-weight:700}
+.meta{color:var(--muted);font-size:.85rem;font-family:system-ui,sans-serif}
+.prog{height:10px;background:var(--panel2);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue)}
+.prog.ready i{background:var(--green)}
+.pl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-family:system-ui,sans-serif}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:system-ui,sans-serif}
+.read div{background:var(--panel2);padding:8px;border-radius:6px}
+.read small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+.read b{font-size:1.15rem}
+.read .bad b{color:var(--red)}
+.flags{display:flex;gap:6px;flex-wrap:wrap;min-height:24px}
+.flag{font-family:system-ui,sans-serif;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:4px}
+.f-grav{background:var(--amber);color:#1c1a17}
+.f-temp{background:var(--red);color:#fff}
+.f-pack{background:var(--green);color:#10260f}
+.f-ok{background:transparent;color:var(--muted);font-weight:400;padding-left:0}
+.tank button{font-family:system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--muted);padding:7px;border-radius:6px;cursor:pointer}
+.tank button:hover{background:var(--panel2)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{padding:0 24px 24px;color:var(--muted);font-size:.85rem;font-family:system-ui,sans-serif}
+@media(max-width:600px){header{padding:14px}.bar,.grid,.note{padding-left:14px;padding-right:14px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Cellar Board</h1>
+<p id="date"></p>
+</div>
+<div class="summary">
+<div><b id="cAttn">0</b><span>need attention</span></div>
+<div><b id="cPack">0</b><span>ready to package</span></div>
+<div><b id="cFree">0</b><span>empty</span></div>
+</div>
+</header>
+<div class="bar" id="bar">
+<button data-f="all" aria-pressed="true">All 12</button>
+<button data-f="attn" aria-pressed="false">Attention today</button>
+<button data-f="grav" aria-pressed="false">Gravity due</button>
+<button data-f="temp" aria-pressed="false">Temp out of range</button>
+<button data-f="pack" aria-pressed="false">Ready to package</button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">Gravity in specific gravity. Temperatures in degrees F. Logging a reading clears the due flag.</p>
+<script>
+const today=new Date();
+document.getElementById("date").textContent=today.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+const T=[
+{id:"FV-01",vol:"15 bbl",beer:"Harbor Lager",style:"Helles",day:9,total:14,og:1.048,fg:1.010,sg:1.012,temp:50,lo:48,hi:52,lastRead:1},
+{id:"FV-02",vol:"15 bbl",beer:"Copper Ridge Amber",style:"American Amber",day:6,total:12,og:1.054,fg:1.013,sg:1.024,temp:66,lo:64,hi:68,lastRead:2},
+{id:"FV-03",vol:"15 bbl",beer:"Hazy Compass",style:"New England IPA",day:5,total:10,og:1.065,fg:1.014,sg:1.030,temp:71,lo:66,hi:69,lastRead:1},
+{id:"FV-04",vol:"15 bbl",beer:"Night Shift Stout",style:"Oatmeal Stout",day:13,total:14,og:1.058,fg:1.016,sg:1.016,temp:65,lo:64,hi:68,lastRead:1},
+{id:"FV-05",vol:"30 bbl",beer:"Saltwater Pilsner",style:"German Pils",day:18,total:21,og:1.047,fg:1.009,sg:1.010,temp:46,lo:44,hi:50,lastRead:2},
+{id:"FV-06",vol:"30 bbl",beer:"Hazy Compass",style:"New England IPA",day:2,total:10,og:1.065,fg:1.014,sg:1.052,temp:67,lo:66,hi:69,lastRead:1},
+{id:"FV-07",vol:"30 bbl",beer:"Red Door Rye",style:"Rye Pale Ale",day:8,total:11,og:1.056,fg:1.012,sg:1.018,temp:67,lo:64,hi:68,lastRead:3},
+{id:"FV-08",vol:"30 bbl",beer:"Orchard Saison",style:"Saison",day:11,total:14,og:1.050,fg:1.005,sg:1.007,temp:77,lo:72,hi:80,lastRead:1},
+{id:"FV-09",vol:"7 bbl",beer:"Pilot: Brett Pale",style:"Experimental",day:20,total:42,og:1.052,fg:1.006,sg:1.011,temp:68,lo:64,hi:70,lastRead:4},
+{id:"FV-10",vol:"7 bbl",beer:null},
+{id:"FV-11",vol:"15 bbl",beer:"Brown Bridge Porter",style:"Robust Porter",day:12,total:12,og:1.060,fg:1.015,sg:1.015,temp:64,lo:63,hi:68,lastRead:1},
+{id:"FV-12",vol:"15 bbl",beer:null}
+];
+function flags(t){
+if(!t.beer)return{g:false,t:false,p:false};
+const g=t.lastRead>=2&&t.sg>t.fg+0.0005||t.lastRead>=3;
+const tm=t.temp<t.lo||t.temp>t.hi;
+const p=t.sg<=t.fg+0.002&&t.day>=t.total;
+return{g:g&&!p,t:tm,p:p};
+}
+let filter="all";
+function render(){
+const grid=document.getElementById("grid");
+let attn=0,pack=0,free=0;
+const html=T.map((t,i)=>{
+if(!t.beer){free++;
+return{show:filter==="all",h:'<div class="tank empty"><div class="top"><h2>'+t.id+'</h2><span class="vol">'+t.vol+'</span></div><div class="beer">Empty, clean</div><div class="meta">Available for the next brew</div></div>'};
+}
+const f=flags(t);
+const a=f.g||f.t||f.p;
+if(a)attn++;
+if(f.p)pack++;
+const pct=Math.min(100,Math.round(t.day/t.total*100));
+const att=(t.og-t.sg)/(t.og-t.fg);
+const fl=[];
+if(f.g)fl.push('<span class="flag f-grav">Gravity due</span>');
+if(f.t)fl.push('<span class="flag f-temp">Temp '+(t.temp>t.hi?"high":"low")+'</span>');
+if(f.p)fl.push('<span class="flag f-pack">Ready to package</span>');
+if(!a)fl.push('<span class="flag f-ok">On track</span>');
+const show=filter==="all"||(filter==="attn"&&a)||(filter==="grav"&&f.g)||(filter==="temp"&&f.t)||(filter==="pack"&&f.p);
+return{show,h:'<div class="tank'+(a?" attn":"")+'"><div class="top"><h2>'+t.id+'</h2><span class="vol">'+t.vol+'</span></div><div><div class="beer">'+t.beer+'</div><div class="meta">'+t.style+'</div></div><div><div class="prog'+(f.p?" ready":"")+'"><i style="width:'+pct+'%"></i></div><div class="pl"><span>Day '+t.day+' of '+t.total+'</span><span>'+pct+'%</span></div></div><div class="read"><div><small>Gravity</small><b>'+t.sg.toFixed(3)+'</b></div><div class="'+(f.t?"bad":"")+'"><small>Temp</small><b>'+t.temp+'°F</b></div><div><small>Target FG</small><b>'+t.fg.toFixed(3)+'</b></div><div><small>Attenuation</small><b>'+Math.round(att*100)+'%</b></div></div><div class="flags">'+fl.join("")+'</div><div class="meta">Last gravity reading '+(t.lastRead===1?"yesterday":t.lastRead+" days ago")+'</div>'+(f.g?'<button data-log="'+i+'">Log gravity reading</button>':"")+(f.p?'<button data-pack="'+i+'">Mark packaged</button>':"")+'</div>'};
+});
+grid.innerHTML=html.filter(x=>x.show).map(x=>x.h).join("")||'<p class="meta">Nothing matches this filter.</p>';
+document.getElementById("cAttn").textContent=attn;
+document.getElementById("cPack").textContent=pack;
+document.getElementById("cFree").textContent=free;
+}
+document.getElementById("bar").addEventListener("click",e=>{
+const b=e.target.closest("button");
+if(!b)return;
+document.querySelectorAll("#bar button").forEach(x=>x.setAttribute("aria-pressed","false"));
+b.setAttribute("aria-pressed","true");
+filter=b.dataset.f;
+render();
+});
+document.getElementById("grid").addEventListener("click",e=>{
+const l=e.target.closest("[data-log]");
+const p=e.target.closest("[data-pack]");
+if(l){
+const t=T[l.dataset.log];
+const v=prompt("Gravity reading for "+t.id+" ("+t.beer+")",t.sg.toFixed(3));
+const n=parseFloat(v);
+if(n>0.99&&n<1.2){t.sg=n;t.lastRead=0;render();}
+}
+if(p){
+const t=T[p.dataset.pack];
+if(confirm("Mark "+t.id+" packaged and empty the tank?")){
+T[p.dataset.pack]={id:t.id,vol:t.vol,beer:null};
+render();
+}
+}
+});
+render();
+</script>
+</body>
+</html>

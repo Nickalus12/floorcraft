@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's Session</title>
+<style>
+:root {
+  --bg: #0a0000;
+  --panel: #190404;
+  --line: #4a1111;
+  --text: #e8604f;
+  --dim: #a03a30;
+  --bright: #ff8a78;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.wrap { max-width: 900px; margin: 0 auto; padding: 16px 14px 60px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 1.6rem; color: var(--bright); }
+.sub { color: var(--dim); font-size: 0.9rem; }
+.clock { font-size: 2rem; font-variant-numeric: tabular-nums; color: var(--bright); }
+h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--bright); text-transform: uppercase; letter-spacing: 0.06em; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols section { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+li.item { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+li.item:first-child { border-top: none; }
+li.item .name { flex: 1; }
+li.item .name b { display: block; font-size: 1.1rem; color: var(--bright); }
+li.item .name span { font-size: 0.85rem; color: var(--dim); }
+button {
+  font: inherit;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--dim);
+  border-radius: 10px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+button:active, button:hover { background: #2a0707; }
+button.go { background: #5c1410; color: #ffd0c8; border-color: var(--text); font-weight: 600; }
+button.sel { background: #5c1410; border-color: var(--bright); color: #ffd0c8; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.alt { font-variant-numeric: tabular-nums; text-align: right; min-width: 70px; }
+.alt small { display: block; color: var(--dim); }
+.low { color: #ff5a44; }
+label { display: block; font-size: 0.85rem; color: var(--dim); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+select, input, textarea {
+  width: 100%;
+  font: inherit;
+  background: #0f0202;
+  color: var(--bright);
+  border: 1px solid var(--dim);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 48px;
+}
+textarea { min-height: 90px; }
+select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.empty { color: var(--dim); padding: 12px 0; }
+.saved { margin-top: 12px; color: var(--bright); min-height: 1.4em; }
+.horizon-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.filter { display: flex; gap: 8px; }
+.filter button { min-height: 40px; padding: 4px 12px; font-size: 0.9rem; }
+.bar { height: 6px; background: #2a0707; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--text); }
+.logged { padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.logged:first-child { border-top: none; }
+.logged b { color: var(--bright); }
+@media (max-width: 720px) {
+  .cols { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Tonight's session</h1>
+      <div class="sub">Dark site field, Saturday 12 December 2026 &middot; dawn at 06:34</div>
+    </div>
+    <div class="clock" id="clock">21:00</div>
+  </header>
+
+  <div class="cols">
+    <section aria-labelledby="qh">
+      <h2 id="qh">Tonight's queue</h2>
+      <ul id="queue"></ul>
+      <div class="empty" id="qEmpty">Nothing queued. Add a target from the list.</div>
+    </section>
+
+    <section aria-labelledby="lh">
+      <h2 id="lh">Log an observation</h2>
+      <label for="target">Target</label>
+      <select id="target"></select>
+      <label>Seeing (Antoniadi)</label>
+      <div class="scale" id="seeing" role="radiogroup" aria-label="Seeing"></div>
+      <label>Transparency</label>
+      <div class="scale" id="trans" role="radiogroup" aria-label="Transparency"></div>
+      <label for="eyep">Eyepiece</label>
+      <select id="eyep">
+        <option>32 mm</option>
+        <option>18 mm</option>
+        <option>10 mm</option>
+        <option>6 mm</option>
+      </select>
+      <label for="notes">Notes</label>
+      <textarea id="notes" placeholder="What did you see?"></textarea>
+      <div style="margin-top:14px"><button class="go" id="save" style="width:100%">Save observation</button></div>
+      <div class="saved" id="saved" role="status"></div>
+      <div id="done"></div>
+    </section>
+  </div>
+
+  <section style="margin-top:16px" aria-labelledby="hh">
+    <div class="horizon-head">
+      <h2 id="hh" style="margin:0">Above the horizon until dawn</h2>
+      <div class="filter">
+        <button id="fAll" class="sel">All</button>
+        <button id="fQ">Queued</button>
+      </div>
+    </div>
+    <ul id="up"></ul>
+  </section>
+</div>
+
+<script>
+var targets = [
+  { id: 'm31', name: 'M31 Andromeda Galaxy', type: 'Galaxy', alt: 62, set: '03:10' },
+  { id: 'm42', name: 'M42 Orion Nebula', type: 'Nebula', alt: 38, set: '05:55' },
+  { id: 'm45', name: 'M45 Pleiades', type: 'Open cluster', alt: 71, set: '04:20' },
+  { id: 'm13', name: 'M13 Hercules Cluster', type: 'Globular', alt: 12, set: '22:05' },
+  { id: 'ngc869', name: 'NGC 869 Double Cluster', type: 'Open cluster', alt: 68, set: '05:40' },
+  { id: 'm81', name: 'M81 Bode Galaxy', type: 'Galaxy', alt: 33, set: '06:10' },
+  { id: 'jup', name: 'Jupiter', type: 'Planet', alt: 55, set: '05:05' },
+  { id: 'sat', name: 'Saturn', type: 'Planet', alt: 28, set: '00:45' },
+  { id: 'm57', name: 'M57 Ring Nebula', type: 'Planetary', alt: 9, set: '21:40' }
+];
+var queue = ['m31', 'jup'];
+var observed = [];
+var seeing = 0, trans = 0, onlyQ = false;
+function g(id) { return document.getElementById(id); }
+function byId(id) { return targets.filter(function (t) { return t.id === id; })[0]; }
+function tick() {
+  var d = new Date();
+  g('clock').textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+}
+tick();
+setInterval(tick, 20000);
+function renderQueue() {
+  var ul = g('queue');
+  ul.innerHTML = '';
+  g('qEmpty').style.display = queue.length ? 'none' : 'block';
+  queue.forEach(function (id, i) {
+    var t = byId(id);
+    var li = document.createElement('li');
+    li.className = 'item';
+    li.innerHTML = '<div class="name"><b>' + (i + 1) + '. ' + t.name + '</b><span>' + t.type + ' &middot; sets ' + t.set + '</span></div>';
+    var up = document.createElement('button');
+    up.textContent = 'Up';
+    up.setAttribute('aria-label', 'Move ' + t.name + ' up');
+    up.onclick = function () { if (i > 0) { queue.splice(i - 1, 0, queue.splice(i, 1)[0]); renderAll(); } };
+    var rm = document.createElement('button');
+    rm.textContent = 'Drop';
+    rm.setAttribute('aria-label', 'Remove ' + t.name);
+    rm.onclick = function () { queue.splice(i, 1); renderAll(); };
+    li.appendChild(up);
+    li.appendChild(rm);
+    ul.appendChild(li);
+  });
+}
+function renderUp() {
+  var ul = g('up');
+  ul.innerHTML = '';
+  targets.slice().sort(function (a, b) { return a.set < b.set ? 1 : -1; });
+  targets.forEach(function (t) {
+    var q = queue.indexOf(t.id) > -1;
+    if (onlyQ && !q) return;
+    var li = document.createElement('li');
+    li.className = 'item';
+    var pct = Math.min(100, t.alt / 90 * 100);
+    li.innerHTML = '<div class="name"><b>' + t.name + '</b><span>' + t.type + ' &middot; sets ' + t.set + '</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="alt ' + (t.alt < 15 ? 'low' : '') + '">' + t.alt + '&deg;<small>altitude</small></div>';
+    var b = document.createElement('button');
+    b.textContent = q ? 'Queued' : 'Queue';
+    b.className = q ? 'sel' : '';
+    b.onclick = function () {
+      if (q) queue.splice(queue.indexOf(t.id), 1); else queue.push(t.id);
+      renderAll();
+    };
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+}
+function renderTarget() {
+  var s = g('target'), v = s.value;
+  s.innerHTML = '';
+  var order = queue.map(byId).concat(targets.filter(function (t) { return queue.indexOf(t.id) < 0; }));
+  order.forEach(function (t) {
+    var o = document.createElement('option');
+    o.value = t.id;
+    o.textContent = (queue.indexOf(t.id) > -1 ? '* ' : '') + t.name;
+    s.appendChild(o);
+  });
+  if (v && byId(v)) s.value = v;
+}
+function renderDone() {
+  var d = g('done');
+  d.innerHTML = '';
+  observed.slice(-3).reverse().forEach(function (o) {
+    var x = document.createElement('div');
+    x.className = 'logged';
+    x.innerHTML = '<b>' + o.name + '</b> at ' + o.time + '<br>Seeing ' + o.s + ' of 5, transparency ' + o.t + ' of 5, ' + o.e;
+    d.appendChild(x);
+  });
+}
+function renderAll() { renderQueue(); renderUp(); renderTarget(); }
+function scale(id, set) {
+  var box = g(id);
+  for (var i = 1; i <= 5; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.textContent = n;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.onclick = function () {
+        set(n);
+        Array.prototype.forEach.call(box.children, function (c, k) {
+          c.className = k + 1 === n ? 'sel' : '';
+          c.setAttribute('aria-checked', k + 1 === n ? 'true' : 'false');
+        });
+      };
+      box.appendChild(b);
+    })(i);
+  }
+}
+scale('seeing', function (n) { seeing = n; });
+scale('trans', function (n) { trans = n; });
+g('save').onclick = function () {
+  var t = byId(g('target').value);
+  if (!seeing || !trans) { g('saved').textContent = 'Pick seeing and transparency first.'; return; }
+  var d = new Date();
+  var time = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  observed.push({ name: t.name, time: time, s: seeing, t: trans, e: g('eyep').value });
+  var qi = queue.indexOf(t.id);
+  if (qi > -1) queue.splice(qi, 1);
+  g('saved').textContent = 'Saved ' + t.name + '.';
+  g('notes').value = '';
+  renderAll();
+  renderDone();
+};
+g('fAll').onclick = function () { onlyQ = false; g('fAll').className = 'sel'; g('fQ').className = ''; renderUp(); };
+g('fQ').onclick = function () { onlyQ = true; g('fQ').className = 'sel'; g('fAll').className = ''; renderUp(); };
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Desk - Today's Schedule</title>
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#1d2b2a;--muted:#5d6e6c;--line:#dbe4e2;--teal:#0f766e;--teal-d:#0b5a54;--red:#b42318;--amber:#b45309;--green:#157f3b;--blue:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+header{background:var(--teal-d);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.25rem}
+header .date{opacity:.85;font-size:.95rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:8px;font-size:.85rem}
+.stat b{font-size:1.1rem;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;align-items:center;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.controls input[type=search]{flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{padding:16px 20px;max-width:1200px;margin:0 auto}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.alert{border-left:5px solid var(--red);background:#fff;padding:10px 14px;border-radius:8px}
+.alert.warn{border-left-color:var(--amber)}
+.alert h2{margin:0 0 4px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.alert ul{margin:0;padding-left:18px;font-size:.92rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 12px;background:#eef3f2}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle;font-size:.95rem}
+tr.noshow td{background:#fdf1f0}
+tr.done td{opacity:.6}
+.time{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pet small{display:block;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:600;margin:1px 2px 1px 0}
+.b-sched{background:#e5e7eb;color:#374151}
+.b-in{background:#dbeafe;color:var(--blue)}
+.b-room{background:#dcfce7;color:var(--green)}
+.b-no{background:#fee2e2;color:var(--red)}
+.b-vax{background:#fef3c7;color:var(--amber)}
+.b-done{background:#e5e7eb;color:#4b5563}
+button.act{padding:7px 12px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-size:.88rem;cursor:pointer}
+button.act.sec{background:#fff;color:var(--teal)}
+button.act.danger{background:#fff;color:var(--red);border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:760px){
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+tr{border-top:1px solid var(--line);padding:10px 12px}
+td{border:0;padding:3px 0}
+td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.8rem}
+main,header,.controls{padding-left:12px;padding-right:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Front Desk Schedule</h1>
+<div class="date" id="today"></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sTotal">0</b>appointments</div>
+<div class="stat"><b id="sIn">0</b>checked in</div>
+<div class="stat"><b id="sNo">0</b>no-shows</div>
+<div class="stat"><b id="sVax">0</b>overdue vaccines</div>
+</div>
+</header>
+<div class="controls">
+<input type="search" id="q" placeholder="Search pet or owner" aria-label="Search pet or owner">
+<div class="chips" id="vets">
+<button class="chip" data-v="all" aria-pressed="true">All vets</button>
+<button class="chip" data-v="Dr. Okafor" aria-pressed="false">Dr. Okafor</button>
+<button class="chip" data-v="Dr. Lindqvist" aria-pressed="false">Dr. Lindqvist</button>
+<button class="chip" data-v="Dr. Tran" aria-pressed="false">Dr. Tran</button>
+</div>
+<div class="chips" id="filters">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="waiting" aria-pressed="false">Not arrived</button>
+<button class="chip" data-f="noshow" aria-pressed="false">No-shows</button>
+<button class="chip" data-f="vax" aria-pressed="false">Overdue vaccine</button>
+</div>
+</div>
+<main>
+<section class="alerts" id="alerts"></section>
+<table>
+<thead><tr><th>Time</th><th>Patient</th><th>Owner</th><th>Reason</th><th>Vet</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="empty" id="empty" hidden>No appointments match.</div>
+</main>
+<script>
+const names=[["Biscuit","Dog","Labrador","Moreno"],["Mochi","Cat","Shorthair","Patel"],["Duke","Dog","Beagle","Hanson"],["Luna","Cat","Siamese","Whitfield"],["Pepper","Dog","Terrier","Garcia"],["Ziggy","Cat","Tabby","Nguyen"],["Bella","Dog","Poodle","Kowalski"],["Rocky","Dog","Boxer","Adeyemi"],["Olive","Cat","Maine Coon","Brandt"],["Teddy","Dog","Corgi","Sato"],["Nala","Cat","Shorthair","Fischer"],["Cooper","Dog","Retriever","Ellis"],["Maple","Rabbit","Holland Lop","Duarte"],["Gus","Dog","Bulldog","Lambert"],["Pip","Bird","Cockatiel","Rowe"],["Daisy","Dog","Spaniel","Oyelaran"],["Smokey","Cat","Russian Blue","Chen"],["Waffles","Dog","Dachshund","Brooks"],["Hazel","Cat","Tortoiseshell","Vance"],["Bear","Dog","Shepherd","Ibrahim"],["Fig","Cat","Shorthair","Laurent"],["Scout","Dog","Husky","Mackey"],["Clover","Rabbit","Mini Rex","Pruitt"],["Ruby","Dog","Pit mix","Salazar"],["Oreo","Cat","Tuxedo","Hughes"],["Finn","Dog","Collie","Berg"],["Juniper","Cat","Calico","Alvarez"],["Max","Dog","Rottweiler","Kim"],["Poppy","Dog","Pug","Walsh"],["Sage","Cat","Shorthair","Ortiz"],["Tank","Dog","Mastiff","Reeves"],["Willow","Cat","Ragdoll","Novak"],["Milo","Dog","Beagle","Farah"],["Coco","Dog","Chihuahua","Jensen"],["Birdie","Bird","Parakeet","Quinn"],["Harley","Dog","Setter","Castillo"],["Tilly","Cat","Shorthair","Abbott"],["Rufus","Dog","Hound","Kaplan"],["Penny","Dog","Terrier","Moss"],["Jasper","Cat","Bengal","Ruiz"]];
+const reasons=["Annual exam","Vaccines","Dental cleaning","Limping","Skin check","Recheck","Ear infection","Weight check","Lab results","Booster shot","Post-op check","Itchy skin"];
+const vets=["Dr. Okafor","Dr. Lindqvist","Dr. Tran"];
+const vaxNames=["Rabies","DHPP","Bordetella","FVRCP","Leptospirosis"];
+let appts=names.map((n,i)=>{
+const mins=8*60+Math.floor(i*540/40/5)*5+(i%3)*0;
+const h=Math.floor(mins/60),m=mins%60;
+return{id:i,time:mins,pet:n[0],species:n[1],breed:n[2],owner:n[3],reason:reasons[(i*5)%reasons.length],vet:vets[i%3],status:"scheduled",vax:(i%7===2||i%11===4)?vaxNames[i%5]:null,overdueDays:(i%7===2||i%11===4)?10+(i*13)%120:0};
+});
+const now=new Date();
+const nowMin=11*60+10;
+appts.forEach(a=>{
+if(a.time<nowMin-45&&a.id%9!==4&&a.id%13!==6)a.status="done";
+else if(a.time<nowMin-15&&a.id%9===4)a.status="noshow";
+else if(a.time<nowMin-15&&a.id%13===6)a.status="noshow";
+else if(a.time<nowMin&&a.time>=nowMin-45)a.status=a.id%2?"room":"in";
+else if(a.time<nowMin+20&&a.id%4===0)a.status="in";
+});
+let vetF="all",stF="all",query="";
+const fmt=t=>{let h=Math.floor(t/60),m=t%60,ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap};
+document.getElementById("today").textContent=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" - clinic time "+fmt(nowMin);
+const label={scheduled:["Scheduled","b-sched"],in:["Checked in","b-in"],room:["In exam room","b-room"],noshow:["No-show","b-no"],done:["Completed","b-done"]};
+function render(){
+const tb=document.getElementById("rows");
+const list=appts.filter(a=>{
+if(vetF!=="all"&&a.vet!==vetF)return false;
+if(stF==="waiting"&&a.status!=="scheduled")return false;
+if(stF==="noshow"&&a.status!=="noshow")return false;
+if(stF==="vax"&&!a.vax)return false;
+if(query&&!(a.pet+" "+a.owner).toLowerCase().includes(query))return false;
+return true;
+});
+tb.innerHTML=list.map(a=>{
+const [t,c]=label[a.status];
+let act="";
+if(a.status==="scheduled"){
+const late=a.time<nowMin-10;
+act='<button class="act" data-a="in" data-id="'+a.id+'">Check in</button>'+(late?' <button class="act danger" data-a="noshow" data-id="'+a.id+'">No-show</button>':"");
+}else if(a.status==="in")act='<button class="act sec" data-a="room" data-id="'+a.id+'">To exam room</button>';
+else if(a.status==="room")act='<button class="act sec" data-a="done" data-id="'+a.id+'">Complete</button>';
+else if(a.status==="noshow")act='<button class="act sec" data-a="in" data-id="'+a.id+'">Arrived late</button>';
+else act="";
+return'<tr class="'+(a.status==="noshow"?"noshow":a.status==="done"?"done":"")+'"><td class="time" data-l="Time">'+fmt(a.time)+'</td><td class="pet" data-l="Patient"><b>'+a.pet+'</b><small>'+a.species+", "+a.breed+'</small></td><td data-l="Owner">'+a.owner+'</td><td data-l="Reason">'+a.reason+(a.vax?'<br><span class="badge b-vax">'+a.vax+' overdue '+a.overdueDays+'d</span>':"")+'</td><td data-l="Vet">'+a.vet+'</td><td data-l="Status"><span class="badge '+c+'">'+t+'</span></td><td>'+act+'</td></tr>';
+}).join("");
+document.getElementById("empty").hidden=list.length>0;
+document.getElementById("sTotal").textContent=appts.length;
+document.getElementById("sIn").textContent=appts.filter(a=>a.status==="in"||a.status==="room").length;
+document.getElementById("sNo").textContent=appts.filter(a=>a.status==="noshow").length;
+document.getElementById("sVax").textContent=appts.filter(a=>a.vax&&a.status!=="done").length;
+const ns=appts.filter(a=>a.status==="noshow");
+const vx=appts.filter(a=>a.vax&&a.status!=="done");
+document.getElementById("alerts").innerHTML='<div class="alert"><h2>No-shows to call</h2><ul>'+(ns.map(a=>"<li>"+fmt(a.time)+" "+a.pet+" ("+a.owner+")</li>").join("")||"<li>None</li>")+'</ul></div><div class="alert warn"><h2>Overdue vaccines, still to be seen</h2><ul>'+(vx.slice(0,6).map(a=>"<li>"+a.pet+": "+a.vax+", "+a.overdueDays+" days</li>").join("")||"<li>None</li>")+'</ul></div>';
+}
+document.getElementById("rows").addEventListener("click",e=>{
+const b=e.target.closest("button[data-a]");
+if(!b)return;
+const a=appts.find(x=>x.id==b.dataset.id);
+a.status=b.dataset.a;
+render();
+});
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
+function group(id,fn){
+document.getElementById(id).addEventListener("click",e=>{
+const b=e.target.closest(".chip");
+if(!b)return;
+document.querySelectorAll("#"+id+" .chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+b.setAttribute("aria-pressed","true");
+fn(b);
+render();
+});
+}
+group("vets",b=>vetF=b.dataset.v);
+group("filters",b=>stF=b.dataset.f);
+render();
+</script>
+</body>
+</html>
