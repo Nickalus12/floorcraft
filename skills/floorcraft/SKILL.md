@@ -12,7 +12,7 @@ You are building a screen someone uses to get work done. Floorcraft sets a floor
 
 Apply when the task creates or changes visible UI, or the user says direct, generate, critique, audit, polish, or names Floorcraft. Skip backend-only work, migrations, and copy that never renders.
 
-Project tokens, an existing component library, and `DESIGN.md` win. Never trade an accessibility, security, or product requirement for a visual rule. Record an exception in `DESIGN.md` under `## Waivers` as `- FC-ID: reason`.
+Project tokens, an existing component library, and `DESIGN.md` win. Never trade an accessibility, security, or product requirement for a visual rule. Record an exception in `DESIGN.md` under `## Waivers` as `- FC-ID: reason`. Only reflex rules can be waived.
 
 ## Direction first
 
@@ -32,7 +32,7 @@ Palette: <the plan (restrained, committed or drenched), then the named colors, e
 Type: <one family, or two that are clearly different, why, and how each one loads>
 Layout: <what scrolls, the primary action, what stays quiet>
 Decision: <the one choice this product owns, and what was cut>
-Signature: <the one authored element drawn for this product, and where it sits>
+Signature: <the one authored element drawn for this product and where it sits; on an admin screen the job's figure, or none with the reason>
 Source: <existing system | 21st username/slug | shadcn fallback>
 Rejected: <the other two directions, one line each>
 ```
@@ -51,7 +51,7 @@ Starting dials when the brief does not move them. These are Floorcraft conventio
 
 Each line is the target first, then the short list of what it replaces.
 
-1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. (`FC-COLOR-01`, `05`, `06`, `07`)
+1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. A hue the brand already owns is allowed. (`FC-COLOR-01`, `05`, `06`, `07`)
 2. **Type.** One family, or two that are clearly different, chosen for this product and loaded by the page. A face you name and do not load is whatever the visitor's machine has. The model's default face only when the brand already uses it, allowlisted in `DESIGN.md`. (`FC-TYPE-03`, `05`, `FC-RENDER-11`)
 3. **Shape of an admin screen.** A shell with its own scroll, one figure with its comparison, then the table people scan and select. Each record shows once: not the same rows in a rail, a card grid and a table. Not a hero, not a row of equal metric cards. (`FC-STRUCT-01`, `05`)
 4. **Headings carry the work.** A page heading names what is on screen in a few words: the queue, the day, the record. Counts go in the figure, the tabs or the filter, not in a sentence in the heading. Not the nav label again, not a greeting, not a status report, not a subtitle that says the heading twice. (`FC-COPY-06`, `07`, `08`)
@@ -65,7 +65,7 @@ Each line is the target first, then the short list of what it replaces.
 
 Cutting the tells leaves a correct page that can still look like a wireframe. Read [references/craft.md](references/craft.md) before you build and again when you look at the first render. In short:
 
-- **A face that renders**, set on a ladder with real size contrast: about 2 times body on an admin screen, 3 times or more on a marketing page.
+- **A face that renders**, set on a ladder with real size contrast: 1.5 to 2.5 times body on an admin screen, 3 times or more on a marketing page.
 - **A color plan**: neutrals tinted toward the product's hue, three surface steps, three strengths of ink. A dark strip across the top of a light page is a habit, not a plan.
 - **Separation by space and tone first.** A hairline next, a two-layer shadow only for what floats. Not the same outlined box around every group.
 - **One authored element** drawn for this product: the day as a timeline, the ticket, the label, the artefact in the first screen. It is the `Signature:` line, and it must read without a caption.

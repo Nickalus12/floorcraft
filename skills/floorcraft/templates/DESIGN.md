@@ -7,10 +7,13 @@ omitted:
     reason: Not yet written. Add it when the product has a copy voice.
 colors:
   paper: "#F2F2F2"
+  raised: "#FAFAFA"
+  sunken: "#E8E8E8"
   ink: "#202020"
   muted: "#5E5E5E"
+  quiet: "#707070"
   line: "#D9D9D9"
-  primary: "#5E5E5E"
+  primary: "#2B2B2B"
   primary-ink: "#F2F2F2"
 typography:
   body:
@@ -20,13 +23,13 @@ typography:
     lineHeight: 1.5
   title:
     fontFamily: system-ui
-    fontSize: 18px
-    fontWeight: 500
-    lineHeight: 1.3
+    fontSize: 22px
+    fontWeight: 650
+    lineHeight: 1.2
   figure:
-    fontFamily: ui-monospace
+    fontFamily: system-ui
     fontSize: 30px
-    fontWeight: 500
+    fontWeight: 650
     lineHeight: 1.1
     fontFeature: "'tnum'"
 spacing:
@@ -35,6 +38,8 @@ spacing:
   md: 12px
   lg: 16px
   xl: 24px
+  xxl: 32px
+  xxxl: 48px
 rounded:
   control: 6px
   surface: 0px
@@ -67,19 +72,27 @@ The direction block. Floorcraft reads these lines as written.
 - Who: <the person at the screen>
 - Job: <the one job of the primary screen>
 - Dials: variance 4 / motion 2 / density 8
+- Palette: <the plan (restrained, committed or drenched), then the named colors, each with its role and where it comes from>
+- Type: <one family, or two that are clearly different, why, and how each one loads>
+- Layout: <what scrolls, the primary action, what stays quiet>
 - Decision: <the one memorable choice>
 - Cut: <the decoration you removed>
+- Signature: <the one authored element and where it sits, or none with the reason>
+- Source: <existing system | 21st username/slug | shadcn fallback>
 - Rejected: <the other directions you drafted, one line each>
 
 ## Colors
 
-Name 4 to 6 colors. Tint paper and ink toward the primary. Do not leave `#fff` or `#000` as values unless this section says why. Floorcraft's accent is the `primary` token. Components use the semantic names. Do not sprinkle a framework indigo into a component because the token was inconvenient.
+Name 6 to 9 colors. Tint paper and ink toward the primary. Do not leave `#fff` or `#000` as values unless this section says why. Floorcraft's accent is the `primary` token. Components use the semantic names. Do not sprinkle a framework indigo into a component because the token was inconvenient.
 
 | Token | Role |
 | --- | --- |
 | paper | App background |
+| raised | Panels and cards that sit above the page, a few points lighter or darker than paper |
+| sunken | Wells, table headers and inset regions |
 | ink | Primary text |
 | muted | Secondary text, still at least 4.5:1 on paper |
+| quiet | Meta text, still at least 4.5:1 on every surface it sits on |
 | line | Hairline borders |
 | primary | Primary action only |
 | primary-ink | Text on the primary |

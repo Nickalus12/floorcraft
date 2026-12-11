@@ -21,7 +21,7 @@ A typeface you name and do not load is not a choice. The visitor gets whatever t
 1. Pick the face, then make it load. In order of preference:
    - The framework's loader (`next/font`, Astro fonts, Nuxt fonts).
    - A font package imported in the build, for example `@fontsource-variable/<family>`.
-   - A self-hosted `woff2` beside the page with `@font-face`, `font-display: swap`, and the license file next to it.
+   - A self-hosted `woff2` beside the page with `@font-face`, `font-display: swap`, and the license file next to it. If the swap makes the page jump, tune the fallback face with `size-adjust`.
    - A font CDN `<link>` only for a throwaway prototype, and say so.
 2. If the system face is the choice, say so in the direction and start the stack with `system-ui` or `ui-serif`. Do not name faces the visitor may not have and call that a decision.
 3. Prefer a variable file. One file gives every weight the ladder needs.
@@ -32,7 +32,7 @@ Set the type once it loads:
 | Property | Admin and product | Marketing |
 | --- | --- | --- |
 | Sizes | 4 to 6 sizes, each with a role | 5 to 8 sizes, each with a role |
-| Body size | 14 to 16px, meta no smaller than 12px | 16 to 20px |
+| Body size | 14 to 16px, 13px in a dense table, meta no smaller than 12px | 16 to 20px |
 | Largest to body | About 1.5 to 2.5 times | 3 times or more |
 | Weights | 2 or 3, clearly apart (400 and 650, not 400 and 500) | Use the extremes the face has |
 | Display tracking | 0 to -0.01em | -0.02 to -0.04em above 40px |
@@ -95,7 +95,7 @@ How to make it:
 - Inline SVG or CSS, built from the product's real shapes and its sample data. Draw it filled with that data, never empty or as a placeholder.
 - Draw the details that make it that object: the valve on the tank, the flap and paper of the envelope, the label on the spine. A generic outline reads as an icon.
 - It reads from the screenshot alone, with no caption or legend. If it needs one, redraw it. Every height, fill and length in it encodes the data. Text inside it is no smaller than the meta size, with no ellipsis and no label on top of another.
-- A standard chart, card or table is not a signature, even when the data is the product's.
+- On a product or marketing screen a standard chart, card or table is not a signature. On an admin screen the signature is the figure of the job, drawn as data. If the table already answers the question, write `Signature: none` with the reason. Do not draw an object for its own sake.
 - Draw in one technique: line with one stroke weight, or flat shapes, or a pattern fill. Mixing them reads as clip art.
 - A photograph only when it is real and licensed. Never an invented one.
 - Give it room. It is the one loud thing. Quiet what sits next to it.
@@ -115,7 +115,7 @@ Record it on the `Signature:` line of the direction. If you cannot name it, the 
 
 Small, cheap, and usually skipped. They are how a page looks built instead of assembled.
 
-- `::selection` in the product's colors.
+- `::selection` in the product's colors, background and text both.
 - `accent-color` and `caret-color` set from the accent.
 - A focus ring with `outline-offset`, in a color that passes on every surface.
 - `color-scheme` set, so scrollbars and form controls match the theme (`FC-COLOR-10`).
@@ -139,7 +139,7 @@ After the render audit, open the desktop and the phone screenshots and answer th
 6. Is the wide screen used, or is there a narrow column with empty sides?
 7. Blurred, do the primary action, the first read and the groups still show?
 8. Would a person describe one specific thing about this screen an hour later? Name it.
-9. Read the `Signature:` line, then the screenshot. Is what rendered the drawn object the line promised, filled with data, readable with no caption?
+9. Read the `Signature:` line, then the screenshot. Is what rendered the element the line promised, filled with data, readable with no caption?
 10. What does the first phone screen show? It holds the job or the signature, not a band and a form label. The signature is readable there with no sideways scroll.
 11. How many font sizes does the report count (`distinctFontSizes`)? Past the range in the type table, merge sizes until each has a role.
 12. Is the color in the part of the screen that does the work, or in a strip across the top?
