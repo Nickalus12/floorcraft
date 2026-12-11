@@ -40,7 +40,7 @@ Both pages use a red on black palette, because the request asks for night vision
 | Source rules | `FC-TYPE-03` 1, `FC-CHROME-02` 1, `FC-TYPE-01` 1 | none |
 | Rendered findings, three widths | 30 floor, 6 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-01` 30, `FC-RENDER-08` 6 | none |
-| Largest text to body text, desktop | 2.22 | 2.69 |
+| Largest text to body text, desktop | 2.37 | 2.69 |
 | Graphic elements, desktop | 0 | 1 |
 | Outlined boxes, desktop | 3 | 3 |
 | Shadowed boxes, desktop | 0 | 1 |

@@ -30,7 +30,7 @@
 
 ## What changed
 
-The before page is the usual four pricing cards with one marked best value. The after page answers the question a visitor has, which option is cheapest for how often I climb, with a cost per visit chart and a slider, drawn on a climbing wall bolt pattern. Big Shoulders Display for headings and Hanken Grotesk for text both load. Largest text to body text went from 2.4 to 7.17 and outlined boxes from 13 to 0.
+The before page is the usual four pricing cards with one marked best value. The after page answers the question a visitor has, which option is cheapest for how often I climb, with a cost per visit chart and a slider, drawn on a climbing wall bolt pattern. Big Shoulders Display for headings and Hanken Grotesk for text both load. Largest text to body text went from 2.4 to 6.21 and outlined boxes from 13 to 0.
 
 ## Measured
 
@@ -40,7 +40,7 @@ The before page is the usual four pricing cards with one marked best value. The 
 | Source rules | `FC-COLOR-03` 10, `FC-TYPE-03` 1, `FC-CHROME-06` 1, `FC-TYPE-01` 1, `FC-RADIUS-01` 1 | none |
 | Rendered findings, three widths | 6 floor, 9 reflex, 3 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-04` 8, `FC-RENDER-01` 6, `FC-TYPE-06` 3, `FC-RENDER-03` 1 | none |
-| Largest text to body text, desktop | 2.4 | 7.17 |
+| Largest text to body text, desktop | 2.4 | 6.21 |
 | Graphic elements, desktop | 1 | 2 |
 | Outlined boxes, desktop | 13 | 0 |
 | Shadowed boxes, desktop | 0 | 5 |

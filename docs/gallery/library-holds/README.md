@@ -40,7 +40,7 @@ The before page is a checklist behind tabs. The after page is organised around t
 | Source rules | `FC-COLOR-03` 5, `FC-CHROME-02` 1, `FC-TYPE-05` 1 | none |
 | Rendered findings, three widths | 0 floor, 1 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-11` 1 | none |
-| Largest text to body text, desktop | 2 | 2.31 |
+| Largest text to body text, desktop | 1.99 | 2.14 |
 | Graphic elements, desktop | 0 | 6 |
 | Outlined boxes, desktop | 0 | 0 |
 | Shadowed boxes, desktop | 0 | 3 |

@@ -40,7 +40,7 @@ The before page is stat cards and progress bars. The after page draws envelopes 
 | Source rules | `FC-COLOR-03` 3, `FC-TYPE-03` 1, `FC-CHROME-02` 1 | none |
 | Rendered findings, three widths | 3 floor, 1 reflex, 2 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-01` 3, `FC-DATA-03` 2, `FC-RENDER-04` 1 | none |
-| Largest text to body text, desktop | 1.92 | 2.86 |
+| Largest text to body text, desktop | 1.9 | 2.86 |
 | Graphic elements, desktop | 0 | 0 |
 | Outlined boxes, desktop | 12 | 0 |
 | Shadowed boxes, desktop | 0 | 9 |

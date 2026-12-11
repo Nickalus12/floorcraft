@@ -40,7 +40,7 @@ The before page is a headline, a stat card and numbered step cards. The after pa
 | Source rules | `FC-COLOR-03` 5, `FC-TYPE-03` 1 | none |
 | Rendered findings, three widths | 6 floor, 2 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 | Rendered rules | `FC-RENDER-01` 6, `FC-RENDER-11` 2 | none |
-| Largest text to body text, desktop | 3.13 | 6.93 |
+| Largest text to body text, desktop | 3.84 | 6.12 |
 | Graphic elements, desktop | 0 | 1 |
 | Outlined boxes, desktop | 12 | 0 |
 | Shadowed boxes, desktop | 1 | 4 |

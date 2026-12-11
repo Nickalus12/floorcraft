@@ -42,7 +42,7 @@ node scripts/cli.mjs install --dest ../your-app
 node scripts/cli.mjs hooks on --tool claude --dest ../your-app
 ```
 
-`install` copies `skills/floorcraft` into every host folder by default. `--tool cursor|claude|codex|antigravity|grok` picks one, and `--global` writes to your home directory instead. Cursor also gets a project rule. `hooks on` takes `claude` or `codex`. Skip it if you installed the Claude Code plugin, which carries the same hook, or every finding prints twice. There is no npm package yet, so `npx floorcraft` does not work.
+`install` copies `skills/floorcraft` into every host folder by default. `--tool cursor|claude|codex|antigravity|grok` picks one, and `--global` writes to your home directory instead. Cursor also gets a project rule. `hooks on` takes `claude` or `codex`. Skip it if you installed the Claude Code plugin, which carries the same hook, or every finding prints twice. The command line is also on npm: `npx floorcraft detect <paths>` runs the detector with no clone.
 
 Then ask the agent:
 
