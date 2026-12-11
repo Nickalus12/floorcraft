@@ -426,6 +426,8 @@ const pairs = [
   ["figures", "FC-DATA-03"],
   ["covered", "FC-RENDER-10"],
   ["font", "FC-RENDER-11"],
+  ["text-spill", "FC-RENDER-04"],
+  ["text-cover", "FC-RENDER-04"],
 ];
 
 test("each rendered rule fires on its bad fixture and stays quiet on its good one", { skip, timeout: 280000 }, async () => {
@@ -459,6 +461,11 @@ test("each rendered rule fires on its bad fixture and stays quiet on its good on
     assert.match(fontFinding.detail, /^declared "Fcnotinstalled Grotesk", rendered "[^"]+"$/);
     assert.deepEqual(fontFinding.viewports, ["mobile", "tablet", "desktop"]);
     assert.equal(fontReport.targets.flatMap((target) => target.findings).filter((finding) => finding.id === "FC-RENDER-11").length, 1);
+    const detailsOf = (name) => JSON.parse(fs.readFileSync(path.join(out, name, "report.json"), "utf8")).targets.flatMap((target) => target.findings).filter((finding) => finding.id === "FC-RENDER-04").map((finding) => `${finding.selector} ${finding.detail}`);
+    const spilled = detailsOf("text-spill-bad");
+    assert.ok(spilled.some((line) => /div\.card:nth-of-type\(1\) spill: 1 text run inside extend up to 50px past its edge, first "6 of 14"$/.test(line)), spilled.join("\n"));
+    const hidden = detailsOf("text-cover-bad");
+    assert.ok(hidden.some((line) => / covered: 1 text run covered by \S.*div\.card:nth-of-type\(2\), first "On track"$/.test(line)), hidden.join("\n"));
     const waivedDir = path.join(out, "waive");
     fs.mkdirSync(waivedDir);
     fs.copyFileSync(path.join(fixtures, "target-size-bad.html"), path.join(waivedDir, "page.html"));

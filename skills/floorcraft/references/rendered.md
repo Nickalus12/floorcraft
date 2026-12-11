@@ -80,7 +80,7 @@ The selector is a short path of up to four ancestors. The detail carries the num
 | `FC-RENDER-01` | floor | axe color-contrast, WCAG 2 AA. A ratio under 1.5 adds `severity: near-invisible` to the detail. |
 | `FC-RENDER-02` | floor | Tab through the first 10 stops. No outline, shadow, border, background, color, or underline change on focus. |
 | `FC-RENDER-03` | reflex | The document is wider than the viewport. The detail names the widest elements. |
-| `FC-RENDER-04` | reflex | Text clipped by `overflow: hidden` without an ellipsis, text that spills its box, text drawn over other text. |
+| `FC-RENDER-04` | reflex | Text clipped by `overflow: hidden` without an ellipsis, text that spills its box, text drawn over other text. Also text that runs more than 2px past the side of an ancestor that paints a background, side border or shadow (one finding per box), and text with a sample point under an unrelated element that paints (one finding per covering element). The covered test scrolls the whole page. It skips covers that are fixed or sticky, text with `pointer-events: none`, and boxes moved by absolute position, a transform or a negative margin. |
 | `FC-RENDER-05` | reflex | Every viewport. Target under 24 by 24 CSS pixels (WCAG 2.5.8) with another target inside a 24px circle around it. Exceptions that pass: inline in running text, a default checkbox or radio, and enough spacing. A wrapping label counts as part of an input. Equivalent and essential targets cannot be detected, so waive them. |
 | `FC-RENDER-06` | reflex | An animation is still running after load under reduced motion. |
 | `FC-RENDER-07` | reflex | `console.error` or an uncaught exception. |
@@ -127,6 +127,8 @@ Each pair under `fixtures/render/` has one page that fires the rule and one that
 | `hover-bad.html`, `hover-good.html` | FC-MOTION-05 |
 | `figures-bad.html`, `figures-good.html` | FC-DATA-03 |
 | `covered-bad.html`, `covered-good.html` | FC-RENDER-10 |
+| `text-spill-bad.html`, `text-spill-good.html` | FC-RENDER-04, a row wider than its painted card |
+| `text-cover-bad.html`, `text-cover-good.html` | FC-RENDER-04, text under the next card; the passing page has a stretched link, a floating label, a caption over a picture and a sticky bar |
 | `font-bad.html`, `font-good.html` | FC-RENDER-11 |
 | `font-broken-face-bad.html` | FC-RENDER-11, a `@font-face` whose file fails to load |
 | `font-loaded-good.html` | FC-RENDER-11, a face from a working `@font-face` passes |

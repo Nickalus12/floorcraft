@@ -6,7 +6,7 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import { patterns } from "../catalog/entries.mjs";
 import { renderRules, renderFallbacks } from "../catalog/render-rules.mjs";
 import { loadDesignContext } from "./design-context.mjs";
-import { focusSnapshot, probe } from "./render/probes.mjs";
+import { focusSnapshot, probe, textCoverProbe } from "./render/probes.mjs";
 
 export const VIEWPORTS = {
   mobile: { name: "mobile", width: 375, height: 812 },
@@ -1112,6 +1112,7 @@ async function auditPage(browser, deps, url, viewport, outDir, slug) {
       findings.push(...repeatedFigureFindings(deep.figures));
     }
     findings.push(...coveredFindings(await page.evaluate(coveredProbe)));
+    findings.push(...clippedFindings(await page.evaluate(textCoverProbe, raw.clipped.map((item) => item.selector))));
     findings.push(...fontFindings(await fontProbe(page)));
     findings.push(...consoleFindings(consoleEntries));
 

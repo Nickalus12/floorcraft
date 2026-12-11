@@ -38,8 +38,8 @@ The before page is twelve identical bordered cards on a dark background. The aft
 | --- | --- | --- |
 | Source findings | 1 floor, 3 reflex | 0 floor, 0 reflex |
 | Source rules | `FC-TYPE-01` 2, `FC-COLOR-03` 1, `FC-TYPE-02` 1 | none |
-| Rendered findings, three widths | 18 floor, 1 reflex, 4 finish | 0 floor, 0 reflex, 0 finish |
-| Rendered rules | `FC-RENDER-01` 18, `FC-DATA-03` 4, `FC-RENDER-11` 1 | none |
+| Rendered findings, three widths | 18 floor, 1 reflex, 4 finish | 0 floor, 7 reflex, 0 finish |
+| Rendered rules | `FC-RENDER-01` 18, `FC-DATA-03` 4, `FC-RENDER-11` 1 | `FC-RENDER-04` 7 |
 | Largest text to body text, desktop | 2.01 | 2.67 |
 | Graphic elements, desktop | 0 | 12 |
 | Outlined boxes, desktop | 12 | 0 |
@@ -65,7 +65,7 @@ Rejected: (1) Dark control-room page with phosphor green and amber on near black
 
 ## Left open
 
-- At phone width the two-column tank grid is wider than its column and the right edge of the text is cut off. Neither check reports it.
+- At phone width the two-column tank grid is wider than its column and the right edge of the text is cut off. Neither check reported it when the page was built. `FC-RENDER-04` was extended afterwards and now reports it. The page is left as built.
 - The judge marked `FC-CHROME-05` as not met: status wording appears in the day column and again in each tank cell. It left `FC-STATE-01`, `FC-JUDGE-02` and `FC-JUDGE-04` unsure.
 - Largest text to body text is 2.67, above the range the skill gives for an admin screen.
 - The log dialog and the empty and error states were not rendered.

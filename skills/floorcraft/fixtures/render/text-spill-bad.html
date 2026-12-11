@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- floorcraft-corpus -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text past a card edge, failing</title>
+<style>
+body { margin: 0; padding: 16px; color: #1b1f24; background: #ffffff; font-family: system-ui, sans-serif; }
+a { color: #1a4fd6; }
+a:focus-visible, input:focus-visible { outline: 2px solid #1a4fd6; outline-offset: 2px; }
+.grid { display: grid; gap: 12px; }
+.card { width: 160px; background: #fde6e2; padding: 10px; }
+.row { display: flex; justify-content: space-between; gap: 12px; width: 220px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tanks</h1>
+<div class="grid">
+<div class="card"><div class="row"><span>Day</span><span>6 of 14</span></div></div>
+<div class="card"><div class="row"><span>Day</span><span>9 of 14</span></div></div>
+</div>
+</main>
+</body>
+</html>

@@ -120,7 +120,7 @@ Source counts are from `floorcraft detect`. Rendered counts are from `floorcraft
 | Example | Surface | Source, before | Source, after | Rendered, before | Rendered, after |
 | --- | --- | --- | --- | --- | --- |
 | [Vet clinic schedule](vet-clinic-schedule/README.md) | Admin | 0 floor, 12 reflex | 0 floor, 0 reflex | 30 floor, 0 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
-| [Brewery cellar](brewery-cellar/README.md) | Admin | 1 floor, 3 reflex | 0 floor, 0 reflex | 18 floor, 1 reflex, 4 finish | 0 floor, 0 reflex, 0 finish |
+| [Brewery cellar](brewery-cellar/README.md) | Admin | 1 floor, 3 reflex | 0 floor, 0 reflex | 18 floor, 1 reflex, 4 finish | 0 floor, 7 reflex, 0 finish |
 | [Library holds desk](library-holds/README.md) | Admin | 0 floor, 7 reflex | 0 floor, 0 reflex | 0 floor, 1 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 | [Climbing gym pricing](climbing-gym-pricing/README.md) | Marketing | 0 floor, 14 reflex | 0 floor, 0 reflex | 6 floor, 9 reflex, 3 finish | 0 floor, 0 reflex, 0 finish |
 | [Tool library landing page](tool-library-landing/README.md) | Marketing | 0 floor, 6 reflex | 0 floor, 0 reflex | 6 floor, 2 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
@@ -128,21 +128,21 @@ Source counts are from `floorcraft detect`. Rendered counts are from `floorcraft
 | [Observing log](observing-log/README.md) | Product | 0 floor, 3 reflex | 0 floor, 0 reflex | 30 floor, 6 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 | [Race registration](race-registration/README.md) | Product | 0 floor, 6 reflex | 0 floor, 0 reflex | 0 floor, 1 reflex, 0 finish | 0 floor, 0 reflex, 0 finish |
 
-Across the eight pairs the before pages have 57 source findings and 123 rendered findings. The after pages have 0 and 0.
+Across the eight pairs the before pages have 57 source findings and 123 rendered findings. The after pages have 0 and 7.
 
 ## What this does not show
 
 - These are examples, not a benchmark. Eight pairs, one run each, one model.
 - The after agents ran the checks on their own work, so low after counts are expected. The counts show the checks were satisfied, not that the page is good.
-- A clean count is not a clean page. The brewery page reports nothing and still cuts off text at phone width, where its two-column tank grid is wider than the column it sits in. Its agent did not catch it in the look pass, and it is left as built.
+- A clean count is not a clean page. When this set was built the brewery page reported nothing and still cut off text at phone width, where its two-column tank grid is wider than the column it sits in. Its agent did not catch it in the look pass. `FC-RENDER-04` was extended afterwards to report text that runs past its card or sits under the next one, which is why that page now has rendered findings. The page is left as built.
+- A model reviewer graded the first screens against shipped products of the same kind: about 6 of 10 for the previous set and 6.4 for this one, from 5.5 to 7.5, with two pages lower than before. One reviewer run each, so the gap is inside the noise. The habits it named last time are gone and it named new ones, the shared typeface and hue above among them.
+- A separate design linter flagged tight padding on the climbing, tool library and race registration pages. Nothing was changed in response, because the pages are specimens.
 - The runs converged without seeing each other. Five of the eight pages use Atkinson Hyperlegible Next and four chose a green palette. Each choice has a reason in its direction, and the set still reads as one hand.
 - The judge is the same model grading itself. Each example lists the rubrics it scored low or left unanswered.
 - The before pages are not bad pages. Several are tidy and usable. The difference is mostly a typeface that renders, a color plan, and one drawn element that belongs to the product and carries its data.
 - The rendered audit loads the page and measures it. It does not click through flows, so forms, dialogs and filters were not exercised.
 - `FC-RENDER-11` depends on the fonts installed where the audit ran, which was a Linux machine. Its five hits on the before pages are Georgia, Trebuchet MS, Palatino Linotype and Segoe UI, faces that ship with Windows or macOS. A visitor on Linux or Android sees the fallback, but on Windows several of those hits would not fire.
 - The four advisory metrics are counts. The graphic count misses elements drawn with CSS, which is why the vet schedule and the race registration show 0 with a timeline and a bib on them.
-- A model reviewer graded the first screens against shipped products of the same kind: about 6 of 10 for the previous set and 6.4 for this one, from 5.5 to 7.5, with two pages lower than before. One reviewer run each, so the gap is inside the noise. The habits it named last time are gone and it named new ones, the shared typeface and hue above among them.
-- A separate design linter flagged tight padding on the climbing, tool library and race registration pages. Nothing was changed in response, because the pages are specimens.
 - Nobody outside this project has reviewed these pages. Whether an after page looks better is a judgment you can make from the screenshots.
 
 ## Typefaces

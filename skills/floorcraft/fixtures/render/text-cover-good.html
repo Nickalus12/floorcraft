@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- floorcraft-corpus -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text under a neighbor, passing</title>
+<style>
+body { margin: 0; padding: 16px; color: #1b1f24; background: #ffffff; font-family: system-ui, sans-serif; }
+a { color: #1a4fd6; }
+a:focus-visible, input:focus-visible { outline: 2px solid #1a4fd6; outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 10; padding: 12px 0; background: #ffffff; }
+.card { position: relative; max-width: 320px; margin-bottom: 16px; padding: 12px; border: 1px solid #c8ced6; }
+.card a::after { content: ""; position: absolute; inset: 0; }
+.field { position: relative; max-width: 320px; margin-bottom: 16px; }
+.field label { position: absolute; top: 4px; left: 10px; font-size: 12px; pointer-events: none; }
+.field input { box-sizing: border-box; width: 100%; padding: 22px 10px 6px; border: 1px solid #5b6470; background: #ffffff; font: inherit; }
+.photo { position: relative; max-width: 320px; }
+.photo div { height: 120px; background: #1b1f24; }
+.photo p { position: absolute; left: 12px; bottom: 0; color: #ffffff; }
+.tall { height: 1400px; }
+</style>
+</head>
+<body>
+<header><strong>Cellar</strong></header>
+<main>
+<h1>Tanks</h1>
+<div class="card"><h2><a href="#fv-01">FV-01</a></h2><p>Pale ale, day 6 of 14, on track.</p></div>
+<div class="field"><label for="find">Find a tank</label><input id="find" type="text"></div>
+<div class="photo"><div></div><p>Brewhouse floor</p></div>
+<div class="tall"><p>Readings below the first screen scroll under the sticky bar.</p></div>
+<p id="fv-01">Last line of the page.</p>
+</main>
+</body>
+</html>
