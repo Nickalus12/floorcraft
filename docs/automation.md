@@ -48,8 +48,8 @@ Every action is pinned to a full commit SHA. The workflow files carry no version
 | `actions/labeler` | v7.0.0 | `bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13` |
 | `actions/first-interaction` | v3.1.0 | `1c4688942c71f71d4f5502a26ea67c331730fa4d` |
 | `actions/stale` | v11.0.0 | `4391f3da665fdf50b6810c1a66712fb9ba21aa93` |
-| `googleapis/release-please-action` | v5.0.0 | `45996ed1f6d02564a971a2fa1b5860e934307cf7` |
-| `anthropics/claude-code-action` | v1.0.296 (same commit as `v1`) | `d305b0f28abc435c6c13fb5a49abec683fbfc74f` |
+| `googleapis/release-please-action` | v5.0.2 | `668c1de704f17c706ec89857d41bc761a4835d9a` |
+| `anthropics/claude-code-action` | v1.0.298 (same commit as `v1`) | `bbf0250c9672175517039bce8e01e0ec1dfc7b23` |
 
 The repository setting `sha_pinning_required` makes GitHub refuse any workflow that uses an unpinned action.
 

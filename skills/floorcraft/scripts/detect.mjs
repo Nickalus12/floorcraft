@@ -11,7 +11,7 @@ import { scanForms } from "./ast/forms.mjs";
 import { isCardLine } from "./ast/shared.mjs";
 import { scanText } from "./ast/text.mjs";
 import { collectDefinitions, fromDesign, mergeTokens } from "./ast/tokens.mjs";
-import { loadDesignContext } from "./design-context.mjs";
+import { loadDesignContext, normalizeHex, tokenColorSet } from "./design-context.mjs";
 
 const CODE_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".js", ".mjs", ".cjs", ".ts"]);
 const CORPUS_MARKER = "floorcraft-corpus";
@@ -31,8 +31,8 @@ const GRADIENT = /bg-gradient-to-|linear-gradient|radial-gradient/;
 
 const STRICT_SEGMENTS = new Set(["__tests__", "__mocks__", "__fixtures__"]);
 const STRICT_BASENAME = /(?:\.(?:test|spec|stories|story)\.[^./]+$|^test-utils\.[^/]+$)/;
-const LOOSE_SEGMENTS = new Set(["test", "tests", "spec", "fixture", "fixtures", "mock", "mocks", "e2e", "stories", "cypress", "playwright", "testing", ".storybook"]);
-const LOOSE_BASENAME = /^(?:mocks?(?:[-_]data)?\.[^./]+|mock[A-Z][^/]*)$/;
+const LOOSE_SEGMENTS = new Set(["test", "tests", "spec", "fixture", "fixtures", "mock", "mocks", "e2e", "stories", "cypress", "playwright", "testing", ".storybook", "seed", "seeds"]);
+const LOOSE_BASENAME = /^(?:mocks?(?:[-_]data)?\.[^./]+|mock[A-Z][^/]*|seed\.[^./]+|[^/]+\.seed\.[^./]+)$/;
 
 function splitPath(file) {
   const parts = file.split(/[\\/]+/).filter(Boolean);
@@ -101,15 +101,25 @@ function isAdminPath(filePath) {
   return /admin|dashboard/i.test(filePath.replaceAll("\\", "/"));
 }
 
-function fontAllowed(line, allowFonts) {
-  if (allowFonts.some((font) => new RegExp(`\\b${font}\\b`, "i").test(line) && /floorcraft-allow-font/i.test(line))) {
-    return true;
+function mentionsDefaultFont(line) {
+  return /font-family:[^;}]*\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b|font-\[['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]\]|['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]/.test(line);
+}
+
+function unallowedDefaultFont(line, allowedFonts) {
+  for (const match of line.matchAll(/\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b/g)) {
+    if (!allowedFonts.has(match[1].toLowerCase())) return true;
   }
   return false;
 }
 
-function mentionsDefaultFont(line) {
-  return /font-family:[^;}]*\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b|font-\[['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]\]|['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]/.test(line);
+function hasDisallowedBlackWhite(line, allowedColors) {
+  let found = false;
+  for (const match of line.matchAll(/#(?:fff|ffffff|000|000000)\b/gi)) {
+    found = true;
+    const hex = normalizeHex(match[0]);
+    if (!hex || !allowedColors.has(hex)) return true;
+  }
+  return found && allowedColors.size === 0;
 }
 
 function tagAt(source, start) {
@@ -123,10 +133,11 @@ function tagAt(source, start) {
   return source.slice(start);
 }
 
-function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), original = source, tokens = new Map() } = {}) {
+function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), original = source, tokens = new Map(), allowedColors = new Set() } = {}) {
   const findings = [];
   const lines = source.split(/\r?\n/);
   const originalLines = original.split(/\r?\n/);
+  const allowedFonts = new Set(allowFonts.map((font) => font.toLowerCase()));
   const tokenFile = isTokenFile(filePath, source);
   const admin = isAdminPath(filePath);
   const uses = {
@@ -175,7 +186,7 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     if (/backdrop-blur|backdrop-filter:\s*blur/.test(line) && /bg-(?:white|black|slate|neutral)\/|bg-opacity-|rgba\(/.test(line)) {
       add("FC-COLOR-02", lineNo, line);
     }
-    if (!tokenFile && /#(?:fff|ffffff|000|000000)\b/i.test(line) && !/--[\w-]+\s*:/.test(line) && !/mask-image/.test(line) && !(/gradient\(/.test(line) && /transparent/.test(line))) {
+    if (!tokenFile && /#(?:fff|ffffff|000|000000)\b/i.test(line) && !/--[\w-]+\s*:/.test(line) && !/mask-image/.test(line) && !(/gradient\(/.test(line) && /transparent/.test(line)) && hasDisallowedBlackWhite(line, allowedColors)) {
       add("FC-COLOR-03", lineNo, line);
     }
     if (/\b(?:bg|text|border|from|to|ring)-(?:indigo|violet)-[4-7]00\b/.test(line)) add("FC-COLOR-05", lineNo, line);
@@ -197,14 +208,8 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     if (PLACEHOLDER.test(line) || METRIC_DELTA.test(line) || (!corpusFile && SAMPLE_NAMES.test(line))) add("FC-HONEST-01", lineNo, line);
     if (BUZZ.test(line)) add("FC-COPY-01", lineNo, line);
     if (/\b(?:Learn more|Get started)\b/.test(line)) add("FC-COPY-03", lineNo, line);
-    if (/<h[1-3]\b[^>]*>[^<]*<\/h[1-3]>/.test(line) && (/<em\b|<i\b/.test(line) || /italic/.test(line) || /text-(?:indigo|violet|purple|pink|amber|orange|emerald|lime)-/.test(line))) {
-      add("FC-TYPE-02", lineNo, line);
-    }
-    if (!fontFace.has(lineNo) && mentionsDefaultFont(line) && !fontAllowed(line, allowFonts) && !allowFonts.some((font) => new RegExp(`\\b${font}\\b`, "i").test(line) && allowFonts.includes(font))) {
-      const named = line.match(/\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b/);
-      if (named && !allowFonts.some((font) => font.toLowerCase() === named[1].toLowerCase())) {
-        add("FC-TYPE-03", lineNo, line);
-      }
+    if (!fontFace.has(lineNo) && mentionsDefaultFont(line) && unallowedDefaultFont(line, allowedFonts)) {
+      add("FC-TYPE-03", lineNo, line);
     }
     if (/→|&rarr;|->/.test(line) && /\b(?:Learn more|Get started|Read more|Continue|Submit)\b/.test(line)) {
       add("FC-CHROME-01", lineNo, line);
@@ -253,13 +258,14 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     if (!findings.some((found) => found.id === form.id && found.line === form.line)) add(form.id, form.line, lines[form.line - 1] ?? "");
   }
 
-  const headingRe = /<h[1-3]\b[\s\S]*?<\/h[1-3]>/g;
+  const headingRe = /<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g;
   for (const match of source.matchAll(headingRe)) {
-    const block = match[0];
-    const emphasized = /<em\b|<i\b/.test(block) || /italic/.test(block) || /text-(?:indigo|violet|purple|pink|amber|orange|emerald|lime)-/.test(block);
-    if (!emphasized) continue;
-    const inner = block.search(/<em\b|<i\b|italic|text-(?:indigo|violet|purple|pink|amber|orange|emerald|lime)-/);
-    add("FC-TYPE-02", lineNumberAt(source, match.index + Math.max(inner, 0)), block.split(/\r?\n/).pop() ?? block);
+    const inner = match[2];
+    const emphasis = /<em\b|<i\b(?![^>]*\/>)|<[a-z][^>]*\b(?:italic|text-(?:indigo|violet|purple|pink|amber|orange|emerald|lime)-)/i.exec(inner);
+    if (!emphasis) continue;
+    const offset = match[0].indexOf(inner) + emphasis.index;
+    const at = lineNumberAt(source, match.index + offset);
+    add("FC-TYPE-02", at, lines[at - 1] ?? match[0]);
   }
 
   const buttonRe = /<(button|Button|IconButton)\b[\s\S]*?<\/\1>/g;
@@ -398,9 +404,10 @@ export function lintSource(source, filePath, context = { allowFonts: [], waived:
   const test = /\.(?:test|spec)\.[a-z]+$/.test(filePath);
   const analysis = engine !== "regex" && astEngine.available ? astEngine.analyze(source, filePath, { test }) : null;
   const tokens = mergeTokens(context.tokens, collectDefinitions(source));
+  const allowedColors = context.allowedColors ?? tokenColorSet(context.tokens);
   const raw = analysis
-    ? [...collectLineFindings(analysis.masked, filePath, context.allowFonts, { skip: analysis.handled, original: source, tokens }), ...structuralFindings(analysis, source, filePath)]
-    : collectLineFindings(source, filePath, context.allowFonts, { tokens });
+    ? [...collectLineFindings(analysis.masked, filePath, context.allowFonts, { skip: analysis.handled, original: source, tokens, allowedColors }), ...structuralFindings(analysis, source, filePath)]
+    : collectLineFindings(source, filePath, context.allowFonts, { tokens, allowedColors });
   const ignores = collectIgnores(source);
   const fileIds = new Set(ignores.filter((ignore) => ignore.file).map((ignore) => ignore.id));
   const waived = (finding) => finding.tier !== "floor" && context.waived.has(finding.id);
@@ -500,7 +507,7 @@ export function lintPaths(targets, { reportUnusedIgnores = false, root = process
     const dir = path.dirname(file);
     if (!contexts.has(dir)) {
       const base = loadDesignContext(dir);
-      contexts.set(dir, { ...base, tokens: mergeTokens(fromDesign(extraTokens), fromDesign(base.tokens), scanTokens) });
+      contexts.set(dir, { ...base, allowedColors: tokenColorSet(base.tokens), tokens: mergeTokens(fromDesign(extraTokens), fromDesign(base.tokens), scanTokens) });
     }
     const result = lintSource(source, path.relative(root, file) || file, contexts.get(dir), { engine });
     findings.push(...result.findings);
@@ -549,7 +556,7 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     const arg = argv[i];
     if (arg === "--engine") engine = argv[++i] ?? "";
     else if (arg.startsWith("--engine=")) engine = arg.slice("--engine=".length);
-    else if (arg.startsWith("--")) flags.add(arg);
+    else if (arg.startsWith("--") || arg === "-h") flags.add(arg);
     else targets.push(arg);
   }
   if (!ENGINES.has(engine)) {
@@ -611,7 +618,7 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
   return 0;
 }
 
-const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   process.exitCode = runCli();
 }

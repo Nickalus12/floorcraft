@@ -6,6 +6,39 @@ import { fileURLToPath } from "node:url";
 const UI_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte"]);
 const PATCH_FILE = /^\*\*\* (?:Add|Update) File: (.+?)\s*$/gm;
 const MAX_REPORT = 40;
+const TOKEN_CANDIDATES = [
+  "globals.css",
+  "tokens.css",
+  "theme.css",
+  "variables.css",
+  "src/globals.css",
+  "src/index.css",
+  "src/app/globals.css",
+  "app/globals.css",
+  "styles/globals.css",
+  "styles/tokens.css",
+  "src/styles/globals.css",
+  "src/styles/tokens.css",
+];
+
+function projectTokenFiles(cwd) {
+  const found = new Set();
+  try {
+    const componentsPath = path.join(cwd, "components.json");
+    if (fs.existsSync(componentsPath)) {
+      const css = JSON.parse(fs.readFileSync(componentsPath, "utf8"))?.tailwind?.css;
+      if (typeof css === "string" && css.trim()) {
+        const resolved = path.resolve(cwd, css);
+        if (fs.existsSync(resolved)) found.add(resolved);
+      }
+    }
+  } catch {}
+  for (const rel of TOKEN_CANDIDATES) {
+    const full = path.join(cwd, rel);
+    if (fs.existsSync(full)) found.add(full);
+  }
+  return [...found];
+}
 
 export function isUiPath(file) {
   if (typeof file !== "string" || !file) return false;
@@ -51,10 +84,19 @@ export async function evaluate(raw) {
   if (!parsed) return null;
   const files = parsed.files.filter((file) => isUiPath(file) && fs.existsSync(file));
   if (!files.length) return null;
-  const { isStrictExcludedPath, lintPaths } = await import("./detect.mjs");
+  const [{ isStrictExcludedPath, lintPaths }, { collectDefinitions }] = await Promise.all([
+    import("./detect.mjs"),
+    import("./ast/tokens.mjs"),
+  ]);
   const scanned = files.filter((file) => !isStrictExcludedPath(path.relative(parsed.cwd, file)));
   if (!scanned.length) return null;
-  const result = lintPaths(scanned, { root: parsed.cwd, direct: true });
+  const projectTokens = new Map();
+  for (const tokenFile of projectTokenFiles(parsed.cwd)) {
+    try {
+      for (const [name, value] of collectDefinitions(fs.readFileSync(tokenFile, "utf8"))) projectTokens.set(name, value);
+    } catch {}
+  }
+  const result = lintPaths(scanned, { root: parsed.cwd, direct: true, tokens: projectTokens.size ? projectTokens : undefined });
   const floor = result.findings.filter((finding) => finding.tier === "floor");
   const reflex = result.findings.filter((finding) => finding.tier !== "floor");
   if (!floor.length && !reflex.length) return null;
@@ -95,7 +137,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
   return 0;
 }
 
-const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   runCli().then((code) => {
     process.exitCode = code;

@@ -197,11 +197,11 @@ test("strict and loose exclusions split unambiguous names from ambiguous ones", 
   for (const file of ["app/fixtures/page.tsx", "app/(lab)/tests/[id]/page.tsx", "src/features/e2e/KeyBadge.tsx", "ui/Card-preview.tsx", "app/preview/page.tsx", "src/mock-interview/page.tsx", "src/components/mock-ups.tsx"]) {
     assert.equal(isStrictExcludedPath(file), false, file);
   }
-  for (const file of ["app/fixtures/orders.ts", "src/mocks/handlers.ts", "src/mockData.ts", "spec/a.ts", "src/fixture/a.ts", "src/mock/a.ts", "cypress/support/a.ts", "src/testing/a.ts", "src/stories/Button.tsx", "playwright/a.ts", "e2e/a.ts", "tests/a.ts", ".storybook/preview.tsx"]) {
+  for (const file of ["app/fixtures/orders.ts", "src/mocks/handlers.ts", "src/mockData.ts", "spec/a.ts", "src/fixture/a.ts", "src/mock/a.ts", "cypress/support/a.ts", "src/testing/a.ts", "src/stories/Button.tsx", "playwright/a.ts", "e2e/a.ts", "tests/a.ts", ".storybook/preview.tsx", "seed/data.tsx", "db/seeds/users.ts", "src/users.seed.ts", "src/seed.ts"]) {
     assert.equal(isLooseExcludedPath(file), true, file);
     assert.equal(isExcludedPath(file), true, file);
   }
-  for (const file of ["src/testimonials/Quote.tsx", "src/Latest.tsx", "app/contest/page.tsx", "src/mockup-shell/Frame.tsx", "src/EmailPreview.tsx", "ui/Card-preview.tsx", "app/preview/page.tsx", "src/MockupCard.tsx"]) {
+  for (const file of ["src/testimonials/Quote.tsx", "src/Latest.tsx", "app/contest/page.tsx", "src/mockup-shell/Frame.tsx", "src/EmailPreview.tsx", "ui/Card-preview.tsx", "app/preview/page.tsx", "src/MockupCard.tsx", "seedling/Card.tsx", "src/seedlings/Tree.tsx"]) {
     assert.equal(isExcludedPath(file), false, file);
   }
 });
@@ -628,4 +628,32 @@ test("the slop fixture trips the new rules and the retired rule is gone", () => 
   const ids = new Set(lintPaths([path.join(fixtures, "slop-admin.tsx")], { root }).findings.map((finding) => finding.id));
   for (const id of [...NEW_IDS, "FC-MOTION-05", "FC-STRUCT-05", "FC-HONEST-01"]) assert.ok(ids.has(id), id);
   assert.ok(!ids.has("FC-STRUCT-02"));
+});
+
+test("DESIGN.md color tokens exempt matching hex values from FC-COLOR-03", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fc-color-tokens-"));
+  try {
+    fs.writeFileSync(path.join(dir, "DESIGN.md"), "---\nversion: alpha\nname: Mono\ncolors:\n  surface: \"#ffffff\"\n---\n");
+    fs.writeFileSync(path.join(dir, "Card.tsx"), `export const C = () => <div style={{ background: "#fff", color: "#000" }}>x</div>;\n`);
+    const hits = lintPaths([path.join(dir, "Card.tsx")], { root: dir }).findings.filter((finding) => finding.id === "FC-COLOR-03");
+    assert.equal(hits.length, 1);
+    fs.writeFileSync(path.join(dir, "PureWhite.tsx"), `export const W = () => <div style={{ background: "#fff" }}>x</div>;\n`);
+    const clean = lintPaths([path.join(dir, "PureWhite.tsx")], { root: dir }).findings.filter((finding) => finding.id === "FC-COLOR-03");
+    assert.equal(clean.length, 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("FC-TYPE-03 handles allowFonts metacharacters and checks every default font on a line", () => {
+  const context = { allowFonts: ["Inter", "Font (Pro)+"], waived: new Set() };
+  assert.deepEqual(idsOf(`body { font-family: "Inter", sans-serif; }`, "a.css", context), []);
+  assert.deepEqual(idsOf(`body { font-family: "Inter", "Roboto", sans-serif; }`, "a.css", context), ["FC-TYPE-03"]);
+});
+
+test("FC-TYPE-02 does not double-report or flag a whole italic heading", () => {
+  for (const engine of ENGINES) {
+    assert.deepEqual(lintSource(`<h1 className="italic">Quarterly report</h1>`, "a.tsx", bare, { engine }).findings.map((finding) => finding.id), [], engine);
+    assert.deepEqual(lintSource(`<h1>Ship <em>faster</em> today</h1>`, "a.tsx", bare, { engine }).findings.map((finding) => finding.id), ["FC-TYPE-02"], engine);
+  }
 });

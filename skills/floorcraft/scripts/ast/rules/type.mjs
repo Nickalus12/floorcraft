@@ -11,7 +11,7 @@ export function emphasizedHeadings(ctx) {
   const out = [];
   for (const heading of elements(ctx.tree.root)) {
     if (heading.kind !== "jsx_element" || !HEADINGS.has(tagName(heading))) continue;
-    let hit = classTokens(heading).includes("italic") ? heading : null;
+    let hit = null;
     for (const inner of elements(heading)) {
       if (hit) break;
       const name = tagName(inner);

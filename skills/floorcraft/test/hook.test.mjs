@@ -130,3 +130,13 @@ test("the script run as a process reads stdin and exits 0", () => {
   assert.equal(quiet.status, 0);
   assert.equal(quiet.stdout, "");
 });
+
+test("hook resolves CSS custom property tokens from project stylesheets", async () => {
+  const dir = tempDir();
+  fs.mkdirSync(path.join(dir, "src"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "src", "globals.css"), ":root { --radius-chip: 9999px; }\n");
+  const file = path.join(dir, "src", "Filter.tsx");
+  fs.writeFileSync(file, 'export const F = () => <button className="rounded-[var(--radius-chip)]">Open</button>;\n');
+  const out = await evaluate(writePayload(dir, file));
+  assert.ok(out?.hookSpecificOutput?.additionalContext?.includes("FC-RADIUS-01"));
+});

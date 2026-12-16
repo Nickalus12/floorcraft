@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -494,6 +495,64 @@ test("advisory metrics match a fixture with known values", { skip, timeout: 1200
     assert.equal(metrics.shadowedBoxes, 1);
     assert.equal(metrics.graphicCount, 1);
   } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("finish-only findings exit 0 while floor and reflex exit 2", { skip, timeout: 120000 }, async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "fc-render-finish-"));
+  const io = { log() {}, error() {}, cwd: process.cwd() };
+  try {
+    const code = await runCli([path.join(fixtures, "figures-bad.html"), "--out", out, "--viewports", "desktop"], io);
+    const report = JSON.parse(fs.readFileSync(path.join(out, "report.json"), "utf8"));
+    const findings = report.targets.flatMap((target) => target.findings);
+    assert.ok(findings.some((finding) => finding.id === "FC-DATA-03" && finding.tier === "finish"));
+    assert.equal(findings.every((finding) => finding.tier === "finish"), true);
+    assert.equal(code, 0);
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("runCli resolves --routes over local files and http and writes matching --json stdout", { skip, timeout: 120000 }, async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "fc-render-routes-"));
+  const cleanHtml = fs.readFileSync(path.join(fixtures, "clean.html"), "utf8");
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(cleanHtml);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  try {
+    const fileRoutes = path.join(out, "file-routes.txt");
+    fs.writeFileSync(fileRoutes, `# local fixture routes\n${path.join(fixtures, "clean.html")}\n`);
+    const fileOut = [];
+    const fileCode = await runCli(["--routes", fileRoutes, "--out", path.join(out, "file-out"), "--viewports", "desktop", "--json"], {
+      log: (line) => fileOut.push(line),
+      error() {},
+      cwd: process.cwd(),
+    });
+    assert.equal(fileCode, 0);
+    const fileJson = JSON.parse(fileOut.join("\n"));
+    const writtenFile = JSON.parse(fs.readFileSync(path.join(out, "file-out", "report.json"), "utf8"));
+    assert.deepEqual(fileJson, writtenFile);
+    assert.equal(fileJson.targets.length, 1);
+
+    const httpRoutes = path.join(out, "http-routes.json");
+    fs.writeFileSync(httpRoutes, JSON.stringify(["/invoices", { path: "/clients" }]));
+    const httpOut = [];
+    const httpCode = await runCli([`http://127.0.0.1:${port}/`, "--routes", httpRoutes, "--out", path.join(out, "http-out"), "--viewports", "desktop", "--json"], {
+      log: (line) => httpOut.push(line),
+      error() {},
+      cwd: process.cwd(),
+    });
+    assert.equal(httpCode, 0);
+    const httpJson = JSON.parse(httpOut.join("\n"));
+    const writtenHttp = JSON.parse(fs.readFileSync(path.join(out, "http-out", "report.json"), "utf8"));
+    assert.deepEqual(httpJson, writtenHttp);
+    assert.deepEqual(httpJson.targets.map((target) => new URL(target.url).pathname), ["/", "/invoices", "/clients"]);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
     fs.rmSync(out, { recursive: true, force: true });
   }
 });

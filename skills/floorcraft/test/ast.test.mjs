@@ -23,7 +23,7 @@ const keys = (file, engine) =>
 const CASES = [
   { file: "icon-button.tsx", regex: [], ast: ["FC-A11Y-02:5", "FC-A11Y-02:8"], why: "icons chosen by a conditional and an empty self-closing button" },
   { file: "comments-and-strings.tsx", regex: ["FC-A11Y-02:9", "FC-COPY-01:6", "FC-COPY-03:5", "FC-COPY-03:6", "FC-COPY-03:8", "FC-MOTION-01:3"], ast: [], why: "comments, errors, logs and test ids are not rendered" },
-  { file: "labels.tsx", regex: [], ast: ["FC-A11Y-04:13"], why: "a label in another component does not name this input" },
+  { file: "labels.tsx", regex: [], ast: ["FC-A11Y-04:13", "FC-A11Y-04:7"], why: "an unlabeled sibling input and an input in another component are both caught" },
   { file: "labels-attribute-text.tsx", regex: ["FC-A11Y-04:3"], ast: [], why: "a greater-than sign inside an attribute string" },
   { file: "clickable.tsx", regex: ["FC-A11Y-05:11"], ast: ["FC-A11Y-05:8"], why: "keyboard words inside a title string, and a greater-than sign in an attribute" },
   { file: "checkbox.tsx", regex: ["FC-A11Y-06:21", "FC-A11Y-06:9"], ast: ["FC-A11Y-06:9"], why: "a checkbox outside any table is not a row checkbox" },
@@ -32,7 +32,7 @@ const CASES = [
   { file: "delete-action-commented.tsx", regex: [], ast: ["FC-ACT-01:4"], why: "a comment about a dialog is not a dialog" },
   { file: "delete-action-example.tsx", regex: ["FC-ACT-01:3"], ast: [], why: "handler text inside a string is not a handler" },
   { file: "delete-action-local.tsx", regex: ["FC-ACT-01:7"], ast: [], why: "a client-only remove handler in a file that also fetches" },
-  { file: "heading-emphasis.tsx", regex: ["FC-COLOR-05:12", "FC-TYPE-02:10", "FC-TYPE-02:12", "FC-TYPE-02:5", "FC-TYPE-02:5", "FC-TYPE-02:7", "FC-TYPE-02:12"].sort(), ast: ["FC-COLOR-05:12", "FC-TYPE-02:10"], why: "a word in heading text, an icon font tag, and a plain colored heading" },
+  { file: "heading-emphasis.tsx", regex: ["FC-COLOR-05:12", "FC-TYPE-02:10"], ast: ["FC-COLOR-05:12", "FC-TYPE-02:10"], why: "a word in heading text, an icon font tag, and a plain colored heading" },
   { file: "reflex-negatives.tsx", regex: [], ast: [], why: "spread rings, fades, focus-visible patterns, font-face and figures are not tells" },
   {
     file: "reflex-positives.tsx",
@@ -145,4 +145,8 @@ test("measured false alarms stay fixed in the structural engine", { skip }, () =
   assert.deepEqual(ids(`const next = new Map(old);\nconst go = () => <button onClick={() => next.delete(id)}>Pin</button>;\nfetch("/x");`), []);
   assert.deepEqual(ids(`it("shows the row", () => {\n  const row = { name: "Jane Doe" };\n});`, "row.test.tsx"), ["FC-HONEST-01"]);
   assert.deepEqual(ids(`throw new Error("Jane Doe is missing");`), []);
+  assert.deepEqual(ids(`<h1 className="italic">Quarterly report</h1>`), []);
+  assert.deepEqual(ids(`function F() { return <form><label htmlFor="a">A</label><input id="a" /><input id="b" /></form>; }`), ["FC-A11Y-04"]);
+  assert.deepEqual(ids(`function F() { return <form><label>A<input /></label></form>; }`), []);
+  assert.deepEqual(ids(`function F() { const id = useId(); return <form><label htmlFor={id}>A</label><input id={id} /></form>; }`), []);
 });

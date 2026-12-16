@@ -40,8 +40,8 @@ node <skill>/scripts/render-audit.mjs http://localhost:3000 --routes routes.txt 
 
 | Exit | Meaning |
 |---|---|
-| 0 | No findings. |
-| 2 | Findings. |
+| 0 | No floor or reflex findings (finish findings may still be reported). |
+| 2 | One or more unwaived floor or reflex findings. |
 | 1 | A target did not load, a flag was wrong, or Playwright, axe-core, or Chromium is missing. |
 
 The page runs with `prefers-reduced-motion: reduce` emulated. Viewport sizes are emulated, not a mobile user agent. Pages that need a login are not handled. Point the command at a route that does not need one, or at saved html.

@@ -194,7 +194,7 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
   }
 }
 
-const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   runCli().then((code) => {
     process.exitCode = code;

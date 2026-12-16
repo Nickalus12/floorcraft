@@ -283,7 +283,7 @@ export function checkDesign(context) {
 export function runCli(argv = process.argv.slice(2), io = { log: console.log, error: console.error, cwd: process.cwd(), exit: process.exit }) {
   const flags = new Set(argv.filter((arg) => arg.startsWith("--")));
   const args = argv.filter((arg) => !arg.startsWith("--"));
-  if (flags.has("--help") || args[0] === "help") {
+  if (flags.has("--help") || args[0] === "help" || args.includes("-h")) {
     io.log("design-context.mjs check [dir]\n  --json");
     return 0;
   }
@@ -315,6 +315,6 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
   return problems.length ? 2 : 0;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
   process.exitCode = runCli();
 }

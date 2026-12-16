@@ -26,7 +26,19 @@ Move to step 2 when the screen needs a shell, table, filter bar, form or palette
 
 ### With the MCP server
 
-The shadcn MCP server searches, browses and installs from any registry in `components.json`. Check the host first: in Claude Code run `/mcp` and look for `shadcn` marked `Connected`. The tool names come from the host's list. Do not guess them.
+The shadcn MCP server searches, browses and installs from any registry in `components.json`. Check the host first: in Claude Code run `/mcp` and look for `shadcn` marked `Connected`. Verify the tool names against the host's list; hosts prefix MCP tools differently (for example `mcp__shadcn__<tool>`).
+
+Tools registered by `shadcn@4.24.1` (`packages/shadcn/src/mcp/index.ts`, checked 2026-12-16):
+
+| Tool | What it does |
+| --- | --- |
+| `get_project_registries` | Lists registries configured in `components.json` |
+| `list_items_in_registries` | Lists items from configured registries |
+| `search_items_in_registries` | Fuzzy-searches registries for components or blocks |
+| `view_items_in_registries` | Returns metadata, dependencies and file contents for items |
+| `get_item_examples_from_registries` | Finds usage examples and demo code (such as `table-demo`) |
+| `get_add_command_for_items` | Returns the `shadcn add` CLI command for selected items |
+| `get_audit_checklist` | Returns the post-generation verification checklist |
 
 If it is not configured and the user wants it, the setup is one command per client.
 

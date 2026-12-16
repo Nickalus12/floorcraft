@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -140,7 +140,49 @@ test("install leaves test, evals and fixtures out of every host copy", async () 
 
 test("help lists the new subcommands", async () => {
   const result = await run(["help"], tempDir());
-  for (const word of ["hooks on|off|status", "render", "judge", "design", "evals"]) assert.ok(result.out.includes(word));
+  for (const word of ["hooks on|off|status", "--engine auto|regex|ast", "--include-tests", "render", "judge", "design", "evals"]) assert.ok(result.out.includes(word), word);
+});
+
+test("subcommand --help forwards to each subcommand usage and exits 0", async () => {
+  const dir = tempDir();
+  const cases = [
+    [["detect", "--help"], /--engine auto\|regex\|ast/],
+    [["render", "--help"], /render-audit\.mjs/],
+    [["judge", "--help"], /judge\.mjs packet/],
+    [["design", "--help"], /design-context\.mjs check/],
+    [["evals", "--help"], /--dry-run \| --live/],
+  ];
+  for (const [argv, pattern] of cases) {
+    const result = await run(argv, dir);
+    assert.equal(result.code, 0, argv.join(" "));
+    assert.match(result.out, pattern, argv.join(" "));
+  }
+  const top = await run(["--help"], dir);
+  assert.equal(top.code, 0);
+  assert.match(top.out, /Usage/);
+});
+
+test("codex hook resolves from git root inside a git repository and falls back outside one", async () => {
+  const dir = tempDir();
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  const sub = path.join(dir, "packages", "web");
+  fs.mkdirSync(sub, { recursive: true });
+  const on = await run(["hooks", "on", "--tool", "codex"], dir);
+  assert.equal(on.code, 0, on.err);
+  const file = path.join(dir, ".codex", "hooks.json");
+  const entry = readJson(file).hooks.PostToolUse[0].hooks[0];
+  assert.equal(entry.command, 'node "$(git rev-parse --show-toplevel)/.agents/skills/floorcraft/scripts/hook.mjs"');
+  assert.ok(entry.commandWindows.includes("floorcraft/scripts/hook.mjs"));
+  const status = await run(["hooks", "status", "--tool", "codex"], dir);
+  assert.match(status.out, /^codex: on .*git root/m);
+  const target = path.join(sub, "Card.tsx");
+  fs.writeFileSync(target, 'export const C = () => <div className="bg-gradient-to-r from-purple-500 to-pink-500" />;\n');
+  const payload = JSON.stringify({ hook_event_name: "PostToolUse", tool_name: "Write", cwd: sub, tool_input: { file_path: target } });
+  const executed = spawnSync("sh", ["-c", entry.command], { cwd: sub, input: payload, encoding: "utf8" });
+  assert.equal(executed.status, 0, executed.stderr);
+  assert.equal(JSON.parse(executed.stdout).decision, "block");
+  await run(["hooks", "off", "--tool", "codex"], dir);
+  assert.equal(fs.existsSync(file), false);
 });
 
 test("the command runs when started through a symlink, as an installed bin is", () => {
