@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { checkDesign, fontFamilies, loadDesignContext, normalizeHex, parseYamlSubset, resolveToken, runCli, tokenColorSet } from "../scripts/design-context.mjs";
+import { checkDesign, fontFamilies, loadDesignContext, matchesScanPattern, normalizeHex, parseYamlSubset, resolveToken, runCli, tokenColorSet } from "../scripts/design-context.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixtures = path.join(here, "..", "fixtures", "designmd");
@@ -158,4 +158,23 @@ test("check --json is parseable", () => {
   const parsed = JSON.parse(result.out);
   assert.equal(parsed.source, "spec");
   assert.equal(parsed.problems.length, 2);
+});
+
+test("DESIGN.md scan include and exclude patterns parse and match paths", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fc-scan-"));
+  try {
+    fs.writeFileSync(
+      path.join(dir, "DESIGN.md"),
+      "---\nversion: alpha\nname: Lab\nscan:\n  include:\n    - app/tests/**\n  exclude:\n    - src/generated/**\n    - vendor/legacy.tsx\n---\n",
+    );
+    const ctx = loadDesignContext(dir);
+    assert.deepEqual(ctx.scan.include, ["app/tests/**"]);
+    assert.deepEqual(ctx.scan.exclude, ["src/generated/**", "vendor/legacy.tsx"]);
+    assert.equal(matchesScanPattern("app/tests/LabPage.tsx", "app/tests/**"), true);
+    assert.equal(matchesScanPattern("src/generated/ui/Table.tsx", "src/generated/**"), true);
+    assert.equal(matchesScanPattern("vendor/legacy.tsx", "vendor/legacy.tsx"), true);
+    assert.equal(matchesScanPattern("src/app/Page.tsx", "src/generated/**"), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

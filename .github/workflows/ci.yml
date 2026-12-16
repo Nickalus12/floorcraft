@@ -126,11 +126,14 @@ jobs:
           const pkg = read("package.json").version;
           const plugin = read(".claude-plugin/plugin.json").version;
           const market = read(".claude-plugin/marketplace.json").plugins[0].version;
+          const codexPlugin = read(".codex-plugin/plugin.json").version;
           const manifest = read(".release-please-manifest.json")["."];
           const skill = /^version:\s*"?([^"\n]+)"?/m.exec(fs.readFileSync("skills/floorcraft/SKILL.md", "utf8"))?.[1];
           read("hooks/hooks.json");
+          read(".mcp.json");
+          read(".agents/plugins/marketplace.json");
           read("release-please-config.json");
-          const found = { pkg, plugin, market, manifest, skill };
+          const found = { pkg, plugin, market, codexPlugin, manifest, skill };
           const bad = Object.entries(found).filter(([, value]) => value !== pkg);
           if (bad.length) {
             console.error("version mismatch", found);

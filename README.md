@@ -100,15 +100,17 @@ Every rule has a tier.
 | Reflex | Fails the run | `- FC-ID: reason` under `## Waivers` in the project's `DESIGN.md` | `FC-RADIUS-01` oversized radius |
 | Finish | Reported or judged, never fails | Nothing needed | `FC-TYPE-06` tabular figures on aligned numbers |
 
-The catalog has 93 rules: 50 checked in source, 29 judged from a packet of screenshots and code, and 14 checked on the rendered page. `node scripts/cli.mjs detect --list-rules` prints each one with its tier and how it is checked, and [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md) is the readable version.
+The catalog has 97 rules: 57 checked in source, 24 judged exclusively from a packet of screenshots and code (5 more run in both static and judge), and 16 checked on the rendered page. `node scripts/cli.mjs detect --list-rules` prints each one with its tier and how it is checked, and [skills/floorcraft/catalog/patterns.md](skills/floorcraft/catalog/patterns.md) is the readable version.
 
 The rest of the toolkit, one line each:
 
-- **Rendered audit.** `floorcraft render` loads a page in headless Chromium at 375, 768 and 1440 px wide, runs axe-core and its own probes, and saves screenshots. Between them they check contrast, focus, target size, clipped text and values such as `undefined` left on screen. It needs Playwright and axe-core. [references/rendered.md](skills/floorcraft/references/rendered.md)
+- **MCP server.** `floorcraft mcp` runs a zero-dependency stdio Model Context Protocol (`2025-11-25`) server exposing `floorcraft_detect`, `floorcraft_render`, `floorcraft_design_check`, `floorcraft_judge_packet`, `floorcraft_judge_verify`, `floorcraft_list_rules`, and `floorcraft_seed` for Cursor, Claude Code, Codex, and any MCP host. [.mcp.json](.mcp.json)
+- **Direction seed.** `floorcraft seed --surface admin|product|marketing` generates 3 anti-convergence direction seeds spaced at least 90 degrees apart across 12 OKLCH hue buckets and 6 typeface classes, with optional `--from` determinism and `--history` avoidance.
+- **Rendered audit.** `floorcraft render` loads a page in headless Chromium at 375, 768 and 1440 px wide, runs axe-core and its own probes, and saves screenshots. Supports `--storage-state` for authenticated apps, `--connect-cdp` for an existing browser, and `--sarif` for GitHub Code Scanning. Needs Playwright and axe-core. [references/rendered.md](skills/floorcraft/references/rendered.md)
 - **Judge.** `floorcraft judge packet` collects screenshots and line-numbered source for the agent's own model, and `judge verify` rejects any verdict without a selector or `file:line` as evidence. Each rubric is tagged reliable, mixed or unreliable, and the unreliable ones never block. [references/judge.md](skills/floorcraft/references/judge.md)
 - **Hook.** After each write or edit to a UI file, floor findings block the turn and reflex findings come back to the agent as context. Claude Code and Codex. [hooks/hooks.json](hooks/hooks.json)
-- **DESIGN.md.** The project's own `DESIGN.md`, in the open DESIGN.md format, wins over the catalog: its tokens feed the detector, its fonts are allowed, and its waivers turn reflex rules off with a reason. `floorcraft design check` shows what was read. [references/design-md.md](skills/floorcraft/references/design-md.md)
-- **Evals.** `floorcraft evals --live` runs each case with and without the skill, grades both, and flags assertions that pass either way or get worse with the skill. [skills/floorcraft/evals](skills/floorcraft/evals)
+- **DESIGN.md.** The project's own `DESIGN.md`, in the open DESIGN.md format, wins over the catalog: its tokens feed the detector, its fonts are allowed, `scan.include`/`scan.exclude` overrides directory walks, and its waivers turn reflex rules off with a reason. `floorcraft design check` shows what was read. [references/design-md.md](skills/floorcraft/references/design-md.md)
+- **Evals.** `floorcraft evals --live` runs paired cases with and without the skill, and `floorcraft evals --trigger --live` measures `triggers.json` skill-activation precision and recall. [skills/floorcraft/evals](skills/floorcraft/evals)
 - **Components.** Before drawing a shell, table or filter bar, the agent looks in the project, the shadcn registry, registries declared in `components.json` and then 21st.dev, and restyles what it pulls onto the project's tokens. [references/components.md](skills/floorcraft/references/components.md)
 
 ## What the rules rest on
@@ -139,12 +141,12 @@ A report becomes a failing and a passing fixture under `skills/floorcraft/fixtur
 
 One maintainer reviews every pull request. What has not been run or checked yet:
 
-- The evals have only been dry-run. All 30 cases have recordings, and every recording is hand-written and marked synthetic, so the numbers test the grader, not the skill. There is no live benchmark yet, and the trigger cases have no runner.
-- The rendered audit has been run on its own fixtures and the two demo pages, not on a real app. It cannot reach pages behind a login.
+- The 30 recorded eval fixtures under `skills/floorcraft/evals/recorded/` are hand-written synthetic recordings used to test the grader; live agent runs require `--live`.
+- The rendered audit supports `--storage-state` and `--connect-cdp` for authenticated apps, though full multi-step login flows remain outside scope.
 - The structural engine runs at about 2 ms per file on real trees (lazy node wrapping and native Rust queries).
-- The hook installer covers Claude Code and Codex. Cursor has no hook yet, and the Codex patch payload has not been checked against a live session.
+- The hook installer covers Claude Code and Codex. Cursor hooks cannot return feedback to the model on built-in file edits, so Cursor integrates through the MCP server (`floorcraft mcp`) and `.cursor/rules/floorcraft.mdc`.
 - Our own counts in the research page come from one product codebase and the demo.
-- The npm package is published by hand for now, so it can trail the latest GitHub release.
+- The npm package is published automatically once npm Trusted Publishing and `NPM_PUBLISH=true` are enabled.
 - The 21st.dev paths have been read from its docs but not run, because they need a key.
 
 [ROADMAP.md](ROADMAP.md) lists what comes next.
@@ -157,11 +159,13 @@ From a clone, prefix each with `node scripts/cli.mjs`.
 | --- | --- |
 | `install [--tool name] [--global] [--dest dir]` | Copy the skill into agent host folders |
 | `hooks on\|off\|status [--tool claude\|codex] [--dest dir]` | Turn the per-edit hook on or off |
-| `detect [paths] [--changed] [--json] [--github] [--engine auto\|regex\|ast]` | Static detector. `--list-rules` prints the catalog, `--report-unused-ignores` fails on stale ignores |
-| `render <url or file> [--routes file] [--out dir] [--json]` | Rendered audit. Needs `npm install --no-save playwright axe-core` and `npx playwright install chromium` |
+| `mcp` | Start the zero-dependency stdio MCP server (`2025-11-25`) |
+| `seed [--surface name] [--from name] [--avoid hues] [--history file] [--json]` | Generate 3 spaced OKLCH and typeface direction seeds |
+| `detect [paths] [--changed] [--json] [--sarif] [--github] [--engine auto\|regex\|ast]` | Static detector. `--list-rules` prints the catalog, `--report-unused-ignores` fails on stale ignores |
+| `render <url or file> [--routes file] [--storage-state file] [--connect-cdp url] [--out dir] [--json] [--sarif]` | Rendered audit. Needs `npm install --no-save playwright axe-core` and `npx playwright install chromium` |
 | `judge packet\|verify\|list` | Build a judge packet, check verdicts, list rubrics |
-| `design check [dir]` | Read a `DESIGN.md` and report tokens, fonts and waivers |
-| `evals --dry-run\|--validate\|--plan\|--live [--case a,b]` | Grade recorded runs, check the cases, print the plan, or start real agent runs. Nothing runs without one of the four |
+| `design check [dir]` | Read a `DESIGN.md` and report tokens, fonts, scan rules and waivers |
+| `evals --dry-run\|--validate\|--plan\|--live\|--trigger [--case a,b] [--query text]` | Grade recordings, validate schemas, run paired live evals, or measure trigger precision and recall |
 | `search --q "query"`, `whoami`, `install-component --ref user/slug --out dir` | 21st.dev client. Reads `API_21ST` from the environment |
 
 ## Layout

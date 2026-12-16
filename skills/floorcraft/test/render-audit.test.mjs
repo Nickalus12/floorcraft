@@ -77,13 +77,16 @@ test("render rules follow the catalog row shape and never reuse an id", () => {
 });
 
 test("parseArgs reads targets, flags, and viewports", () => {
-  const { options, errors } = parseArgs(["a.html", "http://x.test/", "--json", "--out", "o", "--viewports", "mobile,desktop", "--routes", "r.txt"]);
+  const { options, errors } = parseArgs(["a.html", "http://x.test/", "--json", "--sarif", "--storage-state", "auth.json", "--connect-cdp", "http://127.0.0.1:9222", "--out", "o", "--viewports", "mobile,desktop", "--routes", "r.txt"]);
   assert.deepEqual(errors, []);
   assert.deepEqual(options.targets, ["a.html", "http://x.test/"]);
   assert.deepEqual(options.viewports, ["mobile", "desktop"]);
   assert.equal(options.out, "o");
   assert.equal(options.routes, "r.txt");
+  assert.equal(options.storageState, "auth.json");
+  assert.equal(options.connectCdp, "http://127.0.0.1:9222");
   assert.ok(options.json);
+  assert.ok(options.sarif);
   assert.match(parseArgs(["--viewports", "watch"]).errors[0], /unknown viewport/);
   assert.match(parseArgs(["--bogus"]).errors[0], /unknown flag/);
   assert.match(parseArgs(["--out"]).errors[0], /needs a value/);
@@ -356,6 +359,7 @@ test("no targets and bad flags exit 1 without loading a browser", async () => {
   const io = { log() {}, error() {}, cwd: os.tmpdir(), load: async () => assert.fail("loaded deps") };
   assert.equal(await runCli([], io), 1);
   assert.equal(await runCli(["--viewports", "watch", "a.html"], io), 1);
+  assert.equal(await runCli(["--storage-state", "no-such-auth.json", "a.html"], io), 1);
   assert.equal(await runCli(["--help"], io), 0);
 });
 
@@ -556,6 +560,50 @@ test("runCli resolves --routes over local files and http and writes matching --j
     const writtenHttp = JSON.parse(fs.readFileSync(path.join(out, "http-out", "report.json"), "utf8"));
     assert.deepEqual(httpJson, writtenHttp);
     assert.deepEqual(httpJson.targets.map((target) => new URL(target.url).pathname), ["/", "/invoices", "/clients"]);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("runCli supports --storage-state for authenticated pages and --sarif output", { skip, timeout: 120000 }, async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "fc-render-auth-"));
+  const cleanHtml = fs.readFileSync(path.join(fixtures, "clean.html"), "utf8");
+  const server = http.createServer((req, res) => {
+    if ((req.headers.cookie || "").includes("fc_session=ok")) {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end(cleanHtml);
+    } else {
+      res.writeHead(401, { "content-type": "text/plain" });
+      res.end("Unauthorized");
+    }
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  try {
+    const url = `http://127.0.0.1:${port}/dashboard`;
+    const unauth = await runCli([url, "--out", path.join(out, "unauth"), "--viewports", "desktop"], { log() {}, error() {}, cwd: process.cwd() });
+    assert.equal(unauth, 1);
+
+    const authFile = path.join(out, "auth.json");
+    fs.writeFileSync(
+      authFile,
+      JSON.stringify({
+        cookies: [{ name: "fc_session", value: "ok", domain: "127.0.0.1", path: "/", httpOnly: false, secure: false, sameSite: "Lax" }],
+        origins: [],
+      }),
+    );
+    const sarifOut = [];
+    const authed = await runCli([url, "--storage-state", authFile, "--out", path.join(out, "authed"), "--viewports", "desktop", "--sarif"], {
+      log: (line) => sarifOut.push(line),
+      error() {},
+      cwd: process.cwd(),
+    });
+    assert.equal(authed, 0);
+    const sarif = JSON.parse(sarifOut.join("\n"));
+    assert.equal(sarif.version, "2.1.0");
+    assert.deepEqual(sarif.runs[0].results, []);
+    assert.equal(sarif.runs[0].invocations[0].executionSuccessful, true);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(out, { recursive: true, force: true });

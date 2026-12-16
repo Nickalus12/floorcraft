@@ -1,0 +1,36 @@
+{
+  "name": "floorcraft",
+  "version": "0.7.0",
+  "description": "Surface-aware design floor for AI agents. Stops common UI tells without forcing a single aesthetic.",
+  "author": {
+    "name": "Floorcraft",
+    "url": "https://github.com/Nickalus12/floorcraft"
+  },
+  "homepage": "https://github.com/Nickalus12/floorcraft",
+  "repository": "https://github.com/Nickalus12/floorcraft",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "agent-skills",
+    "lint",
+    "a11y"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Floorcraft",
+    "shortDescription": "Surface-aware design floor, detector, rendered audit, and rubric judge for UI work.",
+    "longDescription": "Sets a short direction before UI code, enforces 57 static rules plus 13 rendered browser checks, and reviews craft with structured rubrics.",
+    "developerName": "Floorcraft",
+    "category": "Coding",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Use Floorcraft. Direct this screen, then build it.",
+      "Audit the frontend UI with Floorcraft and fix every floor finding.",
+      "Generate three distinct Floorcraft design directions with floorcraft seed."
+    ]
+  }
+}

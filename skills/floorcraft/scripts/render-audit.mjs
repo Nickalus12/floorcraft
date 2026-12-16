@@ -7,6 +7,7 @@ import { patterns } from "../catalog/entries.mjs";
 import { renderRules, renderFallbacks } from "../catalog/render-rules.mjs";
 import { loadDesignContext } from "./design-context.mjs";
 import { focusSnapshot, probe, textCoverProbe } from "./render/probes.mjs";
+import { renderToSarif } from "./sarif.mjs";
 
 export const VIEWPORTS = {
   mobile: { name: "mobile", width: 375, height: 812 },
@@ -40,7 +41,7 @@ function messageOf(id) {
 }
 
 export function parseArgs(argv) {
-  const options = { targets: [], routes: null, out: null, json: false, strict: false, viewports: ["mobile", "tablet", "desktop"], help: false };
+  const options = { targets: [], routes: null, out: null, json: false, sarif: false, strict: false, storageState: null, connectCdp: null, viewports: ["mobile", "tablet", "desktop"], help: false };
   const errors = [];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -50,10 +51,13 @@ export function parseArgs(argv) {
       return argv[i];
     };
     if (arg === "--json") options.json = true;
+    else if (arg === "--sarif") options.sarif = true;
     else if (arg === "--strict") options.strict = true;
     else if (arg === "--help" || arg === "-h") options.help = true;
     else if (arg === "--routes") options.routes = take();
     else if (arg === "--out") options.out = take();
+    else if (arg === "--storage-state") options.storageState = take();
+    else if (arg === "--connect-cdp") options.connectCdp = take();
     else if (arg === "--viewports") {
       const value = take() || "";
       const names = value.split(",").map((name) => name.trim()).filter(Boolean);
@@ -1077,13 +1081,15 @@ export async function loadDeps(cwd) {
   return { chromium, axeSource: axeModule.source };
 }
 
-async function auditPage(browser, deps, url, viewport, outDir, slug) {
-  const context = await browser.newContext({
+async function auditPage(browser, deps, url, viewport, outDir, slug, { storageState = null } = {}) {
+  const contextOptions = {
     viewport: { width: viewport.width, height: viewport.height },
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
     bypassCSP: true,
     hasTouch: viewport.name === "mobile",
-  });
+  };
+  if (storageState) contextOptions.storageState = storageState;
+  const context = await browser.newContext(contextOptions);
   try {
     const page = await context.newPage();
     const consoleEntries = [];
@@ -1123,7 +1129,6 @@ async function auditPage(browser, deps, url, viewport, outDir, slug) {
     findings.push(...headingSkips(raw.headings));
     findings.push(...tabularFindings(raw.tabular));
     findings.push(...minWidthFindings(raw.minWidth));
-    findings.push(...motionFindings(raw.animations));
     findings.push(...brokenImageFindings(raw.brokenImages));
     const size = targetSizeFindings(deep.targets, viewport.name);
     findings.push(...size.findings);
@@ -1160,6 +1165,36 @@ async function auditPage(browser, deps, url, viewport, outDir, slug) {
       if (!state.active) break;
     }
     findings.push(...obscuredFocusFindings(obscured));
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForTimeout(150);
+    const reducedAnimations = await page.evaluate(() => {
+      const selectorOf = (el) => {
+        const parts = [];
+        let node = el;
+        while (node && node.nodeType === 1 && node !== document.documentElement && parts.length < 4) {
+          let part = node.tagName.toLowerCase();
+          if (node.id) {
+            parts.unshift(part + "#" + CSS.escape(node.id));
+            break;
+          }
+          const first = node.classList[0];
+          if (first) part += "." + CSS.escape(first);
+          parts.unshift(part);
+          node = node.parentElement;
+        }
+        return parts.join(" > ");
+      };
+      return document
+        .getAnimations()
+        .filter((animation) => animation.playState === "running" && animation.effect && animation.effect.target)
+        .map((animation) => ({
+          selector: selectorOf(animation.effect.target),
+          name: animation.animationName || animation.transitionProperty || "animation",
+        }));
+    });
+    findings.push(...motionFindings(reducedAnimations));
+
     return { findings: capFindings(findings), consoleEntries, screenshot, invisible, metrics, elements: deep.elements, elementsFile };
   } finally {
     await context.close();
@@ -1178,7 +1213,7 @@ export function designStart(url, cwd) {
 }
 
 export function usage() {
-  return "render-audit.mjs <url or html file>... [--routes file] [--out dir] [--json] [--strict] [--viewports mobile,tablet,desktop]";
+  return "render-audit.mjs <url or html file>... [--routes file] [--out dir] [--json] [--sarif] [--strict] [--storage-state file] [--connect-cdp url] [--viewports mobile,tablet,desktop]";
 }
 
 export async function runCli(argv = process.argv.slice(2), io = { log: console.log, error: console.error, cwd: process.cwd(), exit: process.exit }) {
@@ -1192,6 +1227,16 @@ export async function runCli(argv = process.argv.slice(2), io = { log: console.l
     return 1;
   }
   const cwd = io.cwd || process.cwd();
+  let storageStatePath = null;
+  if (options.storageState) {
+    storageStatePath = path.resolve(cwd, options.storageState);
+    try {
+      JSON.parse(fs.readFileSync(storageStatePath, "utf8"));
+    } catch (error) {
+      io.error(`error --storage-state: ${String(error.message).split("\n")[0]}`);
+      return 1;
+    }
+  }
   let targets;
   try {
     const extra = options.routes ? resolveRoutes(parseRoutes(fs.readFileSync(path.resolve(cwd, options.routes), "utf8")), options.targets, cwd) : [];
@@ -1217,11 +1262,12 @@ export async function runCli(argv = process.argv.slice(2), io = { log: console.l
   const failures = [];
   const used = new Set();
   let browser;
+  const connectedOverCdp = Boolean(options.connectCdp);
   try {
     try {
-      browser = await deps.chromium.launch({ headless: true });
+      browser = connectedOverCdp ? await deps.chromium.connectOverCDP(options.connectCdp) : await deps.chromium.launch({ headless: true });
     } catch (error) {
-      io.error(`The rendered audit could not start Chromium: ${String(error.message).split("\n")[0]}. Install: npx playwright install chromium`);
+      io.error(`The rendered audit could not ${connectedOverCdp ? `connect to ${options.connectCdp}` : "start Chromium"}: ${String(error.message).split("\n")[0]}.${connectedOverCdp ? "" : " Install: npx playwright install chromium"}`);
       return 1;
     }
     for (const url of targets) {
@@ -1229,7 +1275,7 @@ export async function runCli(argv = process.argv.slice(2), io = { log: console.l
       for (const name of options.viewports) {
         const viewport = VIEWPORTS[name];
         try {
-          const result = await auditPage(browser, deps, url, viewport, outDir, slug);
+          const result = await auditPage(browser, deps, url, viewport, outDir, slug, { storageState: storageStatePath });
           for (const selector of result.invisible) result.findings.push(makeFinding("FC-RENDER-02", selector, "no outline, shadow, border, background, or text change on keyboard focus"));
           const entry = { url, slug, viewport, screenshot: result.screenshot, elementsFile: result.elementsFile, elements: result.elements, metrics: result.metrics, findings: result.findings, console: result.consoleEntries };
           report.targets.push(entry);
@@ -1240,7 +1286,7 @@ export async function runCli(argv = process.argv.slice(2), io = { log: console.l
       }
     }
   } finally {
-    if (browser) await browser.close();
+    if (browser && !connectedOverCdp) await browser.close();
   }
   for (const [url, entries] of entriesByUrl) {
     mergeAcrossViewports(entries);
@@ -1249,7 +1295,9 @@ export async function runCli(argv = process.argv.slice(2), io = { log: console.l
   }
   fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2) + "\n");
   const summary = summarize(report);
-  if (options.json) {
+  if (options.sarif) {
+    io.log(JSON.stringify(renderToSarif(report, { failures }), null, 2));
+  } else if (options.json) {
     io.log(JSON.stringify(report, null, 2));
   } else {
     for (const target of report.targets) {

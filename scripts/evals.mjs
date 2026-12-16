@@ -9,6 +9,7 @@ import { measureDiversity } from "./evals/diversity.mjs";
 import { listFiles, readJson, writeJson } from "./evals/fsutil.mjs";
 import { gradeRun, loadVerdictSets } from "./evals/grade.mjs";
 import { validateEvals, validateTriggers } from "./evals/schema.mjs";
+import { runTriggerEvals } from "./evals/trigger.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const skillRoot = path.resolve(here, "..", "skills", "floorcraft");
@@ -16,9 +17,11 @@ export const evalsRoot = path.join(skillRoot, "evals");
 const ARMS = ["with_skill", "without_skill"];
 const SKILL_TARGETS = [".claude/skills/floorcraft", ".agents/skills/floorcraft"];
 
-const HELP = `floorcraft evals --dry-run | --live | --validate | --plan [options]
+const HELP = `floorcraft evals --dry-run | --live | --trigger | --validate | --plan [options]
   --dry-run               grade recorded outputs, no agent call
   --live                  start real agent runs (30 cases x 2 arms by default); required for live mode
+  --trigger               evaluate triggers.json skill-activation precision and recall (requires --live or --plan)
+  --query <substring>     filter triggers.json queries containing this text (with --trigger)
   --recorded <dir>        recorded outputs (default skills/floorcraft/evals/recorded)
   --agent <template>      agent command, placeholders {prompt} {promptFile} {cwd} {skill}
                           default: ${DEFAULT_AGENT}
@@ -31,7 +34,7 @@ const HELP = `floorcraft evals --dry-run | --live | --validate | --plan [options
   --timeout <seconds>     per agent run (default 900)
   --validate              check evals.json and triggers.json, then exit
   --plan                  print the number of agent runs and exit
-  --json                  print benchmark.json to stdout`;
+  --json                  print benchmark.json (or trigger-report.json) to stdout`;
 
 export function parseArgs(argv) {
   const flags = {};
@@ -208,6 +211,28 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     for (const problem of problems) io.error(problem);
     if (!problems.length) io.log("evals.json and triggers.json are valid.");
     return problems.length ? 1 : 0;
+  }
+  if (flags.trigger) {
+    if (!flags.plan && !flags.live) {
+      io.error("trigger evaluation starts real agent runs and requires --live (or pass --plan to preview).\n" + HELP);
+      return 1;
+    }
+    const trig = runTriggerEvals({ ...flags, triggers: triggersFile }, io, skillRoot, io.runAgent || runAgent);
+    if (trig.code || flags.plan) return trig.code;
+    if (flags.json) io.log(JSON.stringify(trig.report, null, 2));
+    else {
+      const s = trig.report.summary;
+      io.log(`triggers ${s.total}  tp ${s.tp} fp ${s.fp} tn ${s.tn} fn ${s.fn}`);
+      io.log(`precision ${formatPct(s.precision)}  recall ${formatPct(s.recall)}  f1 ${formatPct(s.f1)}  accuracy ${formatPct(s.accuracy)}`);
+      for (const fp of trig.report.falsePositives) io.log(`fp #${fp.index}: ${fp.query} (${fp.signal})`);
+      for (const fn of trig.report.falseNegatives) io.log(`fn #${fn.index}: ${fn.query}`);
+      io.log(`report ${trig.reportPath}`);
+    }
+    if (trig.agentErrors) {
+      io.error(`${trig.agentErrors} trigger run(s) errored; see agent-error.txt in each run directory`);
+      return 1;
+    }
+    return 0;
   }
   if (flags.plan) {
     const data = readJson(evalsFile);

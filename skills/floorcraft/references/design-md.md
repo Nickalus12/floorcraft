@@ -36,6 +36,7 @@ Token rules that matter here:
 | `allowFonts` | `- font:` lines under Allowlist, plus every non-generic family in a `typography` token |
 | `waived` | Set of rule ids under Waivers |
 | `waivers` | `{ id, reason }` for each waiver |
+| `scan` | Optional front-matter `scan: { include: [...], exclude: [...] }` glob overrides for directory walks |
 | `file` | Path of the file read, or null |
 
 A typography family is allowed without an Allowlist line. That is the point: a face the brand uses is a brand choice. Use Allowlist for a face the tokens do not name.

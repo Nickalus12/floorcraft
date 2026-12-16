@@ -35,7 +35,10 @@ node <skill>/scripts/render-audit.mjs http://localhost:3000 --routes routes.txt 
 | `--routes file` | One URL or html path per line, or a JSON array. A line starting with `/` joins to the first `http` target. `#` starts a comment line. |
 | `--out dir` | Output directory. Default `.floorcraft/render`. |
 | `--json` | Print the report to stdout as well as writing it. |
+| `--sarif` | Print a SARIF 2.1.0 report to stdout for GitHub Code Scanning. |
 | `--strict` | Ignore DESIGN.md waivers. |
+| `--storage-state file` | Load a Playwright storageState JSON file for authenticated pages (cookies and localStorage). |
+| `--connect-cdp url` | Attach to an already running Chromium instance over CDP without closing it on exit. |
 | `--viewports list` | Any of `mobile` (375x812), `tablet` (768x1024), `desktop` (1440x900). Default all three. |
 
 | Exit | Meaning |
@@ -44,7 +47,7 @@ node <skill>/scripts/render-audit.mjs http://localhost:3000 --routes routes.txt 
 | 2 | One or more unwaived floor or reflex findings. |
 | 1 | A target did not load, a flag was wrong, or Playwright, axe-core, or Chromium is missing. |
 
-The page runs with `prefers-reduced-motion: reduce` emulated. Viewport sizes are emulated, not a mobile user agent. Pages that need a login are not handled. Point the command at a route that does not need one, or at saved html.
+Screenshots and layout probes load with default `prefers-reduced-motion: no-preference`, then the audit switches media emulation to `prefers-reduced-motion: reduce` to check `FC-RENDER-06`. Viewport sizes are emulated, not a mobile user agent. For pages behind a login, pass `--storage-state <file>` or attach to an authenticated browser with `--connect-cdp <url>`.
 
 ## The report
 
