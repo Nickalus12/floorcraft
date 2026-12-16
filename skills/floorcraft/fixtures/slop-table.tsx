@@ -3,17 +3,24 @@ export function SlopTable({ rows }) {
   return (
     <section>
       <Table>
+        <thead>
+          <tr>
+            <th onClick={() => sortBy("customer")}>Customer</th>
+          </tr>
+        </thead>
         <TableBody>
           {rows.map((row) => (
-            <TableRow key={row.id}>
+            <TableRow key={row.id} className="group">
               <TableCell>
                 <Checkbox checked={row.selected} />
               </TableCell>
               <TableCell>{row.customer}</TableCell>
               <TableCell>
-                <Button size="icon" variant="ghost">
-                  <Trash2 />
-                </Button>
+                <div className="opacity-0 group-hover:opacity-100">
+                  <Button size="icon" variant="ghost">
+                    <Trash2 />
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           ))}

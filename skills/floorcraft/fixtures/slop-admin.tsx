@@ -1,7 +1,11 @@
 // floorcraft-corpus — this file is the failing fixture. Pass it directly to detect.
+import { Bell } from "lucide-react";
+import { IconBell } from "@tabler/icons-react";
+
 export function SlopAdmin() {
   return (
     <section className="hero min-h-screen fade-in-up" style={{ background: "#F4F1EA", color: "#fff", borderColor: "#000" }}>
+      <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
       <p className="eyebrow text-xs uppercase tracking-widest text-indigo-400">Overview</p>
       <h1 className="font-['Inter']">
         Ship <em className="italic text-indigo-500">faster</em> today
@@ -36,8 +40,9 @@ export function SlopAdmin() {
       <a href="#">Dashboard</a>
       <p>name: "shadcn" email m@example.com</p>
       <div className="bg-gradient-to-t from-primary/5 to-card" />
-      <input placeholder="Search invoices" />
+      <input placeholder="Search invoices" onPaste={(event) => event.preventDefault()} />
       <div onClick={() => openInvoice(4280)}>Harbor & Pine</div>
+      <a onClick={() => openInvoice(4280)} tabIndex={2}>Inspect</a>
       <button onClick={() => api.invoices.delete(4280)}>Delete invoice</button>
       <p style={{ transition: "width 200ms ease" }}>Loading</p>
       <p style={{ transition: "transform 400ms ease-in" }}>You're on the list</p>
@@ -58,6 +63,7 @@ export function SlopAdmin() {
         .display { font-family: Georgia, serif; color: #D97757; background: #0B0B0B; }
         .acid { color: #CCFF00; }
         .mono { font-family: "JetBrains Mono", monospace; }
+        .dark { --paper: #17181a; --ink: #e8e6e1; }
       `}</style>
     </section>
   );

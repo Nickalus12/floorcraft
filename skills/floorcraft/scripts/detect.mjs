@@ -8,26 +8,28 @@ import { patterns } from "../catalog/entries.mjs";
 import { renderRules } from "../catalog/render-rules.mjs";
 import { loadAstEngine, STRUCTURAL_IDS } from "./ast/index.mjs";
 import { scanForms } from "./ast/forms.mjs";
-import { isCardLine } from "./ast/shared.mjs";
+import { cssBlocks, isCardLine } from "./ast/shared.mjs";
 import { scanText } from "./ast/text.mjs";
 import { collectDefinitions, fromDesign, mergeTokens } from "./ast/tokens.mjs";
 import { loadDesignContext, normalizeHex, tokenColorSet } from "./design-context.mjs";
 
-const CODE_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".js", ".mjs", ".cjs", ".ts"]);
+const CODE_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".astro", ".js", ".mjs", ".cjs", ".ts"]);
 const CORPUS_MARKER = "floorcraft-corpus";
 const SKIP_DIR = new Set(["node_modules", "dist", "build", ".git", "coverage", ".next", "out", ".svelte-kit", ".nuxt", ".output", ".turbo", ".vercel", ".floorcraft", "floorcraft-workspace"]);
 
 const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u;
 const IGNORE_RE = /floorcraft-ignore\s+(FC-[A-Z0-9]+-\d+)\s+(\S(?:.*\S)?)/;
 const FILE_IGNORE_RE = /floorcraft-ignore-file\s+(FC-[A-Z0-9]+-\d+)\s+(\S(?:.*\S)?)/;
-const BUZZ = /\b(?:seamless|supercharge|empower|next-generation|next generation|world-class|best-in-class|industry-leading|future-proof|elevate your|unlock your|leverage your|leveraging|game-chang(?:er|ing)|cutting-edge|revolutioni[sz]e[sd]?|streamline your|to the next level|(?:all-in-one|one-stop) (?:platform|solution|shop)|at your fingertips|unleash your|AI-(?:powered|driven|enhanced)|powered by AI|meticulously|thoughtfully (?:designed|crafted))\b/i;
+const BUZZ = /\b(?:seamless(?:ly)?|supercharg(?:e[ds]?|ing)|empower(?:s|ed|ing)?|next-generation|next generation|world-class|best-in-class|industry-leading|future-proof|elevate your|unlock(?:s|ed|ing)? your|leverage your|leveraging|game-chang(?:er|ing)|cutting-edge|revolutioni[sz]e[sd]?|streamline your|to the next level|(?:all-in-one|one-stop) (?:platform|solution|shop)|at your fingertips|unleash your|AI-(?:powered|driven|enhanced)|powered by AI|meticulously|thoughtfully (?:designed|crafted))\b/i;
 const METRIC_DELTA = /(?<![\w.])[+\-−]\s?\d+(?:\.\d+)?%\s*(?:from|vs\.?|versus|compared to)\s+(?:last|previous|prior)\s+(?:day|week|month|quarter|year|period)/i;
 const SAMPLE_NAMES = /\bHarbor\s*(?:&|&amp;|and)\s*Pine\b|\bNorthline Press\b|\bMarlowe Books\b|\bField Note Co\b|\bCedar Supply\b|\bKinfolk Goods\b|\bNorthwind\b|\blorem ipsum\b|\bdolor sit amet\b/i;
 const PLACEHOLDER = /\b(Jane Doe|John Doe|Acme(?:\s+Corp)?|Nexus Corp)\b|\btrusted by\b|m@example\.com|name:\s*["']shadcn["']/i;
 const FAKE_SUCCESS = /you(?:'|’)re on the list|message sent|thanks for subscribing|successfully sent|we(?:'|’)ll be in touch/i;
 const PURPLE = /purple|violet|fuchsia|indigo|#(?:7c3aed|8b5cf6|6366f1|a855f7|c084fc|4f46e5)/i;
 const BLUEPINK = /\b(?:blue|cyan|sky|pink|rose)\b|#(?:3b82f6|06b6d4|ec4899|0ea5e9|22d3ee)/i;
-const GRADIENT = /bg-gradient-to-|linear-gradient|radial-gradient/;
+const GRADIENT = /bg-(?:gradient-to-|linear-to-|linear-\d|radial|conic)|(?:linear|radial|conic)-gradient/;
+const ICON_IMPORT = /from\s+["'](lucide(?:-[\w-]+)?|@heroicons\/[^"']+|@tabler\/icons[^"']*|@phosphor-icons\/[^"']+|phosphor-react|react-icons\/[^"']+|@fortawesome\/[^"']+|iconoir-react|@radix-ui\/react-icons|feather-icons|react-feather|@mdi\/react)["']/g;
+const INTERACTIVE_CARD_TAG = /<(?:a|button|Button|input|Input|select|Select|textarea|Textarea|Link|NavLink|RouterLink|NuxtLink)\b/;
 
 const STRICT_SEGMENTS = new Set(["__tests__", "__mocks__", "__fixtures__"]);
 const STRICT_BASENAME = /(?:\.(?:test|spec|stories|story)\.[^./]+$|^test-utils\.[^/]+$)/;
@@ -93,9 +95,16 @@ function isComment(line) {
 
 function isTokenFile(filePath, source) {
   const normal = filePath.replaceAll("\\", "/");
-  if (!/(?:^|[/._-])(?:tokens?|theme|themes|globals|brand|palette|colou?rs?)\.(?:css|scss|less|[cm]?[jt]s)$/i.test(normal)) return false;
-  if (!/\.[cm]?[jt]s$/.test(normal)) return true;
-  return /\bexport\s+default\s*\{|\bexport\s+(?:const|let|var)\s+[\w$]*(?:colou?rs?|palette|tokens?|theme)/i.test(source);
+  if (/(?:^|[/._-])(?:tokens?|theme|themes|globals|brand|palette|colou?rs?)\.(?:css|scss|less|[cm]?[jt]s)$/i.test(normal)) {
+    if (!/\.[cm]?[jt]s$/.test(normal)) return true;
+    return /\bexport\s+default\s*\{|\bexport\s+(?:const|let|var)\s+[\w$]*(?:colou?rs?|palette|tokens?|theme)/i.test(source);
+  }
+  if (/(?:^|\/)(?:app|index|main|styles)\.(?:css|scss|less)$/i.test(normal)) {
+    if (/@theme\b/.test(source)) return true;
+    const props = source.match(/--[\w-]+\s*:/g);
+    return Boolean(/:root\s*\{/.test(source) && props && props.length >= 2);
+  }
+  return false;
 }
 
 function isAdminPath(filePath) {
@@ -103,7 +112,7 @@ function isAdminPath(filePath) {
 }
 
 function mentionsDefaultFont(line) {
-  return /font-family:[^;}]*\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b|font-\[['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]\]|['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]/.test(line);
+  return /(?:font-family|--font-(?:sans|display|heading|body))\s*:[^;}]*\b(Inter|Roboto|Open Sans|Poppins|Lato|Arial)\b|font-\[['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]\]|['"](?:Inter|Roboto|Open Sans|Poppins|Lato|Arial)['"]/.test(line);
 }
 
 function unallowedDefaultFont(line, allowedFonts) {
@@ -113,14 +122,70 @@ function unallowedDefaultFont(line, allowedFonts) {
   return false;
 }
 
+const PURE_BW = /#(?:fff|ffffff|000|000000)\b|oklch\(\s*(?:(?:1(?:\.0+)?|100%)|0(?:\.0+)?)\s+0\s+0(?:\s*\/\s*1(?:00%)?)?\s*\)|rgb\(\s*(?:255[\s,]+255[\s,]+255|0[\s,]+0[\s,]+0)\s*\)|hsl\(\s*0(?:deg)?[\s,]+0%[\s,]+(?:100%|0%)\s*\)/gi;
+
+function blackWhiteHex(token) {
+  if (token.startsWith("#")) return normalizeHex(token);
+  if (/255|100%|\(\s*1(?:\.0+)?\s/.test(token)) return "#ffffff";
+  return "#000000";
+}
+
 function hasDisallowedBlackWhite(line, allowedColors) {
   let found = false;
-  for (const match of line.matchAll(/#(?:fff|ffffff|000|000000)\b/gi)) {
+  PURE_BW.lastIndex = 0;
+  for (const match of line.matchAll(PURE_BW)) {
     found = true;
-    const hex = normalizeHex(match[0]);
+    const hex = blackWhiteHex(match[0]);
     if (!hex || !allowedColors.has(hex)) return true;
   }
   return found && allowedColors.size === 0;
+}
+
+function iconFamilyOf(pkg) {
+  if (pkg.startsWith("lucide")) return "lucide";
+  if (pkg.startsWith("@heroicons/")) return "heroicons";
+  if (pkg.startsWith("@tabler/")) return "tabler";
+  if (pkg.includes("phosphor")) return "phosphor";
+  if (pkg.startsWith("react-icons/")) return "react-icons";
+  if (pkg.startsWith("@fortawesome/")) return "fortawesome";
+  if (pkg === "iconoir-react") return "iconoir";
+  if (pkg === "@radix-ui/react-icons") return "radix-icons";
+  if (pkg.includes("feather")) return "feather";
+  if (pkg === "@mdi/react") return "mdi";
+  return pkg;
+}
+
+function focusReplacedCssLines(source) {
+  const replaced = new Set();
+  const blocks = [...cssBlocks(source)].map((block) => ({
+    selector: block.selector.split(/[;`]/).pop().replace(/<\/?style[^>]*>/g, "").trim(),
+    body: block.body,
+    index: block.index,
+    bodyStart: block.index + block.selector.length + 1,
+  })).filter((block) => block.selector && !block.selector.startsWith("@"));
+  const hasVisibleRing = (body) =>
+    /(?<![\w-])outline\s*:\s*(?!none\b|0(?![.\d]))[^;}\n]+|(?<![\w-])box-shadow\s*:\s*(?!none\b)[^;}\n]+/.test(body);
+  const ringSelectors = new Set();
+  for (const block of blocks) {
+    if (!hasVisibleRing(block.body)) continue;
+    for (const part of block.selector.split(",")) ringSelectors.add(part.trim().replace(/\s+/g, " "));
+  }
+  for (const block of blocks) {
+    if (!/(?<![\w-])outline\s*:\s*(?:none|0)(?![.\w])/.test(block.body)) continue;
+    const parts = block.selector.split(",").map((part) => part.trim().replace(/\s+/g, " ")).filter(Boolean);
+    if (!parts.length) continue;
+    const ok = parts.every((part) => {
+      if (/:focus-visible\b/.test(part) && (ringSelectors.has(`${part}::after`) || ringSelectors.has(`${part}::before`) || ringSelectors.has(`${part}:after`) || ringSelectors.has(`${part}:before`))) return true;
+      if (/:focus:not\(:focus-visible\)/.test(part) || /\[tabindex=["']?-1["']?\]/.test(part)) return true;
+      if (!/:focus\b/.test(part) && ringSelectors.has(`${part}:focus-visible`)) return true;
+      return false;
+    });
+    if (!ok) continue;
+    const first = lineNumberAt(source, block.bodyStart);
+    const last = first + block.body.split(/\r?\n/).length - 1;
+    for (let n = first; n <= last; n++) replaced.add(n);
+  }
+  return replaced;
 }
 
 function tagAt(source, start) {
@@ -144,7 +209,7 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
   const uses = {
     table: /<(?:table|tbody|Table|TableBody|DataTable)\b|\bColumnDef\b/.test(source),
     dialog: /<\w*Dialog|role=["'](?:alert)?dialog["']/.test(source),
-    label: /<(?:label|Label|FormLabel|FormField|Field)\b|htmlFor/.test(source),
+    label: /<(?:label|Label|FormLabel|FormField|Field|Field\.Root|FormControl)\b|htmlFor/.test(source),
     click: source.includes("onClick"),
     test: /\.(?:test|spec)\.[a-z]+$/.test(filePath),
   };
@@ -171,62 +236,88 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     for (let n = first; n <= last; n++) fontFace.add(n);
   }
 
+  const focusReplaced = focusReplacedCssLines(source);
   const cardStack = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const lineNo = i + 1;
     if (isComment(line) && !IGNORE_RE.test(line)) continue;
-    const indent = line.match(/^(\s*)/)[1].length;
-    while (cardStack.length && indent <= cardStack[cardStack.length - 1]) cardStack.pop();
-    if (isCardLine(line)) {
-      if (cardStack.length) add("FC-NEST-01", lineNo, line);
-      cardStack.push(indent);
+    if (line.trim()) {
+      const indent = line.match(/^(\s*)/)[1].length;
+      while (cardStack.length && indent <= cardStack[cardStack.length - 1]) cardStack.pop();
+      if (isCardLine(line) && !INTERACTIVE_CARD_TAG.test(line)) {
+        if (cardStack.length) add("FC-NEST-01", lineNo, line);
+        cardStack.push(indent);
+      }
     }
 
     if (GRADIENT.test(line) && PURPLE.test(line) && BLUEPINK.test(line)) add("FC-COLOR-01", lineNo, line);
-    if (/backdrop-blur|backdrop-filter:\s*blur/.test(line) && /bg-(?:white|black|slate|neutral)\/|bg-opacity-|rgba\(/.test(line)) {
+    if (/backdrop-blur|backdrop-filter:\s*blur/.test(line) && /bg-(?:white|black|slate|neutral|zinc|gray|stone|card|background)\/|bg-opacity-|rgba\(/.test(line) && !(/\binset-0\b/.test(line) && /\/\s*>$/.test(line.trim()))) {
       add("FC-COLOR-02", lineNo, line);
     }
-    if (!tokenFile && /#(?:fff|ffffff|000|000000)\b/i.test(line) && !/--[\w-]+\s*:/.test(line) && !/mask-image/.test(line) && !(/gradient\(/.test(line) && /transparent/.test(line)) && hasDisallowedBlackWhite(line, allowedColors)) {
+    if (!tokenFile && !/--[\w-]+\s*:/.test(line) && !/mask-image/.test(line) && !(/gradient\(/.test(line) && /transparent/.test(line)) && hasDisallowedBlackWhite(line, allowedColors)) {
       add("FC-COLOR-03", lineNo, line);
     }
-    if (/\b(?:bg|text|border|from|to|ring)-(?:indigo|violet)-[4-7]00\b/.test(line)) add("FC-COLOR-05", lineNo, line);
+    if (/\b(?:bg|text|border|from|via|to|ring|fill|stroke|outline|accent)-(?:indigo|violet)-[4-7]00\b/.test(line)) add("FC-COLOR-05", lineNo, line);
     if (/bg-clip-text/.test(line) && GRADIENT.test(line)) add("FC-COLOR-08", lineNo, line);
     if (EMOJI.test(line)) add("FC-ICON-01", lineNo, line);
-    if (/rounded-(?:md|lg|xl|full)/.test(line) && /bg-(?:indigo|violet|purple|fuchsia)-/.test(line) && /\b(?:p-[23]|w-10|h-10|w-12|h-12)\b/.test(line)) {
+    if (/rounded-(?:md|lg|xl|full)/.test(line) && /bg-(?:indigo|violet|purple|fuchsia)-/.test(line) && /\b(?:p-[23]|w-10|h-10|w-12|h-12|size-10|size-12)\b/.test(line) && !/<(?:button|Button|a|Link)\b[^>]*>[^<{]*[A-Za-z]{2,}/.test(line)) {
       add("FC-ICON-02", lineNo, line);
     }
     if (/transition-all\b|transition\s*:\s*all\b/.test(line)) add("FC-MOTION-01", lineNo, line);
     if (/transition-\[(?:[^\]'"`]*\b(?:width|height|top|left)\b)/.test(line) || /transition(?:-property)?\s*:\s*[^;]*\b(?:width|height|top|left)\b/.test(line)) {
       add("FC-MOTION-02", lineNo, line);
     }
-    if (/\bease-in\b(?!-out)|animate-bounce|\bbounce\b/.test(line) && /transition|animation|ease/.test(line)) {
+    if (/\banimate-bounce\b/.test(line) || ((/\bease-in\b(?!-out)|(?:animation(?:-name)?|transition(?:-timing-function)?)\s*:[^;]*\bbounce\b/.test(line)) && /transition|animation|ease/.test(line))) {
       add("FC-MOTION-06", lineNo, line);
     }
-    if (/outline-none|outline\s*:\s*(?:none|0)(?![.\w])|outline-0/.test(line) && !/focus-visible|focus:outline|focus:ring|\[tabindex=["']?-1["']?\]/.test(line)) {
-      add("FC-A11Y-01", lineNo, line);
+    if (!focusReplaced.has(lineNo) && /outline-none|outline-hidden|outline\s*:\s*(?:none|0)(?![.\w])|outline-0/.test(line)) {
+      const stripped = line.replace(/(?:focus-visible|focus):outline-(?:none|hidden|0)\b/g, "");
+      if (!/focus-visible|focus:outline|focus:ring|\[tabindex=["']?-1["']?\]/.test(stripped)) {
+        add("FC-A11Y-01", lineNo, line);
+      }
     }
     if (PLACEHOLDER.test(line) || METRIC_DELTA.test(line) || (!corpusFile && SAMPLE_NAMES.test(line))) add("FC-HONEST-01", lineNo, line);
     if (BUZZ.test(line)) add("FC-COPY-01", lineNo, line);
-    if (/\b(?:Learn more|Get started)\b/.test(line)) add("FC-COPY-03", lineNo, line);
+    if (/\b(?:Learn more|Get started)\b/i.test(line)) add("FC-COPY-03", lineNo, line);
     if (!fontFace.has(lineNo) && mentionsDefaultFont(line) && unallowedDefaultFont(line, allowedFonts)) {
       add("FC-TYPE-03", lineNo, line);
     }
-    if (/→|&rarr;|->/.test(line) && /\b(?:Learn more|Get started|Read more|Continue|Submit)\b/.test(line)) {
+    if (/→|&rarr;|->/.test(line) && /\b(?:Learn more|Get started|Read more|Continue|Submit)\b/i.test(line)) {
       add("FC-CHROME-01", lineNo, line);
     }
     if (/[A-Za-z0-9]\s·\s[A-Za-z0-9]|[A-Za-z0-9]\s&\s*middot;\s*[A-Za-z0-9]/.test(line)) {
       add("FC-CHROME-02", lineNo, line);
-    }
-    if (/\b[wh]-2\b/.test(line) && /rounded-full/.test(line) && /bg-/.test(line)) {
-      add("FC-CHROME-03", lineNo, line);
     }
     if (admin && /\bhero\b/.test(line)) add("FC-STRUCT-01", lineNo, line);
     if (uses.dialog && !uses.test && (/\bAre you (?:absolutely |really )?sure\?/i.test(line) || />\s*(?:Yes|No|OK|Ok|Okay|Confirm)\s*</.test(line))) {
       add("FC-ACT-02", lineNo, line);
     }
     if (/\b0[1-9]\s*\/\s*0[1-9]\b/.test(line)) add("FC-STRUCT-04", lineNo, line);
-    if (/rounded-3xl|rounded-\[(?:[2-9]\d)px\]|border-radius:\s*(?:[2-9]\d)px/.test(line)) add("FC-RADIUS-01", lineNo, line);
+    if (/rounded-(?:3xl|4xl)|rounded-\[(?:[2-9]\d)px\]|border-radius:\s*(?:[2-9]\dpx|(?:1\.[5-9]|[2-9](?:\.\d+)?)rem)|borderRadius:\s*["']?(?:[2-9]\dpx|(?:1\.[5-9]|[2-9](?:\.\d+)?)rem)["']?/.test(line)) add("FC-RADIUS-01", lineNo, line);
+  }
+
+  for (const block of cssBlocks(source)) {
+    const bodyStart = block.index + block.selector.length + 1;
+    if (/backdrop-filter\s*:\s*blur\(/.test(block.body) && /background(?:-color)?\s*:[^;]*(?:rgba|hsla|oklch\([^)]*\/|color-mix)\(/i.test(block.body)) {
+      const at = lineNumberAt(source, bodyStart + block.body.search(/backdrop-filter/));
+      if (!findings.some((found) => found.id === "FC-COLOR-02" && found.line === at)) add("FC-COLOR-02", at, lines[at - 1] ?? "");
+    }
+    if (/(?:-webkit-)?background-clip\s*:\s*text\b/i.test(block.body) && GRADIENT.test(block.body)) {
+      const at = lineNumberAt(source, bodyStart + block.body.search(/(?:-webkit-)?background-clip/i));
+      if (!findings.some((found) => found.id === "FC-COLOR-08" && found.line === at)) add("FC-COLOR-08", at, lines[at - 1] ?? "");
+    }
+  }
+
+  const iconFamilies = new Set();
+  for (const match of original.matchAll(ICON_IMPORT)) {
+    const family = iconFamilyOf(match[1]);
+    iconFamilies.add(family);
+    if (iconFamilies.size === 2) {
+      const at = lineNumberAt(original, match.index);
+      add("FC-ICON-03", at, originalLines[at - 1] ?? match[0]);
+      break;
+    }
   }
 
   if (/#(?:f4f1ea|f5f0e8|faf7f2)\b/i.test(source) && /#(?:d97757|c2410c|e07a5f)\b/i.test(source) && /font-family:[^;}]*(?<!sans-)serif|font-serif|Georgia|Newsreader|Fraunces/i.test(source)) {
@@ -246,7 +337,7 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     const index = source.search(/fade-in-up|animate-fade|slide-in-from-bottom/);
     add("FC-MOTION-04", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
   }
-  if (FAKE_SUCCESS.test(source) && !/\bfetch\s*\(|\baxios\b|action=|server action|useFormState/.test(source)) {
+  if (FAKE_SUCCESS.test(source) && !/\bfetch\s*\(|\baxios\b|action=|server action|useFormState|useActionState|useMutation|\$fetch|useFetch|use:enhance/.test(source)) {
     const index = source.search(FAKE_SUCCESS);
     add("FC-HONEST-02", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
   }
@@ -272,6 +363,8 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
   const buttonRe = /<(button|Button|IconButton)\b[\s\S]*?<\/\1>/g;
   for (const match of source.matchAll(buttonRe)) {
     const block = match[0];
+    const openTag = tagAt(block, 0);
+    if (/\bhidden(?:\s*=\s*\{?\s*true\s*\}?|(?=[\s/>]))|\baria-hidden(?:\s*=\s*(?:["']true["']|\{\s*true\s*\})|(?=[\s/>]))/.test(openTag)) continue;
     const visible = block.replace(/=>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, "");
     const named = /aria-label\s*=|aria-labelledby\s*=|\btitle\s*=|sr-only/.test(block);
     const onlyEmoji = visible.length > 0 && [...visible].every((char) => EMOJI.test(char));
@@ -305,7 +398,7 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     const index = source.search(/href\s*=\s*["']#["']|url\s*:\s*["']#["']/);
     add("FC-NAV-01", lineNumberAt(source, index), lines[lineNumberAt(source, index) - 1] ?? "");
   }
-  if (/bg-gradient-to-[trbl]/.test(source) && /from-primary/.test(source)) {
+  if (/bg-(?:gradient|linear)-to-[trbl]/.test(source) && /from-primary/.test(source)) {
     const index = source.search(/from-primary/);
     const at = lineNumberAt(source, index);
     if (!findings.some((found) => found.id === "FC-COLOR-09" && found.line === at)) add("FC-COLOR-09", at, lines[at - 1] ?? "");
@@ -320,15 +413,18 @@ function collectLineFindings(source, filePath, allowFonts, { skip = new Set(), o
     for (const match of source.matchAll(/<(?:input|textarea)\b/g)) {
       const tag = tagAt(source, match.index);
       if (/type\s*=\s*["'](?:hidden|submit|button|reset|image)["']/.test(tag)) continue;
+      if (/type\s*=\s*["']file["']/.test(tag) && /\b(?:hidden|sr-only|aria-hidden)\b/.test(tag)) continue;
       if (/aria-label\s*=|aria-labelledby\s*=|\bid\s*=|\btitle\s*=|\{\.\.\./.test(tag)) continue;
       addAt("FC-A11Y-04", match.index);
     }
   }
   if (uses.click) {
-    for (const match of source.matchAll(/<(?:div|span|tr|td)\b/g)) {
+    for (const match of source.matchAll(/<(div|span|tr|td)\b/g)) {
       const tag = tagAt(source, match.index);
       if (!/\bonClick\s*=/.test(tag)) continue;
       if (/\brole\s*=|\btabIndex\s*=|\bonKey(?:Down|Up|Press)\s*=|aria-hidden|\binset-0\b|stopPropagation|\{\.\.\./.test(tag)) continue;
+      const closeIdx = source.indexOf(`</${match[1]}>`, match.index + tag.length);
+      if (closeIdx > 0 && /<(?:a|button|Button|Link|NavLink|RouterLink|NuxtLink|input|select|textarea|summary)\b/.test(source.slice(match.index + tag.length, closeIdx))) continue;
       addAt("FC-A11Y-05", match.index);
     }
   }
@@ -399,7 +495,7 @@ function structuralFindings(analysis, source, filePath) {
   }));
 }
 
-const MASK_SENSITIVE = /@keyframes|@font-face|outline-none|outline-0|outline\s*:\s*(?:none|0)|grid-cols-[34]|repeat\(\s*[34]|animate-(?:ping|pulse)|Intl\.PluralRules|pluralize|\bplural\(|i18n\.t\(|<Trans\b|you(?:'|’)re on the list|message sent|thanks for subscribing|successfully sent|we(?:'|’)ll be in touch|\/\*/i;
+const MASK_SENSITIVE = /@keyframes|@font-face|outline-none|outline-hidden|outline-0|outline\s*:\s*(?:none|0)|grid-cols-[34]|repeat\(\s*[34]|animate-(?:ping|pulse)|Intl\.PluralRules|pluralize|\bplural\(|i18n\.t\(|<Trans\b|you(?:'|’)re on the list|message sent|thanks for subscribing|successfully sent|we(?:'|’)ll be in touch|onPaste|paste\.prevent|color-scheme|opacity-0|group-hover|tabIndex|tabindex|user-scalable|maximum-scale|userScalable|maximumScale|\/\*/i;
 
 export function lintSource(source, filePath, context = { allowFonts: [], waived: new Set() }, { engine = "auto" } = {}) {
   if (!ENGINES.has(engine)) throw new Error(`Unknown engine "${engine}". Use auto, regex or ast.`);
@@ -551,14 +647,16 @@ function printText(result) {
     console.log(`${ignore.file}:${ignore.line} floor FC-IGNORE unused ignore for ${ignore.id}`);
   }
   const floor = result.findings.filter((finding) => finding.tier === "floor").length;
-  const reflex = result.findings.length - floor;
-  console.error(`\n${result.filesScanned} file(s), ${floor} floor, ${reflex} reflex, ${result.unusedIgnores.length} unused ignore(s).`);
+  const reflex = result.findings.filter((finding) => finding.tier === "reflex").length;
+  const finish = result.findings.length - floor - reflex;
+  const finishPart = finish > 0 ? `, ${finish} finish` : "";
+  console.error(`\n${result.filesScanned} file(s), ${floor} floor, ${reflex} reflex${finishPart}, ${result.unusedIgnores.length} unused ignore(s).`);
   if (result.skipped > 0) console.error(skippedLine(result.skipped));
 }
 
 function printGithub(result) {
   for (const finding of result.findings) {
-    const kind = finding.tier === "floor" ? "error" : "warning";
+    const kind = finding.tier === "floor" ? "error" : finding.tier === "reflex" ? "warning" : "notice";
     console.log(`::${kind} file=${finding.file},line=${finding.line},title=${finding.id}::${finding.message}`);
   }
   for (const ignore of result.unusedIgnores) {
@@ -632,7 +730,8 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     console.error = originalError;
   }
   if (result.errors.length) return 1;
-  if (result.findings.length || result.unusedIgnores.length) return 2;
+  const blocking = result.findings.filter((finding) => finding.tier !== "finish");
+  if (blocking.length || result.unusedIgnores.length) return 2;
   return 0;
 }
 

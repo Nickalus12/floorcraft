@@ -384,6 +384,14 @@ export function coveredFindings(items) {
   return items.map((item) => makeFinding("FC-RENDER-10", item.selector, `${item.covered} of ${item.sampled} points covered by ${item.by}`));
 }
 
+export function brokenImageFindings(items) {
+  return (items || []).map((item) => makeFinding("FC-RENDER-12", item.selector, `img src "${item.src}" failed to load`));
+}
+
+export function obscuredFocusFindings(items) {
+  return (items || []).map((item) => makeFinding("FC-RENDER-13", item.selector, `focused element covered by fixed/sticky ${item.by}`));
+}
+
 const GENERIC_FAMILIES = new Set([
   "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded",
   "emoji", "math", "fangsong", "-apple-system", "blinkmacsystemfont",
@@ -421,7 +429,9 @@ export function fontRendered(declared, platformFonts, loadedFaces = []) {
   const named = fonts.length ? fonts[0].familyName : "";
   const accepted = [wanted, ...(METRIC_ALIASES[wanted] || [])];
   const installed = fonts.some((font) => !font.isCustomFont && accepted.includes(normalizeFamily(font.familyName)));
-  const webFont = fonts.some((font) => font.isCustomFont) && loadedFaces.some((face) => normalizeFamily(face) === wanted);
+  const loadedNorm = new Set(loadedFaces.map((face) => normalizeFamily(face)));
+  const otherLoaded = new Set([...loadedNorm].filter((face) => face !== wanted));
+  const webFont = loadedNorm.has(wanted) && fonts.some((font) => font.isCustomFont && !otherLoaded.has(normalizeFamily(font.familyName)));
   return { rendered: installed || webFont, name: named };
 }
 
@@ -473,7 +483,7 @@ function mergeKey(finding) {
   return `${finding.id}|${finding.selector}`;
 }
 
-export function mergeAcrossViewports(entries, ids = ["FC-RENDER-05", "FC-RENDER-09", "FC-RENDER-10", "FC-RENDER-11"]) {
+export function mergeAcrossViewports(entries, ids = ["FC-RENDER-05", "FC-RENDER-09", "FC-RENDER-10", "FC-RENDER-11", "FC-RENDER-12", "FC-RENDER-13"]) {
   const seen = new Map();
   for (const entry of entries) {
     const kept = [];
@@ -591,7 +601,11 @@ export function deepProbe() {
     if (style.display === "inline") {
       let block = el.parentElement;
       while (block && getComputedStyle(block).display === "inline") block = block.parentElement;
-      inline = !!block && block.textContent.trim().length > el.textContent.trim().length;
+      if (block && !block.closest("nav,[role=navigation]")) {
+        const linkText = [...block.querySelectorAll("a[href],button")].reduce((n, item) => n + item.textContent.trim().length, 0);
+        const totalText = block.textContent.trim().length;
+        inline = totalText > el.textContent.trim().length && totalText - linkText >= 12;
+      }
     }
     const ua = el.tagName === "INPUT" && (el.type === "checkbox" || el.type === "radio") && style.appearance !== "none" && !authorSized(el);
     return { selector: selectorOf(el), x: rect.x, y: rect.y, w: rect.w, h: rect.h, inline, ua, rel: [] };
@@ -640,7 +654,11 @@ export function deepProbe() {
       pathname,
       ariaCurrent: !!current && current !== "false",
       tabSelected: el.getAttribute("role") === "tab" && el.getAttribute("aria-selected") === "true",
-      activeClass: /(^|[-_\s])(active|current|selected)($|[-_\s])/i.test(el.getAttribute("class") || ""),
+      activeClass:
+        /(^|[-_\s])(active|current|selected)($|[-_\s])/i.test(el.getAttribute("class") || "") ||
+        el.getAttribute("data-active") === "true" ||
+        el.getAttribute("data-state") === "active" ||
+        el.getAttribute("data-current") === "true",
     };
   };
   const navs = [];
@@ -732,6 +750,7 @@ export function deepProbe() {
     if (tag === "button" || tag === "summary") return "button";
     if (tag === "select") return "combobox";
     if (tag === "textarea") return "textbox";
+    if (tag === "tr") return "row";
     if (tag === "input") return { checkbox: "checkbox", radio: "radio", range: "slider", button: "button", submit: "button", reset: "button" }[el.type] || "textbox";
     return "";
   };
@@ -742,6 +761,10 @@ export function deepProbe() {
     return (el.value && el.tagName === "INPUT" && /button|submit|reset/.test(el.type) ? el.value : el.textContent.replace(/\s+/g, " ").trim()).slice(0, 80);
   };
   const mapped = new Set([...document.querySelectorAll(INTERACTIVE + ",h1,h2,h3,h4,h5,h6,[role=heading]")]);
+  for (const row of document.querySelectorAll("tbody tr,table > tr,[role=row]")) {
+    if (row.closest("thead") || !row.querySelector("td,[role=cell],[role=gridcell]")) continue;
+    mapped.add(row);
+  }
   for (const el of document.body.querySelectorAll("*")) {
     if (SKIP.has(el.tagName) || el instanceof SVGElement) continue;
     if (/\d{2,}|[$€£]\s?\d|\d\s?%/.test(ownText(el))) mapped.add(el);
@@ -1101,6 +1124,7 @@ async function auditPage(browser, deps, url, viewport, outDir, slug) {
     findings.push(...tabularFindings(raw.tabular));
     findings.push(...minWidthFindings(raw.minWidth));
     findings.push(...motionFindings(raw.animations));
+    findings.push(...brokenImageFindings(raw.brokenImages));
     const size = targetSizeFindings(deep.targets, viewport.name);
     findings.push(...size.findings);
     metrics.targetExceptions = size.exceptions;
@@ -1121,14 +1145,21 @@ async function auditPage(browser, deps, url, viewport, outDir, slug) {
       if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     });
     const invisible = new Set();
+    const obscured = [];
+    const seenObscured = new Set();
     let lastActive = null;
     for (let stop = 0; stop <= FOCUS_STOPS; stop++) {
       await page.keyboard.press("Tab");
       const state = await page.evaluate(focusSnapshot, stop === FOCUS_STOPS);
       if (lastActive && state.previous && !focusIndicatorVisible(lastActive.snap, state.previous)) invisible.add(lastActive.selector);
+      if (state.active?.obscuredBy && !seenObscured.has(state.active.selector)) {
+        seenObscured.add(state.active.selector);
+        obscured.push({ selector: state.active.selector, by: state.active.obscuredBy });
+      }
       lastActive = state.active;
       if (!state.active) break;
     }
+    findings.push(...obscuredFocusFindings(obscured));
     return { findings: capFindings(findings), consoleEntries, screenshot, invisible, metrics, elements: deep.elements, elementsFile };
   } finally {
     await context.close();

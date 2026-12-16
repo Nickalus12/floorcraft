@@ -441,7 +441,7 @@
     "why": "These are the faces a model reaches for on every project. The product loses its voice.",
     "fix": "One family, or two that are obviously different. Allowlist a real brand face instead of pretending it is not the default.",
     "exampleBad": "<h1 className=\"font-['Inter']\">",
-    "exampleGood": "font-family: \"Atkinson Hyperlegible\", sans-serif"
+    "exampleGood": "font-family: \"IBM Plex Sans\", sans-serif"
   },
   {
     "id": "FC-TYPE-04",
@@ -825,7 +825,7 @@
       "product",
       "marketing"
     ],
-    "detect": "judge",
+    "detect": "static",
     "message": "Icons from more than one set. Use one.",
     "tell": "Two icon libraries on one screen.",
     "why": "Stroke, corner, and weight will not match, and the screen looks assembled.",
@@ -1145,7 +1145,7 @@
       "admin",
       "product"
     ],
-    "detect": "judge",
+    "detect": "static",
     "message": "Row actions that appear only on hover. Keep them reachable by touch and keyboard.",
     "tell": "Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone.",
     "why": "Touch has no hover and a keyboard user tabs into controls they cannot see. The actions exist for a mouse only.",
@@ -1161,7 +1161,7 @@
       "product",
       "marketing"
     ],
-    "detect": "judge",
+    "detect": "static",
     "message": "Paste is blocked on a field. Allow it.",
     "tell": "An onPaste handler that calls preventDefault, or a field that rejects pasted text.",
     "why": "People paste account numbers, codes, and long identifiers. Password managers and one-time codes rely on it. Blocking it protects nothing.",
@@ -1176,7 +1176,7 @@
       "admin",
       "product"
     ],
-    "detect": "judge",
+    "detect": "static",
     "message": "Sortable column header with no button and no sort state. Expose both.",
     "tell": "A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort.",
     "why": "A keyboard user cannot sort, and a screen reader user cannot tell which column is sorted or in which direction.",
@@ -1207,7 +1207,7 @@
       "product",
       "marketing"
     ],
-    "detect": "judge",
+    "detect": "static",
     "message": "Dark theme with no color-scheme. Native controls and scrollbars stay light.",
     "tell": "A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light.",
     "why": "A white scrollbar and a light select open on a dark page. It is the first thing that reads as unfinished in dark mode.",
@@ -1274,5 +1274,37 @@
     "fix": "text-right with tabular-nums on the cell and the header of every numeric column. Keep one decimal convention per column.",
     "exampleBad": "<th>Weight</th><td>1,204.5 kg</td>",
     "exampleGood": "<th className=\"text-right\">Weight (kg)</th><td className=\"text-right tabular-nums\">1,204.50</td>"
+  },
+  {
+    "id": "FC-A11Y-11",
+    "tier": "floor",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "message": "Viewport meta disables zoom. Remove user-scalable=no and maximum-scale=1.",
+    "tell": "A viewport meta tag sets user-scalable=no, user-scalable=0, or maximum-scale=1.",
+    "why": "Low-vision visitors rely on pinch zoom to read small controls and tables (WCAG 1.4.4).",
+    "fix": "Use width=device-width, initial-scale=1 and never cap maximum-scale or disable scaling.",
+    "exampleBad": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" />",
+    "exampleGood": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />"
+  },
+  {
+    "id": "FC-A11Y-12",
+    "tier": "reflex",
+    "surfaces": [
+      "admin",
+      "product",
+      "marketing"
+    ],
+    "detect": "static",
+    "message": "Positive tabIndex or href-less anchor breaks keyboard order and semantics.",
+    "tell": "An element sets tabIndex greater than 0, or an anchor handles onClick without an href.",
+    "why": "Positive tabIndex scrambles natural DOM tab order across the page, and an anchor without href is skipped by keyboard focus and announced without link semantics.",
+    "fix": "Order elements in the DOM and use tabIndex={0} or -1 only. Use a <button type=\"button\"> for actions and <a href> for navigation.",
+    "exampleBad": "<a onClick={openMenu} tabIndex={2}>Settings</a>",
+    "exampleGood": "<button type=\"button\" onClick={openMenu}>Settings</button>"
   }
 ]

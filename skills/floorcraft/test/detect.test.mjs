@@ -78,10 +78,10 @@ test("list-rules prints the catalog", () => {
     JSON.parse(out.join("\n")).map((rule) => rule.id),
     [...patterns, ...renderRules].map((entry) => entry.id),
   );
-  assert.equal(patterns.length + renderRules.length, 93);
+  assert.equal(patterns.length + renderRules.length, 97);
   const text = [];
   assert.equal(runCli(["--list-rules"], { log: (line) => text.push(line), error: () => {}, cwd: root }), 0);
-  assert.equal(text.length, 93);
+  assert.equal(text.length, 97);
   assert.ok(text.some((line) => line.startsWith("FC-RENDER-10 ")));
 });
 
@@ -304,7 +304,7 @@ test("detect runs through a symlink into a directory whose name has a space", ()
     const link = path.join(spaced, "floorcraft");
     fs.symlinkSync(root, link, "dir");
     const out = execFileSync(process.execPath, [path.join(link, "scripts", "detect.mjs"), "--list-rules"], { encoding: "utf8" });
-    assert.equal(out.trim().split("\n").length, 93);
+    assert.equal(out.trim().split("\n").length, patterns.length + renderRules.length);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -655,5 +655,183 @@ test("FC-TYPE-02 does not double-report or flag a whole italic heading", () => {
   for (const engine of ENGINES) {
     assert.deepEqual(lintSource(`<h1 className="italic">Quarterly report</h1>`, "a.tsx", bare, { engine }).findings.map((finding) => finding.id), [], engine);
     assert.deepEqual(lintSource(`<h1>Ship <em>faster</em> today</h1>`, "a.tsx", bare, { engine }).findings.map((finding) => finding.id), ["FC-TYPE-02"], engine);
+  }
+});
+
+test("every static rule has a passing and failing per-rule fixture under both engines", () => {
+  for (const id of STATIC_IDS) {
+    const folder = path.join(fixtures, "rules", id);
+    const files = fs.readdirSync(folder);
+    const bad = path.join(folder, files.find((name) => name.startsWith("bad.")));
+    const good = path.join(folder, files.find((name) => name.startsWith("good.")));
+    for (const engine of ENGINES) {
+      assert.ok(lintPaths([bad], { root, direct: true, engine }).findings.some((finding) => finding.id === id), `${engine} ${id} bad`);
+      assert.ok(!lintPaths([good], { root, direct: true, engine }).findings.some((finding) => finding.id === id), `${engine} ${id} good`);
+    }
+  }
+});
+
+test("modern Tailwind v4, Base UI, Vue, Svelte, Astro and real-world bug fixes hold", () => {
+  expectIds(
+    [
+      [`<button className="focus-visible:outline-none">Save</button>`, "a.tsx", true],
+      [`<button className="outline-hidden">Save</button>`, "a.tsx", true],
+      [`<button className="outline-hidden focus-visible:ring-2">Save</button>`, "a.tsx", false],
+      [`a:focus-visible {\n  outline: none;\n}\na:focus-visible::after {\n  outline: 2px solid var(--focus);\n}`, "a.css", false],
+      [`button {\n  outline: none;\n}\nbutton:focus-visible {\n  outline: 2px solid var(--focus);\n}`, "a.css", false],
+    ],
+    "FC-A11Y-01",
+  );
+  expectIds(
+    [
+      [`<span className="animate-bounce">New</span>`, "a.tsx", true],
+      [`.bounce-rate { transition: opacity 150ms ease-out; }`, "a.css", false],
+    ],
+    "FC-MOTION-06",
+  );
+  expectIds(
+    [
+      [`<div className="mt-3 flex h-2 overflow-hidden rounded-full bg-field" role="img" aria-label="40% used" />`, "a.tsx", false],
+      [`<span className="h-0.5 w-2 rounded-full bg-accent" />`, "a.tsx", false],
+      [`<span className="h-2 w-2 rounded-full bg-neg" />\nSync delayed`, "a.tsx", false],
+    ],
+    "FC-CHROME-03",
+  );
+  expectIds(
+    [
+      [`<nav><ul><li>Orders</li></ul></nav><div className="grid grid-cols-4">${CARDS(4)}</div>`, "app/page.tsx", true],
+      [`const table = useTable(opts);\n<div className="grid grid-cols-4">${CARDS(4)}</div>`, "app/page.tsx", false],
+    ],
+    "FC-STRUCT-05",
+  );
+  expectIds(
+    [
+      [`<div className="rounded-lg border-l-4 border-l-sky-500 p-4">x</div>`, "a.tsx", true],
+      [`<div className="rounded-lg border-l-4 border-l-primary p-4">x</div>`, "a.tsx", true],
+    ],
+    "FC-CHROME-06",
+  );
+  expectIds(
+    [
+      [`<h1 className="text-4xl uppercase tracking-[-0.02em]">Dispatch</h1>`, "a.tsx", false],
+      [`<span className="text-xs uppercase tracking-widest">Dispatch</span>`, "a.tsx", true],
+    ],
+    "FC-TYPE-01",
+  );
+  expectIds(
+    [
+      [`<button className="rounded-md bg-indigo-600 p-2">Save</button>`, "a.tsx", false],
+      [`<div className="rounded-lg bg-indigo-100 size-10"><Bell /></div>`, "a.tsx", true],
+    ],
+    "FC-ICON-02",
+  );
+  expectIds(
+    [
+      [`<div className="rounded-xl border p-6">\n  <a href="/" className="rounded-xl border px-4 py-2">Log in</a>\n</div>`, "a.tsx", false],
+      [`<div className="rounded-xl border p-6">\n  <button className="rounded-xl border px-4 py-2">Save</button>\n</div>`, "a.tsx", false],
+    ],
+    "FC-NEST-01",
+  );
+  expectIds(
+    [
+      [`<div className="hover:-translate-y-1" render={<a href="/x" />}>Open</div>`, "a.tsx", false],
+      [`<div class="hover:-translate-y-1" @click="open">Open</div>`, "a.vue", false],
+      [`<div class="hover:-translate-y-1" on:click={open}>Open</div>`, "a.svelte", false],
+      [`<RouterLink to="/x" class="hover:-translate-y-1">Open</RouterLink>`, "a.vue", false],
+    ],
+    "FC-MOTION-05",
+  );
+  expectIds(
+    [
+      [`const [state, action] = useActionState(save, null);\n<p>Message sent</p>`, "a.tsx", false],
+      [`const m = useMutation(save);\n<p>Thanks for subscribing</p>`, "a.tsx", false],
+    ],
+    "FC-HONEST-02",
+  );
+  expectIds(
+    [
+      [`const name = event.name.split("·").pop();`, "a.tsx", false],
+    ],
+    "FC-CHROME-02",
+  );
+  expectIds(
+    [
+      [`<div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />`, "a.tsx", false],
+      [`.card {\n  backdrop-filter: blur(12px);\n  background: rgba(255, 255, 255, 0.4);\n}`, "a.css", true],
+    ],
+    "FC-COLOR-02",
+  );
+  expectIds(
+    [
+      [`<div style={{ color: "oklch(1 0 0)" }}>x</div>`, "a.tsx", true],
+      [`<div style={{ color: "rgb(0, 0, 0)" }}>x</div>`, "a.tsx", true],
+      [`@theme {\n  --color-paper: #ffffff;\n  --color-ink: #000000;\n}`, "src/index.css", false],
+    ],
+    "FC-COLOR-03",
+  );
+  expectIds(
+    [
+      [`.bar { background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 5px); }`, "a.css", false],
+      [`<div role="progressbar" className="bg-linear-to-r from-primary to-primary/60 h-2" />`, "a.tsx", true],
+    ],
+    "FC-COLOR-09",
+  );
+  expectIds(
+    [
+      [`{count > 1 && <Chip>{count} accounts</Chip>}`, "a.tsx", false],
+      ["const s = `${rows.length} checks`;", "a.tsx", true],
+      [`const a = n === 1 ? "x" : "xs";\n\n\n<span>{rows.length} loans</span>`, "a.tsx", true],
+    ],
+    "FC-COPY-10",
+  );
+  expectIds(
+    [
+      [`--font-sans: -apple-system, Roboto, sans-serif;`, "a.css", true],
+    ],
+    "FC-TYPE-03",
+  );
+  expectIds(
+    [
+      [`<div className="rounded-4xl p-4">x</div>`, "a.astro", true],
+    ],
+    "FC-RADIUS-01",
+  );
+  expectIds(
+    [
+      [`<tr onClick={() => open(row)}><td><button type="button" onClick={() => open(row)}>Open</button></td></tr>`, "a.tsx", false],
+    ],
+    "FC-A11Y-05",
+  );
+  expectIds(
+    [
+      [`<button type="submit" hidden aria-hidden tabIndex={-1} />`, "a.tsx", false],
+    ],
+    "FC-A11Y-02",
+  );
+  expectIds(
+    [
+      [`<Field.Root name="email"><input name="email" /></Field.Root>`, "a.tsx", false],
+      [`<input type="file" className="sr-only" aria-hidden />`, "a.tsx", false],
+    ],
+    "FC-A11Y-04",
+  );
+  const iconOnly = lintSource(`import { Bell } from "lucide-react";\nimport { IconBell } from "@tabler/icons-react";\nexport const X = () => <Bell />;`, "a.tsx", bare);
+  assert.deepEqual(iconOnly.findings.map((finding) => finding.id), ["FC-ICON-03"]);
+  assert.equal(iconOnly.findings[0].tier, "finish");
+});
+
+test("finish-only static findings exit 0 in CLI", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fc-finish-cli-"));
+  try {
+    const file = path.join(dir, "icons.tsx");
+    fs.writeFileSync(file, `import { Bell } from "lucide-react";\nimport { IconBell } from "@tabler/icons-react";\nexport const X = () => <Bell />;\n`);
+    const out = [];
+    const err = [];
+    const code = runCli([file], { log: (line) => out.push(line), error: (line) => err.push(line), cwd: dir });
+    assert.equal(code, 0);
+    assert.match(out.join("\n"), /FC-ICON-03/);
+    assert.match(err.join("\n"), /1 finish/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

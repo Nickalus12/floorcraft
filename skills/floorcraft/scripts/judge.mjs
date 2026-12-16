@@ -253,7 +253,7 @@ function gather({ renderDir, renderExplicit = false, src = [], cwd = process.cwd
 
 const FORM = /<form\b|<Form\b|onSubmit|type=["']submit["']|<input\b|<Input\b|<textarea\b|<Textarea\b|<select\b|<Select\b/;
 const BUTTON = /<button\b|<Button\b|role=["']button["']|type=["'](?:submit|button)["']/;
-const TABLE = /<table\b|<Table\b|<tbody\b|<th\b|<td\b|<Th\b|<Td\b|role=["'](?:grid|table)["']|DataGrid|useReactTable/;
+const TABLE = /<table\b|<Table\b|<tbody\b|<th\b|<td\b|<Th\b|<Td\b|role=["'](?:grid|table)["']|DataGrid|useReactTable|useTable/;
 const HEADING = /<h[1-6]\b|<Heading\b|<PageHeader\b|role=["']heading["']/;
 const ASYNC = /onSubmit|fetch\(|await\s|\.then\(|mutate|axios|useMutation|XMLHttpRequest/;
 

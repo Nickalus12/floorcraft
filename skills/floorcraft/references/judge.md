@@ -1,6 +1,6 @@
 # Judged rules
 
-Twenty-nine catalog rules are `detect: "judge"`, and five more questions (`FC-JUDGE-01` to `FC-JUDGE-05`) cover what no single rule can. The detector cannot answer them. You answer them from a packet, with evidence, and the answers are written to a file. This is the same pass critique and audit run.
+Twenty-nine catalog rules have atomic rubrics (five of the mechanical ones also run in the static detector), and five more questions (`FC-JUDGE-01` to `FC-JUDGE-05`) cover what no single rule can. You answer them from a packet, with evidence, and the answers are written to a file. This is the same pass critique and audit run.
 
 Each rubric is a short list of atomic yes or no questions. Any `no` fails the rubric, all `yes` passes it, and any question you cannot answer makes it `unsure`.
 
@@ -44,7 +44,7 @@ The rubrics live in `catalog/rubrics.mjs`. List them with `node <skill>/scripts/
 |---|---|
 | `ruleId` | A catalog id or an `FC-JUDGE-NN` id from the packet. One verdict per id. |
 | `verdict` | `pass`, `fail`, or `unsure`. |
-| `evidence` | Quote what you checked. A `fail` must cite a CSS selector, a `file:line`, or an element number `#n` from the render report's `elements-<viewport>.json`. Region prose such as "top-right of the table" is rejected. |
+| `evidence` | Quote what you checked. A `fail` must cite a CSS selector, a `file:line`, or an element number `#n` from the render report's `<slug>-<viewport>.elements.json`. Region prose such as "top-right of the table" is rejected. |
 | `fix` | Required on a `fail`: one sentence naming the element and the change. |
 | `atoms` | Optional. `[{ "index", "answer": "yes" or "no" or "unsure", "evidence" }]`. A `pass` needs every answer `yes`. A `fail` needs at least one `no`. |
 | `score` | Anchored rubrics only (`FC-JUDGE-01`, `FC-JUDGE-03`): 0, 1 or 2. Two is a pass. |
@@ -68,7 +68,7 @@ Floorcraft has not measured its own judge. The tags describe the kind of questio
 | mixed | Needs source and a screenshot together. Quote both. Answer `unsure` when either is missing. | `FC-ACT-04`, `FC-COPY-05`, `FC-CHROME-04`, `FC-CHROME-05`, `FC-DATA-01`, `FC-DATA-04`, `FC-JUDGE-01`, `FC-JUDGE-03` |
 | unreliable | Model judges score near chance on questions like this. Report what you counted. Never a gate. | `FC-JUDGE-02`, `FC-JUDGE-04` |
 
-`FC-JUDGE-01` is anchored 0, 1, 2 and never gates. `FC-JUDGE-02` reports counts only: rows visible at desktop, section padding values and load animations. Its verdict is always `unsure`, and the evidence starts with "no model verdict". `FC-JUDGE-03` counts first from the render metrics and the source, with thresholds that are a convention. `FC-JUDGE-04` ranks candidates against each other in evals. Its verdict here is always `unsure`. `FC-JUDGE-05` asks, for each line of the direction (Palette, Type, Layout, Decision), whether the code builds what the line claims.
+`FC-JUDGE-01` is anchored 0, 1, 2 and never gates. `FC-JUDGE-02` reports counts only: rows visible at desktop, section padding values and load animations. Its verdict is always `unsure`, and the evidence starts with "no model verdict". `FC-JUDGE-03` counts first from the render metrics and the source, with thresholds that are a convention. `FC-JUDGE-04` ranks candidates against each other in evals. Its verdict here is always `unsure`. `FC-JUDGE-05` asks, for each line of the direction (Palette, Type, Layout, Decision, Signature), whether the code builds what the line claims.
 
 Model judges are useful for questions with an observable answer: is there an `aria-sort`, does every error sit beside its field, does the subtitle add a fact. They are weak at taste. In published comparisons they agree with people on visual hierarchy only a little above chance, near chance on ease of use and comfort, and they prefer whichever of two options they see first. So Floorcraft asks atomic questions, demands a selector, a `file:line`, or an element number for every failure, answers unsure when the screenshot is missing, and never gates on hierarchy, density, or distinctiveness. See `docs/research.md`.
 

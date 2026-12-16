@@ -203,17 +203,22 @@ export function exclaimFindings(source, lineOf) {
   return out;
 }
 
-const PLURAL_GUARD = /Intl\.PluralRules|plural\(|pluralize|(?:===|!==|>)\s*1\s*\?|\bt\(|i18n\.t\(|<Trans\b/;
+const FILE_PLURAL_GUARD = /Intl\.PluralRules|plural\(|pluralize|\bt\(|i18n\.t\(|<Trans\b/;
+const LOCAL_PLURAL_GUARD = /(?:===|!==|>|>=|<|<=)\s*1\s*(?:\?|&&)/;
 const UNIT_WORDS = /^(?:days|hours|minutes|seconds)$/;
 
 export function pluralFindings(source, lineOf) {
-  if (PLURAL_GUARD.test(source)) return [];
+  if (FILE_PLURAL_GUARD.test(source)) return [];
+  const lines = source.split(/\r?\n/);
   const out = [];
-  for (const match of source.matchAll(/(?<!\$)\{[^{}]*(?:\.length|[cC]ount|[tT]otal|\.size)\s*\}\s+([a-z]{3,}s)\b/g)) {
+  for (const match of source.matchAll(/\$?\{[^{}]*(?:\.length|[cC]ount|[tT]otal|\.size)\s*\}\s+([a-z]{3,}s)\b/g)) {
     const word = match[1];
     if (/(?:ss|us|is)$/.test(word) || /^(?:usd|eur|gbp)$/.test(word)) continue;
     if (UNIT_WORDS.test(word) && /(?:^|[^\d.])(?:[2-9]|\d{2,})\s*$/.test(source.slice(Math.max(0, match.index - 12), match.index))) continue;
-    out.push({ id: "FC-COPY-10", line: lineOf(match.index) });
+    const line = lineOf(match.index);
+    const local = lines.slice(Math.max(0, line - 2), line + 1).join("\n");
+    if (LOCAL_PLURAL_GUARD.test(local)) continue;
+    out.push({ id: "FC-COPY-10", line });
   }
   return out;
 }
@@ -306,7 +311,7 @@ export function stripeFindings(nodes, rules, lineOf) {
     const classes = classOf(node);
     if (!classes || STRIPE_SKIP.test(classes) || /^(?:blockquote|tr|td)$/.test(node.name)) continue;
     if (node.name === "li" && /aria-selected/.test(node.text)) continue;
-    if (/\bborder-[lsre]-(?:4|8|\[[3-9]px\])(?![\w-])/.test(classes) && /(?:^|\s)rounded(?:-[\w/[\]]+)?(?=\s|$)/.test(classes) && /(?:^|\s)border-(?:[a-z]+-\d{2,3}|\[var\(--[\w-]+\)\]|primary|accent|destructive)(?=\s|$)/.test(classes)) {
+    if (/\bborder-[lsre]-(?:4|8|\[[3-9]px\])(?![\w-])/.test(classes) && /(?:^|\s)rounded(?:-[\w/[\]]+)?(?=\s|$)/.test(classes) && /(?:^|\s)border-(?:[lsre]-)?(?:[a-z]+-\d{2,3}|\[var\(--[\w-]+\)\]|primary|accent|destructive)(?=\s|$)/.test(classes)) {
       out.push({ id: "FC-CHROME-06", line: lineOf(node.start) });
     }
   }
@@ -314,8 +319,8 @@ export function stripeFindings(nodes, rules, lineOf) {
 }
 
 const LIFT = /(?<![\w-])hover:(?:-?translate-[xy]-|scale-|-?translate-\[|shadow-(?:md|lg|xl|2xl))/;
-const LIFT_SKIP_TAG = /^(?:a|button|Link|NavLink|label|summary|input|select)$/;
-const LIFT_SKIP_PROPS = /\bonClick\b|\bhref\b|\bto=|role=["']?(?:button|link)|\btabIndex\b|\basChild\b|\{\.\.\./;
+const LIFT_SKIP_TAG = /^(?:a|button|Link|NavLink|RouterLink|NuxtLink|label|summary|input|select)$/;
+const LIFT_SKIP_PROPS = /\bonClick\b|\bhref\b|\bto=|role=["']?(?:button|link)|\btabIndex\b|\basChild\b|\brender\s*=|@click(?:\.\w+)*=|v-on:click|on:click|\bonclick\s*=|\{\.\.\./;
 const LIFT_CSS_SKIP = /(?:^|[^\w-])a(?![\w-])|button|btn|link|\[role|tab|menu|option|summary|label|clickable|interactive/;
 
 export function hoverLiftFindings(source, nodes, rules, lineOf) {
@@ -338,7 +343,8 @@ export function hoverLiftFindings(source, nodes, rules, lineOf) {
 }
 
 const GRID_CLASS = /(?:^|[\s"'`])(?:(?:sm|md|lg|xl|2xl):)?grid-cols-[34](?![\w-])/;
-const GRID_GUARD = /<(?:table|Table|DataTable|ul|ol|List)\b|role=["'](?:grid|table|list)["']|useReactTable/;
+const GRID_GUARD_TABLE = /<(?:table|Table|DataTable|List)\b|role=["'](?:grid|table|list)["']|useReactTable|useTable/;
+const GRID_GUARD_LIST = /<(?:ul|ol)\b/;
 const METRIC_TAG = /^(?:Card|Stat|StatCard|Metric|KPI)$/;
 const MARKETING_PATH = /(?:^|[\\/])(?:marketing|landing|pricing|about|blog|docs|home)(?:[\\/]|\.[^\\/]*$|$)/i;
 
@@ -349,7 +355,9 @@ function holdsFigure(source, node) {
 }
 
 export function gridFindings(source, nodes, rules, lineOf, filePath) {
-  if (GRID_GUARD.test(source) || MARKETING_PATH.test(filePath)) return [];
+  if (GRID_GUARD_TABLE.test(source) || MARKETING_PATH.test(filePath)) return [];
+  const mainBody = source.replace(/<(?:nav|aside)\b[\s\S]*?<\/(?:nav|aside)>/gi, "");
+  if (GRID_GUARD_LIST.test(mainBody)) return [];
   const gridClasses = new Set();
   for (const rule of rules) {
     if (!/grid-template-columns\s*:\s*repeat\(\s*[34]\b/.test(rule.body)) continue;
@@ -387,7 +395,9 @@ export function trackedCapsFindings(nodes, rules, lineOf) {
   const out = [];
   for (const node of nodes) {
     const tokens = classOf(node).split(/\s+/);
-    if (tokens.some((token) => /(?:^|:)uppercase$/.test(token)) && tokens.some((token) => /(?:^|:)tracking-(?:wide|wider|widest|\[[^\]]+\])$/.test(token))) {
+    const largeDisplay = (/^h[1-3]$/.test(node.name) || tokens.some((token) => /(?:^|:)text-(?:[2-9]xl|xl|lg)$/.test(token))) && !tokens.some((token) => UPPER_SMALL_SELECTOR.test(token));
+    if (largeDisplay) continue;
+    if (tokens.some((token) => /(?:^|:)uppercase$/.test(token)) && tokens.some((token) => /(?:^|:)tracking-(?:wide|wider|widest|\[(?![-\s])[^\]]+\])$/.test(token))) {
       out.push({ id: "FC-TYPE-01", line: lineOf(node.start) });
     }
   }
@@ -401,18 +411,18 @@ export function trackedCapsFindings(nodes, rules, lineOf) {
 }
 
 const METER_WORD = /(?<![a-z])(?:bar|fill|meter|progress|track)/i;
-const SIDEWAYS = /linear-gradient\(\s*(?:90deg|270deg|to\s+(?:right|left))/;
+const SIDEWAYS = /(?<!repeating-)linear-gradient\(\s*(?:90deg|270deg|to\s+(?:right|left))/;
 
 export function meterGradientFindings(nodes, rules, lineOf) {
   const out = [];
   for (const rule of rules) {
-    if (METER_WORD.test(rule.selector) && /background(?:-image)?\s*:[^;]*linear-gradient/.test(rule.body) && SIDEWAYS.test(rule.body.replace(/mask(?:-image)?\s*:[^;]*/gi, ""))) {
+    if (METER_WORD.test(rule.selector) && /background(?:-image)?\s*:[^;]*(?<!repeating-)linear-gradient/.test(rule.body) && SIDEWAYS.test(rule.body.replace(/mask(?:-image)?\s*:[^;]*/gi, ""))) {
       out.push({ id: "FC-COLOR-09", line: lineOf(rule.start) });
     }
   }
   for (const node of nodes) {
     const classes = classOf(node);
-    if (!/(?:^|\s)bg-gradient-to-(?:r|l)(?=\s|$)/.test(classes)) continue;
+    if (!/(?:^|\s)bg-(?:gradient|linear)-to-(?:r|l)(?=\s|$)/.test(classes)) continue;
     if (METER_WORD.test(classes) || /role=["']?(?:progressbar|meter)/.test(node.text) || /^(?:Progress|Meter)\b/.test(node.name)) {
       out.push({ id: "FC-COLOR-09", line: lineOf(node.start) });
     }
@@ -431,6 +441,115 @@ export function fillerLabelFindings(source, nodes, lineOf) {
     if (node.innerEnd - node.innerStart > 60) continue;
     const text = inner.replace(/\s+/g, " ").trim();
     if (FILLER_CONTROL.test(text) || (link && /^here$/i.test(text))) out.push({ id: "FC-COPY-03", line: lineOf(node.innerStart + inner.search(/\S|$/)) });
+  }
+  return out;
+}
+
+export function pasteBlockFindings(source, lineOf) {
+  const out = [];
+  for (const match of source.matchAll(/\bonPaste\s*=\s*\{[\s\S]{0,180}?(?:preventDefault\s*\(\)|return\s+false)/g)) {
+    if (/clipboardData|getData/.test(match[0])) continue;
+    out.push({ id: "FC-A11Y-07", line: lineOf(match.index) });
+  }
+  for (const match of source.matchAll(/\bonpaste\s*=\s*["'][^"']*(?:preventDefault|return\s+false)/gi)) {
+    if (/clipboardData|getData/.test(match[0])) continue;
+    out.push({ id: "FC-A11Y-07", line: lineOf(match.index) });
+  }
+  for (const match of source.matchAll(/(?:@paste|v-on:paste)\.prevent\b/g)) {
+    out.push({ id: "FC-A11Y-07", line: lineOf(match.index) });
+  }
+  for (const match of source.matchAll(/addEventListener\(\s*["']paste["'][\s\S]{0,180}?preventDefault\s*\(\)/g)) {
+    if (/clipboardData|getData/.test(match[0])) continue;
+    out.push({ id: "FC-A11Y-07", line: lineOf(match.index) });
+  }
+  return out;
+}
+
+export function sortableHeaderFindings(source, nodes, lineOf) {
+  const out = [];
+  for (const node of nodes) {
+    if (!/^(?:th|TableHead|Th)$/.test(node.name)) continue;
+    if (!/\bonClick\s*=|@click(?:\.\w+)*=|on:click\s*=/.test(node.text)) continue;
+    if (/\{\.\.\./.test(node.text)) continue;
+    const inner = source.slice(node.innerStart, node.innerEnd);
+    if (/<(?:button|Button|a|Link)\b/.test(inner)) continue;
+    out.push({ id: "FC-A11Y-09", line: lineOf(node.start) });
+  }
+  return out;
+}
+
+const ACTION_HINT = /action|menu|controls|tools|row-?ops/i;
+const ACTION_CONTROL = /<(?:button|Button|a|Link|IconButton|DropdownMenuTrigger)\b|\bonClick\s*=|@click(?:\.\w+)*=|on:click\s*=/;
+
+export function hoverOnlyActionFindings(source, nodes, rules, lineOf) {
+  const out = [];
+  for (const node of nodes) {
+    const classes = classOf(node);
+    if (!classes) continue;
+    const hiddenRest = /(?:^|\s)(?:opacity-0|invisible)(?=\s|$)/.test(classes);
+    const hoverReveal = /(?:^|\s)(?:group-)?hover:(?:opacity-100|visible)(?=\s|$)/.test(classes);
+    if (!hiddenRest || !hoverReveal) continue;
+    if (/(?:^|\s)(?:group-)?focus(?:-within)?:(?:opacity-100|visible)(?=\s|$)/.test(classes)) continue;
+    const block = source.slice(node.start, node.innerEnd);
+    if (ACTION_CONTROL.test(block) || ACTION_HINT.test(classes) || /^(?:button|Button|a|Link|IconButton)$/.test(node.name)) {
+      out.push({ id: "FC-ACT-06", line: lineOf(node.start) });
+    }
+  }
+  const hasFocusReveal = rules.some((rule) => /:focus(?:-within)?/.test(rule.selector) && /(?:opacity\s*:\s*1|visibility\s*:\s*visible)/.test(rule.body));
+  if (!hasFocusReveal) {
+    const hiddenCss = new Set();
+    for (const rule of rules) {
+      if (/(?:opacity\s*:\s*0(?:\.0+)?\b|visibility\s*:\s*hidden)/.test(rule.body) && ACTION_HINT.test(rule.selector)) {
+        for (const part of rule.selector.split(",")) hiddenCss.add(part.trim());
+      }
+    }
+    for (const rule of rules) {
+      if (!/:hover/.test(rule.selector) || !/(?:opacity\s*:\s*1|visibility\s*:\s*visible)/.test(rule.body)) continue;
+      if (!ACTION_HINT.test(rule.selector)) continue;
+      if (hiddenCss.size > 0) out.push({ id: "FC-ACT-06", line: lineOf(rule.start) });
+    }
+  }
+  return out;
+}
+
+const DARK_ROOT = /(?:^|[\s,])(?:html|:root)?\.dark(?=$|[\s,:{[])|\[data-theme=["']?dark["']?\]/i;
+
+export function darkSchemeFindings(source, rules, lineOf) {
+  if (/color-scheme\s*:|\bscheme-dark\b/.test(source)) return [];
+  for (const rule of rules) {
+    if (!DARK_ROOT.test(rule.selector)) continue;
+    if (/--[\w-]+\s*:|background(?:-color)?\s*:/.test(rule.body)) return [{ id: "FC-COLOR-10", line: lineOf(rule.start) }];
+  }
+  const media = /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{[\s\S]{0,400}?(?::root|html|body)\s*\{[^}]*(?:--[\w-]+\s*:|background(?:-color)?\s*:)/i.exec(source);
+  if (media) return [{ id: "FC-COLOR-10", line: lineOf(media.index) }];
+  return [];
+}
+
+export function viewportZoomFindings(source, nodes, lineOf) {
+  const out = [];
+  for (const node of nodes) {
+    if (node.name.toLowerCase() !== "meta") continue;
+    if (!/\bname\s*=\s*["']viewport["']/i.test(node.text)) continue;
+    if (/user-scalable\s*=\s*(?:no|0)\b|maximum-scale\s*=\s*(?:1(?:\.0+)?|0?\.\d+)(?![\d.])/i.test(node.text)) {
+      out.push({ id: "FC-A11Y-11", line: lineOf(node.start) });
+    }
+  }
+  for (const match of source.matchAll(/\b(?:userScalable\s*:\s*false|maximumScale\s*:\s*(?:1(?:\.0+)?|0?\.\d+))(?![\d.])/g)) {
+    out.push({ id: "FC-A11Y-11", line: lineOf(match.index) });
+  }
+  return out;
+}
+
+export function tabAndAnchorFindings(nodes, lineOf) {
+  const out = [];
+  for (const node of nodes) {
+    if (/\btabIndex\s*=\s*(?:\{\s*[1-9]\d*\s*\}|["'][1-9]\d*["'])|\btabindex\s*=\s*["'][1-9]\d*["']/.test(node.text)) {
+      out.push({ id: "FC-A11Y-12", line: lineOf(node.start) });
+      continue;
+    }
+    if (node.name === "a" && /\bonClick\s*=|@click(?:\.\w+)*=|on:click\s*=/.test(node.text) && !/\bhref\s*=|\basChild\b|\brender\s*=|\{\.\.\./.test(node.text)) {
+      out.push({ id: "FC-A11Y-12", line: lineOf(node.start) });
+    }
   }
   return out;
 }
@@ -455,6 +574,12 @@ export function scanText(source, filePath = "") {
     ...trackedCapsFindings(nodes, rules, lineOf),
     ...meterGradientFindings(nodes, rules, lineOf),
     ...fillerLabelFindings(clean, nodes, lineOf),
+    ...pasteBlockFindings(clean, lineOf),
+    ...sortableHeaderFindings(clean, nodes, lineOf),
+    ...hoverOnlyActionFindings(clean, nodes, rules, lineOf),
+    ...darkSchemeFindings(clean, rules, lineOf),
+    ...viewportZoomFindings(clean, nodes, lineOf),
+    ...tabAndAnchorFindings(nodes, lineOf),
   ];
   const seen = new Set();
   return found.filter((item) => {

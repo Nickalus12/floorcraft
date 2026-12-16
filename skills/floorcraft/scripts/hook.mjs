@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const UI_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte"]);
+const UI_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".astro"]);
 const PATCH_FILE = /^\*\*\* (?:Add|Update) File: (.+?)\s*$/gm;
 const MAX_REPORT = 40;
 const TOKEN_CANDIDATES = [
@@ -98,7 +98,7 @@ export async function evaluate(raw) {
   }
   const result = lintPaths(scanned, { root: parsed.cwd, direct: true, tokens: projectTokens.size ? projectTokens : undefined });
   const floor = result.findings.filter((finding) => finding.tier === "floor");
-  const reflex = result.findings.filter((finding) => finding.tier !== "floor");
+  const reflex = result.findings.filter((finding) => finding.tier === "reflex");
   if (!floor.length && !reflex.length) return null;
   const out = {};
   if (floor.length) {

@@ -78,7 +78,7 @@ The direction block. Floorcraft reads these lines as written.
 - Decision: <the one memorable choice>
 - Cut: <the decoration you removed>
 - Signature: <the one authored element and where it sits, or none with the reason>
-- Source: <existing system | 21st username/slug | shadcn fallback>
+- Source: <existing system | shadcn | components.json registry | 21st username/slug | hand-built>
 - Rejected: <the other directions you drafted, one line each>
 
 ## Colors

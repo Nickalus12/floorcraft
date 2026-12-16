@@ -128,7 +128,15 @@ function indexFile({ patterns, extraRows, rubrics, renderedExists, judgeExists }
   const extra = extraRows.map((entry) =>
     line(renderedExists ? `[${entry.id}](rendered.md)` : entry.id, entry.id, entry.tier || "reflex", entry.detect || "render", entry.tell || entry.message || ""),
   );
-  const counts = TIERS.map((tier) => `${patterns.filter((entry) => entry.tier === tier).length} ${tier}`).join(", ");
+  const all = [...patterns, ...extraRows];
+  const counts = TIERS.map((tier) => `${all.filter((entry) => (entry.tier || "reflex") === tier).length} ${tier}`).join(", ");
+  const byCheck = ["static", "judge", "render"]
+    .map((kind) => {
+      const n = all.filter((entry) => (entry.detect || "render") === kind).length;
+      return n ? `${n} ${kind === "render" ? "rendered" : kind}` : null;
+    })
+    .filter(Boolean)
+    .join(", ");
   const files = TIERS.map((tier) => `- [floor/${tier}.md](floor/${tier}.md): ${TIER_BLURB[tier]}`).join("\n");
   const more = [
     renderedExists ? "- [rendered.md](rendered.md): rules that need a browser." : null,
@@ -139,7 +147,7 @@ function indexFile({ patterns, extraRows, rubrics, renderedExists, judgeExists }
 
 This is the index. Do not read the whole catalog. Find the rule in the table, then open its section in the tier file. Existing project tokens override a rule when DESIGN.md allowlists the exception.
 
-${patterns.length + extraRows.length} rules: ${counts}${extraRows.length ? `, ${extraRows.length} rendered` : ""}.
+${all.length} rules: ${counts} (${byCheck}).
 
 ## How tiers work
 
