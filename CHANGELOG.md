@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.8.0](https://github.com/Nickalus12/floorcraft/compare/v0.7.0...v0.8.0) (2026-12-16)
+
+
+### Features
+
+* add MCP server, SARIF output, auth render audit, trigger runner, seed CLI, and Codex plugin ([#39](https://github.com/Nickalus12/floorcraft/issues/39)) ([faa3001](https://github.com/Nickalus12/floorcraft/commit/faa30015b4266e54f699176854f4a9614957347d))
+* modernize rules, fix detector and render bugs, and tighten craft guidance ([#38](https://github.com/Nickalus12/floorcraft/issues/38)) ([ecb8ce9](https://github.com/Nickalus12/floorcraft/commit/ecb8ce918955f6e010e5338eb57acc86bbaf8c00))
+
+
+### Bug Fixes
+
+* **evals:** check DESIGN.md in transcript assertions and publish live benchmark pilot ([#40](https://github.com/Nickalus12/floorcraft/issues/40)) ([d000a3a](https://github.com/Nickalus12/floorcraft/commit/d000a3abce70acda9c0401d19a7d81479a75a544))
+* resolve judge, render, detector, CLI and CI issues ([#35](https://github.com/Nickalus12/floorcraft/issues/35)) ([f5e63f5](https://github.com/Nickalus12/floorcraft/commit/f5e63f5b129308ce3e4adf9441883a8b0e11e10e))
+
+
+### Performance Improvements
+
+* **ast:** lazy tree queries, pre-filtering, and helper checkbox detection ([#37](https://github.com/Nickalus12/floorcraft/issues/37)) ([75ebff2](https://github.com/Nickalus12/floorcraft/commit/75ebff22c7edd22a2c69c64ae2fd9c4f8340c4b1))
+
 ## [0.7.0](https://github.com/Nickalus12/floorcraft/compare/v0.6.0...v0.7.0) (2026-12-11)
 
 
