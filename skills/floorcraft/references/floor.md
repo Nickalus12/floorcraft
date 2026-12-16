@@ -2,7 +2,7 @@
 
 This is the index. Do not read the whole catalog. Find the rule in the table, then open its section in the tier file. Existing project tokens override a rule when DESIGN.md allowlists the exception.
 
-93 rules: 15 floor, 49 reflex, 18 finish, 11 rendered.
+97 rules: 20 floor, 59 reflex, 18 finish (57 static, 24 judge, 16 rendered).
 
 ## How tiers work
 
@@ -79,7 +79,7 @@ Check says who finds it. Static is the detector. Judge is a reader of the screen
 | [FC-CHROME-04](floor/finish.md#fc-chrome-04) | finish | judge | yes | More than one primary button style on a page. |
 | [FC-CHROME-05](floor/finish.md#fc-chrome-05) | finish | judge | yes | A status badge whose word is repeated in a title tooltip, a hidden span, or behind a "Status:" prefix in a Status column. Or the opposite: Failed set in the same weight and color as Succeeded, so the row that needs action hides. |
 | [FC-CHROME-06](floor/reflex.md#fc-chrome-06) | reflex | static | no | A card, panel, or notice with a thick border or inset shadow on one side only, in an accent or status color, and rounded corners on the same element. |
-| [FC-ICON-03](floor/finish.md#fc-icon-03) | finish | judge | yes | Two icon libraries on one screen. |
+| [FC-ICON-03](floor/finish.md#fc-icon-03) | finish | static | yes | Two icon libraries on one screen. |
 | [FC-DATA-01](floor/finish.md#fc-data-01) | finish | judge | yes | A chart with no text or table equivalent. |
 | [FC-STATE-01](floor/finish.md#fc-state-01) | finish | judge | yes | The never-had-data empty state and the filtered-to-nothing state share one sentence. |
 | [FC-STATE-02](floor/finish.md#fc-state-02) | finish | judge | yes | An async primary action with no pending state. |
@@ -100,15 +100,17 @@ Check says who finds it. Static is the detector. Judge is a reader of the screen
 | [FC-ACT-03](floor/reflex.md#fc-act-03) | reflex | judge | yes | An edit form, drawer, or dialog that tracks dirty state nowhere and closes on Escape, the backdrop, or a link without asking. |
 | [FC-ACT-04](floor/reflex.md#fc-act-04) | reflex | judge | yes | Delete, Remove, or Void drawn in the filled accent beside Save, or a confirm dialog that focuses the destructive button. |
 | [FC-ACT-05](floor/reflex.md#fc-act-05) | reflex | judge | yes | A disabled button or menu item with no visible text, tooltip, or helper line that says what unlocks it. |
-| [FC-ACT-06](floor/reflex.md#fc-act-06) | reflex | judge | yes | Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone. |
-| [FC-A11Y-07](floor/reflex.md#fc-a11y-07) | reflex | judge | yes | An onPaste handler that calls preventDefault, or a field that rejects pasted text. |
-| [FC-A11Y-09](floor/reflex.md#fc-a11y-09) | reflex | judge | yes | A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort. |
+| [FC-ACT-06](floor/reflex.md#fc-act-06) | reflex | static | yes | Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone. |
+| [FC-A11Y-07](floor/reflex.md#fc-a11y-07) | reflex | static | yes | An onPaste handler that calls preventDefault, or a field that rejects pasted text. |
+| [FC-A11Y-09](floor/reflex.md#fc-a11y-09) | reflex | static | yes | A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort. |
 | [FC-A11Y-10](floor/finish.md#fc-a11y-10) | finish | judge | yes | Fifty Edit, Delete, or View buttons in one table, each with the same label or aria-label. |
-| [FC-COLOR-10](floor/reflex.md#fc-color-10) | reflex | judge | yes | A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light. |
+| [FC-COLOR-10](floor/reflex.md#fc-color-10) | reflex | static | yes | A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light. |
 | [FC-DATA-02](floor/finish.md#fc-data-02) | finish | judge | yes | An ISO timestamp, an unrounded float, a bare integer amount, or an enum slug such as in_progress printed in a table cell or a detail row. |
 | [FC-DATA-03](floor/finish.md#fc-data-03) | finish | render | no | One total appears in the page header, again in a summary strip, and again above the table, or a stat tile and a chart title both state it. |
 | [FC-DATA-04](floor/reflex.md#fc-data-04) | reflex | judge | yes | A +12% or an arrow next to a figure, or a sparkline in every tile, with no period or comparison in the tile, its label, or its column header. |
 | [FC-TYPE-07](floor/finish.md#fc-type-07) | finish | judge | yes | An amount, quantity, or percentage column aligned left, or centered, with its header on the other side. |
+| [FC-A11Y-11](floor/floor.md#fc-a11y-11) | floor | static | no | A viewport meta tag sets user-scalable=no, user-scalable=0, or maximum-scale=1. |
+| [FC-A11Y-12](floor/reflex.md#fc-a11y-12) | reflex | static | no | An element sets tabIndex greater than 0, or an anchor handles onClick without an href. |
 | [FC-RENDER-01](rendered.md) | floor | render | no | Computed text color against the painted background is under 4.5:1, or 3:1 for large text. |
 | [FC-RENDER-02](rendered.md) | floor | render | no | Tabbing to a control changes no outline, shadow, border, background, or text decoration. |
 | [FC-RENDER-03](rendered.md) | reflex | render | no | The document is wider than the viewport, so a horizontal scrollbar appears. |
@@ -120,3 +122,5 @@ Check says who finds it. Static is the detector. Judge is a reader of the screen
 | [FC-RENDER-09](rendered.md) | floor | render | no | Rendered text shows a value the code never filled in, such as a cell that reads undefined or a heading with {{name}} in it. |
 | [FC-RENDER-10](rendered.md) | reflex | render | no | A button or link is visible, but a sticky bar, an overlay, or a sibling sits on top of most of it. |
 | [FC-RENDER-11](rendered.md) | reflex | render | no | The first family in font-family is a name, not a system keyword, and the browser drew the text in some other face because the font is not installed and was never loaded. |
+| [FC-RENDER-12](rendered.md) | floor | render | no | A visible img element finished loading with naturalWidth equal to zero. |
+| [FC-RENDER-13](rendered.md) | reflex | render | no | During the keyboard Tab walk, a fixed or sticky header, footer, or banner sits over the focused control. |

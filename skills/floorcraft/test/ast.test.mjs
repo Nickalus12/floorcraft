@@ -151,4 +151,6 @@ test("measured false alarms stay fixed in the structural engine", { skip }, () =
   assert.deepEqual(ids(`function F() { const id = useId(); return <form><label htmlFor={id}>A</label><input id={id} /></form>; }`), []);
   assert.deepEqual(ids(`function renderPick(row) { return <Checkbox checked={row.selected} />; }\nexport const cols = [{ id: "s", cell: ({ row }) => renderPick(row) }];`), ["FC-A11Y-06"]);
   assert.deepEqual(ids(`function SettingsPick({ checked }) { return <Checkbox checked={checked} />; }\nexport function Prefs() { return <form><SettingsPick checked /></form>; }`), []);
+  assert.deepEqual(ids(`<Button children={<Trash2 />} />`), ["FC-A11Y-02"]);
+  assert.deepEqual(ids(`<Button children="Save" />`), []);
 });

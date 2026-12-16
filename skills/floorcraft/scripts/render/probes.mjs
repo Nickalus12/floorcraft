@@ -109,15 +109,16 @@ export function probe() {
     }
   }
 
-  const tapSelector = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=tab],[role=menuitem],[tabindex]:not([tabindex="-1"])';
-  const targets = [...document.querySelectorAll(tapSelector)]
-    .filter((el) => visible(el) && !el.disabled)
-    .filter((el) => getComputedStyle(el).display !== "inline" || el.tagName !== "A")
-    .filter((el) => !(el.labels && [...el.labels].some((label) => label.getBoundingClientRect().width >= 24 && label.getBoundingClientRect().height >= 24)))
-    .map((el) => {
-      const rect = el.getBoundingClientRect();
-      return { selector: selectorOf(el), width: Math.round(rect.width * 10) / 10, height: Math.round(rect.height * 10) / 10 };
-    });
+  const brokenImages = [...document.querySelectorAll("img")]
+    .filter((el) => {
+      const src = (el.getAttribute("src") || "").trim();
+      if (!src || !el.complete || el.naturalWidth > 0) return false;
+      const style = getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return false;
+      if (el.closest('[inert],[aria-hidden="true"]')) return false;
+      return true;
+    })
+    .map((el) => ({ selector: selectorOf(el), src: (el.getAttribute("src") || "").slice(0, 120) }));
 
   const numeric = /^[(+\-−$€£¥]*\s*\d[\d,.\s]*\s*[%)]?$/;
   const columns = new Map();
@@ -160,7 +161,7 @@ export function probe() {
       name: animation.animationName || animation.transitionProperty || "animation",
     }));
 
-  return { headings, overflow, clipped, targets, tabular, minWidth, animations };
+  return { headings, overflow, clipped, brokenImages, tabular, minWidth, animations };
 }
 
 export function focusSnapshot(previousOnly) {
@@ -205,8 +206,23 @@ export function focusSnapshot(previousOnly) {
     window.__fcPrevious = null;
     return result;
   }
+  const obscuredBy = (el) => {
+    const rect = el.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return null;
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    if (cx < 0 || cy < 0 || cx >= window.innerWidth || cy >= window.innerHeight) return null;
+    const top = document.elementFromPoint(cx, cy);
+    if (!top || top === el || el.contains(top) || top.contains(el)) return null;
+    if (el.labels && [...el.labels].includes(top)) return null;
+    for (let node = top; node && node !== document.documentElement; node = node.parentElement) {
+      const pos = getComputedStyle(node).position;
+      if (pos === "fixed" || pos === "sticky") return selectorOf(node);
+    }
+    return null;
+  };
   window.__fcPrevious = active;
-  result.active = { selector: selectorOf(active), snap: snap(active) };
+  result.active = { selector: selectorOf(active), snap: snap(active), obscuredBy: obscuredBy(active) };
   return result;
 }
 

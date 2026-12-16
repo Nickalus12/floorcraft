@@ -135,7 +135,7 @@ Good:
 
 ## FC-ICON-03
 
-**Tier.** finish. **Surfaces.** admin, product, marketing. **Check.** judge.
+**Tier.** finish. **Surfaces.** admin, product, marketing. **Check.** static.
 
 **Tell.** Two icon libraries on one screen.
 

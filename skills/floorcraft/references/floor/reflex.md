@@ -1,6 +1,6 @@
 # Reflex rules
 
-Reflex rules are defaults a model falls into. DESIGN.md can waive one with a reason. 49 rules. The index is [../floor.md](../floor.md).
+Reflex rules are defaults a model falls into. DESIGN.md can waive one with a reason. 50 rules. The index is [../floor.md](../floor.md).
 
 ## Contents
 
@@ -53,6 +53,7 @@ Reflex rules are defaults a model falls into. DESIGN.md can waive one with a rea
 - [FC-A11Y-09](#fc-a11y-09) A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort.
 - [FC-COLOR-10](#fc-color-10) A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light.
 - [FC-DATA-04](#fc-data-04) A +12% or an arrow next to a figure, or a sparkline in every tile, with no period or comparison in the tile, its label, or its column header.
+- [FC-A11Y-12](#fc-a11y-12) An element sets tabIndex greater than 0, or an anchor handles onClick without an href.
 
 ## FC-COLOR-03
 
@@ -337,7 +338,7 @@ Bad:
 Good:
 
 ```
-font-family: "Atkinson Hyperlegible", sans-serif
+font-family: "IBM Plex Sans", sans-serif
 ```
 
 ## FC-TYPE-04
@@ -1024,7 +1025,7 @@ Good:
 
 ## FC-ACT-06
 
-**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
 
 **Tell.** Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone.
 
@@ -1046,7 +1047,7 @@ Good:
 
 ## FC-A11Y-07
 
-**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
 
 **Tell.** An onPaste handler that calls preventDefault, or a field that rejects pasted text.
 
@@ -1068,7 +1069,7 @@ Good:
 
 ## FC-A11Y-09
 
-**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
 
 **Tell.** A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort.
 
@@ -1090,7 +1091,7 @@ Good:
 
 ## FC-COLOR-10
 
-**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
 
 **Tell.** A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light.
 
@@ -1130,4 +1131,26 @@ Good:
 
 ```
 <Stat label="Tickets opened" value={opened} delta={`${pct(change)} vs last week`} />
+```
+
+## FC-A11Y-12
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** An element sets tabIndex greater than 0, or an anchor handles onClick without an href.
+
+**Why.** Positive tabIndex scrambles natural DOM tab order across the page, and an anchor without href is skipped by keyboard focus and announced without link semantics.
+
+**Fix.** Order elements in the DOM and use tabIndex={0} or -1 only. Use a <button type="button"> for actions and <a href> for navigation.
+
+Bad:
+
+```
+<a onClick={openMenu} tabIndex={2}>Settings</a>
+```
+
+Good:
+
+```
+<button type="button" onClick={openMenu}>Settings</button>
 ```

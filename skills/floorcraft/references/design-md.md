@@ -9,7 +9,7 @@ Floorcraft keeps project design context in `DESIGN.md` at the project root. The 
 | Tokens: `colors`, `typography`, `spacing`, `rounded`, `motion`, `components` | YAML front matter, or a ```yaml block in a section | Spec |
 | `version`, `name`, `description`, `omitted` | Front matter | Spec |
 | Prose sections in order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Do's and Don'ts | `##` headings | Spec |
-| Direction block (surface, who, job, dials, decision, cut, rejected) | A list inside Overview | Floorcraft |
+| Direction block (surface, who, job, dials, decision, cut, signature, source, rejected) | A list inside Overview | Floorcraft |
 | `## Allowlist` | After the spec sections | Floorcraft |
 | `## Waivers` | After Allowlist | Floorcraft |
 | `## Adopted sources` | Last | Floorcraft |
@@ -44,7 +44,7 @@ A typography family is allowed without an Allowlist line. That is the point: a f
 
 | Direct step | Lands in |
 | --- | --- |
-| Surface, who, job, dials, decision, cut, rejected | Overview list |
+| Surface, who, job, dials, decision, cut, signature, rejected | Overview list |
 | 6 to 10 named colors: three surfaces, three inks, a line, the primary and its ink, and at most one more hue with a job | `colors` and the Colors section |
 | Type choice | `typography` and the Typography section |
 | Layout sentence | Layout |

@@ -57,7 +57,7 @@ Then build the set:
 2. A surface ladder of three steps: page, raised, sunken. They differ in lightness by a few points, not only by an outline.
 3. Ink in three strengths: text, secondary, and a quiet tone for meta. All three pass contrast on every surface they sit on.
 4. On a colored region, secondary text comes from that region's hue. Not from the page's grey.
-5. The accent keeps its job from target 1 in SKILL.md: the primary action. It takes its hue from the plan and stays the highest-contrast control on whatever surface it sits on, a colored region included. A default blue button on a green page is a second palette. A second hue is allowed when it has a different job, such as a data series or a status family, and the direction names that job.
+5. The accent keeps its job from target 1 in SKILL.md: the primary action. It takes its hue from the plan and stays the highest-contrast control on whatever surface it sits on, a colored region included. A default blue button on a cobalt or terracotta page is a second palette. A second hue is allowed when it has a different job, such as a data series or a status family, and the direction names that job.
 6. Work in `oklch()` where the project allows it. Drop chroma near white and near black.
 7. A dark scheme is its own ladder. Raised surfaces get lighter. Do not invert the light theme.
 8. A dark title strip across the top of a light page is a default, not a plan. Do not put one on an admin screen unless the product already has it.

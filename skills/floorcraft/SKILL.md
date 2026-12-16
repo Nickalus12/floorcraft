@@ -19,7 +19,7 @@ Project tokens, an existing component library, and `DESIGN.md` win. Never trade 
 If `DESIGN.md` exists, read it and keep its system. Otherwise, before any UI code:
 
 1. Write the real content: labels, column names, three sample rows, the empty line, the error line. Sample rows must read as sample.
-2. Draft three directions that differ in palette family, in type, and in where the color sits: in the signature, in a region, or across the page. At least one is a light page with no colored band. Trace each palette to something in this product's world: its material, its trade, its signage, its existing brand.
+2. Draft three genuinely viable directions that differ in palette family, in type, and in where the color sits: in the signature, in a region, or across the page. At least one is a light page with no colored band, and none is a strawman. Trace each palette to something in this product's world: its material, its trade, its signage, its existing brand. Do not default to forest green, spruce, or muted slate as a safe substitute for banned clichés.
 3. Pick one. Say in one line why, and what the other two would have cost.
 4. Write the block:
 
@@ -33,7 +33,7 @@ Type: <one family, or two that are clearly different, why, and how each one load
 Layout: <what scrolls, the primary action, what stays quiet>
 Decision: <the one choice this product owns, and what was cut>
 Signature: <the one authored element drawn for this product and where it sits; on an admin screen the job's figure, or none with the reason>
-Source: <existing system | 21st username/slug | shadcn fallback>
+Source: <existing system | shadcn | components.json registry | 21st username/slug | hand-built>
 Rejected: <the other two directions, one line each>
 ```
 
@@ -51,7 +51,7 @@ Starting dials when the brief does not move them. These are Floorcraft conventio
 
 Each line is the target first, then the short list of what it replaces.
 
-1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not cream with a serif and terracotta, not near-black with an acid green. A hue the brand already owns is allowed. (`FC-COLOR-01`, `05`, `06`, `07`)
+1. **Accent.** One solid accent from the product's world, and its job is the primary action. The rest of the palette is a plan, not leftovers: tinted neutrals, a surface ladder, and a color that owns a region when the surface calls for it. Not a gradient, not framework indigo or violet, not the bundled cliché of cream + terracotta + editorial serif together (a serif on its own is fine), not near-black with an acid green. A hue the brand already owns is allowed. (`FC-COLOR-01`, `05`, `06`, `07`)
 2. **Type.** One family, or two that are clearly different, chosen for this product and loaded by the page. A face you name and do not load is whatever the visitor's machine has. The model's default face only when the brand already uses it, allowlisted in `DESIGN.md`. (`FC-TYPE-03`, `05`, `FC-RENDER-11`)
 3. **Shape of an admin screen.** A shell with its own scroll, one figure with its comparison, then the table people scan and select. Each record shows once: not the same rows in a rail, a card grid and a table. Not a hero, not a row of equal metric cards. (`FC-STRUCT-01`, `05`)
 4. **Headings carry the work.** A page heading names what is on screen in a few words: the queue, the day, the record. Counts go in the figure, the tabs or the filter, not in a sentence in the heading. Not the nav label again, not a greeting, not a status report, not a subtitle that says the heading twice. (`FC-COPY-06`, `07`, `08`)
@@ -104,7 +104,7 @@ Read the matching file before you run the command. Stay inside it.
 
 ## 21st
 
-Search the public catalog, install one component, restyle it onto the project tokens, then detect.
+After checking the existing system, shadcn, and configured `components.json` registries (see [references/components.md](references/components.md)), use 21st when a domain-specific block fits. Search the public catalog, install one component, restyle it onto the project tokens, then detect.
 
 ```
 node <skill>/scripts/twenty-first.mjs search --q "collapsible dashboard sidebar"

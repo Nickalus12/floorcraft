@@ -360,6 +360,7 @@ function sepContext(selector) {
 
 function middleDots(source, lines, markup, code, at, push) {
   const join = new RegExp(String.raw`\.join\(\s*(["'` + "`" + String.raw`])\s*${SEP_ANY}\s*\1\s*\)`, "i");
+  const parseCall = new RegExp(String.raw`\.(?:split|indexOf|lastIndexOf|includes|replace|replaceAll|match)\(\s*(["'` + "`" + String.raw`])\s*${SEP_ANY}\s*\1`, "i");
   const literal = new RegExp(String.raw`(["'` + "`" + String.raw`])\s*${SEP_ANY}\s*\1`, "i");
   const element = new RegExp(String.raw`>\s*${SEP_ANY}\s*<`, "i");
   const bare = new RegExp(String.raw`^\s*${SEP_ANY}\s*$`, "i");
@@ -367,7 +368,8 @@ function middleDots(source, lines, markup, code, at, push) {
   if (code) lines.forEach((line, i) => {
     if (TITLE_LINE.test(line)) return;
     const n = i + 1;
-    if (join.test(line) || literal.test(line)) push("FC-CHROME-02", n);
+    if (join.test(line)) push("FC-CHROME-02", n);
+    else if (literal.test(line) && !parseCall.test(line)) push("FC-CHROME-02", n);
     else if (markup && element.test(line)) push("FC-CHROME-02", n);
     else if (markup && bare.test(line) && /[<>{}]/.test(`${lines[i - 1] ?? ""}${lines[i + 1] ?? ""}`)) push("FC-CHROME-02", n);
     else if (inline.test(line)) push("FC-CHROME-02", n);

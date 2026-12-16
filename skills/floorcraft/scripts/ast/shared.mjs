@@ -1,7 +1,7 @@
 export const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️/u;
 
 export function isCardLine(line) {
-  const rounded = /rounded-(?:xl|2xl|3xl|\[(?:1[2-9]|[2-9]\d))/.test(line) || /border-radius:\s*(?:1[2-9]|[2-9]\d)px/.test(line);
+  const rounded = /rounded-(?:xl|2xl|3xl|4xl|\[(?:1[2-9]|[2-9]\d))/.test(line) || /border-radius:\s*(?:1[2-9]|[2-9]\d)px/.test(line);
   const surface = /border|shadow|bg-white|bg-card|bg-background/.test(line);
   return rounded && surface;
 }

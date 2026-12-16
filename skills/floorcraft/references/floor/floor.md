@@ -1,6 +1,6 @@
 # Floor rules
 
-Floor rules never ship. A waiver in DESIGN.md does not cover them. 15 rules. The index is [../floor.md](../floor.md).
+Floor rules never ship. A waiver in DESIGN.md does not cover them. 16 rules. The index is [../floor.md](../floor.md).
 
 ## Contents
 
@@ -19,6 +19,7 @@ Floor rules never ship. A waiver in DESIGN.md does not cover them. 15 rules. The
 - [FC-TYPE-02](#fc-type-02) A single italic, bold, or colored word inside a heading.
 - [FC-CHROME-01](#fc-chrome-01) An arrow glued to the end of Learn more, Get started, Continue, or Submit.
 - [FC-STRUCT-01](#fc-struct-01) A marketing hero, including min-h-screen, inside an admin or dashboard file.
+- [FC-A11Y-11](#fc-a11y-11) A viewport meta tag sets user-scalable=no, user-scalable=0, or maximum-scale=1.
 
 ## FC-COLOR-01
 
@@ -348,4 +349,26 @@ Good:
 
 ```
 <div className="flex h-dvh"><nav /><main>
+```
+
+## FC-A11Y-11
+
+**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** A viewport meta tag sets user-scalable=no, user-scalable=0, or maximum-scale=1.
+
+**Why.** Low-vision visitors rely on pinch zoom to read small controls and tables (WCAG 1.4.4).
+
+**Fix.** Use width=device-width, initial-scale=1 and never cap maximum-scale or disable scaling.
+
+Bad:
+
+```
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+```
+
+Good:
+
+```
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 ```

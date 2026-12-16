@@ -1,6 +1,6 @@
 # Floorcraft pattern catalog
 
-93 rules, 82 in `patterns.json` and 11 rendered. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
+97 rules, 84 in `patterns.json` and 13 rendered. Floor never ships. Reflex can be waived in DESIGN.md with a reason. Finish is answered in critique and does not fail the detector.
 
 Static rules are enforced by `floorcraft detect`. Judge rules are read during `audit` and `critique`.
 
@@ -336,6 +336,28 @@ Good:
 <div className="flex h-dvh"><nav /><main>
 ```
 
+## FC-A11Y-11
+
+**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** A viewport meta tag sets user-scalable=no, user-scalable=0, or maximum-scale=1.
+
+**Why.** Low-vision visitors rely on pinch zoom to read small controls and tables (WCAG 1.4.4).
+
+**Fix.** Use width=device-width, initial-scale=1 and never cap maximum-scale or disable scaling.
+
+Bad:
+
+```
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+```
+
+Good:
+
+```
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+```
+
 ## Reflex
 
 ## FC-COLOR-03
@@ -621,7 +643,7 @@ Bad:
 Good:
 
 ```
-font-family: "Atkinson Hyperlegible", sans-serif
+font-family: "IBM Plex Sans", sans-serif
 ```
 
 ## FC-TYPE-04
@@ -1308,7 +1330,7 @@ Good:
 
 ## FC-ACT-06
 
-**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
 
 **Tell.** Row or card actions with opacity-0 or hidden at rest and revealed by group-hover alone.
 
@@ -1330,7 +1352,7 @@ Good:
 
 ## FC-A11Y-07
 
-**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
 
 **Tell.** An onPaste handler that calls preventDefault, or a field that rejects pasted text.
 
@@ -1352,7 +1374,7 @@ Good:
 
 ## FC-A11Y-09
 
-**Tier.** reflex. **Surfaces.** admin, product. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product. **Check.** static.
 
 **Tell.** A table header that sorts on click through an onClick on the th, or an arrow icon, with no button inside and no aria-sort.
 
@@ -1374,7 +1396,7 @@ Good:
 
 ## FC-COLOR-10
 
-**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** judge.
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
 
 **Tell.** A dark theme or dark class that swaps tokens but never sets color-scheme, so scrollbars, native selects, date pickers, and autofill render light.
 
@@ -1414,6 +1436,28 @@ Good:
 
 ```
 <Stat label="Tickets opened" value={opened} delta={`${pct(change)} vs last week`} />
+```
+
+## FC-A11Y-12
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** static.
+
+**Tell.** An element sets tabIndex greater than 0, or an anchor handles onClick without an href.
+
+**Why.** Positive tabIndex scrambles natural DOM tab order across the page, and an anchor without href is skipped by keyboard focus and announced without link semantics.
+
+**Fix.** Order elements in the DOM and use tabIndex={0} or -1 only. Use a <button type="button"> for actions and <a href> for navigation.
+
+Bad:
+
+```
+<a onClick={openMenu} tabIndex={2}>Settings</a>
+```
+
+Good:
+
+```
+<button type="button" onClick={openMenu}>Settings</button>
 ```
 
 ## Finish
@@ -1530,7 +1574,7 @@ Good:
 
 ## FC-ICON-03
 
-**Tier.** finish. **Surfaces.** admin, product, marketing. **Check.** judge.
+**Tier.** finish. **Surfaces.** admin, product, marketing. **Check.** static.
 
 **Tell.** Two icon libraries on one screen.
 
@@ -1816,7 +1860,7 @@ Good:
 
 ## Rendered rules
 
-These 11 rules need a browser. `scripts/render-audit.mjs` checks them. They are listed here so this file covers every rule. They are defined in `catalog/render-rules.mjs`, not in `patterns.json`.
+These 13 rules need a browser. `scripts/render-audit.mjs` checks them. They are listed here so this file covers every rule. They are defined in `catalog/render-rules.mjs`, not in `patterns.json`.
 
 ## FC-RENDER-01
 
@@ -2051,11 +2095,55 @@ Good:
 Bad:
 
 ```
-body { font-family: "Atkinson Hyperlegible", sans-serif; }
+body { font-family: "Newsreader", serif; }
 ```
 
 Good:
 
 ```
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-display: swap; } body { font-family: "Atkinson Hyperlegible", sans-serif; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader.woff2") format("woff2"); font-display: swap; } body { font-family: "Newsreader", serif; }
+```
+
+## FC-RENDER-12
+
+**Tier.** floor. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** A visible img element finished loading with naturalWidth equal to zero.
+
+**Why.** A broken image shows a missing-icon box or empty frame where product evidence or media belongs.
+
+**Fix.** Fix the image path or build asset, serve a real file, or render an explicit fallback state when an external image fails.
+
+Bad:
+
+```
+<img src="/missing-hero.png" alt="Dispatch map" width="320" height="200">
+```
+
+Good:
+
+```
+<img src="/assets/dispatch-map.png" alt="Dispatch map" width="320" height="200">
+```
+
+## FC-RENDER-13
+
+**Tier.** reflex. **Surfaces.** admin, product, marketing. **Check.** render.
+
+**Tell.** During the keyboard Tab walk, a fixed or sticky header, footer, or banner sits over the focused control.
+
+**Why.** Keyboard users lose track of where focus went when sticky chrome covers the active control (WCAG 2.2 SC 2.4.11).
+
+**Fix.** Add scroll-margin-top or scroll-margin-bottom matching the fixed bar height, or reduce sticky chrome so focused controls stay visible.
+
+Bad:
+
+```
+<header style="position:fixed;top:0;height:72px"></header><a href="#row">Open</a>
+```
+
+Good:
+
+```
+a:focus-visible { scroll-margin-top: 84px; }
 ```

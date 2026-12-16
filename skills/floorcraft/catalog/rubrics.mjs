@@ -13,7 +13,7 @@ export const RELIABILITY = {
 };
 
 export const SRC = "a file:line and the quoted element or class";
-export const SHOT = "a screenshot file name and an element number #n from elements-<viewport>.json, or a CSS selector";
+export const SHOT = "a screenshot file name and an element number #n from <slug>-<viewport>.elements.json, or a CSS selector";
 const BOTH = ["source", "screenshot"];
 const ADMIN_PRODUCT = ["admin", "product"];
 const ALL = ["admin", "product", "marketing"];
@@ -422,12 +422,12 @@ const RAW = [
     surfaces: ALL,
     note: "Counting distinct values in source is reliable. Judging whether a mix looks off in pixels is not, so lead with the count. The thresholds are a convention.",
     anchors: [
-      { score: 0, text: "Five or more radius values or font sizes with no stated roles." },
-      { score: 1, text: "Three or four." },
-      { score: 2, text: "At most three radius values, each with a role, and a type ladder with no one-off sizes." },
+      { score: 0, text: "More than four radius values, or font sizes beyond the surface ladder (over 6 on admin/product, over 8 on marketing) with no stated roles." },
+      { score: 1, text: "Four radius values, or one or two one-off font sizes outside the stated ladder." },
+      { score: 2, text: "At most three radius values, each with a role, and a type ladder (4 to 6 sizes on admin/product, 5 to 8 on marketing) with no one-off sizes." },
     ],
-    pass: ["Score 2: at most three radius values, each with a role, and a type ladder with no one-off sizes."],
-    fail: ["Score 0: five or more radius values or font sizes with no stated roles.", "Score 1: three or four distinct values."],
+    pass: ["Score 2: at most three radius values, each with a role, and a type ladder (4 to 6 sizes on admin/product, 5 to 8 on marketing) with no one-off sizes."],
+    fail: ["Score 0: more than four radius values, or font sizes beyond the surface ladder with no stated roles.", "Score 1: four radius values or one-off font sizes outside the ladder."],
     evidence: `List the distinct radius, spacing, and font-size values you counted, each with ${SRC}. Use the render metrics when the packet carries them.`,
   },
   {
@@ -456,6 +456,7 @@ const RAW = [
       atom("Is what the Type line claims present in the code?", "The type claim is built.", "The type claim is not found in the code."),
       atom("Is what the Layout line claims present in the code?", "The layout claim is built.", "The layout claim is not found in the code."),
       atom("Is what the Decision line claims present in the code?", "The decision claim is built.", "The decision claim is not found in the code."),
+      atom("Is what the Signature line claims present in the code (or stated as none with a reason)?", "The signature claim is built or explicitly omitted with a reason.", "The signature claim is not found in the code."),
     ],
     evidence: `Quote each direction line and the ${SRC} where it is built, or write not found.`,
   },

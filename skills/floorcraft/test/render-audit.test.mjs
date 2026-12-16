@@ -289,6 +289,7 @@ test("fontRendered compares the declared family with what drew the text", () => 
   assert.deepEqual(fontRendered("Brand Sans", [platform("Liberation Sans")], ["Brand Sans"]), { rendered: false, name: "Liberation Sans" });
   assert.equal(fontRendered("Brand Sans", [platform("Liberation Sans", { glyphCount: 30 }), custom], ["Brand Sans"]).rendered, true);
   assert.equal(fontRendered("Brand Sans", [custom], []).rendered, false);
+  assert.equal(fontRendered("Brand Sans", [platform("Other Face", { isCustomFont: true })], ["Brand Sans", "Other Face"]).rendered, false);
 });
 
 test("font samples cover the body, the heading and other families, capped", () => {
@@ -373,6 +374,8 @@ test("browser audit of the fixtures", { skip, timeout: 240000 }, async () => {
     const cleanFound = cleanReport.targets.flatMap((target) => target.findings);
     assert.deepEqual(cleanFound, []);
     assert.equal(cleanCode, 0);
+    const desktopClean = cleanReport.targets.find((target) => target.viewport.name === "desktop");
+    assert.equal(desktopClean.elements.filter((el) => el.role === "row").length, 3);
 
     const brokenCode = await runCli([path.join(fixtures, "broken.html"), "--out", path.join(out, "broken")], io);
     assert.equal(brokenCode, 2);
@@ -429,6 +432,8 @@ const pairs = [
   ["font", "FC-RENDER-11"],
   ["text-spill", "FC-RENDER-04"],
   ["text-cover", "FC-RENDER-04"],
+  ["broken-image", "FC-RENDER-12"],
+  ["focus-obscured", "FC-RENDER-13"],
 ];
 
 test("each rendered rule fires on its bad fixture and stays quiet on its good one", { skip, timeout: 280000 }, async () => {

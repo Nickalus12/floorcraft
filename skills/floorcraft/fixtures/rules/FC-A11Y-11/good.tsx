@@ -1,0 +1,4 @@
+// floorcraft-corpus
+export const Fixture = () => (
+  <head><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
+);
