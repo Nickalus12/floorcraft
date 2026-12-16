@@ -141,7 +141,7 @@ A report becomes a failing and a passing fixture under `skills/floorcraft/fixtur
 
 One maintainer reviews every pull request. What has not been run or checked yet:
 
-- The 30 recorded eval fixtures under `skills/floorcraft/evals/recorded/` are hand-written synthetic recordings used to test the grader; live agent runs require `--live`.
+- The 30 recorded eval fixtures under `skills/floorcraft/evals/recorded/` are hand-written synthetic recordings used to test the grader. First live measurements against Claude Code (`30/30` on `triggers.json` and a 5-case paired A/B pilot) are reported in [docs/benchmark.md](docs/benchmark.md); a full 30-case x 3-run multi-model benchmark is still open.
 - The rendered audit supports `--storage-state` and `--connect-cdp` for authenticated apps, though full multi-step login flows remain outside scope.
 - The structural engine runs at about 2 ms per file on real trees (lazy node wrapping and native Rust queries).
 - The hook installer covers Claude Code and Codex. Cursor hooks cannot return feedback to the model on built-in file edits, so Cursor integrates through the MCP server (`floorcraft mcp`) and `.cursor/rules/floorcraft.mdc`.
