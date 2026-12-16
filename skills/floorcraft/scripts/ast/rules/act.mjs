@@ -24,15 +24,20 @@ function networkCall(node) {
   return false;
 }
 
+const NETWORK_RULE = { any: [{ kind: "call_expression" }, { kind: "pair" }] };
+const IDENTIFIER_RULE = { any: [{ kind: "identifier" }, { kind: "property_identifier" }, { kind: "shorthand_property_identifier" }] };
+const DECL_RULE = { any: [{ kind: "function_declaration" }, { kind: "variable_declarator" }] };
+const GUARD_RULE = { any: [{ kind: "jsx_element" }, { kind: "jsx_self_closing_element" }, { kind: "identifier" }, { kind: "property_identifier" }, { kind: "shorthand_property_identifier" }, { kind: "string_fragment" }, { kind: "jsx_text" }, { kind: "call_expression" }, { kind: "pair" }] };
+
 function reachesNetwork(node) {
   if (networkCall(node)) return true;
-  for (const kid of node.descendants()) if (networkCall(kid)) return true;
+  for (const hit of node.findAll(NETWORK_RULE)) if (networkCall(hit)) return true;
   return false;
 }
 
 function declarations(root) {
   const map = new Map();
-  for (const node of root.descendants()) {
+  for (const node of root.findAll(DECL_RULE)) {
     if (node.kind === "function_declaration") {
       const name = node.kids.find((kid) => kid.kind === "identifier");
       if (name) map.set(name.text, node);
@@ -41,7 +46,7 @@ function declarations(root) {
       const value = node.kids[node.kids.length - 1];
       if (id?.kind === "identifier") map.set(id.text, value);
       else if (id) {
-        for (const kid of id.descendants()) if (IDENTIFIERS.has(kid.kind)) map.set(kid.text, value);
+        for (const kid of id.findAll(IDENTIFIER_RULE)) map.set(kid.text, value);
       }
     }
   }
@@ -54,7 +59,8 @@ function destructiveHandlers(root) {
     const attrs = attributes(element);
     for (const attr of attrs.list) {
       if (!HANDLERS.has(attr.name) || !attr.value) continue;
-      const names = [...attr.value.descendants()].filter((node) => IDENTIFIERS.has(node.kind));
+      if (!DESTRUCTIVE.test(attr.value.text)) continue;
+      const names = attr.value.findAll(IDENTIFIER_RULE);
       if (names.some((node) => DESTRUCTIVE.test(node.text))) out.push({ attr, names });
     }
   }
@@ -67,15 +73,14 @@ export function unguardedDeletes(ctx) {
   if (!handlers.length) return [];
   let guarded = false;
   let network = false;
-  for (const node of root.descendants()) {
+  for (const node of root.findAll(GUARD_RULE)) {
     if (isElement(node) && CONFIRM.test(tagName(node))) guarded = true;
-    if (IDENTIFIERS.has(node.kind) && CONFIRM.test(node.text)) guarded = true;
-    if (node.kind === "string_fragment" || node.kind === "jsx_text") {
+    else if (IDENTIFIERS.has(node.kind) && CONFIRM.test(node.text)) guarded = true;
+    else if (node.kind === "string_fragment" || node.kind === "jsx_text") {
       if (/\b(?:undo|confirm\w*)\b/i.test(node.text) || /^(?:alert)?dialog$/.test(node.text)) guarded = true;
-    }
-    if (networkCall(node)) network = true;
+    } else if (networkCall(node)) network = true;
+    if (guarded) return [];
   }
-  if (guarded) return [];
   const known = declarations(root);
   const out = [];
   for (const { attr, names } of handlers) {

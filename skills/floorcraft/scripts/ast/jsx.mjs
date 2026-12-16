@@ -42,11 +42,17 @@ export function classText(element) {
 
 const cache = new WeakMap();
 
+const JSX_RULE = { any: [{ kind: "jsx_element" }, { kind: "jsx_self_closing_element" }] };
+
 export function elements(root) {
   let list = cache.get(root);
   if (!list) {
-    list = [];
-    for (const node of root.descendants()) if (isElement(node)) list.push(node);
+    if (!root.tree.jsx) list = [];
+    else if (typeof root.findAll === "function") list = root.findAll(JSX_RULE).filter((node) => node !== root);
+    else {
+      list = [];
+      for (const node of root.descendants()) if (isElement(node)) list.push(node);
+    }
     cache.set(root, list);
   }
   return list;

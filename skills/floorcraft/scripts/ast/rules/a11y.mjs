@@ -159,8 +159,47 @@ export function mouseOnlyTargets(ctx) {
   return out;
 }
 
+function helperNameOf(node) {
+  const top = componentOf(node);
+  const target = top.kind === "export_statement" ? top.kids.find((kid) => kid.kind === "function_declaration" || kid.kind === "lexical_declaration" || kid.kind === "variable_declaration") : top;
+  if (!target) return null;
+  if (target.kind === "function_declaration") return target.kids.find((kid) => kid.kind === "identifier")?.text ?? null;
+  if (target.kind === "lexical_declaration" || target.kind === "variable_declaration") {
+    const declarator = target.kids.find((kid) => kid.kind === "variable_declarator");
+    const id = declarator?.kids[0];
+    return id?.kind === "identifier" ? id.text : null;
+  }
+  return null;
+}
+
+function tableContextHelpers(root) {
+  const helpers = new Set();
+  const collectFrom = (node) => {
+    for (const el of elements(node)) {
+      const name = tagName(el);
+      if (name && name !== "Checkbox") helpers.add(name);
+    }
+    for (const call of node.findAll({ kind: "call_expression" })) {
+      const callee = call.kids[0];
+      if (callee?.kind === "identifier") helpers.add(callee.text);
+    }
+  };
+  for (const el of elements(root)) {
+    if (TABLE_TAGS.has(tagName(el))) collectFrom(el);
+  }
+  for (const pair of root.findAll({ kind: "pair" })) {
+    if (!/^(?:cell|header|footer)$/.test(pair.kids[0]?.text ?? "")) continue;
+    const value = pair.kids[2];
+    if (!value) continue;
+    if (value.kind === "identifier") helpers.add(value.text);
+    else collectFrom(value);
+  }
+  return helpers;
+}
+
 export function unnamedRowCheckboxes(ctx) {
   const out = [];
+  let helpers = null;
   for (const element of elements(ctx.tree.root)) {
     if (tagName(element) !== "Checkbox") continue;
     const attrs = attributes(element);
@@ -170,6 +209,13 @@ export function unnamedRowCheckboxes(ctx) {
       if (isElement(ancestor) && TABLE_TAGS.has(tagName(ancestor))) inTable = true;
       if (ancestor.kind === "pair" && /^(?:cell|header|footer)$/.test(ancestor.kids[0]?.text ?? "")) inTable = true;
       if (inTable) break;
+    }
+    if (!inTable) {
+      const name = helperNameOf(element);
+      if (name) {
+        if (helpers === null) helpers = tableContextHelpers(ctx.tree.root);
+        if (helpers.has(name)) inTable = true;
+      }
     }
     if (inTable) out.push({ id: "FC-A11Y-06", line: element.line });
   }
