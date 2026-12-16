@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -25,18 +26,40 @@ const EXCLUDED_FROM_INSTALL = new Set(["test", "evals", "fixtures"]);
 
 const TOOL_ALIASES = { agy: "antigravity" };
 
+function gitTopLevel(dir) {
+  try {
+    return execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+function codexHookEntry(base) {
+  const absScript = path.join(base, ".agents", "skills", "floorcraft", "scripts", "hook.mjs").split(path.sep).join("/");
+  const absCmd = `node "${absScript}"`;
+  const top = gitTopLevel(base);
+  if (top) {
+    const relBase = path.relative(fs.realpathSync(top), fs.realpathSync(base));
+    if (!relBase.startsWith("..") && !path.isAbsolute(relBase)) {
+      const relScript = path.join(relBase, ".agents", "skills", "floorcraft", "scripts", "hook.mjs").split(path.sep).join("/");
+      return { type: "command", command: `node "$(git rev-parse --show-toplevel)/${relScript}"`, commandWindows: absCmd, timeout: 30 };
+    }
+  }
+  return { type: "command", command: absCmd, timeout: 30 };
+}
+
 const HOOK_MARKER = "floorcraft/scripts/hook.mjs";
 const HOOK_HOSTS = {
   claude: {
     file: [".claude", "settings.json"],
     script: [".claude", "skills", "floorcraft", "scripts", "hook.mjs"],
-    command: 'node "${CLAUDE_PROJECT_DIR}/.claude/skills/floorcraft/scripts/hook.mjs"',
+    entry: () => ({ type: "command", command: 'node "${CLAUDE_PROJECT_DIR}/.claude/skills/floorcraft/scripts/hook.mjs"', timeout: 30 }),
     matcher: "Write|Edit|MultiEdit",
   },
   codex: {
     file: [".codex", "hooks.json"],
     script: [".agents", "skills", "floorcraft", "scripts", "hook.mjs"],
-    command: (base) => `node "${path.join(base, ".agents", "skills", "floorcraft", "scripts", "hook.mjs").split(path.sep).join("/")}"`,
+    entry: codexHookEntry,
     matcher: "apply_patch|Edit|Write",
   },
 };
@@ -134,9 +157,15 @@ function stripOurs(settings) {
   return true;
 }
 
-function hookState(settings) {
+function installedHandler(settings) {
   const groups = settings.hooks?.PostToolUse;
-  return Array.isArray(groups) && groups.some((group) => Array.isArray(group?.hooks) && group.hooks.some(isOurs));
+  if (!Array.isArray(groups)) return null;
+  for (const group of groups) {
+    if (!Array.isArray(group?.hooks)) continue;
+    const found = group.hooks.find(isOurs);
+    if (found) return found;
+  }
+  return null;
 }
 
 function writeSettings(file, settings) {
@@ -158,18 +187,20 @@ export function hooks({ action, tool = "all", dest = process.cwd() } = {}) {
     const file = path.join(base, ...host.file);
     const settings = readJson(file);
     if (action === "status") {
-      const on = hookState(settings);
-      lines.push(`${name}: ${on ? "on" : "off"} (${file}${on && typeof host.command === "function" ? ", absolute path" : ""})`);
+      const handler = installedHandler(settings);
+      const on = Boolean(handler);
+      const mode = on && name === "codex" ? (handler.command.includes("git rev-parse --show-toplevel") ? ", git root" : ", absolute path") : "";
+      lines.push(`${name}: ${on ? "on" : "off"} (${file}${mode})`);
       continue;
     }
     stripOurs(settings);
     if (action === "on") {
       const script = path.join(base, ...host.script);
       if (!fs.existsSync(script)) install({ tool: name, dest: base });
-      const command = typeof host.command === "function" ? host.command(base) : host.command;
+      const entry = host.entry(base);
       settings.hooks = settings.hooks && typeof settings.hooks === "object" ? settings.hooks : {};
       const groups = Array.isArray(settings.hooks.PostToolUse) ? settings.hooks.PostToolUse : [];
-      groups.push({ matcher: host.matcher, hooks: [{ type: "command", command, timeout: 30 }] });
+      groups.push({ matcher: host.matcher, hooks: [entry] });
       settings.hooks.PostToolUse = groups;
       writeSettings(file, settings);
       lines.push(`${name}: on (${file})`);
@@ -201,7 +232,7 @@ function help() {
 
 Usage
   floorcraft install [--tool cursor|claude|codex|antigravity|agy|grok|all] [--global] [--dest dir]
-  floorcraft detect [paths] [--json] [--github] [--changed] [--list-rules] [--report-unused-ignores]
+  floorcraft detect [paths] [--engine auto|regex|ast] [--include-tests] [--json] [--github] [--changed] [--list-rules] [--report-unused-ignores]
   floorcraft hooks on|off|status [--tool claude|codex|all] [--dest dir]
   floorcraft render [args]     rendered audit (needs the render module)
   floorcraft judge [args]      rubric judge (needs the judge module)
@@ -221,7 +252,8 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   const command = args._[0];
   const log = deps.log ?? console.log;
   const error = deps.error ?? console.error;
-  if (!command || command === "help" || args.help) {
+  const delegatesHelp = Boolean(command && (command === "detect" || SUBCOMMANDS[command]));
+  if (!command || command === "help" || (!delegatesHelp && (args.help || argv.includes("-h")))) {
     log(help());
     return 0;
   }

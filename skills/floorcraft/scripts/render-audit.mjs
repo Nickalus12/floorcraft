@@ -1230,11 +1230,11 @@ export async function runCli(argv = process.argv.slice(2), io = { log: console.l
   for (const failure of failures) io.error(`error ${failure}`);
   io.error(`\n${summary.targets} page view(s), ${summary.floor} floor, ${summary.reflex} reflex, ${summary.finish} finish. Report: ${path.join(outDir, "report.json")}`);
   if (failures.length) return 1;
-  if (summary.total) return 2;
+  if (summary.floor || summary.reflex) return 2;
   return 0;
 }
 
-const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   runCli().then((code) => {
     process.exitCode = code;

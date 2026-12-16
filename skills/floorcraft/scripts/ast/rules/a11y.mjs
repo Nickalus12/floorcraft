@@ -81,17 +81,46 @@ function componentOf(node) {
   return current;
 }
 
-function hasLabel(scope, cache) {
+function attrKey(attr) {
+  if (!attr?.value) return null;
+  if (attr.value.kind === "string" || attr.value.kind === "template_string") {
+    const literal = attr.value.strings().join("");
+    return literal ? `lit:${literal}` : null;
+  }
+  const inner = attr.value.text.replace(/^\{|\}$/g, "").trim();
+  return inner ? `expr:${inner}` : null;
+}
+
+function labelScope(scope, cache) {
   if (cache.has(scope)) return cache.get(scope);
-  let found = false;
+  const forKeys = new Set();
+  const fieldNames = new Set();
+  let hasDynamicFor = false;
   for (const element of elements(scope)) {
-    if (LABELS.has(tagName(element)) || attributes(element).has("htmlFor")) {
-      found = true;
-      break;
+    const name = tagName(element);
+    const attrs = attributes(element);
+    if (attrs.has("htmlFor")) {
+      const key = attrKey(attrs.get("htmlFor"));
+      if (key) {
+        forKeys.add(key);
+        if (key.startsWith("expr:")) hasDynamicFor = true;
+      }
+    }
+    if (name === "FormField" || name === "Field") {
+      const key = attrKey(attrs.get("name"));
+      if (key) fieldNames.add(key);
     }
   }
-  cache.set(scope, found);
-  return found;
+  const info = { forKeys, fieldNames, hasDynamicFor };
+  cache.set(scope, info);
+  return info;
+}
+
+function insideLabel(element) {
+  for (const ancestor of element.ancestors()) {
+    if (isElement(ancestor) && LABELS.has(tagName(ancestor))) return true;
+  }
+  return false;
 }
 
 export function unlabeledFields(ctx) {
@@ -103,9 +132,13 @@ export function unlabeledFields(ctx) {
     const attrs = attributes(element);
     const type = attrs.get("type");
     if (type && /^(?:hidden|submit|button|reset|image)$/.test(type.value?.strings().join("") ?? "")) continue;
-    if (attrs.spread || attrs.has("aria-label") || attrs.has("aria-labelledby") || attrs.has("id") || attrs.has("title")) continue;
-    const scope = componentOf(element);
-    if (hasLabel(scope, cache)) continue;
+    if (attrs.spread || attrs.has("aria-label") || attrs.has("aria-labelledby") || attrs.has("title")) continue;
+    if (insideLabel(element)) continue;
+    const scope = labelScope(componentOf(element), cache);
+    const idKey = attrKey(attrs.get("id"));
+    if (idKey && (scope.forKeys.has(idKey) || (idKey.startsWith("expr:") && scope.hasDynamicFor))) continue;
+    const nameKey = attrKey(attrs.get("name"));
+    if (nameKey && scope.fieldNames.has(nameKey)) continue;
     out.push({ id: "FC-A11Y-04", line: element.line });
   }
   return out;

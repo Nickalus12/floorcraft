@@ -13,8 +13,8 @@
       "screenshot": "invoices-mobile.png",
       "findings": [
         {
-          "id": "FC-RENDER-01",
-          "tier": "floor",
+          "id": "FC-RENDER-03",
+          "tier": "reflex",
           "message": "Horizontal overflow at 375px",
           "selector": "table.invoice-list",
           "detail": "scrollWidth 612 exceeds 375"

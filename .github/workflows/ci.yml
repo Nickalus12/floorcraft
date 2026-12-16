@@ -45,7 +45,7 @@ jobs:
           package-manager-cache: false
       - name: Install the optional parser and browser
         run: |
-          npm install --no-save --ignore-scripts @ast-grep/napi@0.51.3 playwright@1.65.2 axe-core@4.14.1
+          npm install --no-save --ignore-scripts @ast-grep/napi@0.51.4 playwright@1.66.0 axe-core@4.14.1
           npx playwright install --with-deps chromium
       - name: Structural engine and rendered audit tests
         run: node --test skills/floorcraft/test/ast.test.mjs skills/floorcraft/test/tokens.test.mjs skills/floorcraft/test/render-audit.test.mjs

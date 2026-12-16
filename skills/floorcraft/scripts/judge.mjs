@@ -239,7 +239,7 @@ function gather({ renderDir, renderExplicit = false, src = [], cwd = process.cwd
 
   const shots = (report?.targets ?? []).map((target) => {
     const file = path.join(resolvedRender, target.screenshot);
-    const elementsName = `elements-${target.viewport?.name}.json`;
+    const elementsName = target.elementsFile || `elements-${target.viewport?.name}.json`;
     const hasElements = fs.existsSync(path.join(resolvedRender, elementsName));
     const shot = { file: target.screenshot, path: file, exists: fs.existsSync(file), url: target.url, viewport: target.viewport, elements: hasElements ? elementsName : null };
     if (target.metrics) shot.metrics = target.metrics;
@@ -666,7 +666,8 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     if (out) {
       fs.mkdirSync(path.dirname(path.resolve(cwd, out)), { recursive: true });
       fs.writeFileSync(path.resolve(cwd, out), `${json}\n`);
-      io.error(`wrote ${out}: ${packet.rubrics.length} rubric(s), ${packet.render?.targets ?? 0} screenshot(s)`);
+      const shotCount = packet.screenshots?.length ?? packet.render?.targets ?? 0;
+      io.error(`wrote ${out}: ${packet.rubrics.length} rubric(s), ${shotCount} screenshot(s)`);
     } else io.log(json);
     for (const warning of packet.warnings ?? []) io.error(`warn ${warning}`);
     return 0;
@@ -722,6 +723,6 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
   return 1;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
   process.exitCode = runCli();
 }

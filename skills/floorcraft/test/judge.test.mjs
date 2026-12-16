@@ -64,6 +64,7 @@ test("packet cli writes a file and rejects a missing explicit render", () => {
     const out = path.join(dir, "packet.json");
     const ok = run(["packet", "--render", path.join(fx, "render"), "--src", path.join(fx, "src"), "--surface", "admin", "--out", out]);
     assert.equal(ok.code, 0, ok.err);
+    assert.match(ok.err, /3 screenshot\(s\)/);
     const packet = JSON.parse(fs.readFileSync(out, "utf8"));
     assert.equal(packet.surface, "admin");
     assert.ok(packet.rubrics.length > 0);
@@ -391,6 +392,48 @@ test("a rubric left out as not applicable is not required, but may still be answ
     data.verdicts.push(unsureFor(["FC-STATE-04"]).verdicts[0]);
     fs.writeFileSync(verdicts, JSON.stringify(data));
     assert.equal(run(["verify", verdicts, "--packet", out], dir).code, 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("packet reads target.elementsFile written by render-audit and counts visible rows", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fc-judge-el-"));
+  try {
+    const renderDir = path.join(dir, "render");
+    fs.mkdirSync(renderDir, { recursive: true });
+    fs.copyFileSync(path.join(fx, "render", "invoices-desktop.png"), path.join(renderDir, "orders-desktop.png"));
+    fs.writeFileSync(
+      path.join(renderDir, "orders-desktop.elements.json"),
+      JSON.stringify([
+        { n: 1, selector: "tr:nth-of-type(1)", tag: "tr", role: "row", name: "Order 1", rect: { x: 0, y: 120, w: 600, h: 40 } },
+        { n: 2, selector: "tr:nth-of-type(2)", tag: "tr", role: "row", name: "Order 2", rect: { x: 0, y: 160, w: 600, h: 40 } },
+        { n: 3, selector: "tr:nth-of-type(3)", tag: "tr", role: "row", name: "Order 3", rect: { x: 0, y: 950, w: 600, h: 40 } },
+      ]),
+    );
+    fs.writeFileSync(
+      path.join(renderDir, "report.json"),
+      JSON.stringify({
+        version: 1,
+        generatedAt: "2026-12-16T00:00:00.000Z",
+        targets: [
+          {
+            url: "http://localhost:3000/orders",
+            slug: "orders",
+            viewport: { name: "desktop", width: 1440, height: 900 },
+            screenshot: "orders-desktop.png",
+            elementsFile: "orders-desktop.elements.json",
+            findings: [],
+            console: [],
+          },
+        ],
+      }),
+    );
+    const full = buildPacket({ renderDir, renderExplicit: true, src: [path.join(fx, "src")], cwd: dir });
+    const density = full.rubrics.find((item) => item.id === "FC-JUDGE-02");
+    assert.equal(density.counts.rowsVisibleDesktop, 2);
+    const compact = buildCompactPacket({ renderDir, renderExplicit: true, src: [path.join(fx, "src")], cwd: dir });
+    assert.equal(compact.screenshots[0].elements, "orders-desktop.elements.json");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
