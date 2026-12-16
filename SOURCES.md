@@ -103,8 +103,8 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 - [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines). Taken: names on icon-only controls, labels on fields, actions as buttons and navigation as links. Left: the rules that need a rendered page.
 - [Nielsen Norman Group, confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/). Taken: confirm or undo before a destructive action, and a confirm that names the action instead of asking “Are you sure?”. Left: nothing.
 - [shadcn/ui data table](https://ui.shadcn.com/docs/components/data-table). Taken: the “Select all” and “Select row” labels on selection checkboxes, the `sr-only` name on an icon button, and the “No results” row. Left: the block as a finished page.
-- WCAG 2.2, 3.3.2 Labels or Instructions and 2.1.1 Keyboard. Taken: the two criteria behind `FC-A11Y-04` and `FC-A11Y-05`.
-- [WCAG 2.2, 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). Taken: 24 by 24 CSS pixels, or spacing so a 24 px circle around each target touches no other, as the threshold for `FC-RENDER-05`. Left: the inline, equivalent, user-agent and essential exceptions, which the audit does not yet apply. 44 px is the optional AAA target (2.5.5) and is not required.
+- WCAG 2.2, 1.4.4 Resize Text, 2.1.1 Keyboard, 2.4.11 Focus Not Obscured (Minimum), and 3.3.2 Labels or Instructions. Taken: the criteria behind `FC-A11Y-11`, `FC-A11Y-05`, `FC-RENDER-13`, and `FC-A11Y-04`.
+- [WCAG 2.2, 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). Taken: 24 by 24 CSS pixels, or spacing so a 24 px circle around each target touches no other, as the threshold for `FC-RENDER-05`, plus the inline, user-agent, and spacing exceptions. Left: equivalent and essential exceptions, which require human judgment and waivers. 44 px is the optional AAA target (2.5.5) and is not required.
 
 ## Research
 
@@ -130,7 +130,10 @@ Floorcraft is a synthesis. The rules are written for this catalog. Nothing below
 ## Agent hosts, plugins and hooks
 
 - [Claude Code plugins](https://code.claude.com/docs/en/plugins-reference), [plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) and [hooks](https://code.claude.com/docs/en/hooks). Taken: the `plugin.json`, `marketplace.json` and `hooks.json` shapes, the PostToolUse input, and the `decision` and `additionalContext` outputs. Left: prose.
-- [Codex hooks](https://developers.openai.com/codex/hooks). Taken: `.codex/hooks.json` and the same event and matcher nesting. Left: prose.
+- [Codex hooks](https://developers.openai.com/codex/hooks) and [Codex plugins](https://developers.openai.com/codex/plugins/build). Taken: `.codex/hooks.json`, `.codex-plugin/plugin.json`, and `.agents/plugins/marketplace.json` shapes (all relative paths prefixed with `./`, no bundled hooks in the plugin manifest). Left: prose.
+- [Model Context Protocol (2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Taken: stdio newline-delimited JSON-RPC framing, version negotiation, tool annotations, and `structuredContent`. Implemented from scratch with zero dependencies in `skills/floorcraft/scripts/mcp.mjs`. Left: SDK packages and HTTP transports.
+- [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) and [GitHub Code Scanning SARIF support](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning). Taken: reporting descriptor fields, `%SRCROOT%` POSIX URIs, and `problem.severity` mapping without `security-severity`. Left: SDK packages.
+- Verbalized Sampling (arXiv 2510.01171). Taken: low-probability tail sampling (`p < 0.20`) in `direct.md` Step 5 paired with deterministic 12-bucket OKLCH seeding in `floorcraft seed` to counter mode collapse across sessions. Left: prompt templates from the paper.
 - [vercel-labs/skills](https://github.com/vercel-labs/skills), MIT. Taken: the `npx skills add owner/repo` install line and the per-host folders it writes. Left: the CLI itself.
 - [Agent Skills, evaluating skills](https://agentskills.io/skill-creation/evaluating-skills). License not stated on the page. Taken: the eval layout, the workspace tree and the with-skill against without-skill comparison, as structure and vocabulary. Left: prose and the viewer.
 

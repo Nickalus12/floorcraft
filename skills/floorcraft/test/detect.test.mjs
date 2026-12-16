@@ -835,3 +835,24 @@ test("finish-only static findings exit 0 in CLI", () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("DESIGN.md scan include and exclude override directory walk defaults", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fc-scan-walk-"));
+  try {
+    const bad = `export const A = () => <div className="transition-all" />;\n`;
+    fs.writeFileSync(
+      path.join(dir, "DESIGN.md"),
+      "---\nversion: alpha\nname: Lab\nscan:\n  include:\n    - app/tests/**\n  exclude:\n    - src/generated/**\n---\n",
+    );
+    for (const file of ["app/tests/Lab.tsx", "src/generated/Gen.tsx", "src/App.tsx", "src/mocks/m.tsx"]) {
+      fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      fs.writeFileSync(path.join(dir, file), bad);
+    }
+    const result = lintPaths([dir], { root: dir });
+    const files = result.findings.map((f) => f.file.replaceAll("\\", "/")).sort();
+    assert.deepEqual(files, ["app/tests/Lab.tsx", "src/App.tsx"]);
+    assert.equal(result.skipped, 2);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

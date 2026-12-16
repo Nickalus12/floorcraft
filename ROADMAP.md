@@ -2,29 +2,23 @@
 
 These items come from gaps found while building the current release. They are not promises and have no dates. Each links to an issue once the issue is open. Pick one up by commenting on the issue.
 
-## Detector
-
-- Project-level scan paths. Directory scans skip test, fixture, mock, seed and story paths by name, which removed most of the noise `FC-HONEST-01` made on one large real codebase. A name cannot tell a `tests/` route in a lab product from a test folder, so the next step is an include and exclude list in `DESIGN.md`.
-
 ## Render audit
 
 - The remaining exceptions in WCAG 2.5.8 for `FC-RENDER-05`: an equivalent control elsewhere on the page, and targets that are essential. (Inline, user-agent and spacing exceptions are applied.)
-- Testing against a real app and pages behind a login.
+- Multi-step interaction journeys (hover layout shift via CDP `CSS.forcePseudoState`, interactive modal/tab flows).
 
 ## Judge and evals
 
-- A trigger runner for `triggers.json`. The cases are validated, but nothing runs them against a host.
-- A first live benchmark iteration, then tuning of the heuristic checks.
-- Repeated runs per case, so the spread means something.
+- Full 30-case x 3-run live benchmark across multiple model families, then tuning of the heuristic checks.
 
 ## Distribution
 
-- Cursor hooks: Cursor's `afterFileEdit` cannot return feedback to the model and `postToolUse` currently ignores `additional_context` on built-in tools; an MCP server is the clean path for Cursor and other hosts.
-- A live check of the Codex `apply_patch` payload.
+- A live check of the Codex `apply_patch` hook payload in a live Codex session.
+- Automated npm publish once npm Trusted Publisher and `NPM_PUBLISH=true` are enabled.
 
 ## Components
 
-- Document how a 21st registry URL receives its key.
+- Document how a 21st registry URL receives its key (`#14`).
 
 ## Community
 

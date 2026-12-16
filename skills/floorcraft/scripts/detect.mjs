@@ -11,7 +11,8 @@ import { scanForms } from "./ast/forms.mjs";
 import { cssBlocks, isCardLine } from "./ast/shared.mjs";
 import { scanText } from "./ast/text.mjs";
 import { collectDefinitions, fromDesign, mergeTokens } from "./ast/tokens.mjs";
-import { loadDesignContext, normalizeHex, tokenColorSet } from "./design-context.mjs";
+import { loadDesignContext, matchesScanPattern, normalizeHex, tokenColorSet } from "./design-context.mjs";
+import { detectToSarif } from "./sarif.mjs";
 
 const CODE_EXT = new Set([".html", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte", ".astro", ".js", ".mjs", ".cjs", ".ts"]);
 const CORPUS_MARKER = "floorcraft-corpus";
@@ -536,19 +537,30 @@ export function lintSource(source, filePath, context = { allowFonts: [], waived:
   };
 }
 
-function walk(target, out, direct = true, { includeTests = false, base = target, stats = { skipped: 0 } } = {}) {
+function walk(target, out, direct = true, { includeTests = false, base = target, stats = { skipped: 0 }, scan = null, scanRoot = null } = {}) {
   const stat = fs.statSync(target);
   if (stat.isDirectory()) {
+    let activeScan = scan;
+    let activeScanRoot = scanRoot;
+    if (activeScan === null) {
+      const ctx = loadDesignContext(target);
+      activeScan = ctx.scan ?? { include: [], exclude: [] };
+      activeScanRoot = ctx.file ? path.dirname(ctx.file) : base;
+    }
     for (const entry of fs.readdirSync(target, { withFileTypes: true })) {
       const full = path.join(target, entry.name);
       if (entry.isDirectory()) {
         if (SKIP_DIR.has(entry.name)) continue;
         if (isFloorcraftSkillDir(full)) continue;
-        walk(full, out, false, { includeTests, base, stats });
+        walk(full, out, false, { includeTests, base, stats, scan: activeScan, scanRoot: activeScanRoot });
         continue;
       }
       if (!CODE_EXT.has(path.extname(entry.name))) continue;
-      if (!includeTests && isExcludedPath(path.relative(base, full))) {
+      const relToBase = path.relative(base, full);
+      const relToScan = path.relative(activeScanRoot || base, full);
+      const forcedInclude = activeScan.include.some((pattern) => matchesScanPattern(relToScan, pattern) || matchesScanPattern(relToBase, pattern));
+      const forcedExclude = !forcedInclude && activeScan.exclude.some((pattern) => matchesScanPattern(relToScan, pattern) || matchesScanPattern(relToBase, pattern));
+      if (forcedExclude || (!includeTests && !forcedInclude && isExcludedPath(relToBase))) {
         stats.skipped++;
         continue;
       }
@@ -684,7 +696,7 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
     return 1;
   }
   if (flags.has("--help") || flags.has("-h")) {
-    io.log("floorcraft detect [files or directories]\n  --engine auto|regex|ast\n  --json\n  --github\n  --changed\n  --include-tests\n  --list-rules\n  --report-unused-ignores");
+    io.log("floorcraft detect [files or directories]\n  --engine auto|regex|ast\n  --json\n  --sarif\n  --github\n  --changed\n  --include-tests\n  --list-rules\n  --report-unused-ignores");
     return 0;
   }
   if (flags.has("--list-rules")) {
@@ -703,7 +715,9 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
       return 1;
     }
     if (targets.length === 0) {
-      if (flags.has("--json")) io.log(JSON.stringify({ engine: "none", findings: [], unusedIgnores: [], errors: [], filesScanned: 0, skipped: changedStats.skipped }, null, 2));
+      const empty = { engine: "none", findings: [], unusedIgnores: [], errors: [], filesScanned: 0, skipped: changedStats.skipped };
+      if (flags.has("--sarif")) io.log(JSON.stringify(detectToSarif(empty), null, 2));
+      else if (flags.has("--json")) io.log(JSON.stringify(empty, null, 2));
       else {
         io.error("\n0 file(s), 0 floor, 0 reflex, 0 unused ignore(s).");
         if (changedStats.skipped > 0) io.error(skippedLine(changedStats.skipped));
@@ -713,7 +727,9 @@ export function runCli(argv = process.argv.slice(2), io = { log: console.log, er
   }
   if (targets.length === 0) targets.push(".");
   const result = lintPaths(targets, { reportUnusedIgnores: flags.has("--report-unused-ignores"), root: io.cwd, direct: !flags.has("--changed"), engine, includeTests: flags.has("--include-tests"), tokens: loadDesignContext(io.cwd).tokens, skipped: changedStats.skipped });
-  if (flags.has("--json")) {
+  if (flags.has("--sarif")) {
+    io.log(JSON.stringify(detectToSarif(result), null, 2));
+  } else if (flags.has("--json")) {
     io.log(JSON.stringify(result, (_key, value) => (value instanceof Set ? [...value] : value), 2));
   } else if (flags.has("--github")) {
     const original = console.log;

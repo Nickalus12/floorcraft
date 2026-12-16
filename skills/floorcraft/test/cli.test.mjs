@@ -140,17 +140,19 @@ test("install leaves test, evals and fixtures out of every host copy", async () 
 
 test("help lists the new subcommands", async () => {
   const result = await run(["help"], tempDir());
-  for (const word of ["hooks on|off|status", "--engine auto|regex|ast", "--include-tests", "render", "judge", "design", "evals"]) assert.ok(result.out.includes(word), word);
+  for (const word of ["hooks on|off|status", "--engine auto|regex|ast", "--include-tests", "--sarif", "mcp", "seed", "render", "judge", "design", "evals"]) assert.ok(result.out.includes(word), word);
 });
 
 test("subcommand --help forwards to each subcommand usage and exits 0", async () => {
   const dir = tempDir();
   const cases = [
-    [["detect", "--help"], /--engine auto\|regex\|ast/],
-    [["render", "--help"], /render-audit\.mjs/],
+    [["detect", "--help"], /--sarif/],
+    [["render", "--help"], /--storage-state/],
     [["judge", "--help"], /judge\.mjs packet/],
     [["design", "--help"], /design-context\.mjs check/],
-    [["evals", "--help"], /--dry-run \| --live/],
+    [["mcp", "--help"], /Model Context Protocol/],
+    [["seed", "--help"], /floorcraft seed/],
+    [["evals", "--help"], /--trigger/],
   ];
   for (const [argv, pattern] of cases) {
     const result = await run(argv, dir);

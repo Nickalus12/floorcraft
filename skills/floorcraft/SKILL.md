@@ -128,7 +128,8 @@ Exit 0 is clean, 2 is floor or reflex findings, 1 means a target could not be re
 
 The `name` and `description` above are the triggers on every host that follows the Agent Skills standard.
 
-- Antigravity: install with `--tool antigravity` or `--tool agy`. Project copies go to `.agents/skills/floorcraft` (and `.agent/skills/floorcraft` for older workspaces). Global copies go to `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI only). Codex reads the same `.agents/skills` project path.
+- Antigravity: install with `--tool antigravity` or `--tool agy`. Project copies go to `.agents/skills/floorcraft` (and `.agent/skills/floorcraft` for older workspaces). Global copies go to `~/.gemini/config/skills/floorcraft` (App and CLI) and `~/.gemini/antigravity-cli/skills/floorcraft` (CLI only). Codex reads the same `.agents/skills` project path and can also load `.codex-plugin/plugin.json`.
+- MCP hosts (Cursor, Claude Code, Codex, and others): run `floorcraft mcp` (see `.mcp.json`) for read-only tool access to detect, render, design check, judge, list rules, and seed.
 - Grok Build: install with `--tool grok`. It reads `.grok/skills/floorcraft` up to the repo root, and `~/.grok/skills/floorcraft` after `--global`.
 - Invoke as `/floorcraft` where skills are slash commands. After a new install, `/skills reload` picks it up.
 

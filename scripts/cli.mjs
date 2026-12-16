@@ -68,6 +68,8 @@ const SUBCOMMANDS = {
   render: ["skills", "floorcraft", "scripts", "render-audit.mjs"],
   judge: ["skills", "floorcraft", "scripts", "judge.mjs"],
   design: ["skills", "floorcraft", "scripts", "design-context.mjs"],
+  mcp: ["skills", "floorcraft", "scripts", "mcp.mjs"],
+  seed: ["skills", "floorcraft", "scripts", "seed.mjs"],
   evals: ["scripts", "evals.mjs"],
 };
 
@@ -232,12 +234,14 @@ function help() {
 
 Usage
   floorcraft install [--tool cursor|claude|codex|antigravity|agy|grok|all] [--global] [--dest dir]
-  floorcraft detect [paths] [--engine auto|regex|ast] [--include-tests] [--json] [--github] [--changed] [--list-rules] [--report-unused-ignores]
+  floorcraft detect [paths] [--engine auto|regex|ast] [--include-tests] [--json] [--sarif] [--github] [--changed] [--list-rules] [--report-unused-ignores]
   floorcraft hooks on|off|status [--tool claude|codex|all] [--dest dir]
+  floorcraft mcp               start stdio MCP server (protocol 2025-11-25)
+  floorcraft seed [args]       generate anti-convergence OKLCH & type direction seeds
   floorcraft render [args]     rendered audit (needs the render module)
   floorcraft judge [args]      rubric judge (needs the judge module)
   floorcraft design [args]     DESIGN.md context tools
-  floorcraft evals --dry-run|--live|--validate|--plan   grade recordings, or run real agents with --live
+  floorcraft evals --dry-run|--live|--trigger|--validate|--plan   grade recordings, or run real agents with --live
   floorcraft search --q "collapsible dashboard sidebar"
   floorcraft whoami
   floorcraft install-component --ref username/slug --out <project dir>

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "floorcraft": {
+      "command": "node",
+      "args": [
+        "scripts/cli.mjs",
+        "mcp"
+      ]
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { gradeRun, hasDirectionBlock, summarizeResults } from "../../../scripts/
 import { circularStdDev, deltaE2000, extractTraits, measureDiversity, parseColor } from "../../../scripts/evals/diversity.mjs";
 import { globToRegExp } from "../../../scripts/evals/fsutil.mjs";
 import { validateEvals, validateTriggers } from "../../../scripts/evals/schema.mjs";
+import { detectSkillLoad, summarizeTriggers } from "../../../scripts/evals/trigger.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const evalsData = JSON.parse(fs.readFileSync(path.join(root, "evals", "evals.json"), "utf8"));
@@ -466,6 +467,64 @@ test("dry run says synthetic recordings are a harness check, not a benchmark", (
   const io = { log: (line) => lines.push(line), error: (line) => lines.push(line), cwd: workspace, exit: () => {} };
   assert.equal(runCli(["--dry-run", "--workspace", workspace], io), 0);
   assert.ok(lines.includes("synthetic recordings: this is a harness check, not a benchmark"));
+});
+
+test("detectSkillLoad recognizes Skill and Read tool calls without false-firing on echoed prompt text", () => {
+  const skillCall = JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Skill", input: { skill: "floorcraft" } }] } });
+  assert.equal(detectSkillLoad(skillCall).triggered, true);
+  const readCall = JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Read", input: { file_path: ".claude/skills/floorcraft/SKILL.md" } }] } });
+  assert.equal(detectSkillLoad(readCall).triggered, true);
+  const echoed = JSON.stringify({ type: "assistant", message: { content: [{ type: "text", text: "You asked to use floorcraft to critique this pricing page." }] } });
+  assert.equal(detectSkillLoad(echoed).triggered, false);
+  const other = JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Read", input: { file_path: "src/orders.ts" } }] } });
+  assert.equal(detectSkillLoad(other).triggered, false);
+  assert.equal(detectSkillLoad("<command-name>/floorcraft</command-name>").triggered, true);
+});
+
+test("trigger runner summarizes precision/recall, guards --live, plans, and runs with mock agent", () => {
+  const summary = summarizeTriggers([
+    { index: 1, run: 1, query: "a", should_trigger: true, triggered: true, signal: "Skill(floorcraft)" },
+    { index: 2, run: 1, query: "b", should_trigger: true, triggered: false, signal: null },
+    { index: 3, run: 1, query: "c", should_trigger: false, triggered: true, signal: "Skill(floorcraft)" },
+    { index: 4, run: 1, query: "d", should_trigger: false, triggered: false, signal: null },
+  ]);
+  assert.equal(summary.precision, 0.5);
+  assert.equal(summary.recall, 0.5);
+  assert.equal(summary.f1, 0.5);
+  assert.equal(summary.falsePositives.length, 1);
+  assert.equal(summary.falseNegatives.length, 1);
+
+  const workspace = tmp();
+  const lines = [];
+  const fake = fakeAgent({ status: 0 });
+  const io = { log: (line) => lines.push(line), error: (line) => lines.push(line), cwd: workspace, exit: () => {}, runAgent: fake.runner };
+  assert.equal(runCli(["--trigger"], io), 1);
+  assert.equal(fake.calls.length, 0);
+
+  lines.length = 0;
+  assert.equal(runCli(["--trigger", "--plan"], io), 0);
+  assert.match(lines.join("\n"), /30 trigger queries \(15 positive, 15 negative\)/);
+
+  const mockRunner = ({ prompt }) => {
+    const load = /dashboard|polish/i.test(prompt);
+    const rawStdout = load
+      ? JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Skill", input: { skill: "floorcraft" } }] } })
+      : JSON.stringify({ type: "assistant", message: { content: [{ type: "text", text: "Done." }] } });
+    return { command: "mock", status: 0, error: null, stderr: "", rawStdout, transcript: rawStdout, timing: { duration_ms: 5 } };
+  };
+  const out = [];
+  const code = runCli(["--trigger", "--live", "--query", "dashboard", "--workspace", workspace, "--json"], {
+    log: (line) => out.push(line),
+    error: () => {},
+    cwd: workspace,
+    exit: () => {},
+    runAgent: mockRunner,
+  });
+  assert.equal(code, 0);
+  const report = JSON.parse(out.join("\n"));
+  assert.equal(report.summary.total, 2);
+  assert.equal(report.summary.tp, 1);
+  assert.equal(report.summary.fp, 1);
 });
 
 test("dry run omits the synthetic line when a recording is not synthetic", () => {

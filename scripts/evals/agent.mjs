@@ -41,6 +41,7 @@ export function runAgent({ template, prompt, promptFile, cwd, skill, timeoutMs }
     status: result.status,
     error: result.error ? result.error.message : null,
     stderr: result.stderr || "",
+    rawStdout: result.stdout || "",
     transcript: parsed.transcript,
     timing: { duration_ms: wall, ...parsed.timing },
   };

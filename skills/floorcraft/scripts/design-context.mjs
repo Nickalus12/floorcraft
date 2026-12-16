@@ -208,6 +208,34 @@ function parseWaivers(text) {
   return waivers;
 }
 
+function stringList(value) {
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => String(item || "").trim()).filter(Boolean);
+}
+
+export function matchesScanPattern(relPath, pattern) {
+  const file = String(relPath || "").replaceAll("\\", "/").replace(/^\.\//, "");
+  const norm = String(pattern || "").replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, "");
+  if (!norm) return false;
+  if (file === norm || file.startsWith(`${norm}/`)) return true;
+  const escaped = norm
+    .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+    .replace(/\*\*\//g, "\0GS\0")
+    .replace(/\*\*/g, "\0G\0")
+    .replace(/\*/g, "[^/]*")
+    .replaceAll("\0GS\0", "(?:.*/)?")
+    .replaceAll("\0G\0", ".*");
+  return new RegExp(`^${escaped}$`).test(file);
+}
+
+function parseScan(data) {
+  const raw = data?.scan && typeof data.scan === "object" && !Array.isArray(data.scan) ? data.scan : {};
+  return {
+    include: stringList(raw.include),
+    exclude: stringList(raw.exclude),
+  };
+}
+
 function parseText(text) {
   const { blocks, body } = extractYaml(text);
   const data = {};
@@ -233,7 +261,7 @@ function parseText(text) {
     for (const family of fontFamilies(props?.fontFamily)) if (!allowFonts.includes(family)) allowFonts.push(family);
   }
   const headings = [...body.matchAll(/^## (.+?)[ \t]*$/gm)].map((match) => match[1]);
-  return { source: spec ? "spec" : "legacy", allowFonts, waivers, tokens, duplicates, headings };
+  return { source: spec ? "spec" : "legacy", allowFonts, waivers, tokens, scan: parseScan(data), duplicates, headings };
 }
 
 export function loadDesignContext(startDir) {
@@ -248,6 +276,7 @@ export function loadDesignContext(startDir) {
         allowFonts: parsed.allowFonts,
         waived: new Set(parsed.waivers.map((waiver) => waiver.id)),
         tokens: parsed.tokens,
+        scan: parsed.scan,
         source: parsed.source,
         waivers: parsed.waivers,
         file: design,
@@ -259,7 +288,7 @@ export function loadDesignContext(startDir) {
     if (parent === dir) break;
     dir = parent;
   }
-  return { allowFonts: [], waived: new Set(), tokens: emptyTokens(), source: "none", waivers: [], file: null, duplicates: [], headings: [] };
+  return { allowFonts: [], waived: new Set(), tokens: emptyTokens(), scan: { include: [], exclude: [] }, source: "none", waivers: [], file: null, duplicates: [], headings: [] };
 }
 
 const FLOOR_IDS = new Set(patterns.filter((rule) => rule.tier === "floor").map((rule) => rule.id));
