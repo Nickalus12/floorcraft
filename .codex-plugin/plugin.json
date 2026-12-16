@@ -1,6 +1,6 @@
 {
   "name": "floorcraft",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Surface-aware design floor for AI agents. Stops common UI tells without forcing a single aesthetic.",
   "author": {
     "name": "Floorcraft",
