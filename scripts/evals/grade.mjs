@@ -14,7 +14,7 @@ function readSources(outputs, transcript) {
 }
 
 export function hasDirectionBlock(text, extra = []) {
-  const missing = [...DIRECTION_KEYS, ...extra].filter((key) => !new RegExp(`^\\s*(?:[-*]\\s*)?\\**${key}\\**\\s*:`, "m").test(text));
+  const missing = [...DIRECTION_KEYS, ...extra].filter((key) => !new RegExp(`^\\s*(?:[-*]\\s*)?\\**${key}(?::\\**|\\**\\s*:)`, "m").test(text));
   return { ok: missing.length === 0, missing };
 }
 
@@ -38,7 +38,7 @@ function runCheck(check, ctx) {
     }
     case "file_matches":
     case "file_not_matches": {
-      const names = new Set(check.path === "transcript" ? ["transcript"] : matchFiles(files, check.path));
+      const names = new Set(check.path === "transcript" ? ["transcript", ...matchFiles(files, "**/DESIGN.md")] : matchFiles(files, check.path));
       const re = new RegExp(check.pattern, check.flags || "");
       const hits = sources.filter((source) => names.has(source.name) && re.test(source.text)).map((source) => source.name);
       const want = check.type === "file_matches";

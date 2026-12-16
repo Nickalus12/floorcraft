@@ -548,3 +548,15 @@ test("dry run omits the synthetic line when a recording is not synthetic", () =>
   assert.equal(runCli(["--dry-run", "--workspace", workspace, "--recorded", recorded, "--case", "rescue-slop-admin"], io), 0);
   assert.equal(lines.some((line) => line.startsWith("synthetic recordings")), false);
 });
+
+test("hasDirectionBlock accepts bold-colon keys and transcript checks also inspect DESIGN.md", () => {
+  const bold = "- **Surface:** admin\n- **Who:** ops\n- **Job:** triage\n- **Dials:** 4/2/8\n- **Palette:** slate\n- **Type:** IBM Plex\n- **Layout:** table\n- **Decision:** compact\n- **Source:** existing\n";
+  assert.equal(hasDirectionBlock(bold).ok, true);
+  const dir = tmp();
+  put(dir, "DESIGN.md", "---\nversion: alpha\nname: Ledger\n---\n\n## Overview\n\n- Surface: admin\n");
+  const graded = gradeRun(
+    [{ id: "surface-admin", text: "Surface admin", kind: "check", check: { type: "file_matches", path: "transcript", pattern: "^\\s*(?:[-*]\\s*)?\\**Surface\\**\\s*:\\s*admin", flags: "mi" } }],
+    { outputs: dir, transcript: "Wrote DESIGN.md and src/App.tsx." },
+  );
+  assert.equal(graded.assertion_results[0].passed, true);
+});
