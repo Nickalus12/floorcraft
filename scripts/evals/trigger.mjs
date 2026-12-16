@@ -5,8 +5,20 @@ import { runAgent } from "./agent.mjs";
 import { readJson, writeJson } from "./fsutil.mjs";
 import { validateTriggers } from "./schema.mjs";
 
-export const DEFAULT_TRIGGER_AGENT = "claude -p {prompt} --output-format stream-json --verbose --max-turns 2 --permission-mode plan";
+export const DEFAULT_TRIGGER_AGENT = "claude -p {prompt} --output-format stream-json --verbose --setting-sources project --strict-mcp-config --no-session-persistence --max-turns 3 --permission-mode plan";
 const SKILL_TARGETS = [".claude/skills/floorcraft", ".agents/skills/floorcraft"];
+
+export function isMaxTurnsStop(rawOutput) {
+  for (const line of String(rawOutput || "").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      const ev = JSON.parse(trimmed);
+      if (ev?.type === "result" && ev?.subtype === "error_max_turns") return true;
+    } catch {}
+  }
+  return false;
+}
 
 function escapeRe(text) {
   return String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -170,7 +182,8 @@ export function runTriggerEvals(options, io, skillRoot, agentRunner = runAgent) 
       });
       const raw = res.rawStdout ?? res.transcript ?? "";
       fs.writeFileSync(path.join(runDir, "transcript.txt"), raw);
-      const errored = Boolean(res.error) || (res.status !== 0 && res.status !== null);
+      const maxTurns = isMaxTurnsStop(raw);
+      const errored = Boolean(res.error) || (res.status !== 0 && res.status !== null && !maxTurns);
       if (errored) {
         agentErrors++;
         fs.writeFileSync(path.join(runDir, "agent-error.txt"), `${res.error || `exit ${res.status}`}\n${res.stderr || ""}`);

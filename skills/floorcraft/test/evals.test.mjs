@@ -11,7 +11,7 @@ import { gradeRun, hasDirectionBlock, summarizeResults } from "../../../scripts/
 import { circularStdDev, deltaE2000, extractTraits, measureDiversity, parseColor } from "../../../scripts/evals/diversity.mjs";
 import { globToRegExp } from "../../../scripts/evals/fsutil.mjs";
 import { validateEvals, validateTriggers } from "../../../scripts/evals/schema.mjs";
-import { detectSkillLoad, summarizeTriggers } from "../../../scripts/evals/trigger.mjs";
+import { detectSkillLoad, isMaxTurnsStop, summarizeTriggers } from "../../../scripts/evals/trigger.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const evalsData = JSON.parse(fs.readFileSync(path.join(root, "evals", "evals.json"), "utf8"));
@@ -479,6 +479,8 @@ test("detectSkillLoad recognizes Skill and Read tool calls without false-firing 
   const other = JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Read", input: { file_path: "src/orders.ts" } }] } });
   assert.equal(detectSkillLoad(other).triggered, false);
   assert.equal(detectSkillLoad("<command-name>/floorcraft</command-name>").triggered, true);
+  assert.equal(isMaxTurnsStop(JSON.stringify({ type: "result", subtype: "error_max_turns" })), true);
+  assert.equal(isMaxTurnsStop(JSON.stringify({ type: "result", subtype: "success" })), false);
 });
 
 test("trigger runner summarizes precision/recall, guards --live, plans, and runs with mock agent", () => {
