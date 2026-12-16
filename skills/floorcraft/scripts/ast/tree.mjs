@@ -1,11 +1,47 @@
 export class Node {
-  constructor(tree, kind, start, end, parent) {
+  constructor(tree, sg, parent = undefined) {
     this.tree = tree;
-    this.kind = kind;
-    this.start = start;
-    this.end = end;
-    this.parent = parent;
-    this.kids = [];
+    this._sg = sg;
+    this._kind = null;
+    this._bounds = null;
+    this._parent = parent;
+    this._kids = null;
+  }
+
+  get kind() {
+    if (this._kind === null) this._kind = String(this._sg.kind());
+    return this._kind;
+  }
+
+  _range() {
+    if (this._bounds === null) {
+      const range = this._sg.range();
+      this._bounds = [range.start.index - this.tree.offset, range.end.index - this.tree.offset];
+    }
+    return this._bounds;
+  }
+
+  get start() {
+    return this._range()[0];
+  }
+
+  get end() {
+    return this._range()[1];
+  }
+
+  get parent() {
+    if (this._parent === undefined) {
+      const up = this._sg.parent();
+      this._parent = up ? this.tree.wrap(up) : null;
+    }
+    return this._parent;
+  }
+
+  get kids() {
+    if (this._kids === null) {
+      this._kids = this._sg.children().map((child) => this.tree.wrap(child, this));
+    }
+    return this._kids;
   }
 
   get text() {
@@ -34,23 +70,42 @@ export class Node {
     return null;
   }
 
+  findAll(rule) {
+    return this._sg.findAll({ rule }).map((sg) => this.tree.wrap(sg));
+  }
+
   strings() {
-    const out = [];
-    for (const node of this.descendants()) if (node.kind === "string_fragment") out.push(node.text);
-    return out;
+    return this._sg.findAll({ rule: { kind: "string_fragment" } }).map((sg) => {
+      const range = sg.range();
+      return this.tree.source.slice(range.start.index - this.tree.offset, range.end.index - this.tree.offset);
+    });
   }
 }
 
-export function buildTree(sgRoot, source, offset, lineOf) {
-  const tree = { source, lineOf, errors: 0, root: null };
-  const convert = (sg, parent) => {
-    const range = sg.range();
-    const kind = String(sg.kind());
-    if (kind === "ERROR") tree.errors++;
-    const node = new Node(tree, kind, range.start.index - offset, range.end.index - offset, parent);
-    for (const child of sg.children()) node.kids.push(convert(child, node));
-    return node;
+export function buildTree(sgRoot, source, offset, lineOf, { jsx = true } = {}) {
+  const nodes = new Map();
+  const tree = {
+    source,
+    offset,
+    lineOf,
+    jsx,
+    errors: sgRoot.find({ rule: { kind: "ERROR" } }) ? 1 : 0,
+    root: null,
+    wrap(sg, parent = undefined) {
+      const id = sg.id();
+      let node = nodes.get(id);
+      if (!node) {
+        node = new Node(tree, sg, parent);
+        nodes.set(id, node);
+      } else if (parent !== undefined && node._parent === undefined) {
+        node._parent = parent;
+      }
+      return node;
+    },
+    findAll(rule) {
+      return sgRoot.findAll({ rule }).map((sg) => tree.wrap(sg));
+    },
   };
-  tree.root = convert(sgRoot, null);
+  tree.root = tree.wrap(sgRoot, null);
   return tree;
 }

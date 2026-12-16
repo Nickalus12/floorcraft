@@ -20,9 +20,9 @@ export async function loadAstEngine() {
   }
   const { parse, Lang } = mod;
 
-  const attempt = (lang, text, offset, lineOf) => {
+  const attempt = (lang, text, offset, lineOf, jsx) => {
     try {
-      return buildTree(parse(lang, text).root(), text, offset, lineOf);
+      return buildTree(parse(lang, text).root(), text, offset, lineOf, { jsx });
     } catch {
       return null;
     }
@@ -31,11 +31,12 @@ export async function loadAstEngine() {
   const analyze = (source, filePath, { test = false } = {}) => {
     const ext = path.extname(filePath);
     if (!PARSEABLE.has(ext)) return null;
-    const lang = ext === ".ts" ? Lang.TypeScript : Lang.Tsx;
-    let tree = attempt(lang, source, 0, lineIndex(source));
-    if (tree?.errors) {
+    const jsx = ext !== ".ts";
+    const lang = jsx ? Lang.Tsx : Lang.TypeScript;
+    let tree = attempt(lang, source, 0, lineIndex(source), jsx);
+    if (tree?.errors && jsx) {
       const wrapped = `${WRAP}${source}</>`;
-      const retry = attempt(lang, wrapped, WRAP.length, lineIndex(source));
+      const retry = attempt(lang, wrapped, WRAP.length, lineIndex(source), true);
       if (retry && !retry.errors) {
         retry.source = source;
         tree = retry;
@@ -43,16 +44,26 @@ export async function loadAstEngine() {
     }
     if (!tree || tree.errors) return null;
     const masked = applyMask(source, maskRanges(tree));
-    const ctx = { tree, filePath };
+    const ctx = { tree, filePath, source };
     const findings = [];
     const handled = new Set();
     for (const rule of STRUCTURAL) {
       for (const id of rule.ids) handled.add(id);
       if (test && rule.skipTests) continue;
+      if (!jsx) continue;
+      if (rule.canMatch && !rule.canMatch(source)) continue;
       findings.push(...rule.run(ctx));
     }
     return { masked, findings, handled };
   };
 
-  return { available: true, analyze };
+  const needsStructural = (source, filePath, { test = false } = {}) => {
+    const ext = path.extname(filePath);
+    if (!PARSEABLE.has(ext) || ext === ".ts") return false;
+    return STRUCTURAL.some((rule) => !(test && rule.skipTests) && (!rule.canMatch || rule.canMatch(source)));
+  };
+
+  const canParse = (filePath) => PARSEABLE.has(path.extname(filePath));
+
+  return { available: true, analyze, needsStructural, canParse };
 }

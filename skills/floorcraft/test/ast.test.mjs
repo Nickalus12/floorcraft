@@ -26,7 +26,7 @@ const CASES = [
   { file: "labels.tsx", regex: [], ast: ["FC-A11Y-04:13", "FC-A11Y-04:7"], why: "an unlabeled sibling input and an input in another component are both caught" },
   { file: "labels-attribute-text.tsx", regex: ["FC-A11Y-04:3"], ast: [], why: "a greater-than sign inside an attribute string" },
   { file: "clickable.tsx", regex: ["FC-A11Y-05:11"], ast: ["FC-A11Y-05:8"], why: "keyboard words inside a title string, and a greater-than sign in an attribute" },
-  { file: "checkbox.tsx", regex: ["FC-A11Y-06:21", "FC-A11Y-06:9"], ast: ["FC-A11Y-06:9"], why: "a checkbox outside any table is not a row checkbox" },
+  { file: "checkbox.tsx", regex: ["FC-A11Y-06:21", "FC-A11Y-06:27", "FC-A11Y-06:9"], ast: ["FC-A11Y-06:27", "FC-A11Y-06:9"], why: "a checkbox outside any table is not a row checkbox, while a helper used in a table cell is" },
   { file: "nesting.tsx", regex: [], ast: ["FC-NEST-01:11", "FC-NEST-01:4"], why: "cards nested on one line, and a class list split across lines" },
   { file: "delete-action.tsx", regex: ["FC-ACT-01:9"], ast: ["FC-ACT-01:9"], why: "a delete that reaches fetch through a local function" },
   { file: "delete-action-commented.tsx", regex: [], ast: ["FC-ACT-01:4"], why: "a comment about a dialog is not a dialog" },
@@ -149,4 +149,6 @@ test("measured false alarms stay fixed in the structural engine", { skip }, () =
   assert.deepEqual(ids(`function F() { return <form><label htmlFor="a">A</label><input id="a" /><input id="b" /></form>; }`), ["FC-A11Y-04"]);
   assert.deepEqual(ids(`function F() { return <form><label>A<input /></label></form>; }`), []);
   assert.deepEqual(ids(`function F() { const id = useId(); return <form><label htmlFor={id}>A</label><input id={id} /></form>; }`), []);
+  assert.deepEqual(ids(`function renderPick(row) { return <Checkbox checked={row.selected} />; }\nexport const cols = [{ id: "s", cell: ({ row }) => renderPick(row) }];`), ["FC-A11Y-06"]);
+  assert.deepEqual(ids(`function SettingsPick({ checked }) { return <Checkbox checked={checked} />; }\nexport function Prefs() { return <form><SettingsPick checked /></form>; }`), []);
 });

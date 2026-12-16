@@ -5,8 +5,6 @@ These items come from gaps found while building the current release. They are no
 ## Detector
 
 - Project-level scan paths. Directory scans skip test, fixture, mock, seed and story paths by name, which removed most of the noise `FC-HONEST-01` made on one large real codebase. A name cannot tell a `tests/` route in a lab product from a test folder, so the next step is an include and exclude list in `DESIGN.md`.
-- Speed of the structural engine. It takes about 14 ms per file, so a whole-repo CI run on a large tree is slow. It is fine for `--changed` and the hook.
-- Checkbox detection through helpers for `FC-A11Y-06`.
 
 ## Render audit
 

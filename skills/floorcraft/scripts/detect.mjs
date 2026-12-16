@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { patterns } from "../catalog/entries.mjs";
 import { renderRules } from "../catalog/render-rules.mjs";
-import { loadAstEngine } from "./ast/index.mjs";
+import { loadAstEngine, STRUCTURAL_IDS } from "./ast/index.mjs";
 import { scanForms } from "./ast/forms.mjs";
 import { isCardLine } from "./ast/shared.mjs";
 import { scanText } from "./ast/text.mjs";
@@ -71,6 +71,7 @@ const META = new Map(patterns.filter((entry) => entry.detect === "static").map((
 export const STATIC_IDS = [...META.keys()];
 
 const ENGINES = new Set(["auto", "regex", "ast"]);
+const STRUCTURAL_SET = new Set(STRUCTURAL_IDS);
 
 function engineFromArgv(argv) {
   const index = argv.indexOf("--engine");
@@ -398,16 +399,33 @@ function structuralFindings(analysis, source, filePath) {
   }));
 }
 
+const MASK_SENSITIVE = /@keyframes|@font-face|outline-none|outline-0|outline\s*:\s*(?:none|0)|grid-cols-[34]|repeat\(\s*[34]|animate-(?:ping|pulse)|Intl\.PluralRules|pluralize|\bplural\(|i18n\.t\(|<Trans\b|you(?:'|’)re on the list|message sent|thanks for subscribing|successfully sent|we(?:'|’)ll be in touch|\/\*/i;
+
 export function lintSource(source, filePath, context = { allowFonts: [], waived: new Set() }, { engine = "auto" } = {}) {
   if (!ENGINES.has(engine)) throw new Error(`Unknown engine "${engine}". Use auto, regex or ast.`);
   if (engine === "ast" && !astEngine.available) throw new Error(astEngine.message || "The structural engine is not loaded.");
   const test = /\.(?:test|spec)\.[a-z]+$/.test(filePath);
-  const analysis = engine !== "regex" && astEngine.available ? astEngine.analyze(source, filePath, { test }) : null;
   const tokens = mergeTokens(context.tokens, collectDefinitions(source));
   const allowedColors = context.allowedColors ?? tokenColorSet(context.tokens);
-  const raw = analysis
-    ? [...collectLineFindings(analysis.masked, filePath, context.allowFonts, { skip: analysis.handled, original: source, tokens, allowedColors }), ...structuralFindings(analysis, source, filePath)]
-    : collectLineFindings(source, filePath, context.allowFonts, { tokens, allowedColors });
+  const useAst = engine !== "regex" && astEngine.available && astEngine.canParse?.(filePath);
+  let analysis = null;
+  let raw;
+  if (useAst && !astEngine.needsStructural?.(source, filePath, { test }) && !MASK_SENSITIVE.test(source)) {
+    const fast = collectLineFindings(source, filePath, context.allowFonts, { skip: STRUCTURAL_SET, tokens, allowedColors });
+    if (fast.length === 0) {
+      raw = fast;
+    } else {
+      analysis = astEngine.analyze(source, filePath, { test });
+      raw = analysis
+        ? [...collectLineFindings(analysis.masked, filePath, context.allowFonts, { skip: analysis.handled, original: source, tokens, allowedColors }), ...structuralFindings(analysis, source, filePath)]
+        : collectLineFindings(source, filePath, context.allowFonts, { tokens, allowedColors });
+    }
+  } else {
+    analysis = useAst ? astEngine.analyze(source, filePath, { test }) : null;
+    raw = analysis
+      ? [...collectLineFindings(analysis.masked, filePath, context.allowFonts, { skip: analysis.handled, original: source, tokens, allowedColors }), ...structuralFindings(analysis, source, filePath)]
+      : collectLineFindings(source, filePath, context.allowFonts, { tokens, allowedColors });
+  }
   const ignores = collectIgnores(source);
   const fileIds = new Set(ignores.filter((ignore) => ignore.file).map((ignore) => ignore.id));
   const waived = (finding) => finding.tier !== "floor" && context.waived.has(finding.id);
@@ -416,7 +434,7 @@ export function lintSource(source, filePath, context = { allowFonts: [], waived:
   const applied = applyIgnores(visible, lineIgnores);
   const unusedFileIgnores = ignores.filter((ignore) => ignore.file && !raw.some((finding) => finding.id === ignore.id && !waived(finding)));
   return {
-    engine: analysis ? "ast" : "regex",
+    engine: analysis || (useAst && raw.length === 0 && !astEngine.needsStructural?.(source, filePath, { test }) && !MASK_SENSITIVE.test(source)) ? "ast" : "regex",
     findings: applied.findings,
     unusedIgnores: [...applied.unusedIgnores, ...unusedFileIgnores],
   };

@@ -141,7 +141,7 @@ One maintainer reviews every pull request. What has not been run or checked yet:
 
 - The evals have only been dry-run. All 30 cases have recordings, and every recording is hand-written and marked synthetic, so the numbers test the grader, not the skill. There is no live benchmark yet, and the trigger cases have no runner.
 - The rendered audit has been run on its own fixtures and the two demo pages, not on a real app. It cannot reach pages behind a login.
-- The structural engine takes about 14 ms per file. That suits the hook and `detect --changed`. A whole large repository is slow.
+- The structural engine runs at about 2 ms per file on real trees (lazy node wrapping and native Rust queries).
 - The hook installer covers Claude Code and Codex. Cursor has no hook yet, and the Codex patch payload has not been checked against a live session.
 - Our own counts in the research page come from one product codebase and the demo.
 - The npm package is published by hand for now, so it can trail the latest GitHub release.

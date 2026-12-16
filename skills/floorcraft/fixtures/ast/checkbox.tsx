@@ -22,3 +22,9 @@ export function NotifySettings({ value, onChange }) {
     </form>
   );
 }
+
+function RowSelectCell({ row }) {
+  return <Checkbox checked={row.selected} />;
+}
+
+export const columns = [{ id: "select", cell: ({ row }) => <RowSelectCell row={row} /> }];
